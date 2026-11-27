@@ -1,0 +1,30 @@
+kamishibai: '4.0'
+controls:
+  keymaps:
+    production:
+      Space: navigation.nextAction
+assets:
+  Day:
+    kind: backdrop
+    file: assets/day.svg
+  Night:
+    kind: backdrop
+    file: assets/night.svg
+  PuraIdle:
+    kind: costume
+    target: Pura
+    file: assets/pura.png
+actors:
+  Pura: PuraIdle
+cover:
+  backdrop: Day
+scenes:
+  greet:
+    - stage: Day
+    - Pura.show: {skin: PuraIdle, x: -120, y: -90, scale: 15}
+    - Pura.say: {text: "日が暮れたら、空の右を見てね。何が見えるかな？", seconds: 5}
+    - goto: find
+  find:
+    - stage: Night
+    - Pura.show: {skin: PuraIdle, x: -120, y: -90, scale: 15}
+    - Pura.say: {text: "星を見つけた！ 緑の旗を押すと、最初から見られるよ。", seconds: 5}

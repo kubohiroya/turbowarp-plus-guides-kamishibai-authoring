@@ -1,0 +1,10 @@
+{
+  "headless": true,
+  "editorRevision": "2a2791fb675ceae88dcfb485909814f3aa20ad83",
+  "sha256": "3b52833eedc7e115c53992af623fe0a1e4e1310feb148b57f9526597eeda52af",
+  "checks": [
+    "green flag opens greet with Day backdrop and Pura",
+    "greet advances to find with Night backdrop and Pura",
+    "green flag restarts from greet"
+  ]
+}

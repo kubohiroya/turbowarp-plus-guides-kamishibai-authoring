@@ -1,0 +1,55 @@
+{
+  "formatVersion": 1,
+  "title": "プラとモコの紙芝居制作講座",
+  "relatedEditorIssue": "kubohiroya/turbowarp-plus-editor#724",
+  "app": {
+    "formatVersion": 1,
+    "repository": "kubohiroya/turbowarp-kamishibai-app",
+    "version": "4.0.22",
+    "tag": "v4.0.22",
+    "commit": "1d0690436f436e46534397e172d3c3d34bc02d28",
+    "publishedAt": "2026-11-27T19:35:32Z",
+    "sourceIdentity": "sha256:02c0761fe6dda73d17436bfaa6dd1aa57101fe74b15f7e716401e8ac271851e9",
+    "artifact": {
+      "filename": "kamishibai-4.0.22.sb3",
+      "sha256": "47c7c6b3962511db8002690e46774d484a02c6d103871fe2b9a3d640dcafb67a",
+      "size": 1593892,
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/download/v4.0.22/kamishibai-4.0.22.sb3"
+    }
+  },
+  "builder": {
+    "name": "@kubohiroya/turbowarp-kamishibai-app",
+    "version": "4.0.22"
+  },
+  "artifact": {
+    "filename": "kamishibai-authoring-4.0.sb3",
+    "bytes": 5244037,
+    "sha256": "779c7d7f39c3934c3ad47e0824d88ca216fae9c645c1fabe17e0945820454820"
+  },
+  "units": [
+    {
+      "unit": "plan",
+      "dialogueSeconds": 29
+    },
+    {
+      "unit": "scene",
+      "dialogueSeconds": 30
+    },
+    {
+      "unit": "assets",
+      "dialogueSeconds": 35
+    },
+    {
+      "unit": "navigate",
+      "dialogueSeconds": 34
+    },
+    {
+      "unit": "guide",
+      "dialogueSeconds": 38
+    },
+    {
+      "unit": "finish",
+      "dialogueSeconds": 33
+    }
+  ]
+}

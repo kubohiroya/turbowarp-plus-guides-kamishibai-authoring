@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>プラとモコの紙芝居制作講座</title>
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body><main>
+  <header>
+    <p class="series">TurboWarp Plus Guides</p>
+    <h1>プラとモコの紙芝居制作講座</h1>
+    <p>短い案内を題材に、場面・役者・セリフ・遷移を組み立てます。YAML と素材がそろったスターターを編集して再生し、紙芝居のステージに出す演出と、Editor 上に出す Guide を選び分けます。</p>
+  </header>
+  <nav aria-label="単元">
+    <h2>単元</h2>
+    <ol>
+      <li><a href="#plan">場面を二つ考える</a></li>
+      <li><a href="#scene">舞台とセリフを書く</a></li>
+      <li><a href="#assets">画像を指定する</a></li>
+      <li><a href="#navigate">場面をつなぐ</a></li>
+      <li><a href="#guide">Editor の中を案内する</a></li>
+      <li><a href="#finish">書き出して開き直す</a></li>
+    </ol>
+  </nav>
+  <section class="unit" id="plan">
+    <h2>1. 場面を二つ考える</h2>
+    <p>見た人に最後にできてほしいことを一つ書こう。短い案内なら「星を見つける」と決めて、出会いと発見の二場面を描けるよ。</p>
+    <p>場面カードに「だれが」「何に気づく」「次に何をする」を一行ずつ書くと、セリフを選びやすい。</p>
+    <p><strong>練習</strong> スターターの2つの場面を見て、別の題材で目的と場面名を2つ書く。</p>
+    <details><summary>確認する</summary><p>見終わった人の行動から必要な場面を決めよう。</p></details>
+  </section>
+  <section class="unit" id="scene">
+    <h2>2. 舞台とセリフを書く</h2>
+    <p>どちらも場面内のアクションにできるよ。背景を置き、役者を表示して、誰が何を言うか順に決める。</p>
+    <p>スターターは stage、Pura.show、Pura.say の順。先に登場させてから短いセリフを発話させる。</p>
+    <p><strong>練習</strong> 最初の Pura.say を自分の一文に変え、表示される順番と読み終えるまでの時間を試す。</p>
+    <details><summary>確認する</summary><p>背景・登場・セリフを並べると、演出を一つずつ調整できる。</p></details>
+  </section>
+  <section class="unit" id="assets">
+    <h2>3. 画像を指定する</h2>
+    <p>素材の見出しを決めて、場面からその ID を参照する。同じ見出しの file を差し替えれば、その見出しを使う場面で新しい素材が表示される。</p>
+    <p>PuraIdle は役者の見た目、Night は背景の素材 ID。役者の名前 Pura と役者の見た目はそれぞれ選べるよ。</p>
+    <p><strong>練習</strong> assets の Night が指す SVG の色を1色変え、発見の場面だけに反映されるか確かめる。</p>
+    <details><summary>確認する</summary><p>素材ID、ファイル、役者、場面の参照を追えるようにしよう。</p></details>
+  </section>
+  <section class="unit" id="navigate">
+    <h2>4. 場面をつなぐ</h2>
+    <p>スターターの goto が、次の場面 ID を指定する。連続して見せる部分は順序に沿って、選ぶ部分は入力から行き先を決める。</p>
+    <p>本講座のメニューはスプライトのクリックを Scratch 側で受け取り、選んだ場面へ移る。Space でもセリフを送り直せるよう確かめる。</p>
+    <p><strong>練習</strong> スターターで greet → find の順を試し、場面IDを改名する場合は goto も変更する。</p>
+    <details><summary>確認する</summary><p>各入口から目的地へ進めるか、戻る操作も含めて試そう。</p></details>
+  </section>
+  <section class="unit" id="guide">
+    <h2>5. Editor の中を案内する</h2>
+    <p>Guide は Editor 内に案内役を出せるよ。この講座は、作品全体検索という案内先を指定して、クリックを待つ。</p>
+    <p>案内は作品の途中で起こる。対応する案内先を選んで、その操作のあとは紙芝居へ戻る。場面の中だけで説明するときは、Pura.say を使えるよ。</p>
+    <p><strong>練習</strong> 出てきた案内に従って検索欄をクリックし、案内が閉じて続きの場面に入ることを確かめる。ステージの余白をクリックして X を押し、案内を省略する経路も試す。</p>
+    <details><summary>確認する</summary><p>Guide の案内先は対応する Editor 上の名前で指定し、操作も省略経路も確かめよう。</p></details>
+  </section>
+  <section class="unit" id="finish">
+    <h2>6. 書き出して開き直す</h2>
+    <p>配布する SB3 そのものを別の状態で開こう。最初のシーン、次のシーン、メニュー、Guide の動作をそれぞれ確認する。</p>
+    <p>自分で直せるように YAML と素材を作品と同じ場所で管理し、配布先には動くエディターと最初の操作を書く。</p>
+    <p><strong>練習</strong> スターターをもう一度ビルドし、対応するエディターで開いて、変更したセリフと背景を確認する。</p>
+    <details><summary>確認する</summary><p>再制作に必要なソースと、実際に開くSB3と、その起動手順をそろえよう。</p></details>
+  </section>
+  <section>
+    <h2>プラとモコと練習する</h2>
+    <p><a class="download" download href="work/kamishibai-authoring-4.0.sb3">紙芝居をダウンロード</a></p>
+    <ol>
+      <li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja">TurboWarp Plus Editor</a> で SB3 を開き、拡張が表示されたら内容を確認して有効にします。</li>
+      <li>ステージが閉じている場合は、実行画面の表示メニューから「引出しで表示」を選びます。 緑の旗を押し、ステージに並ぶ6単元から一つを選びます。Space でセリフを送り、クイズに答えます。Guide は、ステージの余白をクリックして X を押すと省略できます。</li>
+      <li>リポジトリの <code>exercises/starter/</code> にある YAML と SVG を編集します。README のコマンドで SB3 にして開けます。</li>
+    </ol>
+    <figure><img src="images/menu.png" width="640" height="480" alt="プラとモコの紙芝居制作講座の6単元のメニュー"><figcaption>紙芝居の単元メニュー</figcaption></figure>
+    <details>
+      <summary>紙芝居の場面を見る</summary>
+      <figure><img src="images/plan.png" width="640" height="480" alt="場面を二つ考えるの場面"><figcaption>場面を二つ考える</figcaption></figure>
+      <figure><img src="images/navigate.png" width="640" height="480" alt="場面をつなぐの場面"><figcaption>場面をつなぐ</figcaption></figure>
+    </details>
+  </section>
+  <section>
+    <h2>スターターの完成見本</h2>
+    <p>昼に出会い、夜に星を見つけます。ステージに出る背景、役者、セリフの順を確かめられます。</p>
+    <figure><img src="images/starter-day.png" width="360" height="270" alt="昼の場面、プラが右の空に注意を向ける"><figcaption>greet — 昼の場面</figcaption></figure>
+    <figure><img src="images/starter-night.png" width="360" height="270" alt="夜の場面、右上に星が現れる"><figcaption>find — 夜の場面</figcaption></figure>
+  </section>
+</main></body>
+</html>

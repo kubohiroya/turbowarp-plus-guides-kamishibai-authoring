@@ -1,0 +1,18 @@
+{
+  "headless": true,
+  "editorRevision": "2a2791fb675ceae88dcfb485909814f3aa20ad83",
+  "sha256": "53847e319c4ef65f327bd178bd818a7084d4f81d17f77211d986180aef735b88",
+  "checks": [
+    "green flag opens greet with Day backdrop and Pura",
+    "greet advances to find with Night backdrop and Pura",
+    "green flag restarts from greet"
+  ],
+  "changes": {
+    "greet.Pura.say.text": "色を変えた星を探してね。",
+    "night.svg star fill": "#ffcf72 → #f4a6dc"
+  },
+  "visualChecks": [
+    "greet displays the changed dialogue",
+    "find shows the pink star"
+  ]
+}
