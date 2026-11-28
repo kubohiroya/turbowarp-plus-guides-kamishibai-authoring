@@ -8,7 +8,7 @@
 
 ## 再生
 
-[TurboWarp Plus Editor](https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja) で SB3 を開き、拡張の内容を確認して有効にします。ステージが閉じている場合は、実行画面の表示メニューから「引出しで表示」を選びます。 緑の旗を押すと単元メニューが開きます。▼が点滅している間はステージをクリックするかSpaceを押して、文章やセリフを一つずつ進めます。A・Bのボタンで確認問題に答えます。
+[TurboWarp Plus Editor](https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja) で SB3 を開き、拡張の内容を確認して有効にします。ステージが閉じている場合は、実行画面の表示メニューから「引出しで表示」を選びます。 緑の旗を押すと単元メニューが開きます。▼が点滅している間はステージのどこでもクリックするかSpaceを押して、文章やセリフを一つずつ進めます。A・Bのボタンで確認問題に答えます。
 Guide が出たら案内された検索欄をクリックします。案内を省略するには、ステージの余白をクリックして X を押します。
 
 2シーンのスターターの YAML と素材は exercises/starter にあります。README のコマンドで SB3 にして開けます。
