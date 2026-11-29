@@ -10,7 +10,7 @@
   <header>
     <p class="series">TurboWarp Plus Guides</p>
     <h1>プラとモコの紙芝居制作講座</h1>
-    <p>短い案内を題材に、場面・役者・セリフ・遷移を組み立てます。YAML と素材がそろったスターターを編集して再生し、紙芝居のステージに出す演出と、Editor 上に出す Guide を選び分けます。</p>
+    <p>短い案内を題材に、場面・役者・セリフ・遷移を組み立てます。台本ブロックと素材がそろったスターターを TurboWarp Plus Editor で開いて編集・再生し、紙芝居のステージに出す演出と、Editor 上に出す Guide を選び分けます。</p>
   </header>
   <nav aria-label="単元">
     <h2>単元</h2>
@@ -33,36 +33,36 @@
   <section class="unit" id="scene">
     <h2>2. 舞台とセリフを書く</h2>
     <p>どちらも場面内のアクションにできるよ。背景を置き、役者を表示して、誰が何を言うか順に決める。</p>
-    <p>スターターは stage、Pura.show、Pura.say の順。先に登場させてから短いセリフを発話させる。</p>
-    <p><strong>練習</strong> 最初の Pura.say を自分の一文に変え、表示される順番と読み終えるまでの時間を試す。</p>
+    <p>スターターの台本は「背景を Day にする」「登場人物 Pura をコスチューム PuraIdle で出す」「Pura が言う」の順。先に登場させてから短いセリフを言わせる。</p>
+    <p><strong>練習</strong> ステージのコードで、最初のセリフのブロックの文を自分の一文に変え、表示される順番と読み終えるまでの秒数を試す。</p>
     <details><summary>確認する</summary><p>背景・登場・セリフを並べると、演出を一つずつ調整できる。</p></details>
   </section>
   <section class="unit" id="assets">
     <h2>3. 画像を指定する</h2>
-    <p>素材の見出しを決めて、場面からその ID を参照する。同じ見出しの file を差し替えれば、その見出しを使う場面で新しい素材が表示される。</p>
-    <p>PuraIdle は役者の見た目、Night は背景の素材 ID。役者の名前 Pura と役者の見た目はそれぞれ選べるよ。</p>
-    <p><strong>練習</strong> assets の Night が指す SVG の色を1色変え、発見の場面だけに反映されるか確かめる。</p>
-    <details><summary>確認する</summary><p>素材ID、ファイル、役者、場面の参照を追えるようにしよう。</p></details>
+    <p>素材の名前を決めて、ブロックからその名前を指す。同じ名前の絵を描き直せば、その名前を使う場面で新しい絵が表示される。</p>
+    <p>Night はステージの背景、PuraIdle は Pura のコスチュームの名前。役者の名前 Pura と、着せるコスチュームは別々に選べるよ。</p>
+    <p><strong>練習</strong> ステージの「背景」タブで Night の星の色を変え、発見の場面だけに反映されるか確かめる。</p>
+    <details><summary>確認する</summary><p>素材の名前、絵、役者、場面のつながりを追えるようにしよう。</p></details>
   </section>
   <section class="unit" id="navigate">
     <h2>4. 場面をつなぐ</h2>
-    <p>スターターの goto が、次の場面 ID を指定する。連続して見せる部分は順序に沿って、選ぶ部分は入力から行き先を決める。</p>
+    <p>スターターの「シーン find へ移る」ブロックが、次の場面を名前で指す。連続して見せる部分は順序に沿って、選ぶ部分は入力から行き先を決める。</p>
     <p>本講座のメニューはスプライトのクリックを Scratch 側で受け取り、選んだ場面へ移る。▼が点滅している間に、ステージのクリックやSpaceでセリフを一つずつ進める。</p>
-    <p><strong>練習</strong> スターターで greet → find の順を試し、場面IDを改名する場合は goto も変更する。</p>
+    <p><strong>練習</strong> スターターで greet → find の順を試す。シーンの名前を変えるときは、移る先のブロックも同じ名前にそろえ、再生して find まで進むか確かめる。</p>
     <details><summary>確認する</summary><p>各入口から目的地へ進めるか、戻る操作も含めて試そう。</p></details>
   </section>
   <section class="unit" id="guide">
     <h2>5. Editor の中を案内する</h2>
     <p>Guide は Editor 内に案内役を出せるよ。この講座は、作品全体検索という案内先を指定して、クリックを待つ。</p>
-    <p>案内は作品の途中で起こる。対応する案内先を選んで、その操作のあとは紙芝居へ戻る。場面の中だけで説明するときは、Pura.say を使えるよ。</p>
+    <p>案内は作品の途中で起こる。対応する案内先を選んで、その操作のあとは紙芝居へ戻る。場面の中だけで説明するときは、セリフのブロックを使えるよ。</p>
     <p><strong>練習</strong> 出てきた案内に従って検索欄をクリックし、案内が閉じて続きの場面に入ることを確かめる。ステージの余白をクリックして X を押し、案内を省略する経路も試す。</p>
     <details><summary>確認する</summary><p>Guide の案内先は対応する Editor 上の名前で指定し、操作も省略経路も確かめよう。</p></details>
   </section>
   <section class="unit" id="finish">
     <h2>6. 書き出して開き直す</h2>
     <p>配布する SB3 そのものを別の状態で開こう。最初のシーン、次のシーン、メニュー、Guide の動作をそれぞれ確認する。</p>
-    <p>自分で直せるように YAML と素材を作品と同じ場所で管理し、配布先には動くエディターと最初の操作を書く。</p>
-    <p><strong>練習</strong> スターターをもう一度ビルドし、対応するエディターで開いて、変更したセリフと背景を確認する。</p>
+    <p>台本ブロックと素材は SB3 の中にある。Plus Editor で保存した SB3 を作品の元として残し、配布先には動くエディターと最初の操作を書く。</p>
+    <p><strong>練習</strong> 編集したスターターを「ファイル」→「プロジェクトを保存」で SB3 に保存し、開き直して、変更したセリフと背景が残っているか確かめる。</p>
     <details><summary>確認する</summary><p>再制作に必要なソースと、実際に開くSB3と、その起動手順をそろえよう。</p></details>
   </section>
   <section>
@@ -71,7 +71,7 @@
     <ol>
       <li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja">TurboWarp Plus Editor</a> で SB3 を開き、拡張が表示されたら内容を確認して有効にします。</li>
       <li>ステージが閉じている場合は、実行画面の表示メニューから「引出しで表示」を選びます。 緑の旗を押し、ステージに並ぶ6単元から一つを選びます。▼が点滅している間はステージをクリックするかSpaceを押して、文章やセリフを一つずつ進めます。クイズはA・Bのボタンから答えます。Guide は、ステージの余白をクリックして X を押すと省略できます。</li>
-      <li>リポジトリの <code>exercises/starter/</code> にある YAML と SVG を編集します。README のコマンドで SB3 にして開けます。</li>
+      <li><a download href="work/starter-4.0.sb3">練習用スターター</a>をダウンロードして TurboWarp Plus Editor で開き、ステージのコードにある台本ブロックと「背景」タブの絵を編集します。手順は<a href="https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/main/exercises/starter/README.md">スターターの編集手順</a>にあります。</li>
     </ol>
     <figure><img src="images/menu.png" width="640" height="480" alt="プラとモコの紙芝居制作講座の6単元のメニュー"><figcaption>紙芝居の単元メニュー</figcaption></figure>
     <details>
@@ -82,7 +82,8 @@
   </section>
   <section>
     <h2>スターターの完成見本</h2>
-    <p>昼に出会い、夜に星を見つけます。ステージに出る背景、役者、セリフの順を確かめられます。</p>
+    <p>昼に出会い、夜に星を見つけます。ステージに出る背景、役者、セリフの順を確かめられます。下の図は、スターターを Plus Editor で開いたときのステージの台本ブロックです。</p>
+    <figure><img src="images/starter-blocks.png" width="580" height="480" alt="ステージのコードに並ぶスターターの台本ブロック。紙芝居4.0の下に、登場人物の宣言、シーンgreetとfind、それぞれの背景・登場・セリフ、シーンfindへ移るブロックがある"><figcaption>スターターの台本ブロック</figcaption></figure>
     <figure><img src="images/starter-day.png" width="360" height="270" alt="昼の場面、プラが右の空に注意を向ける"><figcaption>greet — 昼の場面</figcaption></figure>
     <figure><img src="images/starter-night.png" width="360" height="270" alt="夜の場面、右上に星が現れる"><figcaption>find — 夜の場面</figcaption></figure>
   </section>

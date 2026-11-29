@@ -12,7 +12,7 @@
     "build:starter": "node scripts/build-starter.ts"
   },
   "dependencies": {
-    "@kubohiroya/turbowarp-kamishibai-app": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/download/v4.0.22/kubohiroya-turbowarp-kamishibai-app-4.0.22.tgz",
+    "@kubohiroya/turbowarp-kamishibai-app": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/download/v4.0.39/kubohiroya-turbowarp-kamishibai-app-4.0.39.tgz",
     "fflate": "0.8.3",
     "yaml": "2.9.1"
   }

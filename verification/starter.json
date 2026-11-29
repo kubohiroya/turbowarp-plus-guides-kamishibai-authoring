@@ -1,10 +1,16 @@
 {
   "headless": true,
-  "editorRevision": "2a2791fb675ceae88dcfb485909814f3aa20ad83",
-  "sha256": "3b52833eedc7e115c53992af623fe0a1e4e1310feb148b57f9526597eeda52af",
+  "editorRevision": "ee8b44bfc8a40aa9afd62e459c6801216d7d01eb",
+  "app": "4.0.39",
+  "artifact": {
+    "filename": "docs/work/starter-4.0.sb3",
+    "bytes": 2385779,
+    "sha256": "76168c31a8297c757e96dbecf1d019f2627465d1014f5e6493caa0659644dc69"
+  },
   "checks": [
-    "green flag opens greet with Day backdrop and Pura",
-    "greet advances to find with Night backdrop and Pura",
-    "green flag restarts from greet"
+    "opens in TurboWarp Plus Editor after the extension dialog",
+    "the Stage's code shows the story script below the two title scripts",
+    "the green flag and 紙芝居を始める open greet with Day backdrop, Pura and the first line",
+    "greet advances to find with Night backdrop, Pura and the second line"
   ]
 }

@@ -4,16 +4,9 @@ controls:
     production:
       Space: navigation.nextAction
 assets:
-  Day:
-    kind: backdrop
-    file: assets/day.svg
-  Night:
-    kind: backdrop
-    file: assets/night.svg
-  PuraIdle:
-    kind: costume
-    target: Pura
-    file: assets/pura.png
+  Day: backdrop
+  Night: backdrop
+  PuraIdle: costume:Pura
 actors:
   Pura: PuraIdle
 cover:

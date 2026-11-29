@@ -1,0 +1,16 @@
+{
+  "headless": true,
+  "editorRevision": "ee8b44bfc8a40aa9afd62e459c6801216d7d01eb",
+  "app": "4.0.39",
+  "artifact": {
+    "filename": "kamishibai-authoring-4.0.sb3",
+    "bytes": 5217340,
+    "sha256": "a15df6626f005fe40b1239a95e05056fcb8223538845bb6cf28e65559dfb9fc5"
+  },
+  "checks": [
+    "the green flag opens the six-unit menu with the renamed unit 3 subtitle",
+    "unit 3 shows its board and each line of the revised dialogue",
+    "the unit 3 quiz shows the revised choices; A leads to the revised takeaway and the next-unit and menu buttons"
+  ],
+  "notRerun": "The full route checks in playback.json and reader-pacing.json were recorded for earlier builds and were not repeated for this one."
+}
