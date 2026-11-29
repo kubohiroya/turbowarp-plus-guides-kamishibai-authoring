@@ -5,26 +5,26 @@
   "app": {
     "formatVersion": 1,
     "repository": "kubohiroya/turbowarp-kamishibai-app",
-    "version": "4.0.22",
-    "tag": "v4.0.22",
-    "commit": "1d0690436f436e46534397e172d3c3d34bc02d28",
-    "publishedAt": "2026-11-27T19:35:32Z",
-    "sourceIdentity": "sha256:02c0761fe6dda73d17436bfaa6dd1aa57101fe74b15f7e716401e8ac271851e9",
+    "version": "4.0.39",
+    "tag": "v4.0.39",
+    "commit": "d6e3851a4b45e3e3d3f587726010600e0eb5c172",
+    "publishedAt": "2026-11-28T22:31:35Z",
+    "sourceIdentity": "sha256:198355225b55490517d0bb068548f611f1b76b0081d9a5d3546f020e34dffd91",
     "artifact": {
-      "filename": "kamishibai-4.0.22.sb3",
-      "sha256": "47c7c6b3962511db8002690e46774d484a02c6d103871fe2b9a3d640dcafb67a",
-      "size": 1593892,
-      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/download/v4.0.22/kamishibai-4.0.22.sb3"
+      "filename": "kamishibai-4.0.39.sb3",
+      "sha256": "0a28fbdfada9cd2ec9c66650c469cd61ba9460eed69cb45046d8741b249d7187",
+      "size": 1561686,
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/download/v4.0.39/kamishibai-4.0.39.sb3"
     }
   },
   "builder": {
     "name": "@kubohiroya/turbowarp-kamishibai-app",
-    "version": "4.0.22"
+    "version": "4.0.39"
   },
   "artifact": {
     "filename": "kamishibai-authoring-4.0.sb3",
-    "bytes": 5251092,
-    "sha256": "26964b456d82ca938e2cd93c99688fe65b87463641f74b4fe423d280718ad076"
+    "bytes": 5217340,
+    "sha256": "a15df6626f005fe40b1239a95e05056fcb8223538845bb6cf28e65559dfb9fc5"
   },
   "units": [
     {
@@ -33,7 +33,7 @@
     },
     {
       "unit": "scene",
-      "dialogueSeconds": 30
+      "dialogueSeconds": 35
     },
     {
       "unit": "assets",
@@ -41,7 +41,7 @@
     },
     {
       "unit": "navigate",
-      "dialogueSeconds": 34
+      "dialogueSeconds": 36
     },
     {
       "unit": "guide",
@@ -49,7 +49,7 @@
     },
     {
       "unit": "finish",
-      "dialogueSeconds": 33
+      "dialogueSeconds": 36
     }
   ]
 }
