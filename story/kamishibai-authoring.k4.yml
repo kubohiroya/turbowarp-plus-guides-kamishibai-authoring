@@ -7,11 +7,43 @@ assets:
   PuraIdle:
     kind: costume
     target: Pura
-    file: assets/pura.png
+    name: PuraIdle
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  PuraThink:
+    kind: costume
+    target: Pura
+    name: PuraThink
+  PuraSurprise:
+    kind: costume
+    target: Pura
+    name: PuraSurprise
+  PuraCelebrate:
+    kind: costume
+    target: Pura
+    name: PuraCelebrate
   MokoIdle:
     kind: costume
     target: Moko
-    file: assets/moko.png
+    name: MokoIdle
+  MokoExplain:
+    kind: costume
+    target: Moko
+    name: MokoExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoSurprise:
+    kind: costume
+    target: Moko
+    name: MokoSurprise
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
   Unit1:
     kind: costume
     file: assets/Unit1.svg
@@ -83,6 +115,9 @@ assets:
     kind: costume
     file: assets/kamishibai-authoringButton6.svg
     target: Unit6
+  Figure_kamishibai-authoring_plan:
+    kind: backdrop
+    file: assets/Figure_kamishibai-authoring_plan.svg
   Board_kamishibai-authoring_plan:
     kind: backdrop
     file: assets/Board_kamishibai-authoring_plan.svg
@@ -92,6 +127,9 @@ assets:
   Recap_kamishibai-authoring_plan:
     kind: backdrop
     file: assets/Recap_kamishibai-authoring_plan.svg
+  Figure_kamishibai-authoring_scene:
+    kind: backdrop
+    file: assets/Figure_kamishibai-authoring_scene.svg
   Board_kamishibai-authoring_scene:
     kind: backdrop
     file: assets/Board_kamishibai-authoring_scene.svg
@@ -101,6 +139,9 @@ assets:
   Recap_kamishibai-authoring_scene:
     kind: backdrop
     file: assets/Recap_kamishibai-authoring_scene.svg
+  Figure_kamishibai-authoring_assets:
+    kind: backdrop
+    file: assets/Figure_kamishibai-authoring_assets.svg
   Board_kamishibai-authoring_assets:
     kind: backdrop
     file: assets/Board_kamishibai-authoring_assets.svg
@@ -110,6 +151,9 @@ assets:
   Recap_kamishibai-authoring_assets:
     kind: backdrop
     file: assets/Recap_kamishibai-authoring_assets.svg
+  Figure_kamishibai-authoring_navigate:
+    kind: backdrop
+    file: assets/Figure_kamishibai-authoring_navigate.svg
   Board_kamishibai-authoring_navigate:
     kind: backdrop
     file: assets/Board_kamishibai-authoring_navigate.svg
@@ -119,6 +163,9 @@ assets:
   Recap_kamishibai-authoring_navigate:
     kind: backdrop
     file: assets/Recap_kamishibai-authoring_navigate.svg
+  Figure_kamishibai-authoring_guide:
+    kind: backdrop
+    file: assets/Figure_kamishibai-authoring_guide.svg
   Board_kamishibai-authoring_guide:
     kind: backdrop
     file: assets/Board_kamishibai-authoring_guide.svg
@@ -128,6 +175,9 @@ assets:
   Recap_kamishibai-authoring_guide:
     kind: backdrop
     file: assets/Recap_kamishibai-authoring_guide.svg
+  Figure_kamishibai-authoring_finish:
+    kind: backdrop
+    file: assets/Figure_kamishibai-authoring_finish.svg
   Board_kamishibai-authoring_finish:
     kind: backdrop
     file: assets/Board_kamishibai-authoring_finish.svg
@@ -202,7 +252,7 @@ scenes:
     - broadcastMessageAndWait: choice:kamishibai-authoring_menu
     - goto: menu
   plan_intro:
-    - stage: Board_kamishibai-authoring_plan
+    - stage: Figure_kamishibai-authoring_plan
     - Unit1.hide: {}
     - Unit2.hide: {}
     - Unit3.hide: {}
@@ -224,25 +274,41 @@ scenes:
     - broadcastMessageAndWait: reading:0
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
+    - stage: Board_kamishibai-authoring_plan
     - Pura.show:
         skin: PuraIdle
         x: -135
         y: -110
-        scale: 9.5
+        scale: 30
     - Moko.show:
         skin: MokoIdle
         x: 135
         y: -110
-        scale: 9.5
+        scale: 30
     - AdvanceCue.show:
         skin: AdvanceCue
         x: 220
         y: -151
         scale: 100
+    - Moko.show:
+        skin: MokoThink
+        x: 135
+        y: -110
+        scale: 30
     - broadcastMessageAndWait: reading:1
     - broadcastMessageAndWait: reading:clear
+    - Pura.show:
+        skin: PuraExplain
+        x: -135
+        y: -110
+        scale: 30
     - broadcastMessageAndWait: reading:2
     - broadcastMessageAndWait: reading:clear
+    - Pura.show:
+        skin: PuraExplain
+        x: -135
+        y: -110
+        scale: 30
     - broadcastMessageAndWait: reading:3
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
@@ -289,16 +355,16 @@ scenes:
     - AdvanceCue.hide: {}
     - Pura.hide: {}
     - Moko.hide: {}
-    - Pura.show:
-        skin: PuraIdle
-        x: -135
-        y: -110
-        scale: 9.5
     - AdvanceCue.show:
         skin: AdvanceCue
         x: 220
         y: -151
         scale: 100
+    - Pura.show:
+        skin: PuraThink
+        x: -135
+        y: -110
+        scale: 30
     - broadcastMessageAndWait: reading:4
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
@@ -326,16 +392,21 @@ scenes:
     - broadcastMessageAndWait: reading:0
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
-    - Pura.show:
-        skin: PuraIdle
-        x: -135
+    - Moko.show:
+        skin: MokoCelebrate
+        x: 135
         y: -110
-        scale: 9.5
+        scale: 30
     - AdvanceCue.show:
         skin: AdvanceCue
         x: 220
         y: -151
         scale: 100
+    - Pura.show:
+        skin: PuraCelebrate
+        x: -135
+        y: -110
+        scale: 30
     - broadcastMessageAndWait: reading:5
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
@@ -354,7 +425,7 @@ scenes:
     - broadcastMessageAndWait: choice:kamishibai-authoring_plan_yes
     - goto: menu
   scene_intro:
-    - stage: Board_kamishibai-authoring_scene
+    - stage: Figure_kamishibai-authoring_scene
     - Unit1.hide: {}
     - Unit2.hide: {}
     - Unit3.hide: {}
@@ -376,26 +447,49 @@ scenes:
     - broadcastMessageAndWait: reading:0
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
+    - stage: Board_kamishibai-authoring_scene
     - Pura.show:
         skin: PuraIdle
         x: -135
         y: -110
-        scale: 9.5
+        scale: 30
     - Moko.show:
         skin: MokoIdle
         x: 135
         y: -110
-        scale: 9.5
+        scale: 30
     - AdvanceCue.show:
         skin: AdvanceCue
         x: 220
         y: -151
         scale: 100
+    - Moko.show:
+        skin: MokoThink
+        x: 135
+        y: -110
+        scale: 30
     - broadcastMessageAndWait: reading:6
     - broadcastMessageAndWait: reading:clear
+    - Pura.show:
+        skin: PuraExplain
+        x: -135
+        y: -110
+        scale: 30
     - broadcastMessageAndWait: reading:7
     - broadcastMessageAndWait: reading:clear
+    - Pura.show:
+        skin: PuraExplain
+        x: -135
+        y: -110
+        scale: 30
     - broadcastMessageAndWait: reading:8
+    - broadcastMessageAndWait: reading:clear
+    - Moko.show:
+        skin: MokoExplain
+        x: 135
+        y: -110
+        scale: 30
+    - broadcastMessageAndWait: reading:9
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
     - goto: scene_quiz
@@ -441,16 +535,16 @@ scenes:
     - AdvanceCue.hide: {}
     - Pura.hide: {}
     - Moko.hide: {}
-    - Pura.show:
-        skin: PuraIdle
-        x: -135
-        y: -110
-        scale: 9.5
     - AdvanceCue.show:
         skin: AdvanceCue
         x: 220
         y: -151
         scale: 100
+    - Pura.show:
+        skin: PuraThink
+        x: -135
+        y: -110
+        scale: 30
     - broadcastMessageAndWait: reading:4
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
@@ -478,17 +572,22 @@ scenes:
     - broadcastMessageAndWait: reading:0
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
-    - Pura.show:
-        skin: PuraIdle
-        x: -135
+    - Moko.show:
+        skin: MokoCelebrate
+        x: 135
         y: -110
-        scale: 9.5
+        scale: 30
     - AdvanceCue.show:
         skin: AdvanceCue
         x: 220
         y: -151
         scale: 100
-    - broadcastMessageAndWait: reading:9
+    - Pura.show:
+        skin: PuraCelebrate
+        x: -135
+        y: -110
+        scale: 30
+    - broadcastMessageAndWait: reading:10
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
     - Pura.hide: {}
@@ -506,7 +605,7 @@ scenes:
     - broadcastMessageAndWait: choice:kamishibai-authoring_scene_yes
     - goto: menu
   assets_intro:
-    - stage: Board_kamishibai-authoring_assets
+    - stage: Figure_kamishibai-authoring_assets
     - Unit1.hide: {}
     - Unit2.hide: {}
     - Unit3.hide: {}
@@ -528,26 +627,42 @@ scenes:
     - broadcastMessageAndWait: reading:0
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
+    - stage: Board_kamishibai-authoring_assets
     - Pura.show:
         skin: PuraIdle
         x: -135
         y: -110
-        scale: 9.5
+        scale: 30
     - Moko.show:
         skin: MokoIdle
         x: 135
         y: -110
-        scale: 9.5
+        scale: 30
     - AdvanceCue.show:
         skin: AdvanceCue
         x: 220
         y: -151
         scale: 100
-    - broadcastMessageAndWait: reading:10
-    - broadcastMessageAndWait: reading:clear
+    - Moko.show:
+        skin: MokoThink
+        x: 135
+        y: -110
+        scale: 30
     - broadcastMessageAndWait: reading:11
     - broadcastMessageAndWait: reading:clear
+    - Pura.show:
+        skin: PuraExplain
+        x: -135
+        y: -110
+        scale: 30
     - broadcastMessageAndWait: reading:12
+    - broadcastMessageAndWait: reading:clear
+    - Pura.show:
+        skin: PuraExplain
+        x: -135
+        y: -110
+        scale: 30
+    - broadcastMessageAndWait: reading:13
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
     - goto: assets_quiz
@@ -593,16 +708,16 @@ scenes:
     - AdvanceCue.hide: {}
     - Pura.hide: {}
     - Moko.hide: {}
-    - Pura.show:
-        skin: PuraIdle
-        x: -135
-        y: -110
-        scale: 9.5
     - AdvanceCue.show:
         skin: AdvanceCue
         x: 220
         y: -151
         scale: 100
+    - Pura.show:
+        skin: PuraThink
+        x: -135
+        y: -110
+        scale: 30
     - broadcastMessageAndWait: reading:4
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
@@ -630,17 +745,22 @@ scenes:
     - broadcastMessageAndWait: reading:0
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
-    - Pura.show:
-        skin: PuraIdle
-        x: -135
+    - Moko.show:
+        skin: MokoCelebrate
+        x: 135
         y: -110
-        scale: 9.5
+        scale: 30
     - AdvanceCue.show:
         skin: AdvanceCue
         x: 220
         y: -151
         scale: 100
-    - broadcastMessageAndWait: reading:13
+    - Pura.show:
+        skin: PuraCelebrate
+        x: -135
+        y: -110
+        scale: 30
+    - broadcastMessageAndWait: reading:14
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
     - Pura.hide: {}
@@ -658,7 +778,7 @@ scenes:
     - broadcastMessageAndWait: choice:kamishibai-authoring_assets_yes
     - goto: menu
   navigate_intro:
-    - stage: Board_kamishibai-authoring_navigate
+    - stage: Figure_kamishibai-authoring_navigate
     - Unit1.hide: {}
     - Unit2.hide: {}
     - Unit3.hide: {}
@@ -680,26 +800,47 @@ scenes:
     - broadcastMessageAndWait: reading:0
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
+    - stage: Board_kamishibai-authoring_navigate
     - Pura.show:
         skin: PuraIdle
         x: -135
         y: -110
-        scale: 9.5
+        scale: 30
     - Moko.show:
         skin: MokoIdle
         x: 135
         y: -110
-        scale: 9.5
+        scale: 30
     - AdvanceCue.show:
         skin: AdvanceCue
         x: 220
         y: -151
         scale: 100
-    - broadcastMessageAndWait: reading:14
-    - broadcastMessageAndWait: reading:clear
+    - Pura.show:
+        skin: PuraSurprise
+        x: -135
+        y: -110
+        scale: 30
+    - Moko.show:
+        skin: MokoSurprise
+        x: 135
+        y: -110
+        scale: 30
     - broadcastMessageAndWait: reading:15
     - broadcastMessageAndWait: reading:clear
+    - Pura.show:
+        skin: PuraExplain
+        x: -135
+        y: -110
+        scale: 30
     - broadcastMessageAndWait: reading:16
+    - broadcastMessageAndWait: reading:clear
+    - Pura.show:
+        skin: PuraExplain
+        x: -135
+        y: -110
+        scale: 30
+    - broadcastMessageAndWait: reading:17
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
     - goto: navigate_quiz
@@ -745,16 +886,16 @@ scenes:
     - AdvanceCue.hide: {}
     - Pura.hide: {}
     - Moko.hide: {}
-    - Pura.show:
-        skin: PuraIdle
-        x: -135
-        y: -110
-        scale: 9.5
     - AdvanceCue.show:
         skin: AdvanceCue
         x: 220
         y: -151
         scale: 100
+    - Pura.show:
+        skin: PuraThink
+        x: -135
+        y: -110
+        scale: 30
     - broadcastMessageAndWait: reading:4
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
@@ -782,17 +923,22 @@ scenes:
     - broadcastMessageAndWait: reading:0
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
-    - Pura.show:
-        skin: PuraIdle
-        x: -135
+    - Moko.show:
+        skin: MokoCelebrate
+        x: 135
         y: -110
-        scale: 9.5
+        scale: 30
     - AdvanceCue.show:
         skin: AdvanceCue
         x: 220
         y: -151
         scale: 100
-    - broadcastMessageAndWait: reading:17
+    - Pura.show:
+        skin: PuraCelebrate
+        x: -135
+        y: -110
+        scale: 30
+    - broadcastMessageAndWait: reading:18
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
     - Pura.hide: {}
@@ -810,7 +956,7 @@ scenes:
     - broadcastMessageAndWait: choice:kamishibai-authoring_navigate_yes
     - goto: menu
   guide_intro:
-    - stage: Board_kamishibai-authoring_guide
+    - stage: Figure_kamishibai-authoring_guide
     - Unit1.hide: {}
     - Unit2.hide: {}
     - Unit3.hide: {}
@@ -832,26 +978,42 @@ scenes:
     - broadcastMessageAndWait: reading:0
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
+    - stage: Board_kamishibai-authoring_guide
     - Pura.show:
         skin: PuraIdle
         x: -135
         y: -110
-        scale: 9.5
+        scale: 30
     - Moko.show:
         skin: MokoIdle
         x: 135
         y: -110
-        scale: 9.5
+        scale: 30
     - AdvanceCue.show:
         skin: AdvanceCue
         x: 220
         y: -151
         scale: 100
-    - broadcastMessageAndWait: reading:18
-    - broadcastMessageAndWait: reading:clear
+    - Moko.show:
+        skin: MokoThink
+        x: 135
+        y: -110
+        scale: 30
     - broadcastMessageAndWait: reading:19
     - broadcastMessageAndWait: reading:clear
+    - Pura.show:
+        skin: PuraExplain
+        x: -135
+        y: -110
+        scale: 30
     - broadcastMessageAndWait: reading:20
+    - broadcastMessageAndWait: reading:clear
+    - Pura.show:
+        skin: PuraExplain
+        x: -135
+        y: -110
+        scale: 30
+    - broadcastMessageAndWait: reading:21
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
     - broadcastMessageAndWait: lesson:kamishibai-authoring_guide
@@ -898,16 +1060,16 @@ scenes:
     - AdvanceCue.hide: {}
     - Pura.hide: {}
     - Moko.hide: {}
-    - Pura.show:
-        skin: PuraIdle
-        x: -135
-        y: -110
-        scale: 9.5
     - AdvanceCue.show:
         skin: AdvanceCue
         x: 220
         y: -151
         scale: 100
+    - Pura.show:
+        skin: PuraThink
+        x: -135
+        y: -110
+        scale: 30
     - broadcastMessageAndWait: reading:4
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
@@ -935,17 +1097,22 @@ scenes:
     - broadcastMessageAndWait: reading:0
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
-    - Pura.show:
-        skin: PuraIdle
-        x: -135
+    - Moko.show:
+        skin: MokoCelebrate
+        x: 135
         y: -110
-        scale: 9.5
+        scale: 30
     - AdvanceCue.show:
         skin: AdvanceCue
         x: 220
         y: -151
         scale: 100
-    - broadcastMessageAndWait: reading:21
+    - Pura.show:
+        skin: PuraCelebrate
+        x: -135
+        y: -110
+        scale: 30
+    - broadcastMessageAndWait: reading:22
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
     - Pura.hide: {}
@@ -963,7 +1130,7 @@ scenes:
     - broadcastMessageAndWait: choice:kamishibai-authoring_guide_yes
     - goto: menu
   finish_intro:
-    - stage: Board_kamishibai-authoring_finish
+    - stage: Figure_kamishibai-authoring_finish
     - Unit1.hide: {}
     - Unit2.hide: {}
     - Unit3.hide: {}
@@ -985,26 +1152,42 @@ scenes:
     - broadcastMessageAndWait: reading:0
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
+    - stage: Board_kamishibai-authoring_finish
     - Pura.show:
         skin: PuraIdle
         x: -135
         y: -110
-        scale: 9.5
+        scale: 30
     - Moko.show:
         skin: MokoIdle
         x: 135
         y: -110
-        scale: 9.5
+        scale: 30
     - AdvanceCue.show:
         skin: AdvanceCue
         x: 220
         y: -151
         scale: 100
-    - broadcastMessageAndWait: reading:22
-    - broadcastMessageAndWait: reading:clear
+    - Moko.show:
+        skin: MokoThink
+        x: 135
+        y: -110
+        scale: 30
     - broadcastMessageAndWait: reading:23
     - broadcastMessageAndWait: reading:clear
+    - Pura.show:
+        skin: PuraExplain
+        x: -135
+        y: -110
+        scale: 30
     - broadcastMessageAndWait: reading:24
+    - broadcastMessageAndWait: reading:clear
+    - Pura.show:
+        skin: PuraExplain
+        x: -135
+        y: -110
+        scale: 30
+    - broadcastMessageAndWait: reading:25
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
     - goto: finish_quiz
@@ -1050,16 +1233,16 @@ scenes:
     - AdvanceCue.hide: {}
     - Pura.hide: {}
     - Moko.hide: {}
-    - Pura.show:
-        skin: PuraIdle
-        x: -135
-        y: -110
-        scale: 9.5
     - AdvanceCue.show:
         skin: AdvanceCue
         x: 220
         y: -151
         scale: 100
+    - Pura.show:
+        skin: PuraThink
+        x: -135
+        y: -110
+        scale: 30
     - broadcastMessageAndWait: reading:4
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
@@ -1087,17 +1270,22 @@ scenes:
     - broadcastMessageAndWait: reading:0
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
-    - Pura.show:
-        skin: PuraIdle
-        x: -135
+    - Moko.show:
+        skin: MokoCelebrate
+        x: 135
         y: -110
-        scale: 9.5
+        scale: 30
     - AdvanceCue.show:
         skin: AdvanceCue
         x: 220
         y: -151
         scale: 100
-    - broadcastMessageAndWait: reading:25
+    - Pura.show:
+        skin: PuraCelebrate
+        x: -135
+        y: -110
+        scale: 30
+    - broadcastMessageAndWait: reading:26
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
     - Pura.hide: {}
