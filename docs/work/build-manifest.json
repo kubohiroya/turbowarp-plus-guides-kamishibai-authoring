@@ -23,17 +23,17 @@
   },
   "artifact": {
     "filename": "kamishibai-authoring-4.0.sb3",
-    "bytes": 5217340,
-    "sha256": "a15df6626f005fe40b1239a95e05056fcb8223538845bb6cf28e65559dfb9fc5"
+    "bytes": 2480248,
+    "sha256": "7ccc75df98c8590d45a4bd8bcc9c457e4999f3c79a688305797b55355b710fff"
   },
   "units": [
     {
       "unit": "plan",
-      "dialogueSeconds": 29
+      "dialogueSeconds": 32
     },
     {
       "unit": "scene",
-      "dialogueSeconds": 35
+      "dialogueSeconds": 43
     },
     {
       "unit": "assets",

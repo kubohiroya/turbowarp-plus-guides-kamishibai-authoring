@@ -1,0 +1,19 @@
+{
+  "headless": true,
+  "editorRevision": "dc09164e1633a7fe6bd8badafd9bfc91a707ce57",
+  "artifact": {
+    "filename": "kamishibai-authoring-4.0.sb3",
+    "bytes": 2480248,
+    "sha256": "7ccc75df98c8590d45a4bd8bcc9c457e4999f3c79a688305797b55355b710fff"
+  },
+  "stageVisuals": 6,
+  "observedDialogueCostumes": [
+    "MokoSurprise",
+    "PuraSurprise",
+    "PuraExplain"
+  ],
+  "checks": [
+    "diagram, read pacing, expression switches",
+    "wrong-answer retry, both celebrations, return to menu"
+  ]
+}
