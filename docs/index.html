@@ -77,7 +77,9 @@
   </section>
   <section>
     <h2>プラとモコと練習する</h2>
-    <p><a class="download" download href="work/kamishibai-authoring-4.0.sb3">紙芝居をダウンロード</a></p>
+    <p><a class="download" data-tutorial-project="work/kamishibai-authoring-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-kamishibai-authoring%2Fwork%2Fkamishibai-authoring-4.0.sb3">エディタで教材を開いて再生</a>。読み込み後に自動的に始まります。実行画面を引出しで表示して単元を選びます。</p>
+<p>ダウンロードしたSB3を手動で開く場合は、次の手順を使います。</p>
+<p><a class="download" download href="work/kamishibai-authoring-4.0.sb3">紙芝居をダウンロード</a></p>
     <ol>
       <li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja">TurboWarp Plus Editor</a> で SB3 を開き、拡張が表示されたら内容を確認して有効にします。</li>
       <li>ステージが閉じている場合は、実行画面の表示メニューから「引出しで表示」を選びます。 緑の旗を押し、ステージに並ぶ6単元から一つを選びます。▼が点滅している間はステージをクリックするかSpaceを押して、文章やセリフを一つずつ進めます。クイズはA・Bのボタンから答えます。Guide は、ステージの余白をクリックして X を押すと省略できます。</li>
@@ -97,5 +99,6 @@
     <figure><img src="images/starter-day.png" width="360" height="270" alt="昼の場面、プラが右の空に注意を向ける"><figcaption>greet — 昼の場面</figcaption></figure>
     <figure><img src="images/starter-night.png" width="360" height="270" alt="夜の場面、右上に星が現れる"><figcaption>find — 夜の場面</figcaption></figure>
   </section>
-</main></body>
+</main><script data-tutorial-local-links>if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)){for(const link of document.querySelectorAll('[data-tutorial-project]')){const url=new URL(new URL(location.href).searchParams.get('editor')||'/editor.html',location.href);if(!['http:','https:'].includes(url.protocol)||!['localhost','127.0.0.1','[::1]'].includes(url.hostname))continue;for(const [key,value] of new URL(link.href).searchParams)if(!url.searchParams.has(key))url.searchParams.set(key,value);url.searchParams.set('project_url',new URL(link.dataset.tutorialProject,location.href).href);link.href=url.href;}}</script>
+</body>
 </html>
