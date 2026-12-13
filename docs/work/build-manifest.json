@@ -1,55 +1,179 @@
 {
   "formatVersion": 1,
-  "title": "プラとモコの紙芝居制作講座",
-  "relatedEditorIssue": "kubohiroya/turbowarp-plus-editor#724",
+  "title": "プラとモコの紙芝居をつくる講座",
+  "issue": "kubohiroya/turbowarp-plus-guides-intro#5",
   "app": {
     "formatVersion": 1,
     "repository": "kubohiroya/turbowarp-kamishibai-app",
-    "version": "4.0.39",
-    "tag": "v4.0.39",
-    "commit": "d6e3851a4b45e3e3d3f587726010600e0eb5c172",
-    "publishedAt": "2026-11-28T22:31:35Z",
-    "sourceIdentity": "sha256:198355225b55490517d0bb068548f611f1b76b0081d9a5d3546f020e34dffd91",
+    "version": "4.0.91",
+    "tag": "v4.0.91",
+    "commit": "4be764e233247b71897928ad0dd59a82592902b2",
+    "publishedAt": "2026-12-13T09:38:58Z",
+    "sourceIdentity": "sha256:1d392641a1e93e7b1754570737f360976523760c9a5fed9990655b940c91a146",
     "artifact": {
-      "filename": "kamishibai-4.0.39.sb3",
-      "sha256": "0a28fbdfada9cd2ec9c66650c469cd61ba9460eed69cb45046d8741b249d7187",
-      "size": 1561686,
-      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/download/v4.0.39/kamishibai-4.0.39.sb3"
+      "filename": "kamishibai-4.0.91.sb3",
+      "sha256": "0e0237feaecf7c189caf09612adac63b962ba47a7e936807804de203d3374f8b",
+      "size": 1772373,
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/download/v4.0.91/kamishibai-4.0.91.sb3"
     }
   },
-  "builder": {
-    "name": "@kubohiroya/turbowarp-kamishibai-app",
-    "version": "4.0.39"
+  "runtime": {
+    "version": "4.0.91",
+    "baseSha256": "0e0237feaecf7c189caf09612adac63b962ba47a7e936807804de203d3374f8b",
+    "runtimeSha256": "58b3edd66c207cfa7d17bd2c295d8b4daedad485bacedcedba41cb9723b73e0a",
+    "requiredCapability": "direct-story-start-v1"
+  },
+  "sources": {
+    "scripts/build.ts": "4ac4d2e92d59997f00dee7efe166518c02a20e65be80a3965b85e8252f228bd0",
+    "scripts/build-dsl-lessons.ts": "2aeee3e48da6f8f120b4411db935a78be2664e0966d43657a813edc33278b723",
+    "scripts/lesson-dsl.ts": "249b37d21b8d84e9380a17da2e475c641b93dfa19c49b26693856eaaf1a7eb0b",
+    "story/course.json": "0d737e4875c8d26e7c621ee736efdac2e0d74846c3994aae283ec4232be8bb07",
+    "story/lessons/kamishibai-authoring-plan.k4.yml": "901ea9f277c92b757b3ecb13e89416fef1856aa466f4a796ea4c0cff3583d531",
+    "story/lessons/kamishibai-authoring-scene.k4.yml": "af8a4e9c8e3d863918b96e91b441e24ecefb02d222915f15e509ea6c96bac977",
+    "story/lessons/kamishibai-authoring-assets.k4.yml": "866f0c1c498676375f561bd21b08decd0dc056f1c9e049e800f76b1a3e4f835d",
+    "story/lessons/kamishibai-authoring-navigate.k4.yml": "7680b79c1b71c329db9e856213f284f9eb359c3f984f2e221f97739fdb0d4166",
+    "story/lessons/kamishibai-authoring-guide.k4.yml": "0b84eab86b3fb4c54c0c9dc724085a146e694bfa7609560dc5735e7fda31b5c8",
+    "story/lessons/kamishibai-authoring-finish.k4.yml": "1d3833c83de33406c8daaf869a0b4ba87d397f85cf8ffacec8053e787f4b4e4b",
+    "story/kamishibai-authoring.k4.yml": "edaf9ce182f9350ed07ea7132ec8f0ba5b28a98064ea41b0e9bdb90aadf2bb82"
   },
   "artifact": {
     "filename": "kamishibai-authoring-4.0.sb3",
-    "bytes": 2480248,
-    "sha256": "7ccc75df98c8590d45a4bd8bcc9c457e4999f3c79a688305797b55355b710fff"
+    "bytes": 1883051,
+    "sha256": "9339b104097c62e2f532e40b76bc28ee4cae4851faecab7db80a7fb8631222ef",
+    "source": "story/kamishibai-authoring.k4.yml",
+    "sourceSha256": "edaf9ce182f9350ed07ea7132ec8f0ba5b28a98064ea41b0e9bdb90aadf2bb82",
+    "sections": 24,
+    "speeches": 110,
+    "targets": [
+      "Stage",
+      "講座：場面を二つ考える",
+      "講座：舞台とセリフを書く",
+      "講座：画像を指定する",
+      "講座：場面をつなぐ",
+      "講座：Editor の中を案内する",
+      "講座：書き出して開き直す",
+      "Pura",
+      "Moko"
+    ],
+    "operationWaits": 1
   },
-  "units": [
+  "artifacts": [
     {
-      "unit": "plan",
-      "dialogueSeconds": 32
+      "filename": "kamishibai-authoring-plan-4.0.sb3",
+      "bytes": 1845311,
+      "sha256": "ab391118f93a4cb76c51daa3242f518f98026d50fa448d0951aaa26100257cea",
+      "source": "story/lessons/kamishibai-authoring-plan.k4.yml",
+      "sourceSha256": "901ea9f277c92b757b3ecb13e89416fef1856aa466f4a796ea4c0cff3583d531",
+      "sections": 4,
+      "speeches": 18,
+      "targets": [
+        "Stage",
+        "講座：場面を二つ考える",
+        "Pura",
+        "Moko"
+      ],
+      "operationWaits": 0
     },
     {
-      "unit": "scene",
-      "dialogueSeconds": 43
+      "filename": "kamishibai-authoring-scene-4.0.sb3",
+      "bytes": 1845496,
+      "sha256": "e8243d311694218e09948e1626d84f71b8ba10071ddf3914897603ac408ef02d",
+      "source": "story/lessons/kamishibai-authoring-scene.k4.yml",
+      "sourceSha256": "af8a4e9c8e3d863918b96e91b441e24ecefb02d222915f15e509ea6c96bac977",
+      "sections": 4,
+      "speeches": 19,
+      "targets": [
+        "Stage",
+        "講座：舞台とセリフを書く",
+        "Pura",
+        "Moko"
+      ],
+      "operationWaits": 0
     },
     {
-      "unit": "assets",
-      "dialogueSeconds": 35
+      "filename": "kamishibai-authoring-assets-4.0.sb3",
+      "bytes": 1845143,
+      "sha256": "9337244432535e887128a56d5cc0d3be05e78455e8995b27f58eadfc16b64c1a",
+      "source": "story/lessons/kamishibai-authoring-assets.k4.yml",
+      "sourceSha256": "866f0c1c498676375f561bd21b08decd0dc056f1c9e049e800f76b1a3e4f835d",
+      "sections": 4,
+      "speeches": 18,
+      "targets": [
+        "Stage",
+        "講座：画像を指定する",
+        "Pura",
+        "Moko"
+      ],
+      "operationWaits": 0
     },
     {
-      "unit": "navigate",
-      "dialogueSeconds": 36
+      "filename": "kamishibai-authoring-navigate-4.0.sb3",
+      "bytes": 1845315,
+      "sha256": "48521255106b024bd309e60aec0e61d7eaacac85666bc8783cedb2ee577de892",
+      "source": "story/lessons/kamishibai-authoring-navigate.k4.yml",
+      "sourceSha256": "7680b79c1b71c329db9e856213f284f9eb359c3f984f2e221f97739fdb0d4166",
+      "sections": 4,
+      "speeches": 18,
+      "targets": [
+        "Stage",
+        "講座：場面をつなぐ",
+        "Pura",
+        "Moko"
+      ],
+      "operationWaits": 0
     },
     {
-      "unit": "guide",
-      "dialogueSeconds": 38
+      "filename": "kamishibai-authoring-guide-4.0.sb3",
+      "bytes": 1846067,
+      "sha256": "aae82a049c2c378a834ec4736af21b55f87fe3d4606795120013d6fa57327bc5",
+      "source": "story/lessons/kamishibai-authoring-guide.k4.yml",
+      "sourceSha256": "0b84eab86b3fb4c54c0c9dc724085a146e694bfa7609560dc5735e7fda31b5c8",
+      "sections": 4,
+      "speeches": 19,
+      "targets": [
+        "Stage",
+        "講座：Editor の中を案内する",
+        "Pura",
+        "Moko"
+      ],
+      "operationWaits": 1
     },
     {
-      "unit": "finish",
-      "dialogueSeconds": 36
+      "filename": "kamishibai-authoring-finish-4.0.sb3",
+      "bytes": 1845563,
+      "sha256": "53e608e84a139bec4efb653137a8e7908e3d69ef399995b9a7fbbdbc44ca08c1",
+      "source": "story/lessons/kamishibai-authoring-finish.k4.yml",
+      "sourceSha256": "1d3833c83de33406c8daaf869a0b4ba87d397f85cf8ffacec8053e787f4b4e4b",
+      "sections": 4,
+      "speeches": 18,
+      "targets": [
+        "Stage",
+        "講座：書き出して開き直す",
+        "Pura",
+        "Moko"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "kamishibai-authoring-4.0.sb3",
+      "bytes": 1883051,
+      "sha256": "9339b104097c62e2f532e40b76bc28ee4cae4851faecab7db80a7fb8631222ef",
+      "source": "story/kamishibai-authoring.k4.yml",
+      "sourceSha256": "edaf9ce182f9350ed07ea7132ec8f0ba5b28a98064ea41b0e9bdb90aadf2bb82",
+      "sections": 24,
+      "speeches": 110,
+      "targets": [
+        "Stage",
+        "講座：場面を二つ考える",
+        "講座：舞台とセリフを書く",
+        "講座：画像を指定する",
+        "講座：場面をつなぐ",
+        "講座：Editor の中を案内する",
+        "講座：書き出して開き直す",
+        "Pura",
+        "Moko"
+      ],
+      "operationWaits": 1
     }
   ]
 }

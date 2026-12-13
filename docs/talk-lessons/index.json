@@ -1,49 +1,73 @@
 {
   "version": 1,
   "course": "kamishibai-authoring",
-  "title": "紙芝居をつくる",
+  "title": "プラとモコの紙芝居をつくる講座",
   "lessons": [
     {
       "id": "kamishibai-authoring-plan",
       "unit": "plan",
+      "file": "plan.json",
+      "source": "lessons/kamishibai-authoring-plan.k4.yml",
+      "presentation": "lessons/kamishibai-authoring-plan.presentation.json",
       "title": "紙芝居をつくる：場面を二つ考える",
       "summary": "最後にできてほしいことを決め、二つの場面と移動の順番を組み立てられます。",
-      "file": "plan.json"
+      "project": "../work/kamishibai-authoring-plan-4.0.sb3",
+      "script": "../work/kamishibai-authoring-plan.k4.yml"
     },
     {
       "id": "kamishibai-authoring-scene",
       "unit": "scene",
+      "file": "scene.json",
+      "source": "lessons/kamishibai-authoring-scene.k4.yml",
+      "presentation": "lessons/kamishibai-authoring-scene.presentation.json",
       "title": "紙芝居をつくる：舞台とセリフを書く",
       "summary": "背景・登場・セリフの順を読み、登場人物が話せる状態を作れます。",
-      "file": "scene.json"
+      "project": "../work/kamishibai-authoring-scene-4.0.sb3",
+      "script": "../work/kamishibai-authoring-scene.k4.yml"
     },
     {
       "id": "kamishibai-authoring-assets",
       "unit": "assets",
+      "file": "assets.json",
+      "source": "lessons/kamishibai-authoring-assets.k4.yml",
+      "presentation": "lessons/kamishibai-authoring-assets.presentation.json",
       "title": "紙芝居をつくる：画像を指定する",
       "summary": "背景・役者・コスチュームの参照先を確認し、画像を変更した結果を確かめられます。",
-      "file": "assets.json"
+      "project": "../work/kamishibai-authoring-assets-4.0.sb3",
+      "script": "../work/kamishibai-authoring-assets.k4.yml"
     },
     {
       "id": "kamishibai-authoring-navigate",
       "unit": "navigate",
+      "file": "navigate.json",
+      "source": "lessons/kamishibai-authoring-navigate.k4.yml",
+      "presentation": "lessons/kamishibai-authoring-navigate.presentation.json",
       "title": "紙芝居をつくる：場面をつなぐ",
       "summary": "移動先のシーン名と実際の遷移を照合し、始め直す動きも確認できます。",
-      "file": "navigate.json"
+      "project": "../work/kamishibai-authoring-navigate-4.0.sb3",
+      "script": "../work/kamishibai-authoring-navigate.k4.yml"
     },
     {
       "id": "kamishibai-authoring-guide",
       "unit": "guide",
+      "file": "guide.json",
+      "source": "lessons/kamishibai-authoring-guide.k4.yml",
+      "presentation": "lessons/kamishibai-authoring-guide.presentation.json",
       "title": "紙芝居をつくる：Editor の中を案内する",
       "summary": "実際のエディタの検索欄を案内し、クリック待ちと会話の移動を区別できます。",
-      "file": "guide.json"
+      "project": "../work/kamishibai-authoring-guide-4.0.sb3",
+      "script": "../work/kamishibai-authoring-guide.k4.yml"
     },
     {
       "id": "kamishibai-authoring-finish",
       "unit": "finish",
+      "file": "finish.json",
+      "source": "lessons/kamishibai-authoring-finish.k4.yml",
+      "presentation": "lessons/kamishibai-authoring-finish.presentation.json",
       "title": "紙芝居をつくる：書き出して開き直す",
       "summary": "編集した台本と素材を保存し、書き出した作品を新しい状態から再確認できます。",
-      "file": "finish.json"
+      "project": "../work/kamishibai-authoring-finish-4.0.sb3",
+      "script": "../work/kamishibai-authoring-finish.k4.yml"
     }
   ]
 }

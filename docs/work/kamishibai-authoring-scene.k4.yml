@@ -1,0 +1,137 @@
+# この単元の正本。会話・場面・操作の順序をここで編集します。
+# ▼が点滅したらステージをクリック／Space。実操作の待機は操作そのもので完了します。
+
+kamishibai: "4.0"
+variables:
+  title: 紙芝居をつくる：舞台とセリフを書く
+  summary: 背景・登場・セリフの順を読み、登場人物が話せる状態を作れます。
+  motivation_title: 動機
+  feature_title: 機能
+  practice_title: 使い方
+  more_title: 補足
+scenes:
+  motivation:
+    # 1 動機
+    - stage: motivationBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Moko.say:
+        stableId: want
+        text: プラに話してもらいたいのに、画面に出す前にセリフを書いてしまった。
+        waitFor: advance
+    - Pura.say:
+        stableId: clarify
+        text: 場面の準備と登場、発話の順番を確認したいのかな？
+        waitFor: advance
+    - Moko.say:
+        stableId: answer
+        text: そう。誰が、どの姿で、何と言うかを揃えたい。
+        waitFor: advance
+    - goto: feature
+  feature:
+    # 2 機能
+    - stage: featureBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Pura.say:
+        stableId: capability
+        text: 背景・登場・セリフの順を読み、登場人物が話せる状態を作れます。
+        waitFor: advance
+    - Moko.say:
+        stableId: feature-0
+        text: 背景が変わるのと、プラがしゃべるのは同じ？
+        waitFor: advance
+    - Pura.say:
+        stableId: feature-1
+        text: どちらも場面内のアクションにできるよ。背景を置き、役者を表示して、誰が何を言うか順に決める。
+        waitFor: advance
+    - Pura.say:
+        stableId: feature-2
+        text: スターターの台本は「背景を Day にする」「登場人物 Pura をコスチューム PuraIdle で出す」「Pura が言う」の順。先に登場させてから短いセリフを言わせる。
+        waitFor: advance
+    - Moko.say:
+        stableId: feature-3
+        text: 図の上から、背景、プラの登場、セリフ。スターターのステージで同じ順番を見つけられそう。
+        waitFor: advance
+    - Moko.say:
+        stableId: how
+        text: 「舞台とセリフを書く」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        waitFor: advance
+    - goto: practice
+  practice:
+    # 3 使い方
+    - stage: practiceBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Pura.say:
+        stableId: prepare
+        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。この教材の練習スプライトはG/Hで場面名とセリフを変える小さな標準ブロック例、Aで実際の検索欄を案内する例だよ。紙芝居Appの背景・登場人物・シーンを編集する課題は、リンク先のスターターSB3を使う。現在の作品を保存してから別の作業場所で開き、ステージの台本を選ぼう。
+        waitFor: advance
+    - Pura.say:
+        stableId: practice-0
+        text: Appスターターのステージを選び、greetの台本を開こう。背景Day、PuraをPuraIdleで表示、Puraのセリフの順を確認する。
+        waitFor: advance
+    - Moko.say:
+        stableId: practice-1
+        text: セリフの文字列だけを、星を見る場所が伝わる短い文へ変えるね。役者名Puraはそのままにする。
+        waitFor: advance
+    - Pura.say:
+        stableId: practice-2
+        text: 台本を最初から実行し、背景と登場人物が表示されてから新しいセリフが出ることを確かめよう。
+        waitFor: advance
+    - Moko.say:
+        stableId: practice-3
+        text: セリフが途中で消える場合は、表示時間と次の場面へ進むタイミングを確認するね。先に長文へ戻すのではなく、伝える情報を一つに絞る。
+        waitFor: advance
+    - goto: more
+  more:
+    # 4 補足
+    - stage: moreBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Pura.say:
+        stableId: question
+        text: |-
+          この場面で試すなら、どちら？
+          A：まとめて一つのセリフにする
+          B：登場とセリフを順に置く
+          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+        waitFor: advance
+    - Pura.say:
+        stableId: explanation
+        text: B。背景・登場・セリフを並べると、演出を一つずつ調整できる。
+        waitFor: advance
+    - Pura.say:
+        stableId: caution-0
+        text: 役者の名前とコスチュームの名前は別。見た目の名前をセリフの話者へそのまま入れない。
+        waitFor: advance
+    - Moko.say:
+        stableId: caution-1
+        text: 台本はAppスターターのステージにある。追加された標準の練習スプライトのコードと取り違えない。
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        stableId: takeaway
+        text: |-
+          操作した場所と結果を自分で確かめるね。
+          背景・登場・セリフを並べると、演出を一つずつ調整できる。
+        waitFor: advance
+assets:
+  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+  motivationBoard: { kind: backdrop, name: motivation }
+  featureBoard: { kind: backdrop, name: feature }
+  practiceBoard: { kind: backdrop, name: practice }
+  moreBoard: { kind: backdrop, name: more }
+actors: { Pura: PuraExplain, Moko: MokoThink }
+cover: { backdrop: motivationBoard }
+controls:
+  keymaps:
+    production:
+      Space: null
+      ArrowLeft: null
+      ArrowRight: null
+      ArrowUp: null
+      ArrowDown: null
