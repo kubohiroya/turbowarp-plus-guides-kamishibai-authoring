@@ -1,0 +1,56 @@
+[
+  {
+    "id": "kamishibai-authoring-plan",
+    "fixture": "assets/plan.sprite3",
+    "key": "g",
+    "variables": {
+      "場面": "greet",
+      "案内結果": "未実行"
+    }
+  },
+  {
+    "id": "kamishibai-authoring-scene",
+    "fixture": "assets/scene.sprite3",
+    "key": "g",
+    "variables": {
+      "場面": "greet",
+      "案内結果": "未実行"
+    }
+  },
+  {
+    "id": "kamishibai-authoring-assets",
+    "fixture": "assets/assets.sprite3",
+    "key": "g",
+    "variables": {
+      "場面": "greet",
+      "案内結果": "未実行"
+    }
+  },
+  {
+    "id": "kamishibai-authoring-navigate",
+    "fixture": "assets/navigate.sprite3",
+    "key": "g",
+    "variables": {
+      "場面": "greet",
+      "案内結果": "未実行"
+    }
+  },
+  {
+    "id": "kamishibai-authoring-guide",
+    "fixture": "assets/guide.sprite3",
+    "key": "g",
+    "variables": {
+      "場面": "greet",
+      "案内結果": "未実行"
+    }
+  },
+  {
+    "id": "kamishibai-authoring-finish",
+    "fixture": "assets/finish.sprite3",
+    "key": "g",
+    "variables": {
+      "場面": "greet",
+      "案内結果": "未実行"
+    }
+  }
+]
