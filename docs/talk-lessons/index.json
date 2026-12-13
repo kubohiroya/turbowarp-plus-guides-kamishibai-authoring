@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "course": "kamishibai-authoring",
+  "title": "紙芝居をつくる",
+  "lessons": [
+    {
+      "id": "kamishibai-authoring-plan",
+      "unit": "plan",
+      "title": "紙芝居をつくる：場面を二つ考える",
+      "summary": "最後にできてほしいことを決め、二つの場面と移動の順番を組み立てられます。",
+      "file": "plan.json"
+    },
+    {
+      "id": "kamishibai-authoring-scene",
+      "unit": "scene",
+      "title": "紙芝居をつくる：舞台とセリフを書く",
+      "summary": "背景・登場・セリフの順を読み、登場人物が話せる状態を作れます。",
+      "file": "scene.json"
+    },
+    {
+      "id": "kamishibai-authoring-assets",
+      "unit": "assets",
+      "title": "紙芝居をつくる：画像を指定する",
+      "summary": "背景・役者・コスチュームの参照先を確認し、画像を変更した結果を確かめられます。",
+      "file": "assets.json"
+    },
+    {
+      "id": "kamishibai-authoring-navigate",
+      "unit": "navigate",
+      "title": "紙芝居をつくる：場面をつなぐ",
+      "summary": "移動先のシーン名と実際の遷移を照合し、始め直す動きも確認できます。",
+      "file": "navigate.json"
+    },
+    {
+      "id": "kamishibai-authoring-guide",
+      "unit": "guide",
+      "title": "紙芝居をつくる：Editor の中を案内する",
+      "summary": "実際のエディタの検索欄を案内し、クリック待ちと会話の移動を区別できます。",
+      "file": "guide.json"
+    },
+    {
+      "id": "kamishibai-authoring-finish",
+      "unit": "finish",
+      "title": "紙芝居をつくる：書き出して開き直す",
+      "summary": "編集した台本と素材を保存し、書き出した作品を新しい状態から再確認できます。",
+      "file": "finish.json"
+    }
+  ]
+}

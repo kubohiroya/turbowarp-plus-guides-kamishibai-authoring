@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-13",
+  "issue": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/issues/5#issuecomment-7661821655",
+  "course": "kamishibai-authoring",
+  "base": "f856199e9b41369e20212337abc697f3c343a8d1",
+  "branch": "feat/guide/structured-lessons",
+  "guideBase": "a8f7142424fd8d1ed70645f6a53278f482a22551",
+  "guideHostSHA256": "713bfb8ab245c76c92db31f6bdf3c58c196e60adea2053462b20d0449e8947c1",
+  "editorBase": "32cd7e555616198e3995e9c2055a1e13848a876d",
+  "scratchGui": "ee8b44bfc8a40aa9afd62e459c6801216d7d01eb",
+  "scratchVm": "bf7040f667a15bd93b0149085311bd1655a9af1a",
+  "static": {
+    "course": "kamishibai-authoring",
+    "lessons": 6,
+    "sections": 24,
+    "steps": 110,
+    "references": 53,
+    "blocks": 108,
+    "status": "passed"
+  },
+  "nativeUnits": [
+    {
+      "id": "kamishibai-authoring-plan",
+      "status": "passed",
+      "observed": {
+        "場面": "greet",
+        "案内結果": "未実行"
+      }
+    },
+    {
+      "id": "kamishibai-authoring-scene",
+      "status": "passed",
+      "observed": {
+        "場面": "greet",
+        "案内結果": "未実行"
+      }
+    },
+    {
+      "id": "kamishibai-authoring-assets",
+      "status": "passed",
+      "observed": {
+        "場面": "greet",
+        "案内結果": "未実行"
+      }
+    },
+    {
+      "id": "kamishibai-authoring-navigate",
+      "status": "passed",
+      "observed": {
+        "場面": "greet",
+        "案内結果": "未実行"
+      }
+    },
+    {
+      "id": "kamishibai-authoring-guide",
+      "status": "passed",
+      "observed": {
+        "場面": "greet",
+        "案内結果": "未実行"
+      },
+      "guideWait": "conversation navigation does not complete the real search click wait"
+    },
+    {
+      "id": "kamishibai-authoring-finish",
+      "status": "passed",
+      "observed": {
+        "場面": "greet",
+        "案内結果": "未実行"
+      }
+    }
+  ],
+  "generatedManifestSHA256": "1bfdb7310bcd28d21b10c7ce6603ded8c00acff21ab53cad4bf8e5bdbb6bd30e",
+  "scope": "共通画面、実VMへの追加・選択、実ピクセル、使い方セクションの案内先、練習コードの値、停止と再オン、既存作品の保持をヘッドレスで確認。GitHub認証・push・別の人によるプレイテストなど外部操作の完了は主張しない。",
+  "publication": "未実施"
+}
