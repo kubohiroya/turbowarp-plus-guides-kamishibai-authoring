@@ -1,62 +1,45 @@
-# プラとモコの紙芝居制作講座
+# プラとモコの紙芝居をつくる講座
 
-## 会話版の6単元
+6単元すべてを、既存の紙芝居DSL 4で記述しています。[講座一覧](docs/talk-lessons/index.html)から単元を選ぶと、Plus Editorに編集できる台本が表示され、会話が始まります。▼が点滅したらステージをクリックするかSpaceキーで進めます。プラとモコは同じ位置に並び、台本の隣にあるスプライトのタブで練習できます。台本やコードを編集中は、ステージのクリックで会話を進めてください。実操作が必要な場面は、Spaceや矢印キーでは先へ進みません。
 
-[講座一覧](docs/talk-lessons/index.html)から各単元を開きます。タイトルと「とびだすガイド」のチェックボックス、概要、動機・機能・使い方・補足、会話履歴、前・次ボタンは、Editor Guideの共通画面を使います。矢印キーでの移動、会話のスクロール、実際のエディタ上の案内も共通です。
+[補足資料と実際の操作手順](docs/index.html)も参照できます。
 
-「とびだすガイド」をオンにすると、現在の作品へ練習スプライトとプラ・モコを追加し、練習スプライトを選びます。オフにしてもコードと編集は残ります。元の作品を保存してから試してください。各単元の初期コードは独立しており、別単元の編集を自動では引き継ぎません。会話の進行は操作の成功判定ではありません。
+## 台本を編集する
 
-この会話版は未公開のEditor Guide実装候補と組み合わせて検証しています。既存の公開版0.2.1だけでは新しい講座画面は使えません。公開先URLでの利用は、共通UIの対応版と教材の公開後に可能になります。ローカル検証では講座一覧へ `?editor=http://127.0.0.1:8613/editor.html` を指定します。
+正本は [story/lessons/](story/lessons/) の各 `.k4.yml` です。例は [lessons/kamishibai-authoring-plan.k4.yml](story/lessons/kamishibai-authoring-plan.k4.yml) です。`variables.title`、`variables.summary`、4場面の `Pura.say` / `Moko.say` を編集します。会話は「動機 → 機能 → 使い方 → 補足」の順です。セリフの追加は台本だけで行えます。各セリフに重複しない `stableId` を付け、`waitFor: advance` を指定します。
 
-- 台本と追加手順: [story/talk-lessons.json](story/talk-lessons.json)
-- 既存の解説・確認問題: [story/lesson.ts](story/lesson.ts)
-- 実際の練習スプライト: [exercises/talk/practice.ts](exercises/talk/practice.ts)
-- 詳しい操作と確認事項: [docs/index.html](docs/index.html#talk-lessons)
-- 今回の検証記録: [verification/talk-lessons-20261213.json](verification/talk-lessons-20261213.json)
-- 作業範囲・依存・受け入れ条件: [Intro #5](https://github.com/kubohiroya/turbowarp-plus-guides-intro/issues/5#issuecomment-7661821655)
+同名の `.presentation.json` は、会話画面用の配置・スタンプ・参照先と実操作待ちの接続情報です。セリフや会話の順序は持ちません。[story/course.json](story/course.json) は単元の一覧と順序を持ちます。以前の `story/lesson.ts`、`story/talk-lessons.json`、章一覧テキスト等は移行前の比較資料で、現在のビルドは読みません。
 
-```sh
-npm ci --ignore-scripts
-npm run build:talk
-npm run check:talk
-```
+作品内でも台本を直接編集・検証・適用できます。ファイルメニューからSB3を保存すると編集した台本が作品内に保存され、再び開いたときも台本から表示します。作品内の変更がリポジトリへ自動反映されることはありません。
 
-生成物のハッシュ、全6単元の構成、リンク、案内先、スプライト内の参照を検査します。実際のEditorでの読み込み・選択・表示・練習結果は、Guideパッケージのヘッドレス統合テストで別に確認します。古い紙芝居SB3も再生成する場合だけ、下記のApp準備と全体buildを使います。
+## 生成物と依存
 
-切り戻しは、講座の台本・練習コード・生成物を直前版へ揃えて戻します。画面の案内だけを止める場合はチェックを外します。既存作品全体を置き換えないため、練習用に追加したスプライトを消すか残すかは利用者が選べます。
+- `docs/work/<単元ID>-4.0.sb3`：単元ごとの台本・プラ・モコ・実際の練習コードを同梱。
+- `docs/work/kamishibai-authoring-4.0.sb3`：従来のURLを保つ通し再生版。全単元の会話を一つの編集可能な台本にまとめています。
+- `docs/talk-lessons/*.json`：同じDSLから生成する会話ガイド。スクロール履歴と「とびだすガイド」はEditor Guideの共通UIを使います。
+- `docs/work/dsl-build-manifest.json`：台本・Appランタイム・SB3のSHA-256と、発話数・実操作待ちを記録。
 
-## 従来の紙芝居版
-
-短い案内を題材に、場面・役者・セリフ・遷移を組み立てます。台本ブロックと素材がそろったスターターを TurboWarp Plus Editor で開いて編集・再生し、紙芝居のステージに出す演出と、Editor 上に出す Guide を選び分けます。
-
-- [機能ガイドと各単元の練習](docs/index.html)
-- [紙芝居作品の SB3](docs/work/kamishibai-authoring-4.0.sb3)
-- [練習用スターターの SB3](docs/work/starter-4.0.sb3)
-- [読み進め方の検証](verification/reader-pacing.json)
-- [App 4.0.39 とブロック編集への移行の検証](verification/app-4.0.39.json)
-
-## 再生
-
-[TurboWarp Plus Editor](https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja) で SB3 を開き、拡張の内容を確認して有効にします。ステージが閉じている場合は、実行画面の表示メニューから「引出しで表示」を選びます。 緑の旗を押すと単元メニューが開きます。▼が点滅している間はステージをクリックするかSpaceを押して、文章やセリフを一つずつ進めます。A・Bのボタンで確認問題に答えます。
-Guide が出たら案内された検索欄をクリックします。案内を省略するには、ステージの余白をクリックして X を押します。
-
-2シーンのスターターは [docs/work/starter-4.0.sb3](docs/work/starter-4.0.sb3) です。Plus Editor で開き、台本ブロックと背景の絵を編集します。
-
-## 再生成
-
-Node.js 24 以上を使用します。紙芝居 App v4.0.39 の SB3 を GitHub Release から取得し、サイズとハッシュを検証します。SB3 を保存し直すときは、先に元のファイルを保管してください。
+会話用のLibrarySlot・選択ボタン・▼専用スプライトは使いません。作品のステージに残るメッセージ受信処理は、実際のEditor操作を待つための接続です。練習用スプライトのイベント・変数・関数は教材として保持しています。通し版では各練習のメッセージを分離します。通し版で練習する際は、対象スプライトのコードのかたまりをクリックして個別に実行してください。キーを押すと同じキーを使う複数単元の練習が動くため、単元ごとの作品を使う方法も選べます。
 
 ```sh
 npm ci --ignore-scripts
 npm run prepare:app
-npm run build
-npm run preview
+npm run build:talk
+npm run check:talk
+npm run build:dsl
+npm run check:dsl
 ```
 
-章の原稿は [story/lesson.ts](story/lesson.ts) にあります。紙芝居の YAML と SVG はビルドで生成します。本文や練習を変更したときは [ガイド](docs/index.html) にも反映します。
+公式Appベースは `app-release.json` で固定し、公開成果物のサイズとSHA-256を照合します。依存するnpmパッケージも同じ版に固定します。自動開始と標準▼には `direct-story-start-v1` を持つAppランタイムを使用します。生成済みSB3はランタイムと編集可能な台本を内蔵しているため、ローカルAppソースを参照せず再生できます。
 
-ライセンスと素材の出所は [NOTICE.md](NOTICE.md) を参照してください。
+`npm run build` は会話データと全SB3を順に生成します。会話文や表示の実装をEditor本体へ追加していません。講座はこのリポジトリ、台本の実行・自動開始・▼は既存のKamishibai App、実操作の案内は既存のEditor Guideが所有します。
 
-## 練習用スターター
+## 検証と切り戻し
 
-[スターターの編集手順](exercises/starter/README.md) に沿って、Plus Editor でセリフのブロックと背景の絵を変えます。教材の作者は `npm run build:starter` で、6単元の本編を再生成せずにスターターを作り直せます。
+`check:talk` は各単元の4区分、実際の練習コード、画像と参照先を検査します。`check:dsl` は編集・発話の追加、場面の接続、実操作待ち、保存された台本、起動設定、全SB3の構造とハッシュを検査します。ブラウザー検証はヘッドレスで行います。会話を進める操作は、練習の成功や実操作の完了を意味しません。実操作待ちを中断した場合は紙芝居も停止します。
+
+切り戻しは、このリポジトリの台本・生成処理・生成物を移行前の同じコミットへ戻します。保存済みの学習者の作品は変更しません。自動開始だけを解除する場合は、SB3のApp設定 `application.startup: story` を外すと従来のタイトル画面から開始します。
+
+作業範囲は [Intro #5](https://github.com/kubohiroya/turbowarp-plus-guides-intro/issues/5) の講座整備に対応します。[素材とライセンス](NOTICE.md)も参照してください。
+
+[DSL移行の検証記録](verification/dsl-20261213.json)と[画面構成に合わせた文言変更](verification/dsl-wording-changes-20261213.json)を参照できます。

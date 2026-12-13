@@ -1,0 +1,152 @@
+{
+  "date": "2026-12-13",
+  "course": "kamishibai-authoring",
+  "baseCommit": "03daa5cdfdaf9351926d3b21901f8e9f71ec0c78",
+  "branch": "codex/guide/all-tutorial-dsl",
+  "issue": "kubohiroya/turbowarp-plus-guides-intro#5",
+  "lessons": 6,
+  "sections": 24,
+  "speeches": 110,
+  "references": 53,
+  "wordingChanges": 16,
+  "contentParity": "All original speech IDs, actors, order, stamps, links and placement retained; only documented wording adapted to native playback.",
+  "practiceSprites": "Original practice target JSON and every asset matched the pre-migration git contents.",
+  "staticChecks": {
+    "talk": "passed",
+    "dslTests": 6,
+    "gitDiffCheck": "passed"
+  },
+  "headless": {
+    "editorCommit": "88477f07cbf7d0799e987595a18998cbaf904126",
+    "guiCommit": "ee8b44bfc8a40aa9afd62e459c6801216d7d01eb",
+    "artifacts": [
+      {
+        "course": "kamishibai-authoring",
+        "artifact": "kamishibai-authoring-scene-4.0.sb3",
+        "source": "story/lessons/kamishibai-authoring-scene.k4.yml",
+        "sha256": "e8243d311694218e09948e1626d84f71b8ba10071ddf3914897603ac408ef02d",
+        "fullFlow": false,
+        "checks": [
+          "editable source on open",
+          "direct story start",
+          "default continue indicator",
+          "stable actor pair"
+        ]
+      },
+      {
+        "course": "kamishibai-authoring",
+        "artifact": "kamishibai-authoring-navigate-4.0.sb3",
+        "source": "story/lessons/kamishibai-authoring-navigate.k4.yml",
+        "sha256": "48521255106b024bd309e60aec0e61d7eaacac85666bc8783cedb2ee577de892",
+        "fullFlow": false,
+        "checks": [
+          "editable source on open",
+          "direct story start",
+          "default continue indicator",
+          "stable actor pair"
+        ]
+      },
+      {
+        "course": "kamishibai-authoring",
+        "artifact": "kamishibai-authoring-finish-4.0.sb3",
+        "source": "story/lessons/kamishibai-authoring-finish.k4.yml",
+        "sha256": "53e608e84a139bec4efb653137a8e7908e3d69ef399995b9a7fbbdbc44ca08c1",
+        "fullFlow": false,
+        "checks": [
+          "editable source on open",
+          "direct story start",
+          "default continue indicator",
+          "stable actor pair"
+        ]
+      },
+      {
+        "course": "kamishibai-authoring",
+        "artifact": "kamishibai-authoring-plan-4.0.sb3",
+        "source": "story/lessons/kamishibai-authoring-plan.k4.yml",
+        "sha256": "ab391118f93a4cb76c51daa3242f518f98026d50fa448d0951aaa26100257cea",
+        "fullFlow": true,
+        "checks": [
+          "editable source on open",
+          "direct story start",
+          "default continue indicator",
+          "stable actor pair"
+        ]
+      },
+      {
+        "course": "kamishibai-authoring",
+        "artifact": "kamishibai-authoring-assets-4.0.sb3",
+        "source": "story/lessons/kamishibai-authoring-assets.k4.yml",
+        "sha256": "9337244432535e887128a56d5cc0d3be05e78455e8995b27f58eadfc16b64c1a",
+        "fullFlow": false,
+        "checks": [
+          "editable source on open",
+          "direct story start",
+          "default continue indicator",
+          "stable actor pair"
+        ]
+      },
+      {
+        "course": "kamishibai-authoring",
+        "artifact": "kamishibai-authoring-guide-4.0.sb3",
+        "source": "story/lessons/kamishibai-authoring-guide.k4.yml",
+        "sha256": "aae82a049c2c378a834ec4736af21b55f87fe3d4606795120013d6fa57327bc5",
+        "fullFlow": false,
+        "checks": [
+          "editable source on open",
+          "direct story start",
+          "default continue indicator",
+          "stable actor pair"
+        ]
+      },
+      {
+        "course": "kamishibai-authoring",
+        "artifact": "kamishibai-authoring-4.0.sb3",
+        "source": "story/kamishibai-authoring.k4.yml",
+        "sha256": "9339b104097c62e2f532e40b76bc28ee4cae4851faecab7db80a7fb8631222ef",
+        "fullFlow": false,
+        "checks": [
+          "editable source on open",
+          "direct story start",
+          "default continue indicator",
+          "stable actor pair"
+        ]
+      }
+    ],
+    "errors": [],
+    "scope": "Every unit and combined course: editable source, direct start, default triangle, stable pair. Full dialogue playback for the first unit of each course and keyword search.",
+    "documentEditor": {
+      "version": "0.4.1",
+      "shasum": "3e7a81de8421cdfb6018bd808b71dbe0dbf9602a",
+      "integrity": "sha512-jmBlO5OY6YfiqOySCmQk97k8nBN2qgHYGLfyfteSu+eW4tgiCTzCDeI6+73RKW3ZDTggWL2RP6AwxsvijfTngw==",
+      "runtimeFilesMatchLocalPreview": true,
+      "provenance": {
+        "url": "https://registry.npmjs.org/-/npm/v1/attestations/@kubohiroya%2fturbowarp-document-editor@0.4.1",
+        "provenance": {
+          "predicateType": "https://slsa.dev/provenance/v1"
+        }
+      }
+    },
+    "previewSnapshot": "1797150744198-c0657051"
+  },
+  "runtime": {
+    "version": "4.0.91",
+    "baseSha256": "0e0237feaecf7c189caf09612adac63b962ba47a7e936807804de203d3374f8b",
+    "runtimeSha256": "58b3edd66c207cfa7d17bd2c295d8b4daedad485bacedcedba41cb9723b73e0a",
+    "requiredCapability": "direct-story-start-v1"
+  },
+  "publication": "Built from the published App package and official SB3; every archive matches the headless-tested bytes. PR and Pages publication are tracked in GitHub.",
+  "publishedArtifactParity": {
+    "appRelease": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.91",
+    "appCommit": "4be764e233247b71897928ad0dd59a82592902b2",
+    "allCourseArchivesMatchBrowserTestedBytes": true,
+    "sha256": {
+      "kamishibai-authoring-plan-4.0.sb3": "ab391118f93a4cb76c51daa3242f518f98026d50fa448d0951aaa26100257cea",
+      "kamishibai-authoring-scene-4.0.sb3": "e8243d311694218e09948e1626d84f71b8ba10071ddf3914897603ac408ef02d",
+      "kamishibai-authoring-assets-4.0.sb3": "9337244432535e887128a56d5cc0d3be05e78455e8995b27f58eadfc16b64c1a",
+      "kamishibai-authoring-navigate-4.0.sb3": "48521255106b024bd309e60aec0e61d7eaacac85666bc8783cedb2ee577de892",
+      "kamishibai-authoring-guide-4.0.sb3": "aae82a049c2c378a834ec4736af21b55f87fe3d4606795120013d6fa57327bc5",
+      "kamishibai-authoring-finish-4.0.sb3": "53e608e84a139bec4efb653137a8e7908e3d69ef399995b9a7fbbdbc44ca08c1",
+      "kamishibai-authoring-4.0.sb3": "9339b104097c62e2f532e40b76bc28ee4cae4851faecab7db80a7fb8631222ef"
+    }
+  }
+}

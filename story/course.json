@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "kamishibai-authoring",
+  "title": "プラとモコの紙芝居をつくる講座",
+  "summary": "場面・登場人物・素材・移動・エディタ案内を、実物の台本と実際のGUIで確かめます。",
+  "legacyName": "kamishibai-authoring",
+  "extraSources": [
+    "exercises/starter/starter.k4.yml",
+    "docs/work/starter-4.0.sb3"
+  ],
+  "lessons": [
+    {
+      "id": "kamishibai-authoring-plan",
+      "unit": "plan",
+      "file": "plan.json",
+      "source": "lessons/kamishibai-authoring-plan.k4.yml",
+      "presentation": "lessons/kamishibai-authoring-plan.presentation.json"
+    },
+    {
+      "id": "kamishibai-authoring-scene",
+      "unit": "scene",
+      "file": "scene.json",
+      "source": "lessons/kamishibai-authoring-scene.k4.yml",
+      "presentation": "lessons/kamishibai-authoring-scene.presentation.json"
+    },
+    {
+      "id": "kamishibai-authoring-assets",
+      "unit": "assets",
+      "file": "assets.json",
+      "source": "lessons/kamishibai-authoring-assets.k4.yml",
+      "presentation": "lessons/kamishibai-authoring-assets.presentation.json"
+    },
+    {
+      "id": "kamishibai-authoring-navigate",
+      "unit": "navigate",
+      "file": "navigate.json",
+      "source": "lessons/kamishibai-authoring-navigate.k4.yml",
+      "presentation": "lessons/kamishibai-authoring-navigate.presentation.json"
+    },
+    {
+      "id": "kamishibai-authoring-guide",
+      "unit": "guide",
+      "file": "guide.json",
+      "source": "lessons/kamishibai-authoring-guide.k4.yml",
+      "presentation": "lessons/kamishibai-authoring-guide.presentation.json"
+    },
+    {
+      "id": "kamishibai-authoring-finish",
+      "unit": "finish",
+      "file": "finish.json",
+      "source": "lessons/kamishibai-authoring-finish.k4.yml",
+      "presentation": "lessons/kamishibai-authoring-finish.presentation.json"
+    }
+  ]
+}
