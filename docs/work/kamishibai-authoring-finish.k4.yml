@@ -12,80 +12,102 @@ variables:
 scenes:
   motivation:
     # 1 動機
-    - stage: motivationBoard
+    - stage: board
     - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
     - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
+        styles: [moko]
         stableId: want
         text: 台本を直したつもりが、配ったファイルには古いセリフが残っていた。
         waitFor: advance
     - Pura.say:
+        styles: [pura]
         stableId: clarify
         text: 保存した実物を開き直し、場面の順と素材を最初から確かめたいのかな？
         waitFor: advance
     - Moko.say:
+        styles: [moko]
         stableId: answer
         text: うん。必要な環境や最初の操作も一緒に渡したい。
         waitFor: advance
     - goto: feature
   feature:
     # 2 機能
-    - stage: featureBoard
+    - stage: board
     - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
     - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
+        styles: [pura]
         stableId: capability
         text: 編集した台本と素材を保存し、書き出した作品を新しい状態から再確認できます。
         waitFor: advance
     - Moko.say:
+        styles: [moko]
         stableId: feature-0
         text: 見た目ができたら、SB3 を渡して完成？
         waitFor: advance
     - Pura.say:
+        styles: [pura]
         stableId: feature-1
         text: 配布する SB3 そのものを別の状態で開こう。最初のシーン、次のシーン、メニュー、Guide の動作をそれぞれ確認する。
         waitFor: advance
     - Pura.say:
+        styles: [pura]
         stableId: feature-2
         text: 台本ブロックと素材は SB3 の中にある。Plus Editor で保存した SB3 を作品の元として残し、配布先には動くエディターと最初の操作を書く。
         waitFor: advance
     - Moko.say:
+        styles: [moko]
         stableId: how
         text: 「書き出して開き直す」を自分でも試したいな。どこを操作して、何を確かめればいいの？
         waitFor: advance
     - goto: practice
   practice:
     # 3 使い方
-    - stage: practiceBoard
+    - stage: board
     - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
     - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
+        styles: [pura]
         stableId: prepare
         text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。この教材の練習スプライトはG/Hで場面名とセリフを変える小さな標準ブロック例、Aで実際の検索欄を案内する例だよ。紙芝居Appの背景・登場人物・シーンを編集する課題は、リンク先のスターターSB3を使う。現在の作品を保存してから別の作業場所で開き、ステージの台本を選ぼう。
         waitFor: advance
     - Pura.say:
+        styles: [pura]
         stableId: practice-0
         text: 編集したAppスターターを保存・書き出しし、ファイル名と版を控えよう。元のスターターと編集後の配布版を区別する。
         waitFor: advance
     - Moko.say:
+        styles: [moko]
         stableId: practice-1
         text: 書き出したファイルを別の作業場所で開き、greetの背景・登場・セリフと、findへの移動を最初から確認するね。
         waitFor: advance
     - Pura.say:
+        styles: [pura]
         stableId: practice-2
         text: 独自にGuideの案内を加えた場合は、実際のエディタの対象と待機条件も試そう。Guideを加えていないスターターで、案内が動いたと記録しない。
         waitFor: advance
     - Moko.say:
+        styles: [moko]
         stableId: practice-3
         text: 対応するAppとEditor、最初の操作、出典、変更点、確認した結果を案内に書くね。会話の履歴を読めたことと、配布物の確認を終えたことは分けて扱う。
         waitFor: advance
     - goto: more
   more:
     # 4 補足
-    - stage: moreBoard
+    - stage: board
     - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
     - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
+        styles: [pura]
         stableId: question
         text: |-
           この場面で試すなら、どちら？
@@ -94,35 +116,44 @@ scenes:
           自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
         waitFor: advance
     - Pura.say:
+        styles: [pura]
         stableId: explanation
         text: B。再制作に必要なソースと、実際に開くSB3と、その起動手順をそろえよう。
         waitFor: advance
     - Pura.say:
+        styles: [pura]
         stableId: caution-0
         text: 保存前の画面が正しくても、配布ファイルの中身が同じとは限らない。開き直した版で確認する。
         waitFor: advance
     - Moko.say:
+        styles: [moko]
         stableId: caution-1
         text: 新しい作業場所で開く前に、現在の作品を保存する。台本や背景を含むプロジェクトを、講座側から自動で置き換えることはしない。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
+        styles: [moko]
         stableId: takeaway
         text: |-
           操作した場所と結果を自分で確かめるね。
           再制作に必要なソースと、実際に開くSB3と、その起動手順をそろえよう。
         waitFor: advance
+bubbleStyles:
+  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
+  pura: { fillColor: '#cfe2ff' }
+  moko: { fillColor: '#d3f1c8' }
+textStyles:
+  # 上部の見出し。単元名と場面名は variables から表示します。
+  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }
   MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
-  motivationBoard: { kind: backdrop, name: motivation }
-  featureBoard: { kind: backdrop, name: feature }
-  practiceBoard: { kind: backdrop, name: practice }
-  moreBoard: { kind: backdrop, name: more }
-actors: { Pura: PuraExplain, Moko: MokoThink }
-cover: { backdrop: motivationBoard }
+  board: { kind: backdrop, name: board }
+  Heading: { kind: costume, target: Heading, name: Heading }
+actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
+cover: { backdrop: board }
 controls:
   keymaps:
     production:
