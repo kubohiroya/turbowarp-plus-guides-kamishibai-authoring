@@ -2,7 +2,7 @@ kamishibai: '4.0'
 controls:
   keymaps:
     production:
-      Space: navigation.nextAction
+      ArrowRight: navigation.nextAction
 assets:
   Day: backdrop
   Night: backdrop

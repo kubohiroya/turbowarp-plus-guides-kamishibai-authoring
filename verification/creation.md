@@ -8,7 +8,7 @@
 
 ## 初めての紙芝居（2026-12-19）
 
-[Intro #5](https://github.com/kubohiroya/turbowarp-plus-guides-intro/issues/5) の専門講座改訂。作業ブランチは `feat/tutorial/first-story`。紙芝居 App 4.0.105 入りの完成見本から、組み立て用の台本を生成します。単元1〜4で制作し、単元6で保存します。単元5は講座の検索案内を試す発展編です。
+[Intro #5](https://github.com/kubohiroya/turbowarp-plus-guides-intro/issues/5) の専門講座改訂。作業ブランチは `feat/tutorial/first-story`。紙芝居 App 4.0.106 入りの完成見本から、組み立て用の台本を生成します。単元1〜4で制作し、単元6で保存します。単元5は講座の検索案内を試す発展編です。
 
 - [x] 講座一覧・補足資料・通し版の一覧から、第1単元と組み立て用のファイルを選べる。ローカルの3ページを幅390pxで開き、リンク先と横幅を確認。
 - [x] ローカルの Plus Editor をヘッドレス Chromium で開いて第1単元の会話を進め、組み立て用の台本ではステージのコードと実行画面が並ぶことを確認。

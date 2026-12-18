@@ -16,7 +16,7 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
         project: '../work/' + entry.id + '-4.0.sb3', script: '../work/' + entry.id + '.k4.yml'}));
     await writeFile(path.join(output, 'index.json'), JSON.stringify({version: 1, course: course.id, title: course.title, lessons: index}, null, 2) + '\n');
     for (const {entry, manifest} of lessons) await writeFile(path.join(output, entry.file), JSON.stringify(manifest, null, 2) + '\n');
-    const instructions = '<p>▼が点滅したらステージをクリックするか、Spaceキーを押します。左右の矢印キーで説明を、上下で場面を移動できます。編集中はステージをクリックしてください。旧レイアウトでは「切り替えて続ける」を選びます。</p>';
+    const instructions = '<p>ステージをクリックして次のセリフへ進みます。ステージにポインターを置いて Space キーを押すと、一時停止と再生を切り替えられます。左右の矢印キーで説明を、上下で場面を移動できます。編集中はステージをクリックしてください。旧レイアウトでは「切り替えて続ける」を選びます。</p>';
     const start = (work: string) => course.id !== 'kamishibai-authoring' ? '' : `<article class="start"><h2>はじめての紙芝居</h2>
         <p>作りかけの作品は先に保存しましょう。<span data-opening>下の二つは別々のタブで開きます。</span>拡張の確認が出たら、内容と製作者を確認し、信頼できる場合だけ有効にします。</p>
         <a data-project="${work}${index[0].id}-4.0.sb3" target="_blank" rel="noopener" href="${editorHref(publicRoot + '/work/' + index[0].id + '-4.0.sb3')}">① プラとモコの第1単元を開く</a>
