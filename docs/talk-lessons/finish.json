@@ -16,7 +16,7 @@
     }
   },
   "title": "紙芝居をつくる：書き出して開き直す",
-  "summary": "編集した台本と素材を保存し、書き出した作品を新しい状態から再確認できます。",
+  "summary": "自分の紙芝居をSB3ファイルに保存します。開き直して、セリフ、星の色、場面の順を確かめます。",
   "sections": [
     {
       "id": "motivation",
@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "台本を直したつもりが、配ったファイルには古いセリフが残っていた。",
+          "text": "できた！　友だちにも見せたいな。どのファイルを渡せばいいの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "保存した実物を開き直し、場面の順と素材を最初から確かめたいのかな？",
+          "text": "いま作った紙芝居に名前を付けて保存しよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "うん。必要な環境や最初の操作も一緒に渡したい。",
+          "text": "最初に開いた組み立て用の台本と、見分けられるようにするんだね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "編集した台本と素材を保存し、書き出した作品を新しい状態から再確認できます。",
+          "text": "自分の紙芝居をSB3ファイルに保存します。開き直して、セリフ、星の色、場面の順を確かめます。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -95,7 +95,7 @@
         {
           "id": "feature-0",
           "actor": "moko",
-          "text": "見た目ができたら、SB3 を渡して完成？",
+          "text": "SB3って、何が入っているの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -110,7 +110,7 @@
         {
           "id": "feature-1",
           "actor": "pura",
-          "text": "配布する SB3 そのものを別の状態で開こう。最初のシーン、次のシーン、メニュー、Guide の動作をそれぞれ確認する。",
+          "text": "この作品では、台本のブロック、昼と夜の背景、プラの絵を一つにまとめたファイルだよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -125,7 +125,7 @@
         {
           "id": "feature-2",
           "actor": "pura",
-          "text": "台本ブロックと素材は SB3 の中にある。Plus Editor で保存した SB3 を作品の元として残し、配布先には動くエディターと最初の操作を書く。",
+          "text": "開き直して、書いたヒントが出るか、星が自分の色かを確かめよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -140,7 +140,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「書き出して開き直す」を自分でも試したいな。どこを操作して、何を確かめればいいの？",
+          "text": "どのタブで保存すればいい？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -161,7 +161,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。この教材の練習スプライトはG/Hで場面名とセリフを変える小さな標準ブロック例、Aで実際の検索欄を案内する例だよ。紙芝居Appの背景・登場人物・シーンを編集する課題は、リンク先のスターターSB3を使う。現在の作品を保存してから別の作業場所で開き、ステージの台本を選ぼう。",
+          "text": "自分で組み立てたタブに戻ろう。ステージのコードに greet と find が縦に並んでいるかな？",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -178,8 +178,8 @@
               "url": "../index.html#talk-finish"
             },
             {
-              "label": "紙芝居Appの実際のスターターSB3",
-              "url": "../work/starter-4.0.sb3"
+              "label": "完成見本のブロックと昼・夜の画面",
+              "url": "../index.html#sample"
             },
             {
               "label": "機能ガイド：Editor Guide",
@@ -194,7 +194,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "編集したAppスターターを保存・書き出しし、ファイル名と版を控えよう。元のスターターと編集後の配布版を区別する。",
+          "text": "「ファイル」から「プロジェクトを保存」を選ぼう。名前の欄が出たら「ぼくの星」と書いてね。",
           "placement": {
             "pura": {
               "target": "editor.fileMenu",
@@ -207,15 +207,15 @@
           },
           "links": [
             {
-              "label": "紙芝居Appの実際のスターターSB3",
-              "url": "../work/starter-4.0.sb3"
+              "label": "完成見本のブロックと昼・夜の画面",
+              "url": "../index.html#sample"
             }
           ]
         },
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "書き出したファイルを別の作業場所で開き、greetの背景・登場・セリフと、findへの移動を最初から確認するね。",
+          "text": "保存先に「SB3 ファイル」を選んで保存するよ。保存したフォルダーとファイル名も覚えておくね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -230,7 +230,7 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "独自にGuideの案内を加えた場合は、実際のエディタの対象と待機条件も試そう。Guideを加えていないスターターで、案内が動いたと記録しない。",
+          "text": "新しいタブで Plus Editor を開き、「ファイル」→「SB3ファイルを開く」で、今保存した作品を選ぼう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -245,7 +245,7 @@
         {
           "id": "practice-3",
           "actor": "moko",
-          "text": "対応するAppとEditor、最初の操作、出典、変更点、確認した結果を案内に書くね。会話の履歴を読めたことと、配布物の確認を終えたことは分けて扱う。",
+          "text": "緑の旗を押して「紙芝居を始める」。昼にぼくのヒントが出た！　夜の星の色も、答えも合ってるよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -266,7 +266,7 @@
         {
           "id": "question",
           "actor": "pura",
-          "text": "この場面で試すなら、どちら？\nA：さっき見たプレビューだけを頼る\nB：配布するSB3を開き直す\n自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。",
+          "text": "友だちに渡す前に、何を開いて試す？\nA　最初の組み立て用の台本\nB　自分が保存したSB3ファイル",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -281,7 +281,7 @@
         {
           "id": "explanation",
           "actor": "pura",
-          "text": "B。再制作に必要なソースと、実際に開くSB3と、その起動手順をそろえよう。",
+          "text": "B。渡すファイルを自分で開いて、最後まで再生してみよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -296,7 +296,7 @@
         {
           "id": "caution-0",
           "actor": "pura",
-          "text": "保存前の画面が正しくても、配布ファイルの中身が同じとは限らない。開き直した版で確認する。",
+          "text": "古いセリフが出たら、開いたファイル名と保存した時刻を確かめよう。編集したタブは確認が終わるまで残してね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -311,7 +311,7 @@
         {
           "id": "caution-1",
           "actor": "moko",
-          "text": "新しい作業場所で開く前に、現在の作品を保存する。台本や背景を含むプロジェクトを、講座側から自動で置き換えることはしない。",
+          "text": "「TurboWarp Plus Editor で開いて、緑の旗、紙芝居を始めるの順に押してね」って伝えるよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -326,7 +326,7 @@
         {
           "id": "takeaway",
           "actor": "moko",
-          "text": "操作した場所と結果を自分で確かめるね。\n再制作に必要なソースと、実際に開くSB3と、その起動手順をそろえよう。",
+          "text": "これで完成！　次は星を月に描き替えて、ヒントと答えも変えてみよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -347,8 +347,8 @@
               "url": "../index.html#talk-finish"
             },
             {
-              "label": "紙芝居Appの実際のスターターSB3",
-              "url": "../work/starter-4.0.sb3"
+              "label": "完成見本のブロックと昼・夜の画面",
+              "url": "../index.html#sample"
             },
             {
               "label": "機能ガイド：Editor Guide",

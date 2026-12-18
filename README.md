@@ -4,11 +4,17 @@
 <img src=".github/readme/figure.ja.png" alt="紙芝居制作講座の最初の画面。プラとモコが最初の章「動機」を始める" width="482">
 <!-- /readme-figure -->
 
-6単元すべてを、既存の紙芝居DSL 4で記述しています。[講座一覧](docs/talk-lessons/index.html)から単元を選ぶと、Plus Editorに編集できる台本が表示され、会話が始まります。▼が点滅したらステージをクリックするかSpaceキーで進めます。プラとモコは同じ位置に並び、台本の隣にあるスプライトのタブで練習できます。台本やコードを編集中は、ステージのクリックで会話を進めてください。初回から、左右の矢印キーで説明を、上下の矢印キーで場面を行き来できます。説明を飛ばしても練習は完了になりません。旧レイアウトで講座を開くと、新レイアウトへの切り替えを案内します。
+## 初めて作る人へ
 
-[補足資料と実際の操作手順](docs/index.html)も参照できます。
+[講座一覧](docs/talk-lessons/index.html)の①と②を、[TurboWarp Plus Editor](https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja) の別々のタブで開きます。作りかけの作品は先に保存してください。ローカルでは下の SB3 をそれぞれ「ファイル」→「SB3ファイルを開く」で選べます。拡張は内容と製作者を確認し、信頼できる場合にだけ有効にします。
 
-## 台本を編集する
+1. [プラとモコの第1単元](docs/work/kamishibai-authoring-plan-4.0.sb3)で、昼にヒントを出して夜に星を見つける話を考えます。▼が点滅したらステージをクリックするか、Space キーで進みます。左右の矢印で説明、上下で場面を移動できます。
+2. [組み立て用の台本](docs/work/first-story.sb3)で、ステージのブロックをつなぎます。昼のセリフを自分で書き、夜の星の色を変えて、二場面をつなぎます。第2単元以降もこのタブで作り続けます。
+3. 第4単元までできたら、第6単元で保存して開き直します。第5単元は講座側で検索欄の案内を試す発展編です。
+
+[図と操作手順](docs/index.html)・[練習の進め方](exercises/starter/README.md)・[完成見本](docs/work/starter-4.0.sb3)・[全6単元の通し版](docs/work/kamishibai-authoring-4.0.sb3)
+
+## 講座の台本を編集する（教材の作者向け）
 
 正本は [story/lessons/](story/lessons/) の各 `.k4.yml` です。例は [lessons/kamishibai-authoring-plan.k4.yml](story/lessons/kamishibai-authoring-plan.k4.yml) です。`variables.title`、`variables.summary`、4場面の `Pura.say` / `Moko.say` を編集します。会話は「動機 → 機能 → 使い方 → 補足」の順です。セリフの追加は台本だけで行えます。各セリフに重複しない `stableId` と、話者に合わせた `styles: [pura]`（薄い青の吹き出し）または `styles: [moko]`（薄い緑の吹き出し）を付け、`waitFor: advance` を指定します。ステージ上部の見出しは、各場面の `Heading.setText` が `variables.title` と `<場面>_title` から表示します。背景画像は全場面で共通の1枚です。
 
@@ -18,6 +24,7 @@
 
 ## 生成物と依存
 
+- `docs/work/first-story.sb3` は完成見本の `starter-4.0.sb3` から登場・セリフ・夜のシーン・移動を切り離して生成します。完成見本を変更した場合は先に `npm run build:starter` を実行します。
 - `docs/work/<単元ID>-4.0.sb3`：単元ごとの台本・プラ・モコ・実際の練習コードを同梱。
 - `docs/work/kamishibai-authoring-4.0.sb3`：従来のURLを保つ通し再生版。全単元の会話を一つの編集可能な台本にまとめています。
 - `docs/talk-lessons/*.json`：同じDSLから生成する会話ガイド。スクロール履歴と「とびだすガイド」はEditor Guideの共通UIを使います。
@@ -42,7 +49,7 @@ npm run check:dsl
 
 `check:talk` は各単元の4区分、実際の練習コード、画像と参照先を検査します。`check:dsl` は編集・発話の追加、場面の接続、実操作待ち、保存された台本、起動設定、全SB3の構造とハッシュを検査します。ブラウザー検証はヘッドレスで行います。会話を進める操作は、練習の成功や実操作の完了を意味しません。実操作待ちを中断した場合は紙芝居も停止します。
 
-切り戻しは、このリポジトリの台本・生成処理・生成物を移行前の同じコミットへ戻します。保存済みの学習者の作品は変更しません。自動開始だけを解除する場合は、SB3のApp設定 `application.startup: story` を外すと従来のタイトル画面から開始します。
+切り戻しは、このリポジトリの台本・生成処理・生成物を変更前の同じコミットへ戻します。組み立て練習だけを外す場合は、講座と案内ページも旧版に戻し、完成見本を使います。保存済みの学習者の作品は変更しません。自動開始だけを解除する場合は、SB3のApp設定 `application.startup: story` を外すと従来のタイトル画面から開始します。
 
 作業範囲は [Intro #5](https://github.com/kubohiroya/turbowarp-plus-guides-intro/issues/5) の講座整備に対応します。[素材とライセンス](NOTICE.md)も参照してください。
 

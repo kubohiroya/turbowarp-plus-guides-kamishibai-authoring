@@ -4,7 +4,7 @@
 kamishibai: "4.0"
 variables:
   title: 紙芝居をつくる：書き出して開き直す
-  summary: 編集した台本と素材を保存し、書き出した作品を新しい状態から再確認できます。
+  summary: 自分の紙芝居をSB3ファイルに保存します。開き直して、セリフ、星の色、場面の順を確かめます。
   motivation_title: 動機
   feature_title: 機能
   practice_title: 使い方
@@ -20,17 +20,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: want
-        text: 台本を直したつもりが、配ったファイルには古いセリフが残っていた。
+        text: できた！　友だちにも見せたいな。どのファイルを渡せばいいの？
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: clarify
-        text: 保存した実物を開き直し、場面の順と素材を最初から確かめたいのかな？
+        text: いま作った紙芝居に名前を付けて保存しよう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: answer
-        text: うん。必要な環境や最初の操作も一緒に渡したい。
+        text: 最初に開いた組み立て用の台本と、見分けられるようにするんだね。
         waitFor: advance
     - goto: feature
   feature:
@@ -43,27 +43,27 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 編集した台本と素材を保存し、書き出した作品を新しい状態から再確認できます。
+        text: 自分の紙芝居をSB3ファイルに保存します。開き直して、セリフ、星の色、場面の順を確かめます。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: feature-0
-        text: 見た目ができたら、SB3 を渡して完成？
+        text: SB3って、何が入っているの？
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: feature-1
-        text: 配布する SB3 そのものを別の状態で開こう。最初のシーン、次のシーン、メニュー、Guide の動作をそれぞれ確認する。
+        text: この作品では、台本のブロック、昼と夜の背景、プラの絵を一つにまとめたファイルだよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: feature-2
-        text: 台本ブロックと素材は SB3 の中にある。Plus Editor で保存した SB3 を作品の元として残し、配布先には動くエディターと最初の操作を書く。
+        text: 開き直して、書いたヒントが出るか、星が自分の色かを確かめよう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「書き出して開き直す」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        text: どのタブで保存すればいい？
         waitFor: advance
     - goto: practice
   practice:
@@ -76,27 +76,27 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。この教材の練習スプライトはG/Hで場面名とセリフを変える小さな標準ブロック例、Aで実際の検索欄を案内する例だよ。紙芝居Appの背景・登場人物・シーンを編集する課題は、リンク先のスターターSB3を使う。現在の作品を保存してから別の作業場所で開き、ステージの台本を選ぼう。
+        text: 自分で組み立てたタブに戻ろう。ステージのコードに greet と find が縦に並んでいるかな？
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: practice-0
-        text: 編集したAppスターターを保存・書き出しし、ファイル名と版を控えよう。元のスターターと編集後の配布版を区別する。
+        text: 「ファイル」から「プロジェクトを保存」を選ぼう。名前の欄が出たら「ぼくの星」と書いてね。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: practice-1
-        text: 書き出したファイルを別の作業場所で開き、greetの背景・登場・セリフと、findへの移動を最初から確認するね。
+        text: 保存先に「SB3 ファイル」を選んで保存するよ。保存したフォルダーとファイル名も覚えておくね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: practice-2
-        text: 独自にGuideの案内を加えた場合は、実際のエディタの対象と待機条件も試そう。Guideを加えていないスターターで、案内が動いたと記録しない。
+        text: 新しいタブで Plus Editor を開き、「ファイル」→「SB3ファイルを開く」で、今保存した作品を選ぼう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: practice-3
-        text: 対応するAppとEditor、最初の操作、出典、変更点、確認した結果を案内に書くね。会話の履歴を読めたことと、配布物の確認を終えたことは分けて扱う。
+        text: 緑の旗を押して「紙芝居を始める」。昼にぼくのヒントが出た！　夜の星の色も、答えも合ってるよ。
         waitFor: advance
     - goto: more
   more:
@@ -110,33 +110,30 @@ scenes:
         styles: [pura]
         stableId: question
         text: |-
-          この場面で試すなら、どちら？
-          A：さっき見たプレビューだけを頼る
-          B：配布するSB3を開き直す
-          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+          友だちに渡す前に、何を開いて試す？
+          A　最初の組み立て用の台本
+          B　自分が保存したSB3ファイル
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: explanation
-        text: B。再制作に必要なソースと、実際に開くSB3と、その起動手順をそろえよう。
+        text: B。渡すファイルを自分で開いて、最後まで再生してみよう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: caution-0
-        text: 保存前の画面が正しくても、配布ファイルの中身が同じとは限らない。開き直した版で確認する。
+        text: 古いセリフが出たら、開いたファイル名と保存した時刻を確かめよう。編集したタブは確認が終わるまで残してね。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: caution-1
-        text: 新しい作業場所で開く前に、現在の作品を保存する。台本や背景を含むプロジェクトを、講座側から自動で置き換えることはしない。
+        text: 「TurboWarp Plus Editor で開いて、緑の旗、紙芝居を始めるの順に押してね」って伝えるよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         stableId: takeaway
-        text: |-
-          操作した場所と結果を自分で確かめるね。
-          再制作に必要なソースと、実際に開くSB3と、その起動手順をそろえよう。
+        text: これで完成！　次は星を月に描き替えて、ヒントと答えも変えてみよう。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

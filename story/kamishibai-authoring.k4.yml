@@ -2,7 +2,7 @@
 kamishibai: "4.0"
 variables:
   title: プラとモコの紙芝居をつくる講座
-  summary: 場面・登場人物・素材・移動・エディタ案内を、実物の台本と実際のGUIで確かめます。
+  summary: 「星を見つけよう」を作ろう。昼にプラがヒントを出し、夜に星が現れる、二場面の紙芝居です。
 scenes:
   kamishibai-authoring-plan__motivation:
     - stage: board
@@ -30,19 +30,19 @@ scenes:
         styles:
           - moko
         stableId: kamishibai-authoring-plan__want
-        text: セリフを書き始めたら長くなって、何を見せる話か分からなくなった。
+        text: 紙芝居を作るのは初めて。ぼくにもできるかな？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-plan__clarify
-        text: まず最後に見つけてほしいものと、そこまでの二場面を決めたいのかな？
+        text: うん！　絵を一枚ずつ見せながら、お話をするんだ。最後に何を見せたい？
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-plan__answer
-        text: うん。昼に案内し、夜の空の星を見つける順にしたい。
+        text: 夜空の星！　昼のうちにどこを見ればいいか、ヒントを出したいな。
         waitFor: advance
     - goto: kamishibai-authoring-plan__feature
   kamishibai-authoring-plan__feature:
@@ -71,31 +71,31 @@ scenes:
         styles:
           - pura
         stableId: kamishibai-authoring-plan__capability
-        text: 最後にできてほしいことを決め、二つの場面と移動の順番を組み立てられます。
+        text: 昼に星のヒントを出し、夜に答えを見せる紙芝居を作ります。まず練習用の台本を開きましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-plan__feature-0
-        text: プラが星の案内役なら、最初は何を見せる？
+        text: 絵が昼から夜に変わるところで、お話を区切るんだね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-plan__feature-1
-        text: 見た人に最後にできてほしいことを一つ書こう。スターターなら、昼の greet で案内を聞き、夜の find に移って星を見る。その順番を図でたどってみよう。
+        text: そう。一つの場面を「シーン」と呼ぶよ。昼の名前は greet、夜の名前は find にしよう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-plan__feature-2
-        text: 場面カードに「だれが」「何に気づく」「次に何をする」を一行ずつ書くと、セリフを選びやすい。
+        text: どんな絵を見せて、だれが何を言うか。これを順番に並べたものが台本だよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-plan__how
-        text: 「場面を二つ考える」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        text: 昼はプラが「右上を見てね」。夜は「星を見つけた！」。どこに書けばいい？
         waitFor: advance
     - goto: kamishibai-authoring-plan__practice
   kamishibai-authoring-plan__practice:
@@ -124,31 +124,37 @@ scenes:
         styles:
           - pura
         stableId: kamishibai-authoring-plan__prepare
-        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。この教材の練習スプライトはG/Hで場面名とセリフを変える小さな標準ブロック例、Aで実際の検索欄を案内する例だよ。紙芝居Appの背景・登場人物・シーンを編集する課題は、リンク先のスターターSB3を使う。現在の作品を保存してから別の作業場所で開き、ステージの台本を選ぼう。
+        text: この会話の画面は残しておこう。別の作品を開く前に、作りかけのものは保存してね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-plan__practice-0
-        text: 小さな比較例でGとHのかたまりを順に実行し、変数「場面」がgreetからfindへ変わることを確認しよう。これは標準ブロックで場面名の考え方を試す例だよ。
+        text: 講座一覧の「組み立て用の台本を開く」を押そう。別のタブで TurboWarp Plus Editor が開くよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-plan__practice-1
-        text: 実際のAppスターターを、編集中の作品を保存した上で別の作業場所へ開くね。ステージの台本でgreetとfindのシーンを探す。
+        text: 自分で開くときは、組み立て用の first-story.sb3 をダウンロードして、「ファイル」→「SB3ファイルを開く」で選ぶんだね。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: kamishibai-authoring-plan__trust
+        text: 拡張の確認が出たら、名前と作った人を確かめてね。信頼できるときだけ有効にしよう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-plan__practice-2
-        text: greetにはDayの背景と案内、findにはNightの背景と星を見つけたセリフがある。最後に見てほしいものから順番を図にしよう。
+        text: 「ステージ」の「コード」を見よう。紫の「シーン greet」の中に青い「背景を Day にする」があれば準備完了！
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-plan__practice-3
-        text: スターターを最初から実行し、昼の案内から夜の星へ進むことを確かめるね。会話のページャーと作品内の場面移動は別だよ。
+        text: 下に離れたブロックもあるよ。次はこれをつないで、昼のプラに話してもらおう。
         waitFor: advance
     - goto: kamishibai-authoring-plan__more
   kamishibai-authoring-plan__more:
@@ -178,37 +184,35 @@ scenes:
           - pura
         stableId: kamishibai-authoring-plan__question
         text: |-
-          この場面で試すなら、どちら？
-          A：最後にできることを先に決める
-          B：使えそうな素材を全部集める
-          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+          最初にどこを編集する？
+          A　組み立て用のステージ
+          B　講座のモコのコード
+          答えを考えてから次へ進もう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-plan__explanation
-        text: A。見終わった人の行動から必要な場面を決めよう。
+        text: A。自分の物語は、組み立て用の「ステージ」にあるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-plan__caution-0
-        text: 小さなG/Hの比較例を動かしても、Appの台本を検証したことにはならない。指定したスターターの実物を開く。
+        text: コードが空なら、左の一覧で「ステージ」を開こう。下の方にあるよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-plan__caution-1
-        text: 作品を開き直すと、とびだすガイドは停止する。会話を読み返してから、必要な実操作を行おう。
+        text: このタブはお話を聞くところ。もう一つのタブは自分で作るところだね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-plan__takeaway
-        text: |-
-          操作した場所と結果を自分で確かめるね。
-          見終わった人の行動から必要な場面を決めよう。
+        text: 昼はヒント、夜は答え。講座一覧の第2単元で、プラに話してもらおう！
         waitFor: advance
     - goto: kamishibai-authoring-scene__motivation
   kamishibai-authoring-scene__motivation:
@@ -237,19 +241,19 @@ scenes:
         styles:
           - moko
         stableId: kamishibai-authoring-scene__want
-        text: プラに話してもらいたいのに、画面に出す前にセリフを書いてしまった。
+        text: 昼の空は用意できたよ。プラ、もう話せる？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-scene__clarify
-        text: 場面の準備と登場、発話の順番を確認したいのかな？
+        text: まずぼくを絵の中に出してね。それからセリフをつなごう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-scene__answer
-        text: そう。誰が、どの姿で、何と言うかを揃えたい。
+        text: そっか。背景、登場、セリフの順だね！
         waitFor: advance
     - goto: kamishibai-authoring-scene__feature
   kamishibai-authoring-scene__feature:
@@ -278,37 +282,37 @@ scenes:
         styles:
           - pura
         stableId: kamishibai-authoring-scene__capability
-        text: 背景・登場・セリフの順を読み、登場人物が話せる状態を作れます。
+        text: 昼の場面にプラを登場させて、星を探すヒントを自分の言葉で書きます。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-scene__feature-0
-        text: 背景が変わるのと、プラがしゃべるのは同じ？
+        text: 緑色のブロックが二つあるね。長い方の Pura って？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-scene__feature-1
-        text: どちらも場面内のアクションにできるよ。背景を置き、役者を表示して、誰が何を言うか順に決める。
+        text: ぼくの名前だよ。PuraIdle は、ぼくの立ち姿の絵の名前なんだ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-scene__feature-2
-        text: スターターの台本は「背景を Day にする」「登場人物 Pura をコスチューム PuraIdle で出す」「Pura が言う」の順。先に登場させてから短いセリフを言わせる。
+        text: 短い方の白い欄に、ぼくが言う言葉を書くよ。最後の数字は見せる秒数だよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-scene__feature-3
-        text: 図の上から、背景、プラの登場、セリフ。スターターのステージで同じ順番を見つけられそう。
+        text: 長い方でプラを出して、短い方でしゃべらせるんだ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-scene__how
-        text: 「舞台とセリフを書く」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        text: どこにくっつけたら、昼の場面で話せるの？
         waitFor: advance
     - goto: kamishibai-authoring-scene__practice
   kamishibai-authoring-scene__practice:
@@ -337,31 +341,37 @@ scenes:
         styles:
           - pura
         stableId: kamishibai-authoring-scene__prepare
-        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。この教材の練習スプライトはG/Hで場面名とセリフを変える小さな標準ブロック例、Aで実際の検索欄を案内する例だよ。紙芝居Appの背景・登場人物・シーンを編集する課題は、リンク先のスターターSB3を使う。現在の作品を保存してから別の作業場所で開き、ステージの台本を選ぼう。
+        text: 第1単元で開いた組み立て用のタブに戻ろう。「ステージ」の「コード」で greet を探してね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-scene__practice-0
-        text: Appスターターのステージを選び、greetの台本を開こう。背景Day、PuraをPuraIdleで表示、Puraのセリフの順を確認する。
+        text: 長い「登場人物 Pura を…」の緑の部分をつかんで、紫の枠の内側、青い Day のすぐ下に重ねて離そう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-scene__practice-1
-        text: セリフの文字列だけを、星を見る場所が伝わる短い文へ変えるね。役者名Puraはそのままにする。
+        text: 次は「ここにセリフを書く」を含むブロックを、今つないだ登場ブロックの下にはめるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-scene__practice-2
-        text: 台本を最初から実行し、背景と登場人物が表示されてから新しいセリフが出ることを確かめよう。
+        text: 白い文の欄をクリックして、例えば「夜になったら、空の右上を見てね！」と書いてみよう。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: kamishibai-authoring-scene__play
+        text: 緑の旗を押して、タイトルの「紙芝居を始める」を押そう。まず昼の場面だけを試すよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-scene__practice-3
-        text: セリフが途中で消える場合は、表示時間と次の場面へ進むタイミングを確認するね。先に長文へ戻すのではなく、伝える情報を一つに絞る。
+        text: 昼の空にプラが出て、書いたヒントを言ったよ。短すぎたら、5秒を7秒にしてみよう。
         waitFor: advance
     - goto: kamishibai-authoring-scene__more
   kamishibai-authoring-scene__more:
@@ -391,37 +401,34 @@ scenes:
           - pura
         stableId: kamishibai-authoring-scene__question
         text: |-
-          この場面で試すなら、どちら？
-          A：まとめて一つのセリフにする
-          B：登場とセリフを順に置く
-          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+          プラが話す直前に置くのは？
+          A　夜へ移るブロック
+          B　プラを表示するブロック
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-scene__explanation
-        text: B。背景・登場・セリフを並べると、演出を一つずつ調整できる。
+        text: B。プラが登場してから、言葉が出るよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-scene__caution-0
-        text: 役者の名前とコスチュームの名前は別。見た目の名前をセリフの話者へそのまま入れない。
+        text: 動かせないときは左端の絵を避けて、緑の部分をつかもう。背景しか見えないときは greet の中のつなぎ目を見てね。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-scene__caution-1
-        text: 台本はAppスターターのステージにある。追加された標準の練習スプライトのコードと取り違えない。
+        text: 枠の下に置いただけだと、昼のセリフにならないんだね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-scene__takeaway
-        text: |-
-          操作した場所と結果を自分で確かめるね。
-          背景・登場・セリフを並べると、演出を一つずつ調整できる。
+        text: 最初の一場面ができた！　次は夜空に自分の色の星を描こう。
         waitFor: advance
     - goto: kamishibai-authoring-assets__motivation
   kamishibai-authoring-assets__motivation:
@@ -450,19 +457,19 @@ scenes:
         styles:
           - moko
         stableId: kamishibai-authoring-assets__want
-        text: NightとPuraIdleのどちらが背景で、どちらが服なのか混ざってしまった。
+        text: 夜の星をピンクにしたいな。プラの絵を開けばいい？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-assets__clarify
-        text: 素材の所属と、台本から指定する名前を対応させたいのかな？
+        text: 星がどの絵に描いてあるか、探してみよう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-assets__answer
-        text: うん。名前を変えるときに参照が切れないようにしたい。
+        text: 昼には見えないから、夜空の絵かもしれないね。
         waitFor: advance
     - goto: kamishibai-authoring-assets__feature
   kamishibai-authoring-assets__feature:
@@ -491,31 +498,31 @@ scenes:
         styles:
           - pura
         stableId: kamishibai-authoring-assets__capability
-        text: 背景・役者・コスチュームの参照先を確認し、画像を変更した結果を確かめられます。
+        text: 夜の背景を開いて星の色を変えます。背景とプラの絵がどこにあるかも確かめます。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-assets__feature-0
-        text: 星の絵を描き直したら全部の場面も書き直す？
+        text: 背景はどこにしまってあるの？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-assets__feature-1
-        text: 素材の名前を決めて、ブロックからその名前を指す。同じ名前の絵を描き直せば、その名前を使う場面で新しい絵が表示される。
+        text: ステージだよ。Day は昼の背景、Night は夜の背景。台本からこの名前で絵を選ぶんだ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-assets__feature-2
-        text: Night はステージの背景、PuraIdle は Pura のコスチュームの名前。役者の名前 Pura と、着せるコスチュームは別々に選べるよ。
+        text: プラの立ち姿は、Pura の「コスチューム」にある PuraIdle だよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-assets__how
-        text: 「画像を指定する」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        text: じゃあ、星を変えるときはステージを選ぶんだね。
         waitFor: advance
     - goto: kamishibai-authoring-assets__practice
   kamishibai-authoring-assets__practice:
@@ -544,31 +551,31 @@ scenes:
         styles:
           - pura
         stableId: kamishibai-authoring-assets__prepare
-        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。この教材の練習スプライトはG/Hで場面名とセリフを変える小さな標準ブロック例、Aで実際の検索欄を案内する例だよ。紙芝居Appの背景・登場人物・シーンを編集する課題は、リンク先のスターターSB3を使う。現在の作品を保存してから別の作業場所で開き、ステージの台本を選ぼう。
+        text: 昼のセリフを書いたタブで、赤い停止ボタンを押そう。「ステージ」で左の絵のアイコン「背景画像」を開こう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-assets__practice-0
-        text: Appスターターでステージの背景一覧を開き、DayとNightを確認しよう。
+        text: 背景の一覧で Night を選ぼう。右上に黄色い星があるかな？
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-assets__practice-1
-        text: Puraスプライトを選び、コスチュームPuraIdleを確認するね。役者Puraと素材PuraIdleを別々にメモする。
+        text: あった！　「選択」の矢印で星をクリックして、「塗りつぶし」で好きな色を選ぶね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-assets__practice-2
-        text: 背景Nightの絵を小さく編集し、名前は保ったまま実行して、findの場面に反映されるか確かめよう。
+        text: 名前は Night のままにしよう。Day と Night を交互に選んで、夜だけ星が見えるか確かめてね。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-assets__practice-3
-        text: 素材名を変更する場合は、台本の参照も一緒に確認するね。元の絵と編集後を比較できるように保存しておく。
+        text: できた！　「コード」に戻ると、まだ find は離れているね。次は夜まで再生したいな。
         waitFor: advance
     - goto: kamishibai-authoring-assets__more
   kamishibai-authoring-assets__more:
@@ -598,37 +605,34 @@ scenes:
           - pura
         stableId: kamishibai-authoring-assets__question
         text: |-
-          この場面で試すなら、どちら？
-          A：素材の名前と使っているブロックを見る
-          B：絵と役者を同じ名前にそろえる
-          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+          星の色を変えるのはどこ？
+          A　ステージの背景 Night
+          B　プラのコスチューム PuraIdle
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-assets__explanation
-        text: A。素材の名前、絵、役者、場面のつながりを追えるようにしよう。
+        text: A。星は夜空と同じ絵に入っているよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-assets__caution-0
-        text: 外から持ち込む画像は出典と利用条件も確認する。画像が表示できたことと再配布できることは別。
+        text: 絵全体を選んだら、一度余白をクリックして、星の真ん中を選び直そう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-assets__caution-1
-        text: 素材名の一致だけでなく、ステージの背景か、どの役者のコスチュームかも確認する。
+        text: 色を変えすぎたら「元に戻す」でやり直せるね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-assets__takeaway
-        text: |-
-          操作した場所と結果を自分で確かめるね。
-          素材の名前、絵、役者、場面のつながりを追えるようにしよう。
+        text: 背景はステージ、立ち姿は登場人物。それぞれに名前があるんだ。
         waitFor: advance
     - goto: kamishibai-authoring-navigate__motivation
   kamishibai-authoring-navigate__motivation:
@@ -657,19 +661,19 @@ scenes:
         styles:
           - moko
         stableId: kamishibai-authoring-navigate__want
-        text: 次の場面へ進めるようにしたけれど、名前を書き間違えて止まった。
+        text: 夜空を描いたのに、お話はまだ昼だけだよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-navigate__clarify
-        text: 移動先の名前が存在するかと、戻って再実行できるかを確かめたいのかな？
+        text: 夜のシーンを台本につなごう。それから、いつ夜へ移るかを決めるよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-navigate__answer
-        text: そう。greetからfindへ進み、最初からも見直したい。
+        text: ヒントを読み終わったところで、星を見せたい！
         waitFor: advance
     - goto: kamishibai-authoring-navigate__feature
   kamishibai-authoring-navigate__feature:
@@ -698,31 +702,31 @@ scenes:
         styles:
           - pura
         stableId: kamishibai-authoring-navigate__capability
-        text: 移動先のシーン名と実際の遷移を照合し、始め直す動きも確認できます。
+        text: 夜の場面を台本につなぎ、昼のヒントのあとで星と答えが出るようにします。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-navigate__feature-0
-        text: 二場面できた！ どうやって次に進むの？
+        text: 紫の find と、オレンジの find があるよ。両方使うの？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-navigate__feature-1
-        text: スターターの「シーン find へ移る」ブロックが、次の場面を名前で指す。連続して見せる部分は順序に沿って、選ぶ部分は入力から行き先を決める。
+        text: うん。紫の「シーン find」は夜に見せるものを入れた枠だよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-navigate__feature-2
-        text: この教材では、台本の goto で次の場面へ移る。各場面の最後にある移動先を読み、ステージのクリックやSpaceでセリフを進めて、どの場面につながるか確かめよう。
+        text: オレンジの「シーン find へ移る」は、ここから夜に進んでね、という合図だよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-navigate__how
-        text: 「場面をつなぐ」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        text: 紫は行き先、オレンジは合図。どちらを先につなぐの？
         waitFor: advance
     - goto: kamishibai-authoring-navigate__practice
   kamishibai-authoring-navigate__practice:
@@ -751,31 +755,43 @@ scenes:
         styles:
           - pura
         stableId: kamishibai-authoring-navigate__prepare
-        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。この教材の練習スプライトはG/Hで場面名とセリフを変える小さな標準ブロック例、Aで実際の検索欄を案内する例だよ。紙芝居Appの背景・登場人物・シーンを編集する課題は、リンク先のスターターSB3を使う。現在の作品を保存してから別の作業場所で開き、ステージの台本を選ぼう。
+        text: 組み立て用の「ステージ」の「コード」を開こう。下へスクロールして、紫の「シーン find」を探してね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-navigate__practice-0
-        text: Appスターターのステージのgreetにある「シーンfindへ移る」と、findのシーン定義を見比べよう。
+        text: 紫の上の部分をつかんで、夜の場面を丸ごと動かそう。greet の枠の外側、底のすぐ下につなぐよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-navigate__practice-1
-        text: findのセリフだけを変えて保存するね。移動先の名前は同じにして、遷移と表示を別々に確かめる。
+        text: 紫の枠が縦に二つ並んだ！　find の中は Night、プラの登場、セリフの順だね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-navigate__practice-2
-        text: 最初から実行してgreetからfindへ進むことを確認しよう。停止した後、もう一度最初から開始して同じ順をたどれるかも見る。
+        text: オレンジの「シーン find へ移る」を、greet の枠の中、昼のセリフのすぐ下にはめよう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        stableId: kamishibai-authoring-navigate__night-line
+        text: 夜のセリフを「右上にピンクの星、見つけた！」にするね。色は自分の星に合わせるよ。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: kamishibai-authoring-navigate__replay
+        text: 緑の旗を押して「紙芝居を始める」を選ぼう。キーを押さずに昼のセリフが終わるのを待ってね。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-navigate__practice-3
-        text: 分岐を追加する場合は、入力と移動先を一組ずつ書くね。存在しないシーン名や、戻れない行き先がないか確かめる。
+        text: 昼のヒントのあとで夜になった！　ぼくが選んだ色の星と、答えのセリフが出たよ。
         waitFor: advance
     - goto: kamishibai-authoring-navigate__more
   kamishibai-authoring-navigate__more:
@@ -805,37 +821,34 @@ scenes:
           - pura
         stableId: kamishibai-authoring-navigate__question
         text: |-
-          この場面で試すなら、どちら？
-          A：画面に出る章題だけで飛び先を決める
-          B：遷移元と遷移先を一緒に見る
-          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+          夜へ移る合図はどこに入れる？
+          A　昼のセリフの前
+          B　昼のセリフの後
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-navigate__explanation
-        text: B。各入口から目的地へ進めるか、戻る操作も含めて試そう。
+        text: B。ヒントを見せてから夜に進むよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-navigate__caution-0
-        text: 講座の前・次ボタンは会話の移動で、作品のシーンを操作するものではない。
+        text: 夜にならなければ、紫の枠同士がつながっているか、オレンジの行き先が find かを見直そう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-navigate__caution-1
-        text: シーン名の変更は参照する移動ブロックにも影響する。見出しの表示文だけの変更と区別する。
+        text: もう一度、緑の旗から試すよ。昼から始まれば大成功！
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-navigate__takeaway
-        text: |-
-          操作した場所と結果を自分で確かめるね。
-          各入口から目的地へ進めるか、戻る操作も含めて試そう。
+        text: 第5単元は検索の案内を試すおまけだよ。先に保存するなら第6単元へ進もう。
         waitFor: advance
     - goto: kamishibai-authoring-guide__motivation
   kamishibai-authoring-guide__motivation:
@@ -864,19 +877,19 @@ scenes:
         styles:
           - moko
         stableId: kamishibai-authoring-guide__want
-        text: 紙芝居の中で検索の絵を見せるだけでは、どこを操作すればよいか伝わらなかった。
+        text: 星の場所は言葉で伝えられたよ。エディターの検索欄も指させる？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-guide__clarify
-        text: 実際のエディタの検索欄を示して、そこで操作してもらいたいのかな？
+        text: できるよ。今度は、画面の中の本物の検索欄を案内してみよう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-guide__answer
-        text: そう。案内の待機が終わったことと、検索が成功したことも分けたい。
+        text: 星の紙芝居にも何か足すの？
         waitFor: advance
     - goto: kamishibai-authoring-guide__feature
   kamishibai-authoring-guide__feature:
@@ -905,31 +918,31 @@ scenes:
         styles:
           - pura
         stableId: kamishibai-authoring-guide__capability
-        text: 実際のエディタの検索欄を案内し、クリック待ちと会話の移動を区別できます。
+        text: 発展編です。講座のタブで検索欄の案内を試します。星の紙芝居はそのまま保存できます。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-guide__feature-0
-        text: 案内役をステージの外にも出して、検索を教えられる？
+        text: ここで使うのはどんな仕組み？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-guide__feature-1
-        text: Editor Guideは、作品全体からのキーワード検索など、実際のエディタの案内先へ吹き出しを出せるよ。
+        text: Editor Guide だよ。案内したい場所に名前を付けて呼び出せるんだ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-guide__feature-2
-        text: この教材では、講座用スプライトのAが検索欄のクリックを待つ。紙芝居の絵ではなく、実際のGUIで操作してもらう例だよ。
+        text: 例えば project.search は検索欄を指すよ。そこをクリックするまでお話を待たせられるよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-guide__how
-        text: 「Editor の中を案内する」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        text: 実際に案内が出るところを見たいな。
         waitFor: advance
     - goto: kamishibai-authoring-guide__practice
   kamishibai-authoring-guide__practice:
@@ -958,31 +971,31 @@ scenes:
         styles:
           - pura
         stableId: kamishibai-authoring-guide__prepare
-        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。この教材の練習スプライトはG/Hで場面名とセリフを変える小さな標準ブロック例、Aで実際の検索欄を案内する例だよ。紙芝居Appの背景・登場人物・シーンを編集する課題は、リンク先のスターターSB3を使う。現在の作品を保存してから別の作業場所で開き、ステージの台本を選ぼう。
+        text: この練習は講座のタブだけでできるよ。自分の星の紙芝居は開いたままにしておこう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-guide__practice-0
-        text: この教材の講座用スプライトを選び、Aのかたまりを探そう。Appスターターとは別の、実際のGuideブロックを含む例だよ。
+        text: 台本の隣の講座用スプライトを開こう。「a キーが押されたとき」で始まるブロックのかたまりをクリックしてね。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-guide__practice-1
-        text: Aをコード画面でクリックするね。Guideの案内先project.searchが、エディタの実際の作品全体からのキーワード検索欄を指す。
+        text: 検索欄に案内が出たよ。そこをクリックしたら、変数「案内結果」に結果が入るんだね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-guide__practice-2
-        text: 指された検索欄をクリックしよう。案内のクリック待ちが終わり、「案内結果」に結果が入る。会話を先へ進めることでは、このクリック待ちは完了しない。
+        text: 今度は検索欄に「場面」と入れてみよう。講座のどのブロックで使っているか見つかったかな？
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-guide__practice-3
-        text: 検索欄に「場面」を入力し、講座用スプライトの使用箇所が見つかるか確認するね。案内の完了と、検索結果が目的に合ったかは別々に確認する。
+        text: この単元の紙芝居でも、このあと検索欄に案内が出るよ。もう一度そこをクリックして先へ進もう。
         waitFor: advance
     - broadcastMessageAndWait: kamishibai-authoring-guide__講座の操作を確かめる
     - goto: kamishibai-authoring-guide__more
@@ -1013,28 +1026,27 @@ scenes:
           - pura
         stableId: kamishibai-authoring-guide__question
         text: |-
-          この場面で試すなら、どちら？
-          A：用意された案内先の名前を使う
-          B：画面の固定ピクセルに置く
-          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+          案内が待っているのはどっち？
+          A　検索欄のクリック
+          B　正しい検索結果
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-guide__explanation
-        text: A。Guide の案内先は対応する Editor 上の名前で指定し、操作も省略経路も確かめよう。
+        text: A。検索欄をクリックしたら案内が閉じるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-guide__caution-0
-        text: 検索欄が表示されていない場合は、対応する標準レイアウトでコード画面を開く。案内先が使えないことを、操作成功として扱わない。
+        text: 見つからないときは講座のコード画面に戻って、上の検索欄を探してね。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-guide__caution-1
-        text: この例の待機条件はクリック。キーワードの正しさや検索結果まで自動採点するわけではない。
+        text: クリックできても、探しているブロックが見つかったかは自分で確かめるんだね。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1047,9 +1059,7 @@ scenes:
         styles:
           - moko
         stableId: kamishibai-authoring-guide__takeaway
-        text: |-
-          操作した場所と結果を自分で確かめるね。
-          Guide の案内先は対応する Editor 上の名前で指定し、操作も省略経路も確かめよう。
+        text: 星の紙芝居を作ったタブに戻って、作品を保存しよう！
         waitFor: advance
     - goto: kamishibai-authoring-finish__motivation
   kamishibai-authoring-finish__motivation:
@@ -1078,19 +1088,19 @@ scenes:
         styles:
           - moko
         stableId: kamishibai-authoring-finish__want
-        text: 台本を直したつもりが、配ったファイルには古いセリフが残っていた。
+        text: できた！　友だちにも見せたいな。どのファイルを渡せばいいの？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-finish__clarify
-        text: 保存した実物を開き直し、場面の順と素材を最初から確かめたいのかな？
+        text: いま作った紙芝居に名前を付けて保存しよう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-finish__answer
-        text: うん。必要な環境や最初の操作も一緒に渡したい。
+        text: 最初に開いた組み立て用の台本と、見分けられるようにするんだね。
         waitFor: advance
     - goto: kamishibai-authoring-finish__feature
   kamishibai-authoring-finish__feature:
@@ -1119,31 +1129,31 @@ scenes:
         styles:
           - pura
         stableId: kamishibai-authoring-finish__capability
-        text: 編集した台本と素材を保存し、書き出した作品を新しい状態から再確認できます。
+        text: 自分の紙芝居をSB3ファイルに保存します。開き直して、セリフ、星の色、場面の順を確かめます。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-finish__feature-0
-        text: 見た目ができたら、SB3 を渡して完成？
+        text: SB3って、何が入っているの？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-finish__feature-1
-        text: 配布する SB3 そのものを別の状態で開こう。最初のシーン、次のシーン、メニュー、Guide の動作をそれぞれ確認する。
+        text: この作品では、台本のブロック、昼と夜の背景、プラの絵を一つにまとめたファイルだよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-finish__feature-2
-        text: 台本ブロックと素材は SB3 の中にある。Plus Editor で保存した SB3 を作品の元として残し、配布先には動くエディターと最初の操作を書く。
+        text: 開き直して、書いたヒントが出るか、星が自分の色かを確かめよう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-finish__how
-        text: 「書き出して開き直す」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        text: どのタブで保存すればいい？
         waitFor: advance
     - goto: kamishibai-authoring-finish__practice
   kamishibai-authoring-finish__practice:
@@ -1172,31 +1182,31 @@ scenes:
         styles:
           - pura
         stableId: kamishibai-authoring-finish__prepare
-        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。この教材の練習スプライトはG/Hで場面名とセリフを変える小さな標準ブロック例、Aで実際の検索欄を案内する例だよ。紙芝居Appの背景・登場人物・シーンを編集する課題は、リンク先のスターターSB3を使う。現在の作品を保存してから別の作業場所で開き、ステージの台本を選ぼう。
+        text: 自分で組み立てたタブに戻ろう。ステージのコードに greet と find が縦に並んでいるかな？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-finish__practice-0
-        text: 編集したAppスターターを保存・書き出しし、ファイル名と版を控えよう。元のスターターと編集後の配布版を区別する。
+        text: 「ファイル」から「プロジェクトを保存」を選ぼう。名前の欄が出たら「ぼくの星」と書いてね。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-finish__practice-1
-        text: 書き出したファイルを別の作業場所で開き、greetの背景・登場・セリフと、findへの移動を最初から確認するね。
+        text: 保存先に「SB3 ファイル」を選んで保存するよ。保存したフォルダーとファイル名も覚えておくね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-finish__practice-2
-        text: 独自にGuideの案内を加えた場合は、実際のエディタの対象と待機条件も試そう。Guideを加えていないスターターで、案内が動いたと記録しない。
+        text: 新しいタブで Plus Editor を開き、「ファイル」→「SB3ファイルを開く」で、今保存した作品を選ぼう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-finish__practice-3
-        text: 対応するAppとEditor、最初の操作、出典、変更点、確認した結果を案内に書くね。会話の履歴を読めたことと、配布物の確認を終えたことは分けて扱う。
+        text: 緑の旗を押して「紙芝居を始める」。昼にぼくのヒントが出た！　夜の星の色も、答えも合ってるよ。
         waitFor: advance
     - goto: kamishibai-authoring-finish__more
   kamishibai-authoring-finish__more:
@@ -1226,37 +1236,34 @@ scenes:
           - pura
         stableId: kamishibai-authoring-finish__question
         text: |-
-          この場面で試すなら、どちら？
-          A：さっき見たプレビューだけを頼る
-          B：配布するSB3を開き直す
-          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+          友だちに渡す前に、何を開いて試す？
+          A　最初の組み立て用の台本
+          B　自分が保存したSB3ファイル
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-finish__explanation
-        text: B。再制作に必要なソースと、実際に開くSB3と、その起動手順をそろえよう。
+        text: B。渡すファイルを自分で開いて、最後まで再生してみよう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-finish__caution-0
-        text: 保存前の画面が正しくても、配布ファイルの中身が同じとは限らない。開き直した版で確認する。
+        text: 古いセリフが出たら、開いたファイル名と保存した時刻を確かめよう。編集したタブは確認が終わるまで残してね。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-finish__caution-1
-        text: 新しい作業場所で開く前に、現在の作品を保存する。台本や背景を含むプロジェクトを、講座側から自動で置き換えることはしない。
+        text: 「TurboWarp Plus Editor で開いて、緑の旗、紙芝居を始めるの順に押してね」って伝えるよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-finish__takeaway
-        text: |-
-          操作した場所と結果を自分で確かめるね。
-          再制作に必要なソースと、実際に開くSB3と、その起動手順をそろえよう。
+        text: これで完成！　次は星を月に描き替えて、ヒントと答えも変えてみよう。
         waitFor: advance
 bubbleStyles:
   pura:

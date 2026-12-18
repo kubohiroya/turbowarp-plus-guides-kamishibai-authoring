@@ -4,7 +4,7 @@
 kamishibai: "4.0"
 variables:
   title: 紙芝居をつくる：場面を二つ考える
-  summary: 最後にできてほしいことを決め、二つの場面と移動の順番を組み立てられます。
+  summary: 昼に星のヒントを出し、夜に答えを見せる紙芝居を作ります。まず練習用の台本を開きましょう。
   motivation_title: 動機
   feature_title: 機能
   practice_title: 使い方
@@ -20,17 +20,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: want
-        text: セリフを書き始めたら長くなって、何を見せる話か分からなくなった。
+        text: 紙芝居を作るのは初めて。ぼくにもできるかな？
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: clarify
-        text: まず最後に見つけてほしいものと、そこまでの二場面を決めたいのかな？
+        text: うん！　絵を一枚ずつ見せながら、お話をするんだ。最後に何を見せたい？
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: answer
-        text: うん。昼に案内し、夜の空の星を見つける順にしたい。
+        text: 夜空の星！　昼のうちにどこを見ればいいか、ヒントを出したいな。
         waitFor: advance
     - goto: feature
   feature:
@@ -43,27 +43,27 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 最後にできてほしいことを決め、二つの場面と移動の順番を組み立てられます。
+        text: 昼に星のヒントを出し、夜に答えを見せる紙芝居を作ります。まず練習用の台本を開きましょう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: feature-0
-        text: プラが星の案内役なら、最初は何を見せる？
+        text: 絵が昼から夜に変わるところで、お話を区切るんだね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: feature-1
-        text: 見た人に最後にできてほしいことを一つ書こう。スターターなら、昼の greet で案内を聞き、夜の find に移って星を見る。その順番を図でたどってみよう。
+        text: そう。一つの場面を「シーン」と呼ぶよ。昼の名前は greet、夜の名前は find にしよう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: feature-2
-        text: 場面カードに「だれが」「何に気づく」「次に何をする」を一行ずつ書くと、セリフを選びやすい。
+        text: どんな絵を見せて、だれが何を言うか。これを順番に並べたものが台本だよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「場面を二つ考える」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        text: 昼はプラが「右上を見てね」。夜は「星を見つけた！」。どこに書けばいい？
         waitFor: advance
     - goto: practice
   practice:
@@ -76,27 +76,32 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。この教材の練習スプライトはG/Hで場面名とセリフを変える小さな標準ブロック例、Aで実際の検索欄を案内する例だよ。紙芝居Appの背景・登場人物・シーンを編集する課題は、リンク先のスターターSB3を使う。現在の作品を保存してから別の作業場所で開き、ステージの台本を選ぼう。
+        text: この会話の画面は残しておこう。別の作品を開く前に、作りかけのものは保存してね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: practice-0
-        text: 小さな比較例でGとHのかたまりを順に実行し、変数「場面」がgreetからfindへ変わることを確認しよう。これは標準ブロックで場面名の考え方を試す例だよ。
+        text: 講座一覧の「組み立て用の台本を開く」を押そう。別のタブで TurboWarp Plus Editor が開くよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: practice-1
-        text: 実際のAppスターターを、編集中の作品を保存した上で別の作業場所へ開くね。ステージの台本でgreetとfindのシーンを探す。
+        text: 自分で開くときは、組み立て用の first-story.sb3 をダウンロードして、「ファイル」→「SB3ファイルを開く」で選ぶんだね。
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: trust
+        text: 拡張の確認が出たら、名前と作った人を確かめてね。信頼できるときだけ有効にしよう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: practice-2
-        text: greetにはDayの背景と案内、findにはNightの背景と星を見つけたセリフがある。最後に見てほしいものから順番を図にしよう。
+        text: 「ステージ」の「コード」を見よう。紫の「シーン greet」の中に青い「背景を Day にする」があれば準備完了！
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: practice-3
-        text: スターターを最初から実行し、昼の案内から夜の星へ進むことを確かめるね。会話のページャーと作品内の場面移動は別だよ。
+        text: 下に離れたブロックもあるよ。次はこれをつないで、昼のプラに話してもらおう。
         waitFor: advance
     - goto: more
   more:
@@ -110,33 +115,31 @@ scenes:
         styles: [pura]
         stableId: question
         text: |-
-          この場面で試すなら、どちら？
-          A：最後にできることを先に決める
-          B：使えそうな素材を全部集める
-          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+          最初にどこを編集する？
+          A　組み立て用のステージ
+          B　講座のモコのコード
+          答えを考えてから次へ進もう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: explanation
-        text: A。見終わった人の行動から必要な場面を決めよう。
+        text: A。自分の物語は、組み立て用の「ステージ」にあるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: caution-0
-        text: 小さなG/Hの比較例を動かしても、Appの台本を検証したことにはならない。指定したスターターの実物を開く。
+        text: コードが空なら、左の一覧で「ステージ」を開こう。下の方にあるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: caution-1
-        text: 作品を開き直すと、とびだすガイドは停止する。会話を読み返してから、必要な実操作を行おう。
+        text: このタブはお話を聞くところ。もう一つのタブは自分で作るところだね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         stableId: takeaway
-        text: |-
-          操作した場所と結果を自分で確かめるね。
-          見終わった人の行動から必要な場面を決めよう。
+        text: 昼はヒント、夜は答え。講座一覧の第2単元で、プラに話してもらおう！
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

@@ -2,10 +2,12 @@
   "version": 1,
   "id": "kamishibai-authoring",
   "title": "プラとモコの紙芝居をつくる講座",
-  "summary": "場面・登場人物・素材・移動・エディタ案内を、実物の台本と実際のGUIで確かめます。",
+  "summary": "「星を見つけよう」を作ろう。昼にプラがヒントを出し、夜に星が現れる、二場面の紙芝居です。",
   "legacyName": "kamishibai-authoring",
   "extraSources": [
     "exercises/starter/starter.k4.yml",
+    "scripts/build-first-story.ts",
+    "scripts/build-dsl-lessons.ts",
     "docs/work/starter-4.0.sb3"
   ],
   "lessons": [

@@ -16,7 +16,7 @@
     }
   },
   "title": "紙芝居をつくる：Editor の中を案内する",
-  "summary": "実際のエディタの検索欄を案内し、クリック待ちと会話の移動を区別できます。",
+  "summary": "発展編です。講座のタブで検索欄の案内を試します。星の紙芝居はそのまま保存できます。",
   "sections": [
     {
       "id": "motivation",
@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "紙芝居の中で検索の絵を見せるだけでは、どこを操作すればよいか伝わらなかった。",
+          "text": "星の場所は言葉で伝えられたよ。エディターの検索欄も指させる？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "実際のエディタの検索欄を示して、そこで操作してもらいたいのかな？",
+          "text": "できるよ。今度は、画面の中の本物の検索欄を案内してみよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "そう。案内の待機が終わったことと、検索が成功したことも分けたい。",
+          "text": "星の紙芝居にも何か足すの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "実際のエディタの検索欄を案内し、クリック待ちと会話の移動を区別できます。",
+          "text": "発展編です。講座のタブで検索欄の案内を試します。星の紙芝居はそのまま保存できます。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -95,7 +95,7 @@
         {
           "id": "feature-0",
           "actor": "moko",
-          "text": "案内役をステージの外にも出して、検索を教えられる？",
+          "text": "ここで使うのはどんな仕組み？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -110,7 +110,7 @@
         {
           "id": "feature-1",
           "actor": "pura",
-          "text": "Editor Guideは、作品全体からのキーワード検索など、実際のエディタの案内先へ吹き出しを出せるよ。",
+          "text": "Editor Guide だよ。案内したい場所に名前を付けて呼び出せるんだ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -125,7 +125,7 @@
         {
           "id": "feature-2",
           "actor": "pura",
-          "text": "この教材では、講座用スプライトのAが検索欄のクリックを待つ。紙芝居の絵ではなく、実際のGUIで操作してもらう例だよ。",
+          "text": "例えば project.search は検索欄を指すよ。そこをクリックするまでお話を待たせられるよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -140,7 +140,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「Editor の中を案内する」を自分でも試したいな。どこを操作して、何を確かめればいいの？",
+          "text": "実際に案内が出るところを見たいな。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -161,7 +161,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。この教材の練習スプライトはG/Hで場面名とセリフを変える小さな標準ブロック例、Aで実際の検索欄を案内する例だよ。紙芝居Appの背景・登場人物・シーンを編集する課題は、リンク先のスターターSB3を使う。現在の作品を保存してから別の作業場所で開き、ステージの台本を選ぼう。",
+          "text": "この練習は講座のタブだけでできるよ。自分の星の紙芝居は開いたままにしておこう。",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -178,8 +178,8 @@
               "url": "../index.html#talk-guide"
             },
             {
-              "label": "紙芝居Appの実際のスターターSB3",
-              "url": "../work/starter-4.0.sb3"
+              "label": "完成見本のブロックと昼・夜の画面",
+              "url": "../index.html#sample"
             },
             {
               "label": "機能ガイド：Editor Guide",
@@ -194,7 +194,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "この教材の講座用スプライトを選び、Aのかたまりを探そう。Appスターターとは別の、実際のGuideブロックを含む例だよ。",
+          "text": "台本の隣の講座用スプライトを開こう。「a キーが押されたとき」で始まるブロックのかたまりをクリックしてね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -209,7 +209,7 @@
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "Aをコード画面でクリックするね。Guideの案内先project.searchが、エディタの実際の作品全体からのキーワード検索欄を指す。",
+          "text": "検索欄に案内が出たよ。そこをクリックしたら、変数「案内結果」に結果が入るんだね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -224,7 +224,7 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "指された検索欄をクリックしよう。案内のクリック待ちが終わり、「案内結果」に結果が入る。会話を先へ進めることでは、このクリック待ちは完了しない。",
+          "text": "今度は検索欄に「場面」と入れてみよう。講座のどのブロックで使っているか見つかったかな？",
           "placement": {
             "pura": {
               "target": "project.search",
@@ -239,7 +239,7 @@
         {
           "id": "practice-3",
           "actor": "moko",
-          "text": "検索欄に「場面」を入力し、講座用スプライトの使用箇所が見つかるか確認するね。案内の完了と、検索結果が目的に合ったかは別々に確認する。",
+          "text": "この単元の紙芝居でも、このあと検索欄に案内が出るよ。もう一度そこをクリックして先へ進もう。",
           "placement": {
             "pura": {
               "target": "project.search",
@@ -260,7 +260,7 @@
         {
           "id": "question",
           "actor": "pura",
-          "text": "この場面で試すなら、どちら？\nA：用意された案内先の名前を使う\nB：画面の固定ピクセルに置く\n自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。",
+          "text": "案内が待っているのはどっち？\nA　検索欄のクリック\nB　正しい検索結果",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -275,7 +275,7 @@
         {
           "id": "explanation",
           "actor": "pura",
-          "text": "A。Guide の案内先は対応する Editor 上の名前で指定し、操作も省略経路も確かめよう。",
+          "text": "A。検索欄をクリックしたら案内が閉じるよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -290,7 +290,7 @@
         {
           "id": "caution-0",
           "actor": "pura",
-          "text": "検索欄が表示されていない場合は、対応する標準レイアウトでコード画面を開く。案内先が使えないことを、操作成功として扱わない。",
+          "text": "見つからないときは講座のコード画面に戻って、上の検索欄を探してね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -305,7 +305,7 @@
         {
           "id": "caution-1",
           "actor": "moko",
-          "text": "この例の待機条件はクリック。キーワードの正しさや検索結果まで自動採点するわけではない。",
+          "text": "クリックできても、探しているブロックが見つかったかは自分で確かめるんだね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -335,7 +335,7 @@
         {
           "id": "takeaway",
           "actor": "moko",
-          "text": "操作した場所と結果を自分で確かめるね。\nGuide の案内先は対応する Editor 上の名前で指定し、操作も省略経路も確かめよう。",
+          "text": "星の紙芝居を作ったタブに戻って、作品を保存しよう！",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -356,8 +356,8 @@
               "url": "../index.html#talk-guide"
             },
             {
-              "label": "紙芝居Appの実際のスターターSB3",
-              "url": "../work/starter-4.0.sb3"
+              "label": "完成見本のブロックと昼・夜の画面",
+              "url": "../index.html#sample"
             },
             {
               "label": "機能ガイド：Editor Guide",

@@ -10,7 +10,7 @@
       "source": "lessons/kamishibai-authoring-plan.k4.yml",
       "presentation": "lessons/kamishibai-authoring-plan.presentation.json",
       "title": "紙芝居をつくる：場面を二つ考える",
-      "summary": "最後にできてほしいことを決め、二つの場面と移動の順番を組み立てられます。",
+      "summary": "昼に星のヒントを出し、夜に答えを見せる紙芝居を作ります。まず練習用の台本を開きましょう。",
       "project": "../work/kamishibai-authoring-plan-4.0.sb3",
       "script": "../work/kamishibai-authoring-plan.k4.yml"
     },
@@ -21,7 +21,7 @@
       "source": "lessons/kamishibai-authoring-scene.k4.yml",
       "presentation": "lessons/kamishibai-authoring-scene.presentation.json",
       "title": "紙芝居をつくる：舞台とセリフを書く",
-      "summary": "背景・登場・セリフの順を読み、登場人物が話せる状態を作れます。",
+      "summary": "昼の場面にプラを登場させて、星を探すヒントを自分の言葉で書きます。",
       "project": "../work/kamishibai-authoring-scene-4.0.sb3",
       "script": "../work/kamishibai-authoring-scene.k4.yml"
     },
@@ -32,7 +32,7 @@
       "source": "lessons/kamishibai-authoring-assets.k4.yml",
       "presentation": "lessons/kamishibai-authoring-assets.presentation.json",
       "title": "紙芝居をつくる：画像を指定する",
-      "summary": "背景・役者・コスチュームの参照先を確認し、画像を変更した結果を確かめられます。",
+      "summary": "夜の背景を開いて星の色を変えます。背景とプラの絵がどこにあるかも確かめます。",
       "project": "../work/kamishibai-authoring-assets-4.0.sb3",
       "script": "../work/kamishibai-authoring-assets.k4.yml"
     },
@@ -43,7 +43,7 @@
       "source": "lessons/kamishibai-authoring-navigate.k4.yml",
       "presentation": "lessons/kamishibai-authoring-navigate.presentation.json",
       "title": "紙芝居をつくる：場面をつなぐ",
-      "summary": "移動先のシーン名と実際の遷移を照合し、始め直す動きも確認できます。",
+      "summary": "夜の場面を台本につなぎ、昼のヒントのあとで星と答えが出るようにします。",
       "project": "../work/kamishibai-authoring-navigate-4.0.sb3",
       "script": "../work/kamishibai-authoring-navigate.k4.yml"
     },
@@ -54,7 +54,7 @@
       "source": "lessons/kamishibai-authoring-guide.k4.yml",
       "presentation": "lessons/kamishibai-authoring-guide.presentation.json",
       "title": "紙芝居をつくる：Editor の中を案内する",
-      "summary": "実際のエディタの検索欄を案内し、クリック待ちと会話の移動を区別できます。",
+      "summary": "発展編です。講座のタブで検索欄の案内を試します。星の紙芝居はそのまま保存できます。",
       "project": "../work/kamishibai-authoring-guide-4.0.sb3",
       "script": "../work/kamishibai-authoring-guide.k4.yml"
     },
@@ -65,7 +65,7 @@
       "source": "lessons/kamishibai-authoring-finish.k4.yml",
       "presentation": "lessons/kamishibai-authoring-finish.presentation.json",
       "title": "紙芝居をつくる：書き出して開き直す",
-      "summary": "編集した台本と素材を保存し、書き出した作品を新しい状態から再確認できます。",
+      "summary": "自分の紙芝居をSB3ファイルに保存します。開き直して、セリフ、星の色、場面の順を確かめます。",
       "project": "../work/kamishibai-authoring-finish-4.0.sb3",
       "script": "../work/kamishibai-authoring-finish.k4.yml"
     }
