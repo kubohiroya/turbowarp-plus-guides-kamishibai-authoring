@@ -20,7 +20,12 @@ test('all unit conversations are generated from the editable DSL', async () => {
     assert.equal(lessons.length, course.id === 'intro' ? 56 : 6);
     const page = await readFile(path.join(root, 'docs/talk-lessons/index.html'), 'utf8');
     assert.doesNotMatch(page, /twPlusStandardLayout/);
-    assert.equal(page.match(/autoplay=1&amp;screen=editor&amp;project_url=/g)?.length, lessons.length);
+    const cards = page.split('<article id="chapter-').slice(1);
+    assert.equal(cards.length, lessons.length);
+    for (const [i, card] of cards.entries()) {
+        assert.ok(card.includes('autoplay=1&amp;screen=editor&amp;project_url='));
+        assert.ok(card.includes('data-project="../work/' + lessons[i].entry.id + '-4.0.sb3"'));
+    }
     for (const {entry, document, manifest} of lessons) {
         assert.deepEqual(await readJSON('docs/talk-lessons/' + entry.file), manifest);
         assert.deepEqual(document.controls.keymaps.tutorial, {Space: null, ...navigation});
@@ -140,4 +145,51 @@ test('pages name the App release the SB3 is built from', async () => {
         withAppVersion('[Kamishibai App 4.0.39](https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.39) · Kamishibai App 4.0.0-rc.12', version),
         `[Kamishibai App ${version}](https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v${version}) · Kamishibai App ${version}`,
     );
+});
+
+test('first story opens the Stage and the four joins reproduce the working example', async () => {
+    const readWork = async (name: string) => unzipSync(await readFile(path.join(root, 'docs/work', name)));
+    const work = await readWork('first-story.sb3');
+    const sample = await readWork('starter-4.0.sb3');
+    const stage = (files: Record<string, Uint8Array>) =>
+        JSON.parse(strFromU8(files['project.json'])).targets.find((t: any) => t.isStage);
+    const workspace = JSON.parse(strFromU8(work['tw-plus/workspace.json'])).slices.workspace;
+    assert.equal(workspace.panels[workspace.editingView].stage, true);
+    const blocks = stage(work).blocks, expected = stage(sample).blocks;
+    const loose = (command: string) => {
+        const ids = Object.keys(blocks).filter(id => blocks[id].topLevel && blocks[id].opcode.endsWith('__' + command));
+        assert.equal(ids.length, 1);
+        return ids[0];
+    };
+    const join = (parent: string, child: string) => {
+        assert.equal(blocks[parent].next, null);
+        assert.equal(blocks[child].parent, null);
+        blocks[parent].next = child;
+        Object.assign(blocks[child], {parent, topLevel: false});
+        delete blocks[child].x;
+        delete blocks[child].y;
+    };
+    const greet = blocks[blocks.dsl4SourceHat.next].next;
+    assert.equal(blocks[greet].inputs.SCENE[1][1], 'greet');
+    const day = blocks[greet].inputs.SUBSTACK[1];
+    assert.equal(blocks[day].inputs.BACKDROP[1][1], 'Day');
+    const show = loose('show'), speech = loose('sayText'), find = loose('scene'), go = loose('goto');
+    join(day, show);
+    join(show, speech);
+    assert.equal(blocks[speech].inputs.TEXT[1][1], 'ここにセリフを書く');
+    blocks[speech].inputs.TEXT = expected[speech].inputs.TEXT;
+    join(greet, find);
+    join(speech, go);
+    assert.equal(blocks[find].inputs.SCENE[1][1], 'find');
+    assert.equal(blocks[go].inputs.SCENE[1][1], 'find');
+    for (const [id, block] of Object.entries(blocks) as [string, any][]) {
+        if (block.topLevel) Object.assign(block, {x: expected[id].x, y: expected[id].y});
+    }
+    assert.deepEqual(blocks, expected);
+    for (const file of ['docs/index.html', 'docs/talk-lessons/index.html', 'docs/work/kamishibai-authoring-index.html']) {
+        const page = await readFile(path.join(root, file), 'utf8');
+        const prefix = path.relative(path.dirname(file), 'docs/work/first-story.sb3');
+        assert.ok(page.includes('data-project="' + prefix + '" target="_blank"'));
+        assert.ok(page.includes('download href="' + prefix + '"'));
+    }
 });

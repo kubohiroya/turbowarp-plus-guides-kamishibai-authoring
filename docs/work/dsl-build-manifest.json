@@ -10,12 +10,12 @@
   "artifacts": [
     {
       "filename": "kamishibai-authoring-plan-4.0.sb3",
-      "bytes": 1855905,
-      "sha256": "2cae6f7bb9b1b4b386b4bbced282b2f9c0dd8dab2dc84c41b9a620d8bc5f4a93",
+      "bytes": 1855433,
+      "sha256": "65e8d8d3f4fc0447c5d5071d3e4faac60a39325da94c3e59c214ed338bba408c",
       "source": "story/lessons/kamishibai-authoring-plan.k4.yml",
-      "sourceSha256": "0b7d774025758bb007552616a867fb3270c5555d11de9eb9833f8898070f20a9",
+      "sourceSha256": "0c3f29f560f6f55abd44fcda0f60e95897cf545e25d77d4198b97b92579bcb9f",
       "sections": 4,
-      "speeches": 18,
+      "speeches": 19,
       "targets": [
         "Stage",
         "講座：場面を二つ考える",
@@ -27,12 +27,12 @@
     },
     {
       "filename": "kamishibai-authoring-scene-4.0.sb3",
-      "bytes": 1856115,
-      "sha256": "e030759f0843c383a890926ce3e015c30f056fb5e77bc5255742b7451ef2cd68",
+      "bytes": 1855417,
+      "sha256": "04a80b182d16ab6665a8656f023c4334432fba97469983d5ba309b9d1068b42a",
       "source": "story/lessons/kamishibai-authoring-scene.k4.yml",
-      "sourceSha256": "d64297b5b12a107dcb09870c5ad53b1e2bd0364f2f2b0f8e5bfdb2c6e9c67908",
+      "sourceSha256": "1c4df3372884c7355dc3f0cc6033481e97c5bfddb0e312758fd2b2a48b380489",
       "sections": 4,
-      "speeches": 19,
+      "speeches": 20,
       "targets": [
         "Stage",
         "講座：舞台とセリフを書く",
@@ -44,10 +44,10 @@
     },
     {
       "filename": "kamishibai-authoring-assets-4.0.sb3",
-      "bytes": 1855713,
-      "sha256": "b1a9d38fe6c8ef198b49f56ce105222a95c346a7d172b543866257f2467f2c36",
+      "bytes": 1854779,
+      "sha256": "fab7582e7c4ab41eb3fce4e886ca60e5fbbb760ae35cc635fd45936473355683",
       "source": "story/lessons/kamishibai-authoring-assets.k4.yml",
-      "sourceSha256": "13104a361c7cf5cdfd9ffb8d2a271a368f2791ce0420f68f94097809669d8221",
+      "sourceSha256": "8c86090bfc3b4d3518f01a967a11cc5a0e6a48c6bf04e1177c332d329c67aff6",
       "sections": 4,
       "speeches": 18,
       "targets": [
@@ -61,12 +61,12 @@
     },
     {
       "filename": "kamishibai-authoring-navigate-4.0.sb3",
-      "bytes": 1855909,
-      "sha256": "2d4ce0b155949c16cb1de2e325799687e8709d6e45247b7c89e48c9032ac7b9f",
+      "bytes": 1855336,
+      "sha256": "5dbae8eddc6de356972366c676eef89c81552942179945153b89d54f74255b4c",
       "source": "story/lessons/kamishibai-authoring-navigate.k4.yml",
-      "sourceSha256": "b8224425f5c00ea58ccf148a0413b442b4d11b4fc6aa4f5910a0c98177786874",
+      "sourceSha256": "9113ddb2180cfb96067db144e7fc0b9d8051ee1e6cad3e5c45ccf96b6ca1e96b",
       "sections": 4,
-      "speeches": 18,
+      "speeches": 20,
       "targets": [
         "Stage",
         "講座：場面をつなぐ",
@@ -78,10 +78,10 @@
     },
     {
       "filename": "kamishibai-authoring-guide-4.0.sb3",
-      "bytes": 1856686,
-      "sha256": "eca04164968f7259d7689fa36135e5c517b1b2013fe3d8bbf125211ccc1a5cea",
+      "bytes": 1855549,
+      "sha256": "6bf28e740d11ceaf76908e746655c90cbae3d288692909df79bd3e59f38c0a7b",
       "source": "story/lessons/kamishibai-authoring-guide.k4.yml",
-      "sourceSha256": "6c43c93523c23f3850b11913959785eabfca0043bf8708a923f8e0e58bd31cb9",
+      "sourceSha256": "0ed7fb1bc7b958b40217404f8e5cd9f116f5fbcbffc64b5144f41c918853e897",
       "sections": 4,
       "speeches": 19,
       "targets": [
@@ -95,10 +95,10 @@
     },
     {
       "filename": "kamishibai-authoring-finish-4.0.sb3",
-      "bytes": 1856092,
-      "sha256": "ba876979946985458d5e4dcb799fcf945718cc3e0040932d80eb909ca3d92a6c",
+      "bytes": 1854988,
+      "sha256": "2077440d8b85f60eed05e1f6cc5a0bb213bc5236406caa9788278130dcb1285e",
       "source": "story/lessons/kamishibai-authoring-finish.k4.yml",
-      "sourceSha256": "cc96b37cc558e8d04fa4bcefde3e34ac5d81829aa2f8ae1c0fe29960954fd103",
+      "sourceSha256": "c95a5c73c850feb4f7ed5b34ec5125965b333838962143543b25193c606283f7",
       "sections": 4,
       "speeches": 18,
       "targets": [
@@ -112,12 +112,12 @@
     },
     {
       "filename": "kamishibai-authoring-4.0.sb3",
-      "bytes": 1890133,
-      "sha256": "6883486f0ed86b0039f5bc30dd1bae8ca26603922eeed4c16f24b8dff53b03fa",
+      "bytes": 1889690,
+      "sha256": "42ffebc353f0c749c9ebbc7e3a97b43b4cce4879d259f50ac4d2889b5e36cf78",
       "source": "story/kamishibai-authoring.k4.yml",
-      "sourceSha256": "98a8d6068b06dd04ef68d14ec6d127e4d4b99a3a5714adf5e335cfbcbc41302b",
+      "sourceSha256": "cbeedecc222d1b034c901ae0371797a52172dbce8e8665d9cab80cd72713f02b",
       "sections": 24,
-      "speeches": 110,
+      "speeches": 114,
       "targets": [
         "Stage",
         "講座：場面を二つ考える",

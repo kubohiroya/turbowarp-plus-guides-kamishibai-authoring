@@ -16,7 +16,7 @@
     }
   },
   "title": "紙芝居をつくる：舞台とセリフを書く",
-  "summary": "背景・登場・セリフの順を読み、登場人物が話せる状態を作れます。",
+  "summary": "昼の場面にプラを登場させて、星を探すヒントを自分の言葉で書きます。",
   "sections": [
     {
       "id": "motivation",
@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "プラに話してもらいたいのに、画面に出す前にセリフを書いてしまった。",
+          "text": "昼の空は用意できたよ。プラ、もう話せる？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "場面の準備と登場、発話の順番を確認したいのかな？",
+          "text": "まずぼくを絵の中に出してね。それからセリフをつなごう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "そう。誰が、どの姿で、何と言うかを揃えたい。",
+          "text": "そっか。背景、登場、セリフの順だね！",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "背景・登場・セリフの順を読み、登場人物が話せる状態を作れます。",
+          "text": "昼の場面にプラを登場させて、星を探すヒントを自分の言葉で書きます。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -95,7 +95,7 @@
         {
           "id": "feature-0",
           "actor": "moko",
-          "text": "背景が変わるのと、プラがしゃべるのは同じ？",
+          "text": "緑色のブロックが二つあるね。長い方の Pura って？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -110,7 +110,7 @@
         {
           "id": "feature-1",
           "actor": "pura",
-          "text": "どちらも場面内のアクションにできるよ。背景を置き、役者を表示して、誰が何を言うか順に決める。",
+          "text": "ぼくの名前だよ。PuraIdle は、ぼくの立ち姿の絵の名前なんだ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -125,7 +125,7 @@
         {
           "id": "feature-2",
           "actor": "pura",
-          "text": "スターターの台本は「背景を Day にする」「登場人物 Pura をコスチューム PuraIdle で出す」「Pura が言う」の順。先に登場させてから短いセリフを言わせる。",
+          "text": "短い方の白い欄に、ぼくが言う言葉を書くよ。最後の数字は見せる秒数だよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -140,7 +140,7 @@
         {
           "id": "feature-3",
           "actor": "moko",
-          "text": "図の上から、背景、プラの登場、セリフ。スターターのステージで同じ順番を見つけられそう。",
+          "text": "長い方でプラを出して、短い方でしゃべらせるんだ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -155,7 +155,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「舞台とセリフを書く」を自分でも試したいな。どこを操作して、何を確かめればいいの？",
+          "text": "どこにくっつけたら、昼の場面で話せるの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -176,7 +176,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。この教材の練習スプライトはG/Hで場面名とセリフを変える小さな標準ブロック例、Aで実際の検索欄を案内する例だよ。紙芝居Appの背景・登場人物・シーンを編集する課題は、リンク先のスターターSB3を使う。現在の作品を保存してから別の作業場所で開き、ステージの台本を選ぼう。",
+          "text": "第1単元で開いた組み立て用のタブに戻ろう。「ステージ」の「コード」で greet を探してね。",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -193,8 +193,8 @@
               "url": "../index.html#talk-scene"
             },
             {
-              "label": "紙芝居Appの実際のスターターSB3",
-              "url": "../work/starter-4.0.sb3"
+              "label": "完成見本のブロックと昼・夜の画面",
+              "url": "../index.html#sample"
             },
             {
               "label": "機能ガイド：Editor Guide",
@@ -209,7 +209,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "Appスターターのステージを選び、greetの台本を開こう。背景Day、PuraをPuraIdleで表示、Puraのセリフの順を確認する。",
+          "text": "長い「登場人物 Pura を…」の緑の部分をつかんで、紫の枠の内側、青い Day のすぐ下に重ねて離そう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -222,15 +222,15 @@
           },
           "links": [
             {
-              "label": "紙芝居Appの実際のスターターSB3",
-              "url": "../work/starter-4.0.sb3"
+              "label": "完成見本のブロックと昼・夜の画面",
+              "url": "../index.html#sample"
             }
           ]
         },
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "セリフの文字列だけを、星を見る場所が伝わる短い文へ変えるね。役者名Puraはそのままにする。",
+          "text": "次は「ここにセリフを書く」を含むブロックを、今つないだ登場ブロックの下にはめるよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -245,7 +245,22 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "台本を最初から実行し、背景と登場人物が表示されてから新しいセリフが出ることを確かめよう。",
+          "text": "白い文の欄をクリックして、例えば「夜になったら、空の右上を見てね！」と書いてみよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "play",
+          "actor": "pura",
+          "text": "緑の旗を押して、タイトルの「紙芝居を始める」を押そう。まず昼の場面だけを試すよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -260,7 +275,7 @@
         {
           "id": "practice-3",
           "actor": "moko",
-          "text": "セリフが途中で消える場合は、表示時間と次の場面へ進むタイミングを確認するね。先に長文へ戻すのではなく、伝える情報を一つに絞る。",
+          "text": "昼の空にプラが出て、書いたヒントを言ったよ。短すぎたら、5秒を7秒にしてみよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -281,7 +296,7 @@
         {
           "id": "question",
           "actor": "pura",
-          "text": "この場面で試すなら、どちら？\nA：まとめて一つのセリフにする\nB：登場とセリフを順に置く\n自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。",
+          "text": "プラが話す直前に置くのは？\nA　夜へ移るブロック\nB　プラを表示するブロック",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -296,7 +311,7 @@
         {
           "id": "explanation",
           "actor": "pura",
-          "text": "B。背景・登場・セリフを並べると、演出を一つずつ調整できる。",
+          "text": "B。プラが登場してから、言葉が出るよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -311,7 +326,7 @@
         {
           "id": "caution-0",
           "actor": "pura",
-          "text": "役者の名前とコスチュームの名前は別。見た目の名前をセリフの話者へそのまま入れない。",
+          "text": "動かせないときは左端の絵を避けて、緑の部分をつかもう。背景しか見えないときは greet の中のつなぎ目を見てね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -326,7 +341,7 @@
         {
           "id": "caution-1",
           "actor": "moko",
-          "text": "台本はAppスターターのステージにある。追加された標準の練習スプライトのコードと取り違えない。",
+          "text": "枠の下に置いただけだと、昼のセリフにならないんだね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -341,7 +356,7 @@
         {
           "id": "takeaway",
           "actor": "moko",
-          "text": "操作した場所と結果を自分で確かめるね。\n背景・登場・セリフを並べると、演出を一つずつ調整できる。",
+          "text": "最初の一場面ができた！　次は夜空に自分の色の星を描こう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -362,8 +377,8 @@
               "url": "../index.html#talk-scene"
             },
             {
-              "label": "紙芝居Appの実際のスターターSB3",
-              "url": "../work/starter-4.0.sb3"
+              "label": "完成見本のブロックと昼・夜の画面",
+              "url": "../index.html#sample"
             },
             {
               "label": "機能ガイド：Editor Guide",

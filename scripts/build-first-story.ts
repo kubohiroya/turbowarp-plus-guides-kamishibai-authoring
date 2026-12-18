@@ -1,0 +1,35 @@
+// SPDX-License-Identifier: MPL-2.0
+import {editorWorkspace} from './build-dsl-lessons.ts';
+import assert from 'node:assert/strict';
+import {readFile, writeFile} from 'node:fs/promises';
+import path from 'node:path';
+import {strFromU8, strToU8, unzipSync, zipSync} from 'fflate';
+
+/** Leave only the daytime backdrop connected. Loose stacks are the learner's building blocks. */
+export async function buildFirstStory(root: string) {
+    const work = path.join(root, 'docs/work');
+    const files = unzipSync(await readFile(path.join(work, 'starter-4.0.sb3')));
+    const project = JSON.parse(strFromU8(files['project.json']));
+    const blocks = project.targets.find((t: any) => t.isStage).blocks;
+    blocks.titleFlag.x = blocks.titleStageClick.x = 1200;
+    blocks.dsl4SourceHat.y = 0;
+    files['tw-plus/workspace.json'] = strToU8(JSON.stringify(editorWorkspace(project, {
+        'lesson-practice': {kind: 'sprite', name: 'Stage', stage: true, section: 0}
+    })));
+    const greet = Object.values(blocks).find((b: any) =>
+        b.opcode.endsWith('__scene') && b.inputs.SCENE[1][1] === 'greet') as any;
+    const detach = (parent: any, command: string, y: number) => {
+        const block = blocks[parent.next];
+        assert.ok(block?.opcode.endsWith('__' + command), 'Expected ' + command);
+        parent.next = null;
+        Object.assign(block, {parent: null, topLevel: true, x: 0, y});
+        return block;
+    };
+    const show = detach(blocks[greet.inputs.SUBSTACK[1]], 'show', 320);
+    const say = detach(show, 'sayText', 420);
+    say.inputs.TEXT[1][1] = 'ここにセリフを書く';
+    detach(greet, 'scene', 530);
+    detach(say, 'goto', 890);
+    files['project.json'] = strToU8(JSON.stringify(project));
+    await writeFile(path.join(work, 'first-story.sb3'), zipSync(files, {mtime: new Date(1980, 0, 1)}));
+}

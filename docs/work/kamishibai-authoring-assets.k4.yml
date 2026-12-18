@@ -4,7 +4,7 @@
 kamishibai: "4.0"
 variables:
   title: 紙芝居をつくる：画像を指定する
-  summary: 背景・役者・コスチュームの参照先を確認し、画像を変更した結果を確かめられます。
+  summary: 夜の背景を開いて星の色を変えます。背景とプラの絵がどこにあるかも確かめます。
   motivation_title: 動機
   feature_title: 機能
   practice_title: 使い方
@@ -20,17 +20,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: want
-        text: NightとPuraIdleのどちらが背景で、どちらが服なのか混ざってしまった。
+        text: 夜の星をピンクにしたいな。プラの絵を開けばいい？
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: clarify
-        text: 素材の所属と、台本から指定する名前を対応させたいのかな？
+        text: 星がどの絵に描いてあるか、探してみよう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: answer
-        text: うん。名前を変えるときに参照が切れないようにしたい。
+        text: 昼には見えないから、夜空の絵かもしれないね。
         waitFor: advance
     - goto: feature
   feature:
@@ -43,27 +43,27 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 背景・役者・コスチュームの参照先を確認し、画像を変更した結果を確かめられます。
+        text: 夜の背景を開いて星の色を変えます。背景とプラの絵がどこにあるかも確かめます。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: feature-0
-        text: 星の絵を描き直したら全部の場面も書き直す？
+        text: 背景はどこにしまってあるの？
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: feature-1
-        text: 素材の名前を決めて、ブロックからその名前を指す。同じ名前の絵を描き直せば、その名前を使う場面で新しい絵が表示される。
+        text: ステージだよ。Day は昼の背景、Night は夜の背景。台本からこの名前で絵を選ぶんだ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: feature-2
-        text: Night はステージの背景、PuraIdle は Pura のコスチュームの名前。役者の名前 Pura と、着せるコスチュームは別々に選べるよ。
+        text: プラの立ち姿は、Pura の「コスチューム」にある PuraIdle だよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「画像を指定する」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        text: じゃあ、星を変えるときはステージを選ぶんだね。
         waitFor: advance
     - goto: practice
   practice:
@@ -76,27 +76,27 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。この教材の練習スプライトはG/Hで場面名とセリフを変える小さな標準ブロック例、Aで実際の検索欄を案内する例だよ。紙芝居Appの背景・登場人物・シーンを編集する課題は、リンク先のスターターSB3を使う。現在の作品を保存してから別の作業場所で開き、ステージの台本を選ぼう。
+        text: 昼のセリフを書いたタブで、赤い停止ボタンを押そう。「ステージ」で左の絵のアイコン「背景画像」を開こう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: practice-0
-        text: Appスターターでステージの背景一覧を開き、DayとNightを確認しよう。
+        text: 背景の一覧で Night を選ぼう。右上に黄色い星があるかな？
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: practice-1
-        text: Puraスプライトを選び、コスチュームPuraIdleを確認するね。役者Puraと素材PuraIdleを別々にメモする。
+        text: あった！　「選択」の矢印で星をクリックして、「塗りつぶし」で好きな色を選ぶね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: practice-2
-        text: 背景Nightの絵を小さく編集し、名前は保ったまま実行して、findの場面に反映されるか確かめよう。
+        text: 名前は Night のままにしよう。Day と Night を交互に選んで、夜だけ星が見えるか確かめてね。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: practice-3
-        text: 素材名を変更する場合は、台本の参照も一緒に確認するね。元の絵と編集後を比較できるように保存しておく。
+        text: できた！　「コード」に戻ると、まだ find は離れているね。次は夜まで再生したいな。
         waitFor: advance
     - goto: more
   more:
@@ -110,33 +110,30 @@ scenes:
         styles: [pura]
         stableId: question
         text: |-
-          この場面で試すなら、どちら？
-          A：素材の名前と使っているブロックを見る
-          B：絵と役者を同じ名前にそろえる
-          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+          星の色を変えるのはどこ？
+          A　ステージの背景 Night
+          B　プラのコスチューム PuraIdle
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: explanation
-        text: A。素材の名前、絵、役者、場面のつながりを追えるようにしよう。
+        text: A。星は夜空と同じ絵に入っているよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: caution-0
-        text: 外から持ち込む画像は出典と利用条件も確認する。画像が表示できたことと再配布できることは別。
+        text: 絵全体を選んだら、一度余白をクリックして、星の真ん中を選び直そう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: caution-1
-        text: 素材名の一致だけでなく、ステージの背景か、どの役者のコスチュームかも確認する。
+        text: 色を変えすぎたら「元に戻す」でやり直せるね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         stableId: takeaway
-        text: |-
-          操作した場所と結果を自分で確かめるね。
-          素材の名前、絵、役者、場面のつながりを追えるようにしよう。
+        text: 背景はステージ、立ち姿は登場人物。それぞれに名前があるんだ。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

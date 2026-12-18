@@ -16,7 +16,7 @@
     }
   },
   "title": "紙芝居をつくる：場面をつなぐ",
-  "summary": "移動先のシーン名と実際の遷移を照合し、始め直す動きも確認できます。",
+  "summary": "夜の場面を台本につなぎ、昼のヒントのあとで星と答えが出るようにします。",
   "sections": [
     {
       "id": "motivation",
@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "次の場面へ進めるようにしたけれど、名前を書き間違えて止まった。",
+          "text": "夜空を描いたのに、お話はまだ昼だけだよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "移動先の名前が存在するかと、戻って再実行できるかを確かめたいのかな？",
+          "text": "夜のシーンを台本につなごう。それから、いつ夜へ移るかを決めるよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "そう。greetからfindへ進み、最初からも見直したい。",
+          "text": "ヒントを読み終わったところで、星を見せたい！",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "移動先のシーン名と実際の遷移を照合し、始め直す動きも確認できます。",
+          "text": "夜の場面を台本につなぎ、昼のヒントのあとで星と答えが出るようにします。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -95,7 +95,7 @@
         {
           "id": "feature-0",
           "actor": "moko",
-          "text": "二場面できた！ どうやって次に進むの？",
+          "text": "紫の find と、オレンジの find があるよ。両方使うの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -110,7 +110,7 @@
         {
           "id": "feature-1",
           "actor": "pura",
-          "text": "スターターの「シーン find へ移る」ブロックが、次の場面を名前で指す。連続して見せる部分は順序に沿って、選ぶ部分は入力から行き先を決める。",
+          "text": "うん。紫の「シーン find」は夜に見せるものを入れた枠だよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -125,7 +125,7 @@
         {
           "id": "feature-2",
           "actor": "pura",
-          "text": "この教材では、台本の goto で次の場面へ移る。各場面の最後にある移動先を読み、ステージのクリックやSpaceでセリフを進めて、どの場面につながるか確かめよう。",
+          "text": "オレンジの「シーン find へ移る」は、ここから夜に進んでね、という合図だよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -140,7 +140,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「場面をつなぐ」を自分でも試したいな。どこを操作して、何を確かめればいいの？",
+          "text": "紫は行き先、オレンジは合図。どちらを先につなぐの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -161,7 +161,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。この教材の練習スプライトはG/Hで場面名とセリフを変える小さな標準ブロック例、Aで実際の検索欄を案内する例だよ。紙芝居Appの背景・登場人物・シーンを編集する課題は、リンク先のスターターSB3を使う。現在の作品を保存してから別の作業場所で開き、ステージの台本を選ぼう。",
+          "text": "組み立て用の「ステージ」の「コード」を開こう。下へスクロールして、紫の「シーン find」を探してね。",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -178,8 +178,8 @@
               "url": "../index.html#talk-navigate"
             },
             {
-              "label": "紙芝居Appの実際のスターターSB3",
-              "url": "../work/starter-4.0.sb3"
+              "label": "完成見本のブロックと昼・夜の画面",
+              "url": "../index.html#sample"
             },
             {
               "label": "機能ガイド：Editor Guide",
@@ -194,7 +194,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "Appスターターのステージのgreetにある「シーンfindへ移る」と、findのシーン定義を見比べよう。",
+          "text": "紫の上の部分をつかんで、夜の場面を丸ごと動かそう。greet の枠の外側、底のすぐ下につなぐよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -207,15 +207,15 @@
           },
           "links": [
             {
-              "label": "紙芝居Appの実際のスターターSB3",
-              "url": "../work/starter-4.0.sb3"
+              "label": "完成見本のブロックと昼・夜の画面",
+              "url": "../index.html#sample"
             }
           ]
         },
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "findのセリフだけを変えて保存するね。移動先の名前は同じにして、遷移と表示を別々に確かめる。",
+          "text": "紫の枠が縦に二つ並んだ！　find の中は Night、プラの登場、セリフの順だね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -230,7 +230,37 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "最初から実行してgreetからfindへ進むことを確認しよう。停止した後、もう一度最初から開始して同じ順をたどれるかも見る。",
+          "text": "オレンジの「シーン find へ移る」を、greet の枠の中、昼のセリフのすぐ下にはめよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "night-line",
+          "actor": "moko",
+          "text": "夜のセリフを「右上にピンクの星、見つけた！」にするね。色は自分の星に合わせるよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "replay",
+          "actor": "pura",
+          "text": "緑の旗を押して「紙芝居を始める」を選ぼう。キーを押さずに昼のセリフが終わるのを待ってね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -245,7 +275,7 @@
         {
           "id": "practice-3",
           "actor": "moko",
-          "text": "分岐を追加する場合は、入力と移動先を一組ずつ書くね。存在しないシーン名や、戻れない行き先がないか確かめる。",
+          "text": "昼のヒントのあとで夜になった！　ぼくが選んだ色の星と、答えのセリフが出たよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -266,7 +296,7 @@
         {
           "id": "question",
           "actor": "pura",
-          "text": "この場面で試すなら、どちら？\nA：画面に出る章題だけで飛び先を決める\nB：遷移元と遷移先を一緒に見る\n自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。",
+          "text": "夜へ移る合図はどこに入れる？\nA　昼のセリフの前\nB　昼のセリフの後",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -281,7 +311,7 @@
         {
           "id": "explanation",
           "actor": "pura",
-          "text": "B。各入口から目的地へ進めるか、戻る操作も含めて試そう。",
+          "text": "B。ヒントを見せてから夜に進むよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -296,7 +326,7 @@
         {
           "id": "caution-0",
           "actor": "pura",
-          "text": "講座の前・次ボタンは会話の移動で、作品のシーンを操作するものではない。",
+          "text": "夜にならなければ、紫の枠同士がつながっているか、オレンジの行き先が find かを見直そう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -311,7 +341,7 @@
         {
           "id": "caution-1",
           "actor": "moko",
-          "text": "シーン名の変更は参照する移動ブロックにも影響する。見出しの表示文だけの変更と区別する。",
+          "text": "もう一度、緑の旗から試すよ。昼から始まれば大成功！",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -326,7 +356,7 @@
         {
           "id": "takeaway",
           "actor": "moko",
-          "text": "操作した場所と結果を自分で確かめるね。\n各入口から目的地へ進めるか、戻る操作も含めて試そう。",
+          "text": "第5単元は検索の案内を試すおまけだよ。先に保存するなら第6単元へ進もう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -347,8 +377,8 @@
               "url": "../index.html#talk-navigate"
             },
             {
-              "label": "紙芝居Appの実際のスターターSB3",
-              "url": "../work/starter-4.0.sb3"
+              "label": "完成見本のブロックと昼・夜の画面",
+              "url": "../index.html#sample"
             },
             {
               "label": "機能ガイド：Editor Guide",

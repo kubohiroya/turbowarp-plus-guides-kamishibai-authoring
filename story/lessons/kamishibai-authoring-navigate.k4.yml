@@ -4,7 +4,7 @@
 kamishibai: "4.0"
 variables:
   title: 紙芝居をつくる：場面をつなぐ
-  summary: 移動先のシーン名と実際の遷移を照合し、始め直す動きも確認できます。
+  summary: 夜の場面を台本につなぎ、昼のヒントのあとで星と答えが出るようにします。
   motivation_title: 動機
   feature_title: 機能
   practice_title: 使い方
@@ -20,17 +20,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: want
-        text: 次の場面へ進めるようにしたけれど、名前を書き間違えて止まった。
+        text: 夜空を描いたのに、お話はまだ昼だけだよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: clarify
-        text: 移動先の名前が存在するかと、戻って再実行できるかを確かめたいのかな？
+        text: 夜のシーンを台本につなごう。それから、いつ夜へ移るかを決めるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: answer
-        text: そう。greetからfindへ進み、最初からも見直したい。
+        text: ヒントを読み終わったところで、星を見せたい！
         waitFor: advance
     - goto: feature
   feature:
@@ -43,27 +43,27 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 移動先のシーン名と実際の遷移を照合し、始め直す動きも確認できます。
+        text: 夜の場面を台本につなぎ、昼のヒントのあとで星と答えが出るようにします。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: feature-0
-        text: 二場面できた！ どうやって次に進むの？
+        text: 紫の find と、オレンジの find があるよ。両方使うの？
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: feature-1
-        text: スターターの「シーン find へ移る」ブロックが、次の場面を名前で指す。連続して見せる部分は順序に沿って、選ぶ部分は入力から行き先を決める。
+        text: うん。紫の「シーン find」は夜に見せるものを入れた枠だよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: feature-2
-        text: この教材では、台本の goto で次の場面へ移る。各場面の最後にある移動先を読み、ステージのクリックやSpaceでセリフを進めて、どの場面につながるか確かめよう。
+        text: オレンジの「シーン find へ移る」は、ここから夜に進んでね、という合図だよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「場面をつなぐ」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        text: 紫は行き先、オレンジは合図。どちらを先につなぐの？
         waitFor: advance
     - goto: practice
   practice:
@@ -76,27 +76,37 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。この教材の練習スプライトはG/Hで場面名とセリフを変える小さな標準ブロック例、Aで実際の検索欄を案内する例だよ。紙芝居Appの背景・登場人物・シーンを編集する課題は、リンク先のスターターSB3を使う。現在の作品を保存してから別の作業場所で開き、ステージの台本を選ぼう。
+        text: 組み立て用の「ステージ」の「コード」を開こう。下へスクロールして、紫の「シーン find」を探してね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: practice-0
-        text: Appスターターのステージのgreetにある「シーンfindへ移る」と、findのシーン定義を見比べよう。
+        text: 紫の上の部分をつかんで、夜の場面を丸ごと動かそう。greet の枠の外側、底のすぐ下につなぐよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: practice-1
-        text: findのセリフだけを変えて保存するね。移動先の名前は同じにして、遷移と表示を別々に確かめる。
+        text: 紫の枠が縦に二つ並んだ！　find の中は Night、プラの登場、セリフの順だね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: practice-2
-        text: 最初から実行してgreetからfindへ進むことを確認しよう。停止した後、もう一度最初から開始して同じ順をたどれるかも見る。
+        text: オレンジの「シーン find へ移る」を、greet の枠の中、昼のセリフのすぐ下にはめよう。
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: night-line
+        text: 夜のセリフを「右上にピンクの星、見つけた！」にするね。色は自分の星に合わせるよ。
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: replay
+        text: 緑の旗を押して「紙芝居を始める」を選ぼう。キーを押さずに昼のセリフが終わるのを待ってね。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: practice-3
-        text: 分岐を追加する場合は、入力と移動先を一組ずつ書くね。存在しないシーン名や、戻れない行き先がないか確かめる。
+        text: 昼のヒントのあとで夜になった！　ぼくが選んだ色の星と、答えのセリフが出たよ。
         waitFor: advance
     - goto: more
   more:
@@ -110,33 +120,30 @@ scenes:
         styles: [pura]
         stableId: question
         text: |-
-          この場面で試すなら、どちら？
-          A：画面に出る章題だけで飛び先を決める
-          B：遷移元と遷移先を一緒に見る
-          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+          夜へ移る合図はどこに入れる？
+          A　昼のセリフの前
+          B　昼のセリフの後
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: explanation
-        text: B。各入口から目的地へ進めるか、戻る操作も含めて試そう。
+        text: B。ヒントを見せてから夜に進むよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: caution-0
-        text: 講座の前・次ボタンは会話の移動で、作品のシーンを操作するものではない。
+        text: 夜にならなければ、紫の枠同士がつながっているか、オレンジの行き先が find かを見直そう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: caution-1
-        text: シーン名の変更は参照する移動ブロックにも影響する。見出しの表示文だけの変更と区別する。
+        text: もう一度、緑の旗から試すよ。昼から始まれば大成功！
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         stableId: takeaway
-        text: |-
-          操作した場所と結果を自分で確かめるね。
-          各入口から目的地へ進めるか、戻る操作も含めて試そう。
+        text: 第5単元は検索の案内を試すおまけだよ。先に保存するなら第6単元へ進もう。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

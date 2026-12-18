@@ -4,7 +4,7 @@
 kamishibai: "4.0"
 variables:
   title: 紙芝居をつくる：舞台とセリフを書く
-  summary: 背景・登場・セリフの順を読み、登場人物が話せる状態を作れます。
+  summary: 昼の場面にプラを登場させて、星を探すヒントを自分の言葉で書きます。
   motivation_title: 動機
   feature_title: 機能
   practice_title: 使い方
@@ -20,17 +20,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: want
-        text: プラに話してもらいたいのに、画面に出す前にセリフを書いてしまった。
+        text: 昼の空は用意できたよ。プラ、もう話せる？
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: clarify
-        text: 場面の準備と登場、発話の順番を確認したいのかな？
+        text: まずぼくを絵の中に出してね。それからセリフをつなごう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: answer
-        text: そう。誰が、どの姿で、何と言うかを揃えたい。
+        text: そっか。背景、登場、セリフの順だね！
         waitFor: advance
     - goto: feature
   feature:
@@ -43,32 +43,32 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 背景・登場・セリフの順を読み、登場人物が話せる状態を作れます。
+        text: 昼の場面にプラを登場させて、星を探すヒントを自分の言葉で書きます。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: feature-0
-        text: 背景が変わるのと、プラがしゃべるのは同じ？
+        text: 緑色のブロックが二つあるね。長い方の Pura って？
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: feature-1
-        text: どちらも場面内のアクションにできるよ。背景を置き、役者を表示して、誰が何を言うか順に決める。
+        text: ぼくの名前だよ。PuraIdle は、ぼくの立ち姿の絵の名前なんだ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: feature-2
-        text: スターターの台本は「背景を Day にする」「登場人物 Pura をコスチューム PuraIdle で出す」「Pura が言う」の順。先に登場させてから短いセリフを言わせる。
+        text: 短い方の白い欄に、ぼくが言う言葉を書くよ。最後の数字は見せる秒数だよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: feature-3
-        text: 図の上から、背景、プラの登場、セリフ。スターターのステージで同じ順番を見つけられそう。
+        text: 長い方でプラを出して、短い方でしゃべらせるんだ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「舞台とセリフを書く」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        text: どこにくっつけたら、昼の場面で話せるの？
         waitFor: advance
     - goto: practice
   practice:
@@ -81,27 +81,32 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。この教材の練習スプライトはG/Hで場面名とセリフを変える小さな標準ブロック例、Aで実際の検索欄を案内する例だよ。紙芝居Appの背景・登場人物・シーンを編集する課題は、リンク先のスターターSB3を使う。現在の作品を保存してから別の作業場所で開き、ステージの台本を選ぼう。
+        text: 第1単元で開いた組み立て用のタブに戻ろう。「ステージ」の「コード」で greet を探してね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: practice-0
-        text: Appスターターのステージを選び、greetの台本を開こう。背景Day、PuraをPuraIdleで表示、Puraのセリフの順を確認する。
+        text: 長い「登場人物 Pura を…」の緑の部分をつかんで、紫の枠の内側、青い Day のすぐ下に重ねて離そう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: practice-1
-        text: セリフの文字列だけを、星を見る場所が伝わる短い文へ変えるね。役者名Puraはそのままにする。
+        text: 次は「ここにセリフを書く」を含むブロックを、今つないだ登場ブロックの下にはめるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: practice-2
-        text: 台本を最初から実行し、背景と登場人物が表示されてから新しいセリフが出ることを確かめよう。
+        text: 白い文の欄をクリックして、例えば「夜になったら、空の右上を見てね！」と書いてみよう。
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: play
+        text: 緑の旗を押して、タイトルの「紙芝居を始める」を押そう。まず昼の場面だけを試すよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: practice-3
-        text: セリフが途中で消える場合は、表示時間と次の場面へ進むタイミングを確認するね。先に長文へ戻すのではなく、伝える情報を一つに絞る。
+        text: 昼の空にプラが出て、書いたヒントを言ったよ。短すぎたら、5秒を7秒にしてみよう。
         waitFor: advance
     - goto: more
   more:
@@ -115,33 +120,30 @@ scenes:
         styles: [pura]
         stableId: question
         text: |-
-          この場面で試すなら、どちら？
-          A：まとめて一つのセリフにする
-          B：登場とセリフを順に置く
-          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+          プラが話す直前に置くのは？
+          A　夜へ移るブロック
+          B　プラを表示するブロック
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: explanation
-        text: B。背景・登場・セリフを並べると、演出を一つずつ調整できる。
+        text: B。プラが登場してから、言葉が出るよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: caution-0
-        text: 役者の名前とコスチュームの名前は別。見た目の名前をセリフの話者へそのまま入れない。
+        text: 動かせないときは左端の絵を避けて、緑の部分をつかもう。背景しか見えないときは greet の中のつなぎ目を見てね。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: caution-1
-        text: 台本はAppスターターのステージにある。追加された標準の練習スプライトのコードと取り違えない。
+        text: 枠の下に置いただけだと、昼のセリフにならないんだね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         stableId: takeaway
-        text: |-
-          操作した場所と結果を自分で確かめるね。
-          背景・登場・セリフを並べると、演出を一つずつ調整できる。
+        text: 最初の一場面ができた！　次は夜空に自分の色の星を描こう。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
