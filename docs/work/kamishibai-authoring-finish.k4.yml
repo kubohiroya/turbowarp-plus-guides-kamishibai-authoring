@@ -2,6 +2,18 @@
 # ステージをクリックして進みます。Space で一時停止・再生します。操作の指示が出たら、その操作を行ってください。
 
 kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: プラとモコ
+  speakers:
+    Pura: {name: プラ, side: left}
+    Moko: {name: モコ, side: right}
 variables:
   title: 紙芝居をつくる：書き出して開き直す
   summary: 自分の紙芝居をSB3ファイルに保存します。開き直して、セリフ、星の色、場面の順を確かめます。
