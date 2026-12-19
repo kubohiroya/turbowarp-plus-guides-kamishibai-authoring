@@ -1,0 +1,32 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+.start {
+    background: var(--card, white);
+    border: 1px solid var(--line, #d2daea);
+    border-radius: 14px;
+    margin: 1rem 0;
+    padding: clamp(1rem, 2.5vw, 1.5rem);
+    scroll-margin-top: 1rem;
+}
+.start h2 { margin: 0; line-height: 1.4 }
+.start p, .start details { margin: .6rem 0 0 }
+.start summary { cursor: pointer; color: var(--link, #5937a6) }
+.start-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: .75rem;
+    margin: 1rem 0;
+}
+.start a[data-project] {
+    display: block;
+    margin: 0;
+    padding: .75rem;
+    background: #5836a6;
+    color: white;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 9px;
+}
+.start a[data-project]:hover { background: #422580 }
+.start a[data-project]:focus-visible { outline: 3px solid var(--link, #5937a6); outline-offset: 3px }

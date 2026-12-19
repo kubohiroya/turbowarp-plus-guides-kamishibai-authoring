@@ -79,6 +79,14 @@
     },
     "practice-1": {},
     "practice-2": {},
+    "save-night-line": {
+      "links": [
+        {
+          "label": "セリフを入力して「保存」を押す画面を見る",
+          "url": "../index.html#night-dialog"
+        }
+      ]
+    },
     "practice-3": {},
     "question": {},
     "explanation": {},

@@ -69,7 +69,14 @@
         }
       ]
     },
-    "practice-0": {},
+    "practice-0": {
+      "links": [
+        {
+          "label": "② 組み立て用の台本の入口へ",
+          "url": "../index.html#start"
+        }
+      ]
+    },
     "practice-1": {
       "placement": {
         "pura": {

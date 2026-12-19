@@ -230,7 +230,7 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "新しいタブで Plus Editor を開き、「ファイル」→「SB3ファイルを開く」で、今保存した作品を選ぼう。",
+          "text": "新しいタブで Plus Editor を開こう。「ファイル」→「SB3ファイルを開く」で、さっき保存した「ぼくの星.sb3」を選んでね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -241,6 +241,72 @@
               "side": "bottom"
             }
           }
+        },
+        {
+          "id": "opened-tab",
+          "actor": "moko",
+          "text": "元の画面がそのままでも、別のタブが開いていたら、そっちを見ればいいんだね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "confirm-project",
+          "actor": "pura",
+          "text": "拡張の確認が出たら、内容と作った人を確かめて、信頼できるときだけ有効にしよう。左上に自分の作品名が出たかな？",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "missing-flag",
+          "actor": "moko",
+          "text": "「ぼくの星」って出てる！　でも、緑の旗が見つからないよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "open-run-view",
+          "actor": "pura",
+          "text": "緑の旗が見えないときは、画面の上にある「実行画面を開く」を押そう。別のウィンドウが開いたら、そちらの左上を見てね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "「実行画面を開く」の場所を見る",
+              "url": "../index.html#open-run-view"
+            }
+          ]
         },
         {
           "id": "practice-3",
@@ -311,7 +377,7 @@
         {
           "id": "caution-1",
           "actor": "moko",
-          "text": "「TurboWarp Plus Editor で開いて、緑の旗、紙芝居を始めるの順に押してね」って伝えるよ。",
+          "text": "友だちにも「Plus Editor で作品を開いて、旗がなければ『実行画面を開く』を押してね。緑の旗、紙芝居を始めるの順だよ」って伝えるね。",
           "placement": {
             "pura": {
               "target": "code.workspace",

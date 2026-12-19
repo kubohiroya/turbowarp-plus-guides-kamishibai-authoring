@@ -103,7 +103,27 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: practice-2
-        text: 新しいタブで Plus Editor を開き、「ファイル」→「SB3ファイルを開く」で、今保存した作品を選ぼう。
+        text: 新しいタブで Plus Editor を開こう。「ファイル」→「SB3ファイルを開く」で、さっき保存した「ぼくの星.sb3」を選んでね。
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: opened-tab
+        text: 元の画面がそのままでも、別のタブが開いていたら、そっちを見ればいいんだね。
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: confirm-project
+        text: 拡張の確認が出たら、内容と作った人を確かめて、信頼できるときだけ有効にしよう。左上に自分の作品名が出たかな？
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: missing-flag
+        text: 「ぼくの星」って出てる！　でも、緑の旗が見つからないよ。
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: open-run-view
+        text: 緑の旗が見えないときは、画面の上にある「実行画面を開く」を押そう。別のウィンドウが開いたら、そちらの左上を見てね。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -139,7 +159,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: caution-1
-        text: 「TurboWarp Plus Editor で開いて、緑の旗、紙芝居を始めるの順に押してね」って伝えるよ。
+        text: 友だちにも「Plus Editor で作品を開いて、旗がなければ『実行画面を開く』を押してね。緑の旗、紙芝居を始めるの順だよ」って伝えるね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
