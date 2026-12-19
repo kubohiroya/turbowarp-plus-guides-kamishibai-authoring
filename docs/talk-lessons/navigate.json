@@ -243,9 +243,9 @@
           }
         },
         {
-          "id": "night-line",
-          "actor": "moko",
-          "text": "夜のセリフを「右上にピンクの星、見つけた！」にするね。色は自分の星に合わせるよ。",
+          "id": "edit-night-line",
+          "actor": "pura",
+          "text": "次は夜のセリフだよ。find の中で「星を見つけた！」から始まる白い欄をクリックしよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -256,6 +256,42 @@
               "side": "bottom"
             }
           }
+        },
+        {
+          "id": "night-line",
+          "actor": "moko",
+          "text": "「テキストを編集」が開いたよ。元の文を消して「右上にピンクの星、見つけた！」と書くね。色は自分の星に合わせるよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "save-night-line",
+          "actor": "pura",
+          "text": "右下の「保存」を押そう。画面が閉じて、白い欄に新しい言葉が見えたかな？　ここで決まるのはセリフだけ。作品全体は第6単元で保存するよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "セリフを入力して「保存」を押す画面を見る",
+              "url": "../index.html#night-dialog"
+            }
+          ]
         },
         {
           "id": "replay",

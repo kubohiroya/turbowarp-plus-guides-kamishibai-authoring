@@ -26,5 +26,4 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
 figure { margin: 1em 0; }
 .unit { scroll-margin: 16px; }
-.start a[data-project] { display: block; padding: .65em .9em; margin: .6em 0; border-radius: 8px; font-weight: bold; background: #493c95; color: white; }
 #talk-lessons summary { cursor: pointer; padding: .35em 0; }

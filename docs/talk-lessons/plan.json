@@ -194,7 +194,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "講座一覧の「組み立て用の台本を開く」を押そう。別のタブで TurboWarp Plus Editor が開くよ。",
+          "text": "講座一覧のタブに戻って、ページのいちばん上にある「② 組み立て用の台本を開く」を押そう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -204,12 +204,18 @@
               "target": "code.workspace",
               "side": "bottom"
             }
-          }
+          },
+          "links": [
+            {
+              "label": "② 組み立て用の台本の入口へ",
+              "url": "../index.html#start"
+            }
+          ]
         },
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "自分で開くときは、組み立て用の first-story.sb3 をダウンロードして、「ファイル」→「SB3ファイルを開く」で選ぶんだね。",
+          "text": "別のタブが開いたよ。ここがぼくの作業場所だね。②がもう開いていたら、同じタブに戻るよ。",
           "placement": {
             "pura": {
               "target": "editor.fileMenu",

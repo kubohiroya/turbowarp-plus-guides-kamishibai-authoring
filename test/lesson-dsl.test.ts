@@ -18,6 +18,31 @@ const navigation = {ArrowLeft: 'history.previousAction', ArrowRight: 'navigation
 const sha = (bytes: Uint8Array | string) => createHash('sha256').update(bytes).digest('hex');
 const readJSON = async (file: string) => JSON.parse(await readFile(path.join(root, file), 'utf8'));
 
+test('the lesson and the working copy are accessible before the diagram index', async () => {
+    for (const file of ['docs/index.html', 'docs/talk-lessons/index.html']) {
+        const html = await readFile(path.join(root, file), 'utf8');
+        const start = html.indexOf('id="start"');
+        const diagrams = html.indexOf('id="diagram-index"');
+        assert.ok(start >= 0 && diagrams > start, file);
+        const projects = [...html.slice(start, diagrams).matchAll(/data-project="([^"]+)"/g)];
+        assert.deepEqual(projects.map(match => path.basename(match[1])), [
+            lessons[0].entry.id + '-4.0.sb3', 'first-story.sb3'
+        ]);
+        if (file.includes('talk-lessons')) {
+            const firstCard = html.split('id="chapter-01"')[1].split('</article>')[0];
+            assert.match(firstCard, /href="#start"/);
+        }
+    }
+});
+
+test('practice distinguishes saving the line from reopening and running the saved project', () => {
+    const practice = (unit: string) => lessons.find(l => l.entry.unit === unit)!.manifest.sections
+        .find(s => s.id === 'practice')!.steps.map(step => step.text).join('\n');
+    assert.match(practice('plan'), /② 組み立て用の台本を開く/);
+    assert.match(practice('navigate'), /星を見つけた！.*テキストを編集.*「保存」.*緑の旗/s);
+    assert.match(practice('finish'), /プロジェクトを保存.*SB3ファイルを開く.*別のタブ.*実行画面を開く.*緑の旗.*紙芝居を始める/s);
+});
+
 test('both indexes present the same GIFs and captions as the help dialog', async () => {
     const items = (await readJSON('docs/talk-lessons/index.json')).lessons;
     const units = await Promise.all(items.map((item: any) => readJSON('docs/talk-lessons/' + item.file)));
