@@ -377,5 +377,51 @@
         }
       ]
     }
+  ],
+  "diagrams": [
+    {
+      "category": "仕組み",
+      "title": "場面を二つ考える",
+      "description": "昼に星のヒントを出し、夜に答えを見せる紙芝居を作ります。まず練習用の台本を開きましょう。",
+      "src": "assets/diagram-kamishibai-authoring-plan-0.gif",
+      "captions": [
+        "自分で組み立てる台本を開く",
+        "昼にプラがあいさつする",
+        "夜に星を見つける"
+      ]
+    },
+    {
+      "category": "用語",
+      "title": "場面",
+      "description": "背景やセリフをひとまとまりにした単位。昼から夜への変化を二つの場面で表せる。",
+      "src": "assets/diagram-kamishibai-authoring-plan-1.gif",
+      "captions": [
+        "場面とは？",
+        "背景やセリフをひとまとまりにした単位",
+        "昼から夜への変化を二つの場面で表せる"
+      ]
+    },
+    {
+      "category": "Plus Editorの操作",
+      "title": "場面を二つ考える（操作手順）",
+      "description": "一覧で「組み立て用の台本を開く」を押す → 別のタブでステージを選ぶ → 昼と夜で何を話すか決める",
+      "src": "assets/diagram-kamishibai-authoring-plan-2.gif",
+      "captions": [
+        "一覧で「組み立て用の台本を開く」を押す",
+        "別のタブでステージを選ぶ",
+        "昼と夜で何を話すか決める"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "どちらのタブで作るの？",
+      "description": "講座の台本と組み立て用は別に開く。組み立て用のステージで作ろう。",
+      "src": "assets/diagram-kamishibai-authoring-plan-3.gif",
+      "captions": [
+        "どちらのタブで作るの？",
+        "講座の台本と組み立て用は別に開く",
+        "組み立て用のステージで作ろう"
+      ]
+    }
   ]
 }

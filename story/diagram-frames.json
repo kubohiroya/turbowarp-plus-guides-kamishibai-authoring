@@ -1,0 +1,438 @@
+{
+  "inputs": "0fd9e30b9eb42420ac3d25487737aa278bc39022516cc878f053536f4e4e2bd2",
+  "renderer": "9194208b0a08ac000fc4f628148e183c083d3be79df6ba71df5d811628a675bc",
+  "files": {
+    "assets/diagram-kamishibai-authoring-plan-0.gif": {
+      "input": "5d12276d0fcb734aeeaf2b72a893240f98df6ed4d108ea52f6dd9cd6edf2587e",
+      "sha256": "5c96fc01b70fb79c174164c269170a8f299aff5530a31c81df3830e1b4343663",
+      "frames": [
+        [
+          800,
+          19532
+        ],
+        [
+          59793,
+          78198
+        ],
+        [
+          117874,
+          135808
+        ]
+      ]
+    },
+    "assets/diagram-kamishibai-authoring-plan-1.gif": {
+      "input": "e8d3da71444611fde1c02fdc67d5aa5ae2be626afb0a5e90eb4c548a0ba12ed2",
+      "sha256": "b62b8f2963b463e6bbb232ef48cd002a69a0797ceec5a5e5c5b23040daff49c3",
+      "frames": [
+        [
+          800,
+          14202
+        ],
+        [
+          30897,
+          46612
+        ],
+        [
+          65592,
+          83902
+        ]
+      ]
+    },
+    "assets/diagram-kamishibai-authoring-plan-2.gif": {
+      "input": "8adeaf99a4218402a9d8bdb6d25cc71bd608d11b9b90a952a62cad54e7a66565",
+      "sha256": "3672d87c8bf61614500aafc67851781f27ef1d2982003eb4121a95c7617a1a4e",
+      "frames": [
+        [
+          800,
+          19159
+        ],
+        [
+          49463,
+          66426
+        ],
+        [
+          96586,
+          114252
+        ]
+      ]
+    },
+    "assets/diagram-kamishibai-authoring-plan-3.gif": {
+      "input": "ed8516000f988e8ef1bf73ad4adcbd4eaface5f2bab0bff8da8f19f20ffd9485",
+      "sha256": "99e1610dff46c270341bd9f4b83127ecea794d3d4b51bd926ac3a0ad026983a7",
+      "frames": [
+        [
+          800,
+          18566
+        ],
+        [
+          50715,
+          70135
+        ],
+        [
+          106051,
+          125150
+        ]
+      ]
+    },
+    "assets/diagram-kamishibai-authoring-scene-0.gif": {
+      "input": "8415ac6558f211b7a91afccf4ce97db24f76c7105cd545669710ee4f9d5708af",
+      "sha256": "f7b8e373df85c15758604873146b3fa04192c992ad341b2d43ef6840d022e1e2",
+      "frames": [
+        [
+          800,
+          17051
+        ],
+        [
+          59368,
+          77008
+        ],
+        [
+          119012,
+          136917
+        ]
+      ]
+    },
+    "assets/diagram-kamishibai-authoring-scene-1.gif": {
+      "input": "0c2d3199e1c4ad962291e600565359046dbd66c5c29bf099f8e6685ad40a9999",
+      "sha256": "11d95ab75a74997236e64197f23c5a1d8bdbff7987452a82375646c0545788bb",
+      "frames": [
+        [
+          800,
+          14040
+        ],
+        [
+          34466,
+          50625
+        ],
+        [
+          66835,
+          82593
+        ]
+      ]
+    },
+    "assets/diagram-kamishibai-authoring-scene-2.gif": {
+      "input": "54d9eb671989220fdfb7fb67492a0f9642f3e79e52f49b8db877c6753b69c9a7",
+      "sha256": "8c2e1792a11880b81f7f123fe35704801c4f8a607b099ab86375ef07f7a2ba6d",
+      "frames": [
+        [
+          800,
+          15524
+        ],
+        [
+          49916,
+          67814
+        ],
+        [
+          96239,
+          111357
+        ]
+      ]
+    },
+    "assets/diagram-kamishibai-authoring-scene-3.gif": {
+      "input": "d3daf2d2f9340b79c36a31bab280efa32694f13542512997ddfd4bfa9891f05a",
+      "sha256": "b48bf58942ce108bfe78f47b94cae7b220f3b9ea2a2f753ff39b956b247a67da",
+      "frames": [
+        [
+          800,
+          17615
+        ],
+        [
+          52233,
+          71019
+        ],
+        [
+          108308,
+          126728
+        ]
+      ]
+    },
+    "assets/diagram-kamishibai-authoring-assets-0.gif": {
+      "input": "566b9c53f338220563f47c12a27467dadda11e694cec52b8313d501b1ccbcc50",
+      "sha256": "6a07e66734aea1410f379bfac0fabfd549ff12f5fdfedb13ee0905526e277e3c",
+      "frames": [
+        [
+          800,
+          18631
+        ],
+        [
+          57917,
+          76224
+        ],
+        [
+          118947,
+          137638
+        ]
+      ]
+    },
+    "assets/diagram-kamishibai-authoring-assets-1.gif": {
+      "input": "2a57185fb55a66df485e49395cfab92810f567d8a4db8655d34cf5cdef816aad",
+      "sha256": "d416b108adc8e51741fc09b79f7e383039383b68172c6ec41453c0780b14fef4",
+      "frames": [
+        [
+          800,
+          14721
+        ],
+        [
+          31787,
+          49075
+        ],
+        [
+          71901,
+          90404
+        ]
+      ]
+    },
+    "assets/diagram-kamishibai-authoring-assets-2.gif": {
+      "input": "6906c2a06931bc0a5041ce89265778acef0dc8071b7db1530d5cae5033ae2e4d",
+      "sha256": "2f9f0746cb6f1f40cdbd28259fc0c4c1ee2bfd612d49ba7569f72a67bfa242ee",
+      "frames": [
+        [
+          800,
+          17052
+        ],
+        [
+          46850,
+          64123
+        ],
+        [
+          97799,
+          115134
+        ]
+      ]
+    },
+    "assets/diagram-kamishibai-authoring-assets-3.gif": {
+      "input": "14f35b5f7e2dff52021049a0fa47f20e3b530666e7b918929c8dfc2a81332ad0",
+      "sha256": "a25bd9f3211da5646a308e0cabfcb95477c234a5d409bd052c5fe629adcd2199",
+      "frames": [
+        [
+          800,
+          19776
+        ],
+        [
+          52029,
+          71756
+        ],
+        [
+          110324,
+          130604
+        ]
+      ]
+    },
+    "assets/diagram-kamishibai-authoring-navigate-0.gif": {
+      "input": "14510e2454e848b1140027f6b2976a6023f87a5aeb062ea71364da8ba81421fb",
+      "sha256": "1b331f55515830fba8b9a974c5f7f97626220caa2a622f61f4640d24b02b3ae2",
+      "frames": [
+        [
+          800,
+          18053
+        ],
+        [
+          58256,
+          76032
+        ],
+        [
+          117868,
+          135677
+        ]
+      ]
+    },
+    "assets/diagram-kamishibai-authoring-navigate-1.gif": {
+      "input": "86b40b906691e507eaa1a1190805b27e4cf29a5889f98ff386d6bc80627e482d",
+      "sha256": "42ef0f1824683403bb09a27a68f0d11645868e97106bedc17ae793901e13e2d5",
+      "frames": [
+        [
+          800,
+          14438
+        ],
+        [
+          32288,
+          47921
+        ],
+        [
+          67626,
+          85462
+        ]
+      ]
+    },
+    "assets/diagram-kamishibai-authoring-navigate-2.gif": {
+      "input": "49eb4875b046cfce2606c9a616f537ef18c488d06f399de1a8a12ae2644c5bcb",
+      "sha256": "f458890760dd6e101e5ec079a8321321ef1c7e072da3a23a87a3455a308df34e",
+      "frames": [
+        [
+          800,
+          16069
+        ],
+        [
+          47750,
+          64545
+        ],
+        [
+          95660,
+          112269
+        ]
+      ]
+    },
+    "assets/diagram-kamishibai-authoring-navigate-3.gif": {
+      "input": "37af5a62fb2e0986507286dc87b1c11fca0abbf2b681d203fba7cdb36aefbb66",
+      "sha256": "25852fba170bb4f0391e69c50c0a1bb820fa10c2ab7cbf0c90f13533cfe74571",
+      "frames": [
+        [
+          800,
+          18463
+        ],
+        [
+          50318,
+          68388
+        ],
+        [
+          106240,
+          125586
+        ]
+      ]
+    },
+    "assets/diagram-kamishibai-authoring-guide-0.gif": {
+      "input": "55d8cc4fea40cb386bd6e6e2deb98e20745a2d7648e557974b16f65ea2022751",
+      "sha256": "2b49004b5d11b57f4760f9b22661cb680d41744c63b46d1f42bd0d476725b4e2",
+      "frames": [
+        [
+          800,
+          19216
+        ],
+        [
+          59428,
+          78587
+        ],
+        [
+          118614,
+          137135
+        ]
+      ]
+    },
+    "assets/diagram-kamishibai-authoring-guide-1.gif": {
+      "input": "1f95bd9e28104f24f166a77620e05ccdc15ae4c37602cf750755917b44f99dbc",
+      "sha256": "d35ac47d358ded607d2619ec09b81b02febad84bb56380e5bac0562676c9f71a",
+      "frames": [
+        [
+          800,
+          15341
+        ],
+        [
+          32687,
+          50282
+        ],
+        [
+          69089,
+          88293
+        ]
+      ]
+    },
+    "assets/diagram-kamishibai-authoring-guide-2.gif": {
+      "input": "6960a6cf87f092f0b64bec7dab9c8ef00fdc8a6f2c240445624c8bc0dce52392",
+      "sha256": "956487f04d3d84e59abb1b827971c97be23ed4bc38e2438a017c40c499e5edf6",
+      "frames": [
+        [
+          800,
+          16989
+        ],
+        [
+          47014,
+          63739
+        ],
+        [
+          94175,
+          111863
+        ]
+      ]
+    },
+    "assets/diagram-kamishibai-authoring-guide-3.gif": {
+      "input": "84e0378bef21b2fc2fea797aa10d567d1fca8583e286f6965cf7ff038201c268",
+      "sha256": "401ed9821100881d98a8422a8860207639f242468ca111863db65c5a17f299d9",
+      "frames": [
+        [
+          800,
+          19678
+        ],
+        [
+          51728,
+          71526
+        ],
+        [
+          106357,
+          126006
+        ]
+      ]
+    },
+    "assets/diagram-kamishibai-authoring-finish-0.gif": {
+      "input": "4462dc76e57917cad53c93991bb1daa7b7fe108b67da5e127123a68008ee2345",
+      "sha256": "c9404e1c0b932f8f6de24ea4c974acbea853aafcf4c93d72f2fb3196a345c7f3",
+      "frames": [
+        [
+          800,
+          19084
+        ],
+        [
+          58948,
+          77613
+        ],
+        [
+          120029,
+          138483
+        ]
+      ]
+    },
+    "assets/diagram-kamishibai-authoring-finish-1.gif": {
+      "input": "99ef8b39725308ed7249cd3e679f157571b07277de5346d05f978596da83b152",
+      "sha256": "b9766c8270fed492b1ddb38571c1557af3d01c210cabd788f89780cc17e132e8",
+      "frames": [
+        [
+          800,
+          15164
+        ],
+        [
+          32308,
+          49588
+        ],
+        [
+          70845,
+          89182
+        ]
+      ]
+    },
+    "assets/diagram-kamishibai-authoring-finish-2.gif": {
+      "input": "7c7ea80d54695e0e9a0817170a8d708c290654202af8eea321d0934a5d85a937",
+      "sha256": "f3b2b21032c96f1bcca58c97bc3fd61500f1cecb71493fa2971e3bc7fe701765",
+      "frames": [
+        [
+          800,
+          16483
+        ],
+        [
+          47129,
+          64508
+        ],
+        [
+          98256,
+          115907
+        ]
+      ]
+    },
+    "assets/diagram-kamishibai-authoring-finish-3.gif": {
+      "input": "6495756af1948a63879d5c8f277caac54878b2761eee760878a2d61ad2d6f7b3",
+      "sha256": "fa0b24eafb8aabb07ee71b77e0cacbd1f80a05ab1739d491e16340ea65861552",
+      "frames": [
+        [
+          800,
+          19379
+        ],
+        [
+          50050,
+          68441
+        ],
+        [
+          105730,
+          124995
+        ]
+      ]
+    }
+  }
+}

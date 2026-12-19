@@ -362,5 +362,51 @@
         }
       ]
     }
+  ],
+  "diagrams": [
+    {
+      "category": "仕組み",
+      "title": "書き出して開き直す",
+      "description": "自分の紙芝居をSB3ファイルに保存します。開き直して、セリフ、星の色、場面の順を確かめます。",
+      "src": "assets/diagram-kamishibai-authoring-finish-0.gif",
+      "captions": [
+        "完成した台本に名前を付ける",
+        "SB3に場面や素材を保存する",
+        "開き直して最後まで再生する"
+      ]
+    },
+    {
+      "category": "用語",
+      "title": "SB3ファイル",
+      "description": "台本や絵をまとめて残せる作品ファイル。開き直して続きを編集できる。",
+      "src": "assets/diagram-kamishibai-authoring-finish-1.gif",
+      "captions": [
+        "SB3ファイルとは？",
+        "台本や絵をまとめて残せる作品ファイル",
+        "開き直して続きを編集できる"
+      ]
+    },
+    {
+      "category": "Plus Editorの操作",
+      "title": "書き出して開き直す（操作手順）",
+      "description": "「ファイル」で「プロジェクトを保存」を選ぶ → 「ぼくの星」をSB3ファイルで保存する → 保存先から開き直し昼と夜を見る",
+      "src": "assets/diagram-kamishibai-authoring-finish-2.gif",
+      "captions": [
+        "「ファイル」で「プロジェクトを保存」を選ぶ",
+        "「ぼくの星」をSB3ファイルで保存する",
+        "保存先から開き直し昼と夜を見る"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "保存した作品を見つけるには？",
+      "description": "名前とフォルダーが手掛かり。保存時に両方を控えておこう。",
+      "src": "assets/diagram-kamishibai-authoring-finish-3.gif",
+      "captions": [
+        "保存した作品を見つけるには？",
+        "名前とフォルダーが手掛かり",
+        "保存時に両方を控えておこう"
+      ]
+    }
   ]
 }

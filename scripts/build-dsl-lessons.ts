@@ -20,7 +20,11 @@ const escape = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '
 export function lessonWorkspace(project: any, providerId: string, documentId: string, practiceName: string) {
     return editorWorkspace(project, {
         'lesson-source': {kind: 'document', providerId, documentId},
-        'lesson-practice': {kind: 'sprite', name: practiceName, stage: false, section: 0}
+        'lesson-practice': {
+            kind: 'sprite', name: practiceName, stage: false, section: 0,
+            // Keep the first stack below the category bar and fit the practice area on a laptop.
+            pane: {code: {scale: 0.56, x: 0, y: 50}}
+        }
     });
 }
 
@@ -31,7 +35,7 @@ export function editorWorkspace(project: any, panels: Record<string, object>) {
     return {version: 1, savedAt: Date.UTC(2026, 11, 13), slices: {workspace: {
         version: 1, project: signature,
         grid: {root: {type: 'branch', data: [{type: 'leaf', data: {
-            id: 'lesson-group', views, activeView: views[0]
+            id: 'lesson-group', views, activeView: 'lesson-practice'
         }, size: 660}, {type: 'leaf', data: {id: 'lesson-stage', views: ['tw-plus-stage-display'],
             activeView: 'tw-plus-stage-display'}, size: 340}], size: 700}, width: 1000, height: 700, orientation: 'HORIZONTAL'},
         activeGroup: 'lesson-group', editingView: 'lesson-practice',
