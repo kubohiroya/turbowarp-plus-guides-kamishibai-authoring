@@ -392,5 +392,51 @@
         }
       ]
     }
+  ],
+  "diagrams": [
+    {
+      "category": "仕組み",
+      "title": "場面をつなぐ",
+      "description": "夜の場面を台本につなぎ、昼のヒントのあとで星と答えが出るようにします。",
+      "src": "assets/diagram-kamishibai-authoring-navigate-0.gif",
+      "captions": [
+        "昼の場面を先に置く",
+        "紫の枠を丸ごとつなぐ",
+        "夜の場面へ順番に進む"
+      ]
+    },
+    {
+      "category": "用語",
+      "title": "場面の順序",
+      "description": "紙芝居が進む場面の並び。greetの次にfindをつなぐと昼から夜に移る。",
+      "src": "assets/diagram-kamishibai-authoring-navigate-1.gif",
+      "captions": [
+        "場面の順序とは？",
+        "紙芝居が進む場面の並び",
+        "greetの次にfindをつなぐと昼から夜に移る"
+      ]
+    },
+    {
+      "category": "Plus Editorの操作",
+      "title": "場面をつなぐ（操作手順）",
+      "description": "夜の紫の枠の上部をつかむ → greetの外側の底につなぐ → findの背景、登場、セリフを確認する",
+      "src": "assets/diagram-kamishibai-authoring-navigate-2.gif",
+      "captions": [
+        "夜の紫の枠の上部をつかむ",
+        "greetの外側の底につなぐ",
+        "findの背景、登場、セリフを確認する"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "昼の枠の中に夜を入れる？",
+      "description": "昼と夜は独立した二つの場面。紫の枠が縦に二つ並ぶようにつなごう。",
+      "src": "assets/diagram-kamishibai-authoring-navigate-3.gif",
+      "captions": [
+        "昼の枠の中に夜を入れる？",
+        "昼と夜は独立した二つの場面",
+        "紫の枠が縦に二つ並ぶようにつなごう"
+      ]
+    }
   ]
 }

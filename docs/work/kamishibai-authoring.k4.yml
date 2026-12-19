@@ -993,7 +993,7 @@ scenes:
         styles:
           - pura
         stableId: kamishibai-authoring-guide__practice-0
-        text: 台本の隣の講座用スプライトを開こう。「a キーが押されたとき」で始まるブロックのかたまりをクリックしてね。
+        text: 講座用スプライトのコード画面を見よう。「a キーが押されたとき」で始まるブロックのかたまりをクリックしてね。
         waitFor: advance
     - Moko.say:
         styles:

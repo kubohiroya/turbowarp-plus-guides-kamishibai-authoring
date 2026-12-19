@@ -362,5 +362,51 @@
         }
       ]
     }
+  ],
+  "diagrams": [
+    {
+      "category": "仕組み",
+      "title": "画像を指定する",
+      "description": "夜の背景を開いて星の色を変えます。背景とプラの絵がどこにあるかも確かめます。",
+      "src": "assets/diagram-kamishibai-authoring-assets-0.gif",
+      "captions": [
+        "夜の背景を選ぶ",
+        "右上の星だけを選ぶ",
+        "名前を保って色を変える"
+      ]
+    },
+    {
+      "category": "用語",
+      "title": "背景名",
+      "description": "台本から使う画像を指定するための名前。Nightで夜の絵を呼び出せる。",
+      "src": "assets/diagram-kamishibai-authoring-assets-1.gif",
+      "captions": [
+        "背景名とは？",
+        "台本から使う画像を指定するための名前",
+        "Nightで夜の絵を呼び出せる"
+      ]
+    },
+    {
+      "category": "Plus Editorの操作",
+      "title": "画像を指定する（操作手順）",
+      "description": "背景の一覧からNightを開く → 「選択」の矢印で星をクリックする → 「塗りつぶし」で色を選ぶ",
+      "src": "assets/diagram-kamishibai-authoring-assets-2.gif",
+      "captions": [
+        "背景の一覧からNightを開く",
+        "「選択」の矢印で星をクリックする",
+        "「塗りつぶし」で色を選ぶ"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "絵を直したら名前も変える？",
+      "description": "台本はNightという名前を使っている。名前はそのままで色だけを変えよう。",
+      "src": "assets/diagram-kamishibai-authoring-assets-3.gif",
+      "captions": [
+        "絵を直したら名前も変える？",
+        "台本はNightという名前を使っている",
+        "名前はそのままで色だけを変えよう"
+      ]
+    }
   ]
 }

@@ -392,5 +392,51 @@
         }
       ]
     }
+  ],
+  "diagrams": [
+    {
+      "category": "仕組み",
+      "title": "舞台とセリフを書く",
+      "description": "昼の場面にプラを登場させて、星を探すヒントを自分の言葉で書きます。",
+      "src": "assets/diagram-kamishibai-authoring-scene-0.gif",
+      "captions": [
+        "昼の背景を出す",
+        "プラを舞台に登場させる",
+        "登場したプラに言葉を話させる"
+      ]
+    },
+    {
+      "category": "用語",
+      "title": "登場ブロック",
+      "description": "場面に人物を出すための命令。セリフを話す前につないでおく。",
+      "src": "assets/diagram-kamishibai-authoring-scene-1.gif",
+      "captions": [
+        "登場ブロックとは？",
+        "場面に人物を出すための命令",
+        "セリフを話す前につないでおく"
+      ]
+    },
+    {
+      "category": "Plus Editorの操作",
+      "title": "舞台とセリフを書く（操作手順）",
+      "description": "紫の枠の中でDayを探す → すぐ下に緑の登場ブロックをはめる → セリフのブロックをつないで文を書く",
+      "src": "assets/diagram-kamishibai-authoring-scene-2.gif",
+      "captions": [
+        "紫の枠の中でDayを探す",
+        "すぐ下に緑の登場ブロックをはめる",
+        "セリフのブロックをつないで文を書く"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "セリフより先に何を置く？",
+      "description": "話す人が場面に登場している必要がある。背景、登場、セリフの順を見直そう。",
+      "src": "assets/diagram-kamishibai-authoring-scene-3.gif",
+      "captions": [
+        "セリフより先に何を置く？",
+        "話す人が場面に登場している必要がある",
+        "背景、登場、セリフの順を見直そう"
+      ]
+    }
   ]
 }

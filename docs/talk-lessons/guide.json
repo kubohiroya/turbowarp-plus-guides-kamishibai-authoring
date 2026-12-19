@@ -194,7 +194,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "台本の隣の講座用スプライトを開こう。「a キーが押されたとき」で始まるブロックのかたまりをクリックしてね。",
+          "text": "講座用スプライトのコード画面を見よう。「a キーが押されたとき」で始まるブロックのかたまりをクリックしてね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -369,6 +369,52 @@
             }
           ]
         }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "仕組み",
+      "title": "Editor の中を案内する",
+      "description": "発展編です。講座のタブで検索欄の案内を試します。星の紙芝居はそのまま保存できます。",
+      "src": "assets/diagram-kamishibai-authoring-guide-0.gif",
+      "captions": [
+        "講座用のAから案内を始める",
+        "検索欄が操作場所として示される",
+        "クリックした結果が変数に入る"
+      ]
+    },
+    {
+      "category": "用語",
+      "title": "エディター案内",
+      "description": "実際の画面で操作場所を示す仕組み。案内した場所の操作を待つこともできる。",
+      "src": "assets/diagram-kamishibai-authoring-guide-1.gif",
+      "captions": [
+        "エディター案内とは？",
+        "実際の画面で操作場所を示す仕組み",
+        "案内した場所の操作を待つこともできる"
+      ]
+    },
+    {
+      "category": "Plus Editorの操作",
+      "title": "Editor の中を案内する（操作手順）",
+      "description": "講座用スプライトのブロックを見る → Aのかたまりをクリックする → 検索欄を押して「案内結果」を見る",
+      "src": "assets/diagram-kamishibai-authoring-guide-2.gif",
+      "captions": [
+        "講座用スプライトのブロックを見る",
+        "Aのかたまりをクリックする",
+        "検索欄を押して「案内結果」を見る"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "組み立て用でAが見つからない？",
+      "description": "この練習は講座用スプライトに入っている。講座のタブに戻ってコードを開こう。",
+      "src": "assets/diagram-kamishibai-authoring-guide-3.gif",
+      "captions": [
+        "組み立て用でAが見つからない？",
+        "この練習は講座用スプライトに入っている",
+        "講座のタブに戻ってコードを開こう"
       ]
     }
   ]
