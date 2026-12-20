@@ -2,7 +2,7 @@
 import {addGuideNavigation} from './guide-navigation.mjs';
 import {readFile, writeFile, readdir} from 'node:fs/promises';
 import path from 'node:path';
-import {pairedLink, projectLink} from './project-links.ts';
+import {pairedHelp, projectHref, projectLink} from './project-links.ts';
 import {runViewHelp} from './block-lessons.ts';
 import {buildBlockPages} from './build-block-pages.ts';
 import {prepareDiagrams} from './diagram-index.mjs';
@@ -25,14 +25,17 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
     const index = lessons.map(({entry, manifest}: any) => ({...entry, title: manifest.title, summary: manifest.summary,
         project: '../work/' + entry.id + '-4.0.sb3', script: '../work/' + entry.id + '.k4.yml'}));
     await writeFile(path.join(output, 'index.json'), JSON.stringify({version: 1, course: course.id, title: course.title, lessons: index}, null, 2) + '\n');
-    const diagrams = await prepareDiagrams(root, index);
+    const diagrams = await prepareDiagrams(root, index.map(item => ({
+        ...item, launchHref: projectHref(folder, item.project, 'play')
+    })));
     for (const {entry, manifest} of lessons) await writeFile(path.join(output, entry.file),
         JSON.stringify({...manifest, diagrams: diagrams.byId.get(entry.id)}, null, 2) + '\n');
     const instructions = '<p>会話をクリックして次のセリフへ進みます。ステージにポインターを置いて Space キーで一時停止と再生、左右の矢印キーで説明、上下で場面を移動できます。</p>';
     const start = (work: string) => course.id !== 'kamishibai-authoring' ? '' : `<article class="start" id="start">
-        <h2>はじめての紙芝居</h2>
-        <p>作りかけの作品は先に保存しましょう。<span data-opening>初めての人は会話と練習作品を一緒に開きましょう。</span></p>
-        ${pairedLink(folder, work + 'first-story.sb3', work + combined, '第1〜6単元をプラとモコと一緒に始める')}
+        <p>作りかけの作品は先に保存しましょう。<span data-opening>初めての人は会話と練習作品を一緒に開けます。</span></p>
+        <div class="start-links" data-paired>${projectLink(folder, work + 'first-story.sb3', 'edit', '第1〜6単元をプラとモコと一緒に始める', work + combined)}</div>
+        <details><summary>練習の進め方・再開方法・完成見本</summary>
+        ${pairedHelp}
         <div class="start-links">
             ${projectLink(folder, work + index[0].id + '-4.0.sb3', 'play', '① プラとモコの第1単元を開く')}
             ${projectLink(folder, work + 'first-story.sb3', 'edit', '② 組み立て用の台本を開く')}
@@ -42,14 +45,15 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
         <div class="start-links examples">${guide(work)}${sample(work)}</div>
         <p>第5単元の検索の見本や完成見本は、コードを見ながら動かせます。書き替える場合は「コピーを作って編集」を選びます。</p>
         <details><summary>SB3ファイルを自分で開くには</summary><p><span data-manual><a download href="${work}${index[0].id}-4.0.sb3">第1単元</a> と <a download href="${work}first-story.sb3">組み立て用の台本</a> を保存します。</span>会話は<a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;mode=play" target="_blank" rel="noopener">再生専用</a>、見本は<a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;mode=view" target="_blank" rel="noopener">閲覧専用</a>で開きます。②は<a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja" target="_blank" rel="noopener">Plus Editor</a> の「ファイル」→「SB3ファイルを開く」で選びます。拡張は内容と製作者を確認し、信頼できる場合だけ有効にします。</p></details>
-        <p><a data-catalog href="${work === 'work/' ? '' : '../'}blocks/index.html">第7〜25単元　ブロック台本編へ</a>　単元ごとに新しい②を使います。</p></article>`;
+        </details>
+        <p><a data-catalog href="${work === 'work/' ? '' : '../'}blocks/index.html">第7〜25単元　ブロック台本編へ</a></p></article>`;
     const native = (item: any) => projectLink(folder, item.project, 'play', escape(item.title) + 'の会話を開く');
     const cards = index.map((item: any, i: number) => `<article id="chapter-${String(i + 1).padStart(2, '0')}"><h2>${i + 1}　${escape(item.title)}</h2><p>${escape(item.summary)}</p>${native(item)}
 ${item.unit === 'plan' ? '<a href="#start">② 組み立て用の台本の入口へ</a>' : item.unit === 'guide' ? guide('../work/') : '<p>第1単元で開いた②に戻りましょう。</p>'}
 <details><summary>会話と操作手順を読む</summary>${transcript(lessons[i].manifest.sections)}</details>
 <details><summary>教材のファイルとガイド</summary><a href="${escape(item.script)}">DSL台本</a><span data-download> · <a href="${escape(item.project)}" download>会話のSB3を保存</a></span> · <a data-lesson="${escape(item.file)}" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=${encodeURIComponent(publicRoot + '/talk-lessons/' + item.file)}">今の作品で会話ガイドを開く</a></details></article>`).join('\n');
     const nav = course.id === 'intro' ? '<nav><a data-catalog href="specialists.html">専門11講座・66単元</a> · <a href="../features/">機能ガイド</a></nav>' : '<nav><a data-catalog href="../index.html">図で見る手順と完成見本</a></nav>';
-    await writeFile(path.join(output, 'index.html'), page(course.title, `<h1>${escape(course.title)}</h1><p>${escape(course.summary)}</p>${start('../work/')}${diagrams.html()}${instructions}<p>通し版ではそのまま次の単元へ進みます。会話を一つずつ開いた人は、この一覧で次の単元を選びます。第5単元は発展編です。先に作品を保存するには、第4単元から第6単元へ進みます。「会話と操作手順を読む」でも手順を確認できます。</p>${nav}${cards.replaceAll('</article>', '<a href="#diagram-index">図解目次に戻る</a></article>')}<nav><a data-catalog href="../blocks/index.html">第7〜25単元のブロック台本編に進む</a></nav>`));
+    await writeFile(path.join(output, 'index.html'), page(course.title, `<header><h1>${escape(course.title)}</h1><p>${escape(course.summary)}</p></header>${start('../work/')}${diagrams.html()}${instructions}<p>通し版ではそのまま次の単元へ進みます。会話を一つずつ開いた人は、この一覧で次の単元を選びます。第5単元は発展編です。先に作品を保存するには、第4単元から第6単元へ進みます。「会話と操作手順を読む」でも手順を確認できます。</p>${nav}${cards.replaceAll('</article>', '<a href="#diagram-index">図解目次に戻る</a></article>')}<nav><a data-catalog href="../blocks/index.html">第7〜25単元のブロック台本編に進む</a></nav>`));
     const workLinks = index.map(item => `<li>${native({...item, project: item.id + '-4.0.sb3'})}</li>`).join('');
     await writeFile(path.join(root, 'docs/work', course.legacyName + '-index.html'), page(course.title,
         `<h1>${escape(course.title)}</h1>${start('')}${instructions}<a data-catalog href="../talk-lessons/index.html">単元ごとの会話と操作手順</a>${fullTalk('')}<ol>${workLinks}</ol>`));
