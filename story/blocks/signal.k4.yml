@@ -19,7 +19,7 @@ variables:
   summary: 台本からメッセージを送り、モコの動きが終わるまで待ちます。合図を変えて、ジャンプと横移動を切り替えます。
   motivation_title: やってみたいこと
   feature_title: ブロックの読み方
-  practice_title: 見本を変えてみよう
+  practice_title: ②の練習作品を変えてみよう
   more_title: 確かめよう
 scenes:
   motivation:

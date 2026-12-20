@@ -19,7 +19,7 @@ variables:
   summary: 表紙を開き、読む人が選んだ道で結末が変わる紙芝居を作ります。自分で題名とセリフを考え、保存した作品を両方の道で読みましょう。
   motivation_title: やってみたいこと
   feature_title: ブロックの読み方
-  practice_title: 見本を変えてみよう
+  practice_title: ②の練習作品を変えてみよう
   more_title: 確かめよう
 scenes:
   motivation:
@@ -85,7 +85,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: practice-3
-        text: "二つの結末を見たら止めよう。このページで題名、最初の一言、空と丘の結末、最後のカードを考えよう。"
+        text: "二つの結末を見たら止めよう。第25単元のページで題名、最初の一言、空と丘の結末、最後のカードを考えよう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]

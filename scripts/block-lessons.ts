@@ -17,5 +17,5 @@ export async function readBlockLessons(root: string) {
 }
 
 // Keep the fallback visible beside both launch buttons, including on local previews.
-export const runViewHelp = `<p class="run-help"><strong>会話や緑の旗が見えないとき</strong><br>プラのコードが空でも大丈夫。右側に「実行画面」タブがあれば押します。なければエディター上部の赤い「実行画面を開く」を押し、開いた別のウィンドウを見ましょう。①の会話が始まらなければ緑の旗を押します。</p>
-<p class="title-help"><strong>②で作品を始めるとき</strong><br>緑の旗を押します。表紙が出たら、緑色の「紙芝居を始める」を押します。読み終わって表紙に戻ったら、同じボタンでもう一度読めます。</p>`;
+export const runViewHelp = `<p class="run-help"><strong>①の会話を進める</strong><br>会話をクリックします。始まらないときは①の緑の旗を押しましょう。</p>
+<p class="title-help"><strong>②で作品を始めるとき</strong><br>緑の旗を押します。表紙が出たら、緑色の「紙芝居を始める」を押します。旗が見えないときは「実行画面」タブか、上部の「実行画面を開く」を押します。</p>`;

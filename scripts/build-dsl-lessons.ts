@@ -15,65 +15,10 @@ import {readCourse, combineCourse} from './lesson-dsl.ts';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const sha = (data: string | Uint8Array, algorithm = 'sha256') => createHash(algorithm).update(data).digest('hex');
 const zip = (files: any) => zipSync(files, {mtime: new Date(1980, 0, 1)});
-const literal = (value: string) => [1, [10, value]];
-const block = (opcode: string, next: string | null, parent: string | null, inputs = {}, fields = {}, topLevel = false) =>
-    ({opcode, next, parent, inputs, fields, shadow: false, topLevel, ...(topLevel ? {x: 40, y: 240} : {})});
-const escape = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-
-export function lessonWorkspace(project: any, providerId: string, documentId: string, practiceName: string) {
-    return editorWorkspace(project, {
-        'lesson-source': {kind: 'document', providerId, documentId},
-        'lesson-practice': {
-            kind: 'sprite', name: practiceName, stage: false, section: 0,
-            // Keep the first stack below the category bar and fit the practice area on a laptop.
-            pane: {code: {scale: 0.56, x: 0, y: 50}}
-        }
-    });
-}
-
-/** Only a real Editor action may finish the bridge; cancellation stops this story. */
-function installWait(stage: any, message: string, spec: any, index: number) {
-    const prefix = 'guide' + index, variable = prefix + 'Result';
-    const b = (name: string) => prefix + name;
-    stage.broadcasts[prefix] = message;
-    stage.variables[variable] = ['講座の操作結果' + index, ''];
-    Object.assign(stage.blocks, {
-        [b('Hat')]: block('event_whenbroadcastreceived', b('Result'), null, {}, {BROADCAST_OPTION: [message, prefix]}, true),
-        [b('Result')]: block('data_setvariableto', b('Guard'), b('Hat'), {VALUE: [3, b('Wait'), [10, '']]},
-            {VARIABLE: ['講座の操作結果' + index, variable]}),
-        [b('Wait')]: block('kubohiroyaeditorguide_showAndWait', null, b('Result'), {
-            TARGET: literal(spec.target), MESSAGE: literal(spec.message), ACTION: literal(spec.action)}),
-        [b('Guard')]: block('control_if', null, b('Result'), {CONDITION: [2, b('Not')], SUBSTACK: [2, b('Stop')]}),
-        [b('Not')]: block('operator_not', null, b('Guard'), {OPERAND: [2, b('Completed')]}),
-        [b('Completed')]: block('operator_equals', null, b('Not'), {OPERAND1: [3, b('Value'), [10, '']], OPERAND2: literal('completed')}),
-        [b('Value')]: block('data_variable', null, b('Completed'), {}, {VARIABLE: ['講座の操作結果' + index, variable]}),
-        [b('Stop')]: {...block('control_stop', null, b('Guard'), {}, {STOP_OPTION: ['all', null]}),
-            mutation: {tagName: 'mutation', children: [], hasnext: 'false'}}
-    });
-}
 
 /** One backdrop for every section: the heading text is drawn by Heading.setText from the script. */
 function board() {
     return strToU8('<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360"><rect width="480" height="360" fill="#eef2fb"/><rect width="480" height="68" fill="#343c78"/><text x="18" y="340" font-family="sans-serif" font-size="12" fill="#343c78">ステージをクリックして進む　Space で一時停止・再生</text></svg>');
-}
-
-/** The Heading actor starts blank; setText replaces its skin with the rendered heading. */
-const blankCostume = strToU8('<svg xmlns="http://www.w3.org/2000/svg" width="2" height="2"/>');
-
-/** Keep broadcast identities separate when several practice sprites share a course. */
-export function isolatePractice(target: any, prefix: string) {
-    const ids = new Map<string, string>();
-    for (const group of ['blocks', 'variables', 'lists', 'broadcasts', 'comments']) {
-        for (const id of Object.keys(target[group] ?? {})) ids.set(id, prefix + id);
-    }
-    const messages = new Map(Object.values(target.broadcasts).map((name: any) => [name, prefix + name]));
-    const rewrite = (value: any): any => {
-        if (typeof value === 'string') return ids.get(value) ?? messages.get(value) ?? value;
-        if (Array.isArray(value)) return value.map(rewrite);
-        if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([key, child]) => [ids.get(key) ?? key, rewrite(child)]));
-        return value;
-    };
-    return rewrite(target);
 }
 
 export async function buildDslLessons() {
@@ -91,18 +36,18 @@ export async function buildDslLessons() {
         await import(pathToFileURL(path.join(appRoot, 'dist/builder/index.js')).href);
     const schema = JSON.parse(await readFile(path.join(appRoot, 'schema/dsl-4.schema.json'), 'utf8'));
     const combined = combineCourse(course, lessons);
-    const combinedSource = '# 各単元の story/lessons/*.k4.yml から生成した通し台本。作品内では直接編集できます。\n' +
+    const combinedSource = '# 各単元の story/lessons/*.k4.yml から生成した通し台本。講座では会話だけを実行します。\n' +
         YAML.stringify(combined.document, {lineWidth: 0, aliasDuplicateObjects: false});
     await writeFile(path.join(storyRoot, course.legacyName + '.k4.yml'), combinedSource);
     await mkdir(output, {recursive: true});
     const jobs = [...lessons.map(lesson => ({name: lesson.entry.id, sourcePath: lesson.entry.source, source: lesson.source,
-        document: lesson.document, waits: lesson.presentation.operationWaits, lessons: [lesson], combined: false})),
+        document: lesson.document, waits: lesson.presentation.operationWaits, lessons: [lesson]})),
     {name: course.legacyName, sourcePath: course.legacyName + '.k4.yml', source: combinedSource,
-        document: combined.document, waits: combined.waits, lessons, combined: true}];
+        document: combined.document, waits: combined.waits, lessons}];
     const blocks = await readBlockLessons(root);
     const blockOutput = path.join(root, 'docs/blocks');
     const practice = await buildBlockPractice([...blocks.map(unit => unit.id), 'manual']);
-    const blockJobs = blocks.map(unit => ({...unit, lessons: [unit], waits: {}, combined: false}));
+    const blockJobs = blocks.map(unit => ({...unit, lessons: [unit], waits: {}}));
     const records = [], talks = [];
     for (const job of [...jobs, ...blockJobs]) {
         const isBlockLesson = 'id' in job;
@@ -117,20 +62,8 @@ export async function buildDslLessons() {
         };
         stage.costumes.push(addAsset('board', board(), 'svg', [240, 180]));
         stage.currentCostume = stage.costumes.length - 1;
-        Object.entries(job.waits).forEach(([message, spec], i) => installWait(stage, message, spec, i));
-        const spriteFiles = new Set<string>();
-        for (const lesson of job.lessons) {
-            const filename = lesson.manifest.sprite;
-            if (isBlockLesson || spriteFiles.has(filename)) continue;
-            spriteFiles.add(filename);
-            const archive = unzipSync(await readFile(path.join(root, 'docs/talk-lessons', filename)));
-            let sprite = JSON.parse(strFromU8(archive['sprite.json']));
-            if (job.combined) sprite = isolatePractice(sprite, lesson.entry.id + ':');
-            sprite.visible = false;
-            for (const [file, data] of Object.entries(archive)) if (file !== 'sprite.json') files[file] = data;
-            project.targets.push(sprite);
-        }
-        const practiceName = project.targets[1]?.name;
+        // A player has no editor controls. The search exercise runs in a separate project.
+        assert.deepEqual(job.waits, {}, 'A tutorial cannot wait for controls in another project');
         for (const [actor, costume, filename] of [['Pura', 'PuraExplain', 'pura-explain.png'], ['Moko', 'MokoThink', 'moko-think.png']]) {
             const archive = unzipSync(await readFile(path.join(root, 'docs/talk-lessons/assets', actor.toLowerCase() + '.sprite3')));
             const sprite = JSON.parse(strFromU8(archive['sprite.json']));
@@ -145,16 +78,12 @@ export async function buildDslLessons() {
         }
         // Plus Editor keys saved layouts by each target's first costume. Keep lessons
         // with different embedded documents from restoring the previous unit's tabs.
-        const headingCostume = isBlockLesson
-            ? strToU8(`<svg xmlns="http://www.w3.org/2000/svg" width="2" height="2"><title>${job.id}</title></svg>`)
-            : blankCostume;
+        const headingCostume = strToU8(`<svg xmlns="http://www.w3.org/2000/svg" width="2" height="2"><title>${isBlockLesson ? job.id : job.name}</title></svg>`);
         const heading = structuredClone(project.targets.at(-1));
         Object.assign(heading, {name: 'Heading', visible: false, blocks: {}, variables: {}, lists: {}, broadcasts: {}, comments: {},
             costumes: [addAsset('Heading', headingCostume, 'svg', [1, 1])], currentCostume: 0, sounds: [],
             layerOrder: project.targets.length, x: 0, y: 146, size: 100, direction: 90, draggable: false});
         project.targets.push(heading);
-        if (Object.values(project.targets).some((target: any) => Object.values(target.blocks).some((b: any) => b.opcode.startsWith('kubohiroyaeditorguide_'))))
-            project.extensions = [...new Set([...project.extensions, 'kubohiroyaeditorguide'])];
         project.meta.agent = 'Pura and Moko / editable tutorial DSL';
         files['project.json'] = strToU8(JSON.stringify(project));
         const sourceName = path.basename(job.sourcePath);
@@ -173,11 +102,11 @@ export async function buildDslLessons() {
         const reference = hat.fields.DOCUMENT[0].split(':');
         assert.equal(reference.length, 4); assert.equal(reference[0], 'tw-embedded-yaml');
         const providerId = decodeURIComponent(reference[2]), documentId = decodeURIComponent(reference[3]);
-        const workspace = isBlockLesson ? editorWorkspace(builtProject, {
+        const workspace = editorWorkspace(builtProject, {
             'lesson-source': {kind: 'document', providerId, documentId},
             'lesson-practice': {kind: 'sprite', name: 'Stage', stage: true, section: 0,
                 pane: {code: {scale: 0.5, x: 0, y: 45}}}
-        }) : lessonWorkspace(builtProject, providerId, documentId, practiceName);
+        });
         built['tw-plus/workspace.json'] = strToU8(JSON.stringify(workspace));
         const bytes = zip(built), filename = job.name + '-4.0.sb3';
         if (isBlockLesson) {

@@ -52,8 +52,8 @@
       },
       "links": [
         {
-          "label": "この単元の詳しい操作と確認事項",
-          "url": "../index.html#talk-guide"
+          "label": "検索の見本と組み立て用の台本の入口",
+          "url": "../index.html#start"
         },
         {
           "label": "完成見本のブロックと昼・夜の画面",
@@ -71,30 +71,8 @@
     },
     "practice-0": {},
     "practice-1": {},
-    "practice-2": {
-      "placement": {
-        "pura": {
-          "target": "project.search",
-          "side": "bottom"
-        },
-        "moko": {
-          "target": "project.search",
-          "side": "bottom"
-        }
-      }
-    },
-    "practice-3": {
-      "placement": {
-        "pura": {
-          "target": "project.search",
-          "side": "bottom"
-        },
-        "moko": {
-          "target": "project.search",
-          "side": "bottom"
-        }
-      }
-    },
+    "practice-2": {},
+    "practice-3": {},
     "question": {},
     "explanation": {},
     "caution-0": {},
@@ -125,11 +103,5 @@
       ]
     }
   },
-  "operationWaits": {
-    "講座の操作を確かめる": {
-      "target": "project.search",
-      "action": "click",
-      "message": "検索欄をクリックして、紙芝居の続きに戻ろう。"
-    }
-  }
+  "operationWaits": {}
 }

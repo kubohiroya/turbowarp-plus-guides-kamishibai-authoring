@@ -16,7 +16,7 @@ presentation:
     Moko: {name: モコ, side: right}
 variables:
   title: 紙芝居をつくる：Editor の中を案内する
-  summary: 発展編です。講座のタブで検索欄の案内を試します。星の紙芝居はそのまま保存できます。
+  summary: 発展編です。検索の見本で、案内がどの操作を待つか読み取ります。星の紙芝居はそのまま残します。
   motivation_title: 動機
   feature_title: 機能
   practice_title: 使い方
@@ -37,7 +37,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: clarify
-        text: できるよ。今度は、画面の中の本物の検索欄を案内してみよう。
+        text: できるよ。案内する場所と、次に進む合図を見てみよう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -55,7 +55,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 発展編です。講座のタブで検索欄の案内を試します。星の紙芝居はそのまま保存できます。
+        text: 発展編です。検索の見本で、案内がどの操作を待つか読み取ります。星の紙芝居はそのまま残します。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -88,29 +88,28 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この練習は講座のタブだけでできるよ。自分の星の紙芝居は開いたままにしておこう。
+        text: ②の星の紙芝居は閉じずに、講座一覧から「検索の見本」を開こう。読むだけでいいよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: practice-0
-        text: 講座用スプライトのコード画面を見よう。「a キーが押されたとき」で始まるブロックのかたまりをクリックしてね。
+        text: 星のスプライトで「a キーが押されたとき」を探そう。案内先と、待っている操作は何かな？
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: practice-1
-        text: 検索欄に案内が出たよ。そこをクリックしたら、変数「案内結果」に結果が入るんだね。
+        text: project.search は検索欄、click はクリックだね。操作の結果が変数「案内結果」に入るよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: practice-2
-        text: 今度は検索欄に「場面」と入れてみよう。講座のどのブロックで使っているか見つかったかな？
+        text: 実際に試すなら、見本の「コピーを作って編集」を押そう。コピーで a のかたまりをクリックすると、検索欄に案内が出るよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: practice-3
-        text: この単元の紙芝居でも、このあと検索欄に案内が出るよ。もう一度そこをクリックして先へ進もう。
+        text: 検索欄を押すと案内が閉じるんだね。コピーを作らずに、見本を読んだだけでも次へ進めるよ。
         waitFor: advance
-    - broadcastMessageAndWait: 講座の操作を確かめる
     - goto: more
   more:
     # 4 補足
@@ -135,7 +134,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: caution-0
-        text: 見つからないときは講座のコード画面に戻って、上の検索欄を探してね。
+        text: 検索欄はコピーを開いた編集画面の上にあるよ。会話や閲覧専用の画面には出ないよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]

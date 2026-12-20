@@ -25,7 +25,7 @@ const manifest = JSON.parse(await read('manifest.json'));
 const guides = YAML.parse(await readFile(root + '/story/blocks/practice.yml', 'utf8'));
 const sha = (bytes: Uint8Array | string) => createHash('sha256').update(bytes).digest('hex');
 
-test('nineteen block lessons link the right scripts and share their editable conversation with the page', async () => {
+test('nineteen block lessons pair a play-only conversation with the matching editable exercise', async () => {
     const catalog = await read('index.html');
     const lessons = await readBlockLessons(root);
     assert.equal(lessons.length, 19);
@@ -39,9 +39,26 @@ test('nineteen block lessons link the right scripts and share their editable con
         assert.equal(talk.sourceSha256, sha(source));
         assert.ok(catalog.includes(`href="${id}.html">第${i + 7}単元`));
         const page = await read(id + '.html');
-        const files = [talk.filename, ...(id === 'pose' ? ['manual.sb3'] : []), id + '.sb3'];
-        assert.deepEqual([...page.matchAll(/data-project="([^"]+)"/g)].map(m => m[1]), files);
-        for (const file of files) assert.ok(page.includes(encodeURIComponent('/blocks/' + file)));
+        const exercise = id === 'pose' ? 'manual.sb3' : id + '.sb3';
+        const links = [...page.matchAll(/data-project="([^"]+)"(?: data-tutorial="([^"]+)")? href="([^"]+)"/g)];
+        assert.ok(page.includes(`data-project="${exercise}" data-tutorial="${talk.filename}" target="_blank"`));
+        assert.ok(page.includes('<template data-paired>'));
+        assert.ok(!page.includes('tutorial_url='));
+        assert.match(page, /<small>再生専用<\/small>/);
+        const expected = [[talk.filename, 'play'], [exercise, 'edit']];
+        if (id === 'pose') expected.push(['pose.sb3', 'view']);
+        assert.equal(links.length, expected.length, id);
+        for (const [j, [, project, tutorial, href]] of links.entries()) {
+            const [file, mode] = expected[j];
+            const params = new URL(href.replaceAll('&amp;', '&')).searchParams;
+            const root = 'https://kubohiroya.github.io/turbowarp-plus-guides-kamishibai-authoring/blocks/';
+            assert.equal(project, file);
+            assert.equal(tutorial, undefined);
+            assert.equal(params.get('mode'), mode);
+            assert.equal(params.get('project_url'), root + file);
+            assert.equal(params.has('tutorial_url'), false);
+            assert.equal(params.get('autoplay'), mode === 'play' ? '1' : null);
+        }
         const data = await readFile(docs + talk.filename);
         assert.equal(sha(data), talk.sha256);
         const archive = unzipSync(data);
@@ -49,6 +66,10 @@ test('nineteen block lessons link the right scripts and share their editable con
         const component = project.extensionStorage.kubohiroyakamishibai4.components.kubohiroyakamishibairuntime4;
         assert.equal(component.sourceDocuments.files[id + '.k4.yml'].source, source);
         assert.equal(component.application.startup, 'story');
+        assert.equal(component.artifact.controlProfile, 'tutorial');
+        const practiceTitle = lesson.manifest.sections[2].title;
+        assert.match(practiceTitle, /^②/);
+        assert.ok(page.includes('<h2>' + practiceTitle + '</h2>'));
         const {panels, project: signature} = JSON.parse(strFromU8(archive['tw-plus/workspace.json'])).slices.workspace;
         assert.ok(!signatures.has(signature), id + ' shares another lesson’s saved layout');
         signatures.add(signature);

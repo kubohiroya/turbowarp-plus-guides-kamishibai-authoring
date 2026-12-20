@@ -4,6 +4,7 @@ import {mkdir, readFile, writeFile, copyFile} from 'node:fs/promises';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {zipSync, strToU8} from 'fflate';
+import {editorWorkspace} from './editor-workspace.ts';
 
 export async function buildTalkAssets(root: string, course: any, lessons: any[]) {
     const output = path.join(root, 'docs/talk-lessons'), assets = path.join(output, 'assets');
@@ -37,6 +38,28 @@ export async function buildTalkAssets(root: string, course: any, lessons: any[])
             rotationCenterX: 50, rotationCenterY: 50}, ...(practice.extraCostumes ?? [])];
         await writeFile(path.join(output, manifest.sprite), zip({'sprite.json': strToU8(JSON.stringify(practice.target)),
             [artId + '.svg']: art, ...(practice.files ?? {})}));
+        if (entry.unit === 'guide') {
+            // This example uses Scratch and Editor Guide only. It never starts a lesson.
+            const backdrop = strToU8('<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360"><path fill="#21345c" d="M0 0h480v360H0z"/></svg>');
+            const backgroundId = hash(backdrop);
+            const stage = {
+                isStage: true, name: 'Stage', variables: {}, lists: {}, broadcasts: {}, blocks: {}, comments: {},
+                currentCostume: 0, costumes: [{name: '夜空', assetId: backgroundId, md5ext: backgroundId + '.svg',
+                    dataFormat: 'svg', bitmapResolution: 1, rotationCenterX: 240, rotationCenterY: 180}],
+                sounds: [], volume: 100, layerOrder: 0, tempo: 60, videoState: 'off', videoTransparency: 50
+            };
+            const star = {...practice.target, name: '星', layerOrder: 1};
+            const project = {targets: [stage, star], monitors: [], extensions: ['kubohiroyaeditorguide'],
+                meta: {semver: '3.0.0', vm: '0.2.0', agent: 'TurboWarp Plus Guides'}};
+            const workspace = editorWorkspace(project, {
+                'lesson-practice': {kind: 'sprite', name: star.name, stage: false, section: 0,
+                    pane: {code: {scale: 0.56, x: 0, y: 50}}}
+            });
+            await writeFile(path.join(root, 'docs/work/guide-example.sb3'), zip({
+                'project.json': strToU8(JSON.stringify(project)), 'tw-plus/workspace.json': strToU8(JSON.stringify(workspace)),
+                [backgroundId + '.svg']: backdrop, [artId + '.svg']: art, ...(practice.files ?? {})
+            }));
+        }
         checks.push({id: manifest.id, fixture: manifest.sprite, ...practice.check});
     }
     await writeFile(path.join(output, 'practice-checks.json'), JSON.stringify(checks, null, 2) + '\n');

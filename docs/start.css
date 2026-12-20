@@ -35,3 +35,17 @@
     padding-left: .9rem;
     margin-bottom: 1rem;
 }
+a[data-project] small {
+    display: inline-block;
+    margin-inline-start: .6em;
+    font-size: .8em;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.start .start-links:not([data-paired]) a[data-project] {
+    background: #f2edfc;
+    color: #472580;
+    border: 1px solid #b9a9d8;
+}
+.start .start-links:not([data-paired]) a[data-project]:hover { background: #e6dcfb }
+.start .examples a[data-project] small { color: #285967 }

@@ -42,6 +42,12 @@ createServer(async (request, response) => {
       response.writeHead(404).end();
       return;
     }
+    // A local editor on another port fetches the exercise and the player project separately.
+    const origin = request.headers.origin;
+    if (filename.endsWith('.sb3') && origin && /^https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/.test(origin)) {
+      response.setHeader('Access-Control-Allow-Origin', origin);
+      response.setHeader('Vary', 'Origin');
+    }
     const bytes = await readFile(filename);
     response.writeHead(200, {'Content-Type': contentType, 'Content-Length': bytes.length});
     response.end(request.method === 'HEAD' ? undefined : bytes);
