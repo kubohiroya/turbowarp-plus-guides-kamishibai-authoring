@@ -16,7 +16,7 @@
     }
   },
   "title": "紙芝居をつくる：Editor の中を案内する",
-  "summary": "発展編です。講座のタブで検索欄の案内を試します。星の紙芝居はそのまま保存できます。",
+  "summary": "発展編です。検索の見本で、案内がどの操作を待つか読み取ります。星の紙芝居はそのまま残します。",
   "sections": [
     {
       "id": "motivation",
@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "できるよ。今度は、画面の中の本物の検索欄を案内してみよう。",
+          "text": "できるよ。案内する場所と、次に進む合図を見てみよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "発展編です。講座のタブで検索欄の案内を試します。星の紙芝居はそのまま保存できます。",
+          "text": "発展編です。検索の見本で、案内がどの操作を待つか読み取ります。星の紙芝居はそのまま残します。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -161,7 +161,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この練習は講座のタブだけでできるよ。自分の星の紙芝居は開いたままにしておこう。",
+          "text": "②の星の紙芝居は閉じずに、講座一覧から「検索の見本」を開こう。読むだけでいいよ。",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -174,8 +174,8 @@
           },
           "links": [
             {
-              "label": "この単元の詳しい操作と確認事項",
-              "url": "../index.html#talk-guide"
+              "label": "検索の見本と組み立て用の台本の入口",
+              "url": "../index.html#start"
             },
             {
               "label": "完成見本のブロックと昼・夜の画面",
@@ -194,7 +194,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "講座用スプライトのコード画面を見よう。「a キーが押されたとき」で始まるブロックのかたまりをクリックしてね。",
+          "text": "星のスプライトで「a キーが押されたとき」を探そう。案内先と、待っている操作は何かな？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -209,7 +209,7 @@
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "検索欄に案内が出たよ。そこをクリックしたら、変数「案内結果」に結果が入るんだね。",
+          "text": "project.search は検索欄、click はクリックだね。操作の結果が変数「案内結果」に入るよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -224,14 +224,14 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "今度は検索欄に「場面」と入れてみよう。講座のどのブロックで使っているか見つかったかな？",
+          "text": "実際に試すなら、見本の「コピーを作って編集」を押そう。コピーで a のかたまりをクリックすると、検索欄に案内が出るよ。",
           "placement": {
             "pura": {
-              "target": "project.search",
+              "target": "code.workspace",
               "side": "bottom"
             },
             "moko": {
-              "target": "project.search",
+              "target": "code.workspace",
               "side": "bottom"
             }
           }
@@ -239,14 +239,14 @@
         {
           "id": "practice-3",
           "actor": "moko",
-          "text": "この単元の紙芝居でも、このあと検索欄に案内が出るよ。もう一度そこをクリックして先へ進もう。",
+          "text": "検索欄を押すと案内が閉じるんだね。コピーを作らずに、見本を読んだだけでも次へ進めるよ。",
           "placement": {
             "pura": {
-              "target": "project.search",
+              "target": "code.workspace",
               "side": "bottom"
             },
             "moko": {
-              "target": "project.search",
+              "target": "code.workspace",
               "side": "bottom"
             }
           }
@@ -290,7 +290,7 @@
         {
           "id": "caution-0",
           "actor": "pura",
-          "text": "見つからないときは講座のコード画面に戻って、上の検索欄を探してね。",
+          "text": "検索欄はコピーを開いた編集画面の上にあるよ。会話や閲覧専用の画面には出ないよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -376,10 +376,10 @@
     {
       "category": "仕組み",
       "title": "Editor の中を案内する",
-      "description": "発展編です。講座のタブで検索欄の案内を試します。星の紙芝居はそのまま保存できます。",
+      "description": "発展編です。検索の見本で、案内がどの操作を待つか読み取ります。星の紙芝居はそのまま残します。",
       "src": "assets/diagram-kamishibai-authoring-guide-0.gif",
       "captions": [
-        "講座用のAから案内を始める",
+        "見本のAから案内を始める",
         "検索欄が操作場所として示される",
         "クリックした結果が変数に入る"
       ]
@@ -398,23 +398,23 @@
     {
       "category": "Plus Editorの操作",
       "title": "Editor の中を案内する（操作手順）",
-      "description": "講座用スプライトのブロックを見る → Aのかたまりをクリックする → 検索欄を押して「案内結果」を見る",
+      "description": "検索の見本を開く → 星のAのかたまりを読む → 検索欄とクリックの指定を探す",
       "src": "assets/diagram-kamishibai-authoring-guide-2.gif",
       "captions": [
-        "講座用スプライトのブロックを見る",
-        "Aのかたまりをクリックする",
-        "検索欄を押して「案内結果」を見る"
+        "検索の見本を開く",
+        "星のAのかたまりを読む",
+        "検索欄とクリックの指定を探す"
       ]
     },
     {
       "category": "FAQ",
-      "title": "組み立て用でAが見つからない？",
-      "description": "この練習は講座用スプライトに入っている。講座のタブに戻ってコードを開こう。",
+      "title": "実際に案内を出すには？",
+      "description": "見本のコピーを作って編集する。コピーでAのかたまりを押そう。",
       "src": "assets/diagram-kamishibai-authoring-guide-3.gif",
       "captions": [
-        "組み立て用でAが見つからない？",
-        "この練習は講座用スプライトに入っている",
-        "講座のタブに戻ってコードを開こう"
+        "実際に案内を出すには？",
+        "見本のコピーを作って編集する",
+        "コピーでAのかたまりを押そう"
       ]
     }
   ]

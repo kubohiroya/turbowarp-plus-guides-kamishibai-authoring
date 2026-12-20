@@ -19,7 +19,7 @@ variables:
   summary: ひじを曲げる、腕を広げる。二つのポーズを順に認識すると、昼から星の夜に進みます。
   motivation_title: やってみたいこと
   feature_title: ブロックの読み方
-  practice_title: 見本を変えてみよう
+  practice_title: ②の練習作品を変えてみよう
   more_title: 確かめよう
 scenes:
   motivation:
@@ -36,7 +36,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: motivation-2
-        text: "まずは②の「手動練習」を開こう。ここではカメラを使わずに、場面が変わるところを作るよ。"
+        text: "まずは②の「手動練習」を見よう。ここではカメラを使わずに、場面が変わるところを作るよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -115,7 +115,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: practice-6
-        text: "自分で組むときは③を別名で保存しよう。dance の属性を残し、「ポーズ」から赤い枠と手順を出し、二つのラベルを順に入れるよ。"
+        text: "自分で組むときは③の「コピーを作って編集」を押そう。dance の属性を残し、「ポーズ」から赤い枠と手順を出し、二つのラベルを順に入れるよ。"
         waitFor: advance
     - goto: more
   more:

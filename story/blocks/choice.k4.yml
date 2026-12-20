@@ -19,7 +19,7 @@ variables:
   summary: 「空を探す」「丘を探す」の二つのボタンを出し、読む人が選んだ場面へ進めます。
   motivation_title: やってみたいこと
   feature_title: ブロックの読み方
-  practice_title: 見本を変えてみよう
+  practice_title: ②の練習作品を変えてみよう
   more_title: 確かめよう
 scenes:
   motivation:
@@ -85,7 +85,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: practice-3
-        text: "停止し、choose の最後の選択肢の白い欄を開こう。下の「ボタンの言葉を替えた例」を全部コピーして、欄全体を置き換えよう。"
+        text: "停止し、choose の最後の選択肢の白い欄を開こう。単元ページの「ボタンの言葉を替えた例」を全部コピーして、欄全体を置き換えよう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

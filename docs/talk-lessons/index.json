@@ -54,7 +54,7 @@
       "source": "lessons/kamishibai-authoring-guide.k4.yml",
       "presentation": "lessons/kamishibai-authoring-guide.presentation.json",
       "title": "紙芝居をつくる：Editor の中を案内する",
-      "summary": "発展編です。講座のタブで検索欄の案内を試します。星の紙芝居はそのまま保存できます。",
+      "summary": "発展編です。検索の見本で、案内がどの操作を待つか読み取ります。星の紙芝居はそのまま残します。",
       "project": "../work/kamishibai-authoring-guide-4.0.sb3",
       "script": "../work/kamishibai-authoring-guide.k4.yml"
     },

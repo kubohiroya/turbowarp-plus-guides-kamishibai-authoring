@@ -2,13 +2,13 @@
 import {addGuideNavigation} from './guide-navigation.mjs';
 import {readFile, writeFile, readdir} from 'node:fs/promises';
 import path from 'node:path';
+import {pairedPreview, projectLink} from './project-links.ts';
 import {runViewHelp} from './block-lessons.ts';
 import {buildBlockPages} from './build-block-pages.ts';
 import {prepareDiagrams} from './diagram-index.mjs';
 import {createHash} from 'node:crypto';
 const escape = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const style = 'body{font:16px/1.8 system-ui,sans-serif;background:#f3f5fa;color:#263044;margin:0}main{max-width:960px;margin:auto;padding:24px}article{background:white;border:1px solid #d8dce7;border-radius:12px;padding:20px;margin:18px 0}h1{font-size:26px;text-wrap:balance}h2{font-size:20px}a{color:#584087}a:focus-visible{outline:3px solid #7051b5}nav,a[data-project]{display:block;margin:12px 0}a[data-project]{padding:8px 12px;background:#eee8ff;border-radius:6px}details{margin-top:12px}li{margin:6px 0}';
-const editorHref = (project: string) => 'https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=' + encodeURIComponent(project);
 const localLinks = '<script src="../local-links.js"></script>';
 const page = (title: string, body: string) => `<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${escape(title)}</title><style>${style}</style><link rel="stylesheet" href="../start.css"><main>${body}</main>${localLinks}</html>\n`;
 const transcript = (sections: any[], withLinks = true) => sections.map(s => `<h3>${escape(s.title)}</h3><ol>${s.steps.map((step: any) => `<li><strong>${step.actor === 'pura' ? 'プラ' : 'モコ'}</strong>：${escape(step.text).replaceAll('\n', '<br>')}${withLinks && step.links?.length ? '<p>' + step.links.map((link: any) => `<a href="${escape(link.url)}">${escape(link.label)}</a>`).join(' · ') + '</p>' : ''}</li>`).join('')}</ol>`).join('');
@@ -16,32 +16,43 @@ const transcript = (sections: any[], withLinks = true) => sections.map(s => `<h3
 export async function buildLessonPages(root: string, course: any, lessons: any[]) {
     const output = path.join(root, 'docs/talk-lessons');
     const publicRoot = 'https://kubohiroya.github.io/turbowarp-plus-guides-' + course.id;
-    await buildBlockPages(root, publicRoot, editorHref);
+    await buildBlockPages(root, publicRoot);
+    const folder = publicRoot + '/work';
+    const combined = course.legacyName + '-4.0.sb3';
+    const guide = (work: string) => projectLink(folder, work + 'guide-example.sb3', 'view', '検索の見本を開く');
+    const sample = (work: string) => projectLink(folder, work + 'starter-4.0.sb3', 'view', '完成見本を開く');
+    const fullTalk = (work: string) => projectLink(folder, work + combined, 'play', '第1〜6単元の会話を続けて聞く');
     const index = lessons.map(({entry, manifest}: any) => ({...entry, title: manifest.title, summary: manifest.summary,
         project: '../work/' + entry.id + '-4.0.sb3', script: '../work/' + entry.id + '.k4.yml'}));
     await writeFile(path.join(output, 'index.json'), JSON.stringify({version: 1, course: course.id, title: course.title, lessons: index}, null, 2) + '\n');
     const diagrams = await prepareDiagrams(root, index);
     for (const {entry, manifest} of lessons) await writeFile(path.join(output, entry.file),
         JSON.stringify({...manifest, diagrams: diagrams.byId.get(entry.id)}, null, 2) + '\n');
-    const instructions = '<p>ステージをクリックして次のセリフへ進みます。ステージにポインターを置いて Space キーを押すと、一時停止と再生を切り替えられます。左右の矢印キーで説明を、上下で場面を移動できます。編集中はステージをクリックしてください。旧レイアウトでは「切り替えて続ける」を選びます。</p>';
+    const instructions = '<p>会話をクリックして次のセリフへ進みます。ステージにポインターを置いて Space キーで一時停止と再生、左右の矢印キーで説明、上下で場面を移動できます。</p>';
     const start = (work: string) => course.id !== 'kamishibai-authoring' ? '' : `<article class="start" id="start">
         <h2>はじめての紙芝居</h2>
-        <p>作りかけの作品は先に保存しましょう。<span data-opening>まず①を開き、プラに案内されたらこのページに戻って②を開きます。</span></p>
+        <p>作りかけの作品は先に保存しましょう。<span data-opening>まず①で会話を聞きます。練習するときはこのページに戻って②を開きましょう。①と②はそれぞれ別のタブで開きます。</span></p>
+        ${pairedPreview(work + 'first-story.sb3', work + combined, '第1〜6単元をプラとモコと一緒に始める')}
         <div class="start-links">
-            <a data-project="${work}${index[0].id}-4.0.sb3" target="_blank" rel="noopener" href="${editorHref(publicRoot + '/work/' + index[0].id + '-4.0.sb3')}">① プラとモコの第1単元を開く</a>
-            <a data-project="${work}first-story.sb3" target="_blank" rel="noopener" href="${editorHref(publicRoot + '/work/first-story.sb3')}">② 組み立て用の台本を開く</a>
+            ${projectLink(folder, work + index[0].id + '-4.0.sb3', 'play', '① プラとモコの第1単元を開く')}
+            ${projectLink(folder, work + 'first-story.sb3', 'edit', '② 組み立て用の台本を開く')}
         </div>
+        <p><strong>途中からの人へ</strong>　第6単元までは同じ②の「ステージ」で作ります。②を開き直すと最初の状態になります。続きは単元ごとの会話だけを開き、作りかけの②か保存したSB3を使いましょう。</p>
         ${runViewHelp}
-        <p>①では右の実行画面をクリックして会話を進めます。②では「ステージ」で作ります。第6単元までは同じ②のタブを使い、第7単元からは各ページで新しい②を開きます。SB3 は台本と絵をまとめた作品ファイルです。拡張は内容と製作者を確認し、信頼できる場合だけ有効にします。</p>
-        <details><summary>SB3ファイルを自分で開くには</summary><p><span data-manual><a download href="${work}${index[0].id}-4.0.sb3">第1単元</a> と <a download href="${work}first-story.sb3">組み立て用の台本</a> を保存し、</span><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja" target="_blank" rel="noopener">Plus Editor</a> の「ファイル」→「SB3ファイルを開く」を選びます。別のタブが開いたら、そちらで作品名を確認してください。緑の旗が見えないときは、上部の「実行画面を開く」を押します。</p></details>
-        <p><a data-catalog href="${work === 'work/' ? '' : '../'}blocks/index.html">第7〜25単元　ブロック台本編へ</a>　台本の基本から、二つの結末がある自分の紙芝居を作る総合演習まで</p></article>`;
-    const native = (item: any) => `<a target="_blank" rel="noopener" data-project="${escape(item.project)}" href="${editorHref(publicRoot + '/work/' + item.id + '-4.0.sb3')}">${escape(item.title)}を開いて始める</a>`;
-    const cards = index.map((item: any, i: number) => `<article id="chapter-${String(i + 1).padStart(2, '0')}"><h2>${i + 1}　${escape(item.title)}</h2><p>${escape(item.summary)}</p>${native(item)}${item.unit === 'plan' ? '<a href="#start">② 組み立て用の台本の入口へ</a><br>' : ''}<a href="${escape(item.script)}">DSL台本</a><span data-download> · <a href="${escape(item.project)}" download>作品を保存</a></span> · <a data-lesson="${escape(item.file)}" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=${encodeURIComponent(publicRoot + '/talk-lessons/' + item.file)}">今の作品で会話ガイドを開く</a><details><summary>会話と操作手順を読む</summary>${transcript(lessons[i].manifest.sections)}</details></article>`).join('\n');
+        <div class="start-links examples">${guide(work)}${sample(work)}</div>
+        <p>第5単元の検索の見本や完成見本は、コードを見ながら動かせます。書き替える場合は「コピーを作って編集」を選びます。</p>
+        <details><summary>SB3ファイルを自分で開くには</summary><p><span data-manual><a download href="${work}${index[0].id}-4.0.sb3">第1単元</a> と <a download href="${work}first-story.sb3">組み立て用の台本</a> を保存します。</span>会話は<a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;mode=play" target="_blank" rel="noopener">再生専用</a>、見本は<a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;mode=view" target="_blank" rel="noopener">閲覧専用</a>で開きます。②は<a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja" target="_blank" rel="noopener">Plus Editor</a> の「ファイル」→「SB3ファイルを開く」で選びます。拡張は内容と製作者を確認し、信頼できる場合だけ有効にします。</p></details>
+        <p><a data-catalog href="${work === 'work/' ? '' : '../'}blocks/index.html">第7〜25単元　ブロック台本編へ</a>　単元ごとに新しい②を使います。</p></article>`;
+    const native = (item: any) => projectLink(folder, item.project, 'play', escape(item.title) + 'の会話を開く');
+    const cards = index.map((item: any, i: number) => `<article id="chapter-${String(i + 1).padStart(2, '0')}"><h2>${i + 1}　${escape(item.title)}</h2><p>${escape(item.summary)}</p>${native(item)}
+${item.unit === 'plan' ? '<a href="#start">② 組み立て用の台本の入口へ</a>' : item.unit === 'guide' ? guide('../work/') : '<p>第1単元で開いた②に戻りましょう。</p>'}
+<details><summary>会話と操作手順を読む</summary>${transcript(lessons[i].manifest.sections)}</details>
+<details><summary>教材のファイルとガイド</summary><a href="${escape(item.script)}">DSL台本</a><span data-download> · <a href="${escape(item.project)}" download>会話のSB3を保存</a></span> · <a data-lesson="${escape(item.file)}" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=${encodeURIComponent(publicRoot + '/talk-lessons/' + item.file)}">今の作品で会話ガイドを開く</a></details></article>`).join('\n');
     const nav = course.id === 'intro' ? '<nav><a data-catalog href="specialists.html">専門11講座・66単元</a> · <a href="../features/">機能ガイド</a></nav>' : '<nav><a data-catalog href="../index.html">図で見る手順と完成見本</a></nav>';
-    await writeFile(path.join(output, 'index.html'), page(course.title, `<h1>${escape(course.title)}</h1><p>${escape(course.summary)}</p>${start('../work/')}${diagrams.html()}${instructions}<p>第1単元が終わったら、この一覧で次の単元を選びます。第5単元は発展編です。先に作品を保存するには、第4単元から第6単元へ進みます。「会話と操作手順を読む」でも手順を確認できます。</p>${nav}${cards.replaceAll('</article>', '<a href="#diagram-index">図解目次に戻る</a></article>')}<nav><a data-catalog href="../blocks/index.html">第7〜25単元のブロック台本編に進む</a></nav>`));
+    await writeFile(path.join(output, 'index.html'), page(course.title, `<h1>${escape(course.title)}</h1><p>${escape(course.summary)}</p>${start('../work/')}${diagrams.html()}${instructions}<p>通し版ではそのまま次の単元へ進みます。会話を一つずつ開いた人は、この一覧で次の単元を選びます。第5単元は発展編です。先に作品を保存するには、第4単元から第6単元へ進みます。「会話と操作手順を読む」でも手順を確認できます。</p>${nav}${cards.replaceAll('</article>', '<a href="#diagram-index">図解目次に戻る</a></article>')}<nav><a data-catalog href="../blocks/index.html">第7〜25単元のブロック台本編に進む</a></nav>`));
     const workLinks = index.map(item => `<li>${native({...item, project: item.id + '-4.0.sb3'})}</li>`).join('');
     await writeFile(path.join(root, 'docs/work', course.legacyName + '-index.html'), page(course.title,
-        `<h1>${escape(course.title)}</h1>${start('')}${instructions}<a data-catalog href="../talk-lessons/index.html">単元ごとの会話と操作手順</a><a data-project="${course.legacyName}-4.0.sb3" href="${editorHref(publicRoot + '/work/' + course.legacyName + '-4.0.sb3')}">第1〜6単元を続けて開く</a><ol>${workLinks}</ol>`));
+        `<h1>${escape(course.title)}</h1>${start('')}${instructions}<a data-catalog href="../talk-lessons/index.html">単元ごとの会話と操作手順</a>${fullTalk('')}<ol>${workLinks}</ol>`));
     if (course.id === 'intro') {
         const courses = JSON.parse(await readFile(path.join(root, 'story/specialist-courses.json'), 'utf8'));
         await writeFile(path.join(output, 'specialists.html'), page('プラとモコの専門講座', '<h1>専門11講座・66単元</h1><p>すべての単元を編集可能な紙芝居DSLで用意しています。</p><a data-catalog href="index.html">入門56単元へ</a>' + courses.map((c: any) => `<article><h2>${escape(c.title)}</h2><p>${escape(c.summary)}</p><a data-course="${escape(c.id)}" href="https://kubohiroya.github.io/turbowarp-plus-guides-${c.id}/talk-lessons/">6単元の台本を選ぶ</a></article>`).join('')));
@@ -49,6 +60,8 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
         const file = path.join(root, 'docs/index.html');
         let doc = (await readFile(file, 'utf8')).replace(/<!-- talk-lessons:start -->[\s\S]*?<!-- talk-lessons:end -->/g, '');
         const detail = `<!-- talk-lessons:start -->${start('work/')}${diagrams.html('talk-lessons/')}<section id="talk-lessons"><p><a data-catalog href="talk-lessons/index.html">第2単元以降を選ぶ・会話を読み返す</a></p>${instructions}${lessons.map(({entry, manifest}: any) => `<details id="talk-${entry.unit}"><summary>${escape(manifest.title)}</summary><p>${escape(manifest.summary)}</p>${transcript(manifest.sections.filter((s: any) => ['practice', 'more'].includes(s.id)), false)}</details>`).join('')}</section><!-- talk-lessons:end -->`;
+        doc = doc.replace(/<!-- full-talk:start -->[\s\S]*?<!-- full-talk:end -->/, `<!-- full-talk:start -->${fullTalk('work/')}<!-- full-talk:end -->`)
+            .replace(/<!-- sample:start -->[\s\S]*?<!-- sample:end -->/, `<!-- sample:start -->${sample('work/')}<!-- sample:end -->`);
         doc = doc.replace('</header>', '</header>' + detail);
         if (!doc.includes('<!-- talk-lessons:start -->')) doc = doc.replace(/(<body\b[^>]*>)/, '$1' + detail);
         await writeFile(file, doc);
@@ -59,7 +72,7 @@ export async function recordTalkBuild(root: string, course: any, lessons: any[])
     await addGuideNavigation(root, course.id);
     const output = path.join(root, 'docs/talk-lessons');
     const sha = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
-    const sources = ['scripts/guide-navigation.mjs', 'scripts/build-block-pages.ts', 'scripts/block-lessons.ts', 'story/blocks/practice.yml',
+    const sources = ['scripts/project-links.ts', 'scripts/editor-workspace.ts', 'scripts/guide-navigation.mjs', 'scripts/build-block-pages.ts', 'scripts/block-lessons.ts', 'story/blocks/practice.yml',
         ...(await readdir(path.join(root, 'story/blocks'))).filter(f => f.endsWith('.k4.yml')).sort().map(f => 'story/blocks/' + f),
         'story/diagrams.tsv', 'story/diagram-frames.json', 'scripts/diagram-index.mjs',
         'story/course.json', ...lessons.flatMap(({entry}: any) => ['story/' + entry.source, 'story/' + entry.presentation]),
@@ -70,7 +83,7 @@ export async function recordTalkBuild(root: string, course: any, lessons: any[])
     const files = [
         ...(await readdir(path.join(root, 'docs/blocks'))).filter(f => /\.(png|html|css|js)$/.test(f)).sort().map(f => '../blocks/' + f),
         'diagram-index.js', 'diagram-index.css', 'index.json', 'index.html', '../local-links.js', '../start.css',
-        '../images/first-story.png', '../images/night-dialog.png', '../images/open-run-view.png', '../work/first-story.sb3',
+        '../images/first-story.png', '../images/night-dialog.png', '../images/open-run-view.png', '../work/first-story.sb3', '../work/guide-example.sb3', '../work/' + course.legacyName + '-index.html',
         ...(course.id === 'intro' ? ['specialists.html'] : ['../index.html', 'practice-checks.json']),
         ...lessons.map(({entry}: any) => entry.file), ...(await readdir(path.join(output, 'assets'))).map(file => 'assets/' + file)];
     await writeFile(path.join(output, 'build-manifest.json'), JSON.stringify({version: 1, issue: 'kubohiroya/turbowarp-plus-guides-intro#5',

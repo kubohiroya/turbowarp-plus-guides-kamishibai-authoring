@@ -19,7 +19,7 @@ variables:
   summary: 星を見つける前と後の点数を覚え、プラのセリフに現在の値を入れます。
   motivation_title: やってみたいこと
   feature_title: ブロックの読み方
-  practice_title: 見本を変えてみよう
+  practice_title: ②の練習作品を変えてみよう
   more_title: 確かめよう
 scenes:
   motivation:

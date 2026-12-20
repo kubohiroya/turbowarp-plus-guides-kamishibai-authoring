@@ -1,4 +1,4 @@
-# 各単元の story/lessons/*.k4.yml から生成した通し台本。作品内では直接編集できます。
+# 各単元の story/lessons/*.k4.yml から生成した通し台本。講座では会話だけを実行します。
 kamishibai: "4.0"
 stage:
   width: 480
@@ -146,13 +146,13 @@ scenes:
         styles:
           - pura
         stableId: kamishibai-authoring-plan__practice-0
-        text: 講座一覧のタブに戻って、ページのいちばん上にある「② 組み立て用の台本を開く」を押そう。
+        text: ②が見えるかな？　まだ開いていなければ、講座一覧の「② 組み立て用の台本を開く」を押そう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-plan__practice-1
-        text: 別のタブが開いたよ。ここがぼくの作業場所だね。②がもう開いていたら、同じタブに戻るよ。
+        text: ここがぼくの作業場所だね。次の単元でも同じ②を使うから、開いたままにしておくよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -221,14 +221,14 @@ scenes:
         styles:
           - moko
         stableId: kamishibai-authoring-plan__caution-1
-        text: このタブはお話を聞くところ。もう一つのタブは自分で作るところだね。
+        text: ①はお話を聞くところ。②は自分で作るところだね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-plan__takeaway
-        text: 昼はヒント、夜は答え。講座一覧の第2単元で、プラに話してもらおう！
+        text: 昼はヒント、夜は答え。②はそのままで、第2単元ではプラに話してもらおう！
         waitFor: advance
     - goto: kamishibai-authoring-scene__motivation
   kamishibai-authoring-scene__motivation:
@@ -911,7 +911,7 @@ scenes:
         styles:
           - pura
         stableId: kamishibai-authoring-guide__clarify
-        text: できるよ。今度は、画面の中の本物の検索欄を案内してみよう。
+        text: できるよ。案内する場所と、次に進む合図を見てみよう。
         waitFor: advance
     - Moko.say:
         styles:
@@ -946,7 +946,7 @@ scenes:
         styles:
           - pura
         stableId: kamishibai-authoring-guide__capability
-        text: 発展編です。講座のタブで検索欄の案内を試します。星の紙芝居はそのまま保存できます。
+        text: 発展編です。検索の見本で、案内がどの操作を待つか読み取ります。星の紙芝居はそのまま残します。
         waitFor: advance
     - Moko.say:
         styles:
@@ -999,33 +999,32 @@ scenes:
         styles:
           - pura
         stableId: kamishibai-authoring-guide__prepare
-        text: この練習は講座のタブだけでできるよ。自分の星の紙芝居は開いたままにしておこう。
+        text: ②の星の紙芝居は閉じずに、講座一覧から「検索の見本」を開こう。読むだけでいいよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-guide__practice-0
-        text: 講座用スプライトのコード画面を見よう。「a キーが押されたとき」で始まるブロックのかたまりをクリックしてね。
+        text: 星のスプライトで「a キーが押されたとき」を探そう。案内先と、待っている操作は何かな？
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-guide__practice-1
-        text: 検索欄に案内が出たよ。そこをクリックしたら、変数「案内結果」に結果が入るんだね。
+        text: project.search は検索欄、click はクリックだね。操作の結果が変数「案内結果」に入るよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: kamishibai-authoring-guide__practice-2
-        text: 今度は検索欄に「場面」と入れてみよう。講座のどのブロックで使っているか見つかったかな？
+        text: 実際に試すなら、見本の「コピーを作って編集」を押そう。コピーで a のかたまりをクリックすると、検索欄に案内が出るよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: kamishibai-authoring-guide__practice-3
-        text: この単元の紙芝居でも、このあと検索欄に案内が出るよ。もう一度そこをクリックして先へ進もう。
+        text: 検索欄を押すと案内が閉じるんだね。コピーを作らずに、見本を読んだだけでも次へ進めるよ。
         waitFor: advance
-    - broadcastMessageAndWait: kamishibai-authoring-guide__講座の操作を確かめる
     - goto: kamishibai-authoring-guide__more
   kamishibai-authoring-guide__more:
     - stage: board
@@ -1068,7 +1067,7 @@ scenes:
         styles:
           - pura
         stableId: kamishibai-authoring-guide__caution-0
-        text: 見つからないときは講座のコード画面に戻って、上の検索欄を探してね。
+        text: 検索欄はコピーを開いた編集画面の上にあるよ。会話や閲覧専用の画面には出ないよ。
         waitFor: advance
     - Moko.say:
         styles:

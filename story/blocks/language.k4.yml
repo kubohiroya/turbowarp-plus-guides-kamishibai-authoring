@@ -19,7 +19,7 @@ variables:
   summary: 最初に読む言葉を選べる作品を作ります。同じ場面のセリフを日本語と英語で書いて、両方を読み比べます。
   motivation_title: やってみたいこと
   feature_title: ブロックの読み方
-  practice_title: 見本を変えてみよう
+  practice_title: ②の練習作品を変えてみよう
   more_title: 確かめよう
 scenes:
   motivation:

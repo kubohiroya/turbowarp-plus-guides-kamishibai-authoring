@@ -8,7 +8,6 @@ import YAML from 'yaml';
 import {createHash} from 'node:crypto';
 import {unzipSync, strFromU8} from 'fflate';
 import {readCourse, lessonManifest, sectionIds, combineCourse} from '../scripts/lesson-dsl.ts';
-import {isolatePractice, lessonWorkspace} from '../scripts/build-dsl-lessons.ts';
 import {staleAppVersionLabels, withAppVersion} from '../scripts/app-version-labels.ts';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const {course, lessons} = await readCourse(root);
@@ -24,10 +23,29 @@ test('the lesson and the working copy are accessible before the diagram index', 
         const start = html.indexOf('id="start"');
         const diagrams = html.indexOf('id="diagram-index"');
         assert.ok(start >= 0 && diagrams > start, file);
-        const projects = [...html.slice(start, diagrams).matchAll(/data-project="([^"]+)"/g)];
-        assert.deepEqual(projects.map(match => path.basename(match[1])), [
-            lessons[0].entry.id + '-4.0.sb3', 'first-story.sb3'
-        ]);
+        const links = [...html.slice(start, diagrams).matchAll(/data-project="([^"]+)"(?: data-tutorial="([^"]+)")? href="([^"]+)"/g)];
+        assert.ok(html.includes('<template data-paired>'));
+        assert.ok(html.includes(`${course.legacyName}-4.0.sb3" target="_blank"`));
+        assert.ok(!html.includes('tutorial_url='));
+        assert.match(html, /<small>再生専用<\/small>/);
+        const expected = [
+            [lessons[0].entry.id + '-4.0.sb3', 'play'],
+            ['first-story.sb3', 'edit'],
+            ['guide-example.sb3', 'view'],
+            ['starter-4.0.sb3', 'view']
+        ];
+        assert.equal(links.length, expected.length);
+        for (const [i, [, project, talk, href]] of links.entries()) {
+            const [name, mode] = expected[i];
+            const params = new URL(href.replaceAll('&amp;', '&')).searchParams;
+            assert.equal(params.get('mode'), mode);
+            assert.equal(params.get('autoplay'), mode === 'play' ? '1' : null);
+            const root = 'https://kubohiroya.github.io/turbowarp-plus-guides-kamishibai-authoring/work/';
+            assert.equal(path.basename(project), name);
+            assert.equal(talk, undefined);
+            assert.equal(params.get('project_url'), root + name);
+            assert.equal(params.has('tutorial_url'), false);
+        }
         if (file.includes('talk-lessons')) {
             const firstCard = html.split('id="chapter-01"')[1].split('</article>')[0];
             assert.match(firstCard, /href="#start"/);
@@ -69,7 +87,7 @@ test('all unit conversations are generated from the editable DSL', async () => {
     const cards = page.split('<article id="chapter-').slice(1);
     assert.equal(cards.length, lessons.length);
     for (const [i, card] of cards.entries()) {
-        assert.ok(card.includes('autoplay=1&amp;screen=editor&amp;project_url='));
+        assert.ok(card.includes('mode=play&amp;screen=player&amp;autoplay=1&amp;project_url='));
         assert.ok(card.includes('data-project="../work/' + lessons[i].entry.id + '-4.0.sb3"'));
     }
     for (const {entry, document, manifest} of lessons) {
@@ -120,11 +138,8 @@ test('broken transitions, duplicate speech IDs and removed operation waits are r
     assert.throws(() => lessonManifest(transition, lesson.presentation), /missing section transition/);
     duplicate.scenes.motivation.splice(6, 0, duplicate.scenes.motivation[5]);
     assert.throws(() => lessonManifest(duplicate, lesson.presentation), /Duplicate utterance/);
-    for (const lesson of lessons.filter(l => Object.keys(l.presentation.operationWaits).length)) {
-        const document = structuredClone(lesson.document);
-        for (const id of sectionIds) document.scenes[id] = document.scenes[id].filter((a: any) => !a.broadcastMessageAndWait);
-        assert.throws(() => lessonManifest(document, lesson.presentation), /Lost real operation wait/);
-    }
+    assert.throws(() => lessonManifest(lesson.document, {...lesson.presentation, operationWaits: {missing: {}}}),
+        /Lost real operation wait/);
 });
 
 test('the whole course preserves every scene and connects units in order', () => {
@@ -140,20 +155,65 @@ test('the whole course preserves every scene and connects units in order', () =>
     assert.equal(Object.keys(waits).length, lessons.reduce((sum, l) => sum + Object.keys(l.presentation.operationWaits).length, 0));
 });
 
-test('shared practice blocks and broadcast receivers retain matching references after isolation', () => {
-    const fixture = {blocks: {hat: {next: 'send', fields: {BROADCAST_OPTION: ['go', 'msg']}},
-        send: {parent: 'hat', inputs: {BROADCAST_INPUT: [1, [11, 'go', 'msg']]}}},
-        broadcasts: {msg: 'go'}, variables: {score: ['得点', 0]}, lists: {}, comments: {}};
-    const first = isolatePractice(fixture, 'first:'), second = isolatePractice(fixture, 'second:');
-    assert.equal(first.blocks['first:hat'].next, 'first:send');
-    assert.deepEqual(first.blocks['first:hat'].fields.BROADCAST_OPTION, ['first:go', 'first:msg']);
-    assert.deepEqual(first.blocks['first:send'].inputs.BROADCAST_INPUT[1], [11, 'first:go', 'first:msg']);
-    assert.equal(first.broadcasts['first:msg'], 'first:go');
-    assert.notEqual(first.broadcasts['first:msg'], second.broadcasts['second:msg']);
-    assert.equal(fixture.blocks.hat.next, 'send');
+test('all tutorial SB3s finish without waiting for the editor or the exercise', async () => {
+    const app = '../node_modules/@kubohiroya/turbowarp-kamishibai-app/';
+    const {createDsl4ProductionSourceFrontend} = await import(app + 'dist/builder/index.js');
+    const {createDsl4RuntimeController} = await import(app + 'dist/dsl4/runtime-controller.js');
+    const {createRuntimeExpressionComposition} = await import('@kubohiroya/turbowarp-runtime-expression/composition');
+    const schema = JSON.parse(await readFile(new URL(app + 'schema/dsl-4.schema.json', import.meta.url), 'utf8'));
+    const frontend = createDsl4ProductionSourceFrontend(schema, {narrativeControlEnabled: true});
+    const {artifacts} = await readJSON('docs/work/dsl-build-manifest.json');
+    const {talks} = await readJSON('docs/blocks/manifest.json');
+    const files = [...artifacts.map(a => 'work/' + a.filename), ...talks.map(t => 'blocks/' + t.filename)];
+    assert.equal(files.length, 26);
+    for (const file of files) {
+        const bytes = await readFile(path.join(root, 'docs', file));
+        const archive = unzipSync(bytes, {filter: entry => entry.name === 'project.json'});
+        const project = JSON.parse(strFromU8(archive['project.json']));
+        const component = project.extensionStorage.kubohiroyakamishibai4.components.kubohiroyakamishibairuntime4;
+        const parsed = frontend.parse(component.source.text, {project, featureFlags: {dsl4Runtime: true, dsl4NarrativeControl: true}});
+        assert.ok(parsed.ok, JSON.stringify(parsed.diagnostics));
+        const evaluator = createRuntimeExpressionComposition();
+        let speeches = 0, headings = 0;
+        try {
+            // Acknowledge each line immediately. No editor or exercise runs in this player.
+            const controller = createDsl4RuntimeController({storyDocument: parsed.storyDocument,
+                evaluateCondition: (expression, vars) => evaluator.evaluateCondition(expression, vars),
+                narrativeControlEnabled: true, speechAdvanceTypewriterEnabled: true, broadcastMessageAndWaitEnabled: true,
+                port: {
+                    stage() {}, show() {}, hide() {}, setSkin() {},
+                    setText() { headings++; }, say() { speeches++; },
+                    broadcastMessageAndWait() { assert.fail(file + ' requires a receiver'); }
+                }});
+            const result = await controller.start();
+            assert.equal(result.status, 'finished', file + ' ' + (result.error?.message ?? ''));
+            const combined = file === 'work/' + course.legacyName + '-4.0.sb3';
+            assert.equal(headings, sectionIds.length * (combined ? lessons.length : 1), file);
+            assert.ok(speeches >= headings, file);
+            if (combined) assert.equal(speeches, artifacts.at(-1).speeches);
+        } finally {
+            evaluator.releaseAll();
+        }
+    }
 });
 
-test('every SB3 starts on practice blocks beside the stage and keeps its editable source', async () => {
+test('the search example owns the editor interaction and can be inspected independently', async () => {
+    const files = unzipSync(await readFile(path.join(root, 'docs/work/guide-example.sb3')));
+    const project = JSON.parse(strFromU8(files['project.json']));
+    assert.deepEqual(project.extensions, ['kubohiroyaeditorguide']);
+    assert.deepEqual(project.targets.map(t => t.name), ['Stage', '星']);
+    for (const target of project.targets) for (const costume of target.costumes) assert.ok(files[costume.md5ext]);
+    const blocks = project.targets[1].blocks;
+    const key = Object.values(blocks).find((b: any) => b.fields.KEY_OPTION?.[0] === 'a') as any;
+    const assign = blocks[key.next];
+    assert.equal(assign.fields.VARIABLE[0], '案内結果');
+    const wait = blocks[assign.inputs.VALUE[1]];
+    assert.equal(wait.opcode, 'kubohiroyaeditorguide_showAndWait');
+    assert.equal(wait.inputs.TARGET[1][1], 'project.search');
+    assert.equal(wait.inputs.ACTION[1][1], 'click');
+});
+
+test('the six lessons and combined player keep the source without editor controls or exercise sprites', async () => {
     const build = await readJSON('docs/work/dsl-build-manifest.json');
     assert.equal(build.artifacts.length, lessons.length + 1);
     for (const artifact of build.artifacts) {
@@ -192,24 +252,17 @@ test('every SB3 starts on practice blocks beside the stage and keeps its editabl
             assert.ok(target); assert.deepEqual(target.blocks, {});
         }
         const workspace = JSON.parse(strFromU8(files['tw-plus/workspace.json']));
-        assert.deepEqual(workspace, lessonWorkspace(project, 'kamishibai-dsl4', 'file:' + sourceName, project.targets[1].name));
+        assert.deepEqual(project.targets.map(t => t.name), ['Stage', 'Pura', 'Moko', 'Heading']);
+        assert.ok(!project.extensions.includes('kubohiroyaeditorguide'));
+        assert.equal(artifact.operationWaits, 0);
+        assert.doesNotMatch(source, /broadcastMessageAndWait/);
         const layout = workspace.slices.workspace;
-        const [code, stageView] = layout.grid.root.data.map((leaf: any) => leaf.data);
-        assert.equal(layout.activeGroup, code.id);
-        assert.deepEqual(code.views, ['lesson-source', 'lesson-practice']);
-        assert.equal(code.activeView, 'lesson-practice', artifact.filename);
-        assert.equal(layout.editingView, code.activeView);
-        assert.deepEqual(layout.panels[code.activeView], {
-            kind: 'sprite', name: project.targets[1].name, stage: false, section: 0,
-            pane: {code: {scale: 0.56, x: 0, y: 50}}
-        });
-        assert.ok(Object.values(project.targets[1].blocks).some((block: any) => block.topLevel));
-        assert.equal(stageView.activeView, 'tw-plus-stage-display');
+        assert.equal(layout.panels[layout.editingView].stage, true);
+        assert.equal(layout.panels['lesson-source'].documentId, 'file:' + sourceName);
         const stage = project.targets[0];
         assert.equal(stage.blocks.titleFlagShow.opcode, 'kubohiroyakamishibai4_kubohiroyakamishibairuntime4__startStory');
         const waits = Object.values(stage.blocks).filter((b: any) => b.opcode === 'kubohiroyaeditorguide_showAndWait');
         assert.equal(waits.length, artifact.operationWaits);
-        for (const wait of waits as any[]) assert.ok(['click', 'event:workspace.changed'].includes(wait.inputs.ACTION[1][1]));
         const runtime = Buffer.from(project.extensionURLs.kubohiroyakamishibai4.split(',')[1], 'base64');
         assert.equal(sha(runtime), build.app.runtimeSha256);
         assert.match(runtime.toString(), /Kamishibai capabilities: direct-story-start-v1/);
@@ -217,7 +270,7 @@ test('every SB3 starts on practice blocks beside the stage and keeps its editabl
     }
 });
 
-test('every published SB3 embeds the pinned App version', async () => {
+test('every Kamishibai SB3 embeds the pinned App version', async () => {
     const {version} = await readJSON('app-release.json');
     const docs = path.join(root, 'docs');
     const files = (await readdir(docs, {recursive: true})).filter(name => name.endsWith('.sb3'));
@@ -228,6 +281,10 @@ test('every published SB3 embeds the pinned App version', async () => {
             filter: entry => entry.name === 'project.json'
         });
         const project = JSON.parse(strFromU8(archive['project.json']));
+        if (name === 'work/guide-example.sb3') {
+            assert.deepEqual(project.extensions, ['kubohiroyaeditorguide']);
+            continue;
+        }
         const data = project.extensionURLs.kubohiroyakamishibai4.split(',')[1];
         const runtime = Buffer.from(data, 'base64').toString();
         const embedded = runtime.match(/^\/\/ Version: (\S+)$/m)?.[1];
@@ -289,7 +346,7 @@ test('first story opens the Stage and the four joins reproduce the working examp
     for (const file of ['docs/index.html', 'docs/talk-lessons/index.html', 'docs/work/kamishibai-authoring-index.html']) {
         const page = await readFile(path.join(root, file), 'utf8');
         const prefix = path.relative(path.dirname(file), 'docs/work/first-story.sb3');
-        assert.ok(page.includes('data-project="' + prefix + '" target="_blank"'));
+        assert.ok(page.includes('data-project="' + prefix + '" href="'));
         assert.ok(page.includes('download href="' + prefix + '"'));
     }
 });

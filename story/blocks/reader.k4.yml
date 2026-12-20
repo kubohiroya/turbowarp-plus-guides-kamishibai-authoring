@@ -19,7 +19,7 @@ variables:
   summary: 読む人がクリックして送るセリフと、秒数で自動的に進むセリフを使い分けます。
   motivation_title: やってみたいこと
   feature_title: ブロックの読み方
-  practice_title: 見本を変えてみよう
+  practice_title: ②の練習作品を変えてみよう
   more_title: 確かめよう
 scenes:
   motivation:
@@ -85,7 +85,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: practice-4
-        text: "最初の「が言う 指定」に下の「待って読むセリフ」を入れ、その下の「2 秒言う」を 5 秒にしよう。"
+        text: "最初の「が言う 指定」に単元ページの「待って読むセリフ」を入れ、その下の「2 秒言う」を 5 秒にしよう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

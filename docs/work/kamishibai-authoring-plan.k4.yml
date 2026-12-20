@@ -93,12 +93,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: practice-0
-        text: 講座一覧のタブに戻って、ページのいちばん上にある「② 組み立て用の台本を開く」を押そう。
+        text: ②が見えるかな？　まだ開いていなければ、講座一覧の「② 組み立て用の台本を開く」を押そう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: practice-1
-        text: 別のタブが開いたよ。ここがぼくの作業場所だね。②がもう開いていたら、同じタブに戻るよ。
+        text: ここがぼくの作業場所だね。次の単元でも同じ②を使うから、開いたままにしておくよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -145,13 +145,13 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: caution-1
-        text: このタブはお話を聞くところ。もう一つのタブは自分で作るところだね。
+        text: ①はお話を聞くところ。②は自分で作るところだね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         stableId: takeaway
-        text: 昼はヒント、夜は答え。講座一覧の第2単元で、プラに話してもらおう！
+        text: 昼はヒント、夜は答え。②はそのままで、第2単元ではプラに話してもらおう！
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

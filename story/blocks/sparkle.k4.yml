@@ -19,7 +19,7 @@ variables:
   summary: 透明度を少しずつ変えて星を光らせます。繰り返す回数と、変化にかかる時間を調整します。
   motivation_title: やってみたいこと
   feature_title: ブロックの読み方
-  practice_title: 見本を変えてみよう
+  practice_title: ②の練習作品を変えてみよう
   more_title: 確かめよう
 scenes:
   motivation:

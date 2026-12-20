@@ -19,7 +19,7 @@ variables:
   summary: 昼と夜の台本を分け、夜のセリフだけを書き替えて、昼から続けて再生します。
   motivation_title: やってみたいこと
   feature_title: ブロックの読み方
-  practice_title: 見本を変えてみよう
+  practice_title: ②の練習作品を変えてみよう
   more_title: 確かめよう
 scenes:
   motivation:
