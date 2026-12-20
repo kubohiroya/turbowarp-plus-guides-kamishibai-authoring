@@ -80,7 +80,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: practice-3
-        text: "「夜空を見てね」が出たら手を離そう。約2秒で夜になることを確認して止めよう。"
+        text: "5秒たっても言葉が残っていたら、実行画面の空を1回だけクリックして手を離そう。「夜空を見てね」が出て、約2秒で夜になったら止めよう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -90,7 +90,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: practice-5
-        text: "もう一度始めて、新しい言葉で待つか確認しよう。クリック後は5秒間ヒントを読めたら成功だよ。"
+        text: "もう一度始めて、新しい言葉で待つか確認しよう。空を1回クリックし、今度は5秒間ヒントを読めたら成功だよ。"
         waitFor: advance
     - goto: more
   more:

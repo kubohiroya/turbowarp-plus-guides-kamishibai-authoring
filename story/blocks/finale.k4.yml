@@ -1,0 +1,165 @@
+# この単元の正本。会話・場面・操作の順序をここで編集します。
+# ステージをクリックして進みます。Space で一時停止・再生します。操作の指示が出たら、その操作を行ってください。
+
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: プラとモコ
+  speakers:
+    Pura: {name: プラ, side: left}
+    Moko: {name: モコ, side: right}
+variables:
+  title: 第25単元　総合演習　自分だけの紙芝居
+  summary: 表紙を開き、読む人が選んだ道で結末が変わる紙芝居を作ります。自分で題名とセリフを考え、保存した作品を両方の道で読みましょう。
+  motivation_title: やってみたいこと
+  feature_title: ブロックの読み方
+  practice_title: 見本を変えてみよう
+  more_title: 確かめよう
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
+    - Moko.say:
+        styles: [moko]
+        stableId: motivation-1
+        text: "お話をもう一度読みたくなる仕掛けを作りたいな。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: motivation-2
+        text: "今度はきみが作者だよ。同じ昼から始めて、選んだ道で違う夜のお話にしよう。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: motivation-3
+        text: "ぼくの題名は「星からの手紙」。空を見た人と丘に登った人に、違う手紙を届けるよ。"
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        stableId: feature-1
+        text: "第17単元を思い出そう。最初の言葉を読むまで待つところだよ。空を1回押すと、第14単元の二つのボタンが出るよ。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: feature-2
+        text: "空を選ぶと sky でプラが話す。丘なら hill でぼくが話すんだね。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: feature-3
+        text: "どちらの下にも「シーン finish へ移る」があるね。もう一方の結末を飛ばし、第23単元の終わりのカードから表紙に戻るよ。"
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        stableId: practice-1
+        text: "②の緑の旗から「紙芝居を始める」を押そう。アプリ名しか出なければ、そのすぐ下の余白を1回押そう。最初の言葉で空を1回押して「空を見上げる」を選ぼう。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: practice-2
+        text: "プラが一番星を見つけた！　表紙に戻ったらもう一度始めて、今度は「丘に登る」を選ぶよ。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: practice-3
+        text: "二つの結末を見たら止めよう。このページで題名、最初の一言、空と丘の結末、最後のカードを考えよう。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: practice-4
+        text: "空では「雲の上から、おやすみ！」、丘では「明日もここで会おう！」にするよ。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: practice-5
+        text: "②の sky と hill のセリフを一つずつ書き替えよう。行き先の名前はそのままだよ。両方を再生してみよう。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: practice-6
+        text: "次は choose の最初の一言と、下にある「紙芝居の設定」の題名とカードを直すよ。ページの入力例を使ってね。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: practice-7
+        text: "どちらの道も自分のお話になったよ！　どうやって残すの？"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: practice-8
+        text: "②の「ファイル」から「プロジェクトを保存」を選ぼう。別名の SB3 ファイルを開き直して、両方の道をもう一度読もう。"
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        stableId: more-1
+        text: "空を選んだのに、丘の結末まで続いたよ。どこを見る？"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: more-2
+        text: "sky のセリフのすぐ下だね。「シーン finish へ移る」があれば丘を飛ばせるよ。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: more-3
+        text: "ボタンが出ないときは最初の一言で空を1回押そう。題名が見えないときは「起動画面の作品情報」の白い欄で確認しよう。"
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles: [moko]
+        stableId: more-4
+        text: "自分の題名、違う二つの結末、最後のカード。開き直して全部読めたら、ぼくの紙芝居の完成だ！"
+        waitFor: advance
+bubbleStyles:
+  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
+  pura: { fillColor: '#cfe2ff' }
+  moko: { fillColor: '#d3f1c8' }
+textStyles:
+  # 上部の見出し。単元名と場面名は variables から表示します。
+  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
+assets:
+  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+  board: { kind: backdrop, name: board }
+  Heading: { kind: costume, target: Heading, name: Heading }
+actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
+cover: { backdrop: board }
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

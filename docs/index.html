@@ -18,9 +18,11 @@
             <a data-project="work/kamishibai-authoring-plan-4.0.sb3" target="_blank" rel="noopener" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-kamishibai-authoring%2Fwork%2Fkamishibai-authoring-plan-4.0.sb3">① プラとモコの第1単元を開く</a>
             <a data-project="work/first-story.sb3" target="_blank" rel="noopener" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-kamishibai-authoring%2Fwork%2Ffirst-story.sb3">② 組み立て用の台本を開く</a>
         </div>
-        <p>①では右の実行画面をクリックして会話を進めます。②では「ステージ」で作ります。第2単元からも同じ②のタブを使いましょう。拡張は内容と製作者を確認し、信頼できる場合だけ有効にします。</p>
+        <p class="run-help"><strong>会話や緑の旗が見えないとき</strong><br>プラのコードが空でも大丈夫。右側に「実行画面」タブがあれば押します。なければエディター上部の赤い「実行画面を開く」を押し、開いた別のウィンドウを見ましょう。①の会話が始まらなければ緑の旗を押します。</p>
+<p class="title-help"><strong>②で「TurboWarp紙芝居」とだけ出たら</strong><br>緑の旗を押したのに「紙芝居を始める」が見えないときは、実行画面のアプリ名のすぐ下の余白を1回クリックします。読み終わって同じ画面に戻ったときも、ここからもう一度始められます。</p>
+        <p>①では右の実行画面をクリックして会話を進めます。②では「ステージ」で作ります。第6単元までは同じ②のタブを使い、第7単元からは各ページで新しい②を開きます。SB3 は台本と絵をまとめた作品ファイルです。拡張は内容と製作者を確認し、信頼できる場合だけ有効にします。</p>
         <details><summary>SB3ファイルを自分で開くには</summary><p><span data-manual><a download href="work/kamishibai-authoring-plan-4.0.sb3">第1単元</a> と <a download href="work/first-story.sb3">組み立て用の台本</a> を保存し、</span><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja" target="_blank" rel="noopener">Plus Editor</a> の「ファイル」→「SB3ファイルを開く」を選びます。別のタブが開いたら、そちらで作品名を確認してください。緑の旗が見えないときは、上部の「実行画面を開く」を押します。</p></details>
-        <p><a data-catalog href="blocks/index.html">第7〜24単元　ブロック台本編へ</a>　台本の基本から、選べる結末・音・動き・表紙・二言語の作品まで</p></article><link rel="stylesheet" href="talk-lessons/diagram-index.css">
+        <p><a data-catalog href="blocks/index.html">第7〜25単元　ブロック台本編へ</a>　台本の基本から、二つの結末がある自分の紙芝居を作る総合演習まで</p></article><link rel="stylesheet" href="talk-lessons/diagram-index.css">
     <section id="diagram-index" aria-labelledby="di-title">
         <h2 id="di-title">動く図解目次</h2>
         <div class="di-tools" hidden>
@@ -92,7 +94,8 @@
     <h2>1. 場面を二つ考える</h2>
 <figure><img src="images/lesson/plan.svg" width="480" height="360" loading="lazy" alt="昼の場面・greet で案内を読む。夜の場面・find で星の絵を見る。もう一度・緑の旗で初めから再生。"><figcaption>二つの場面の役割</figcaption></figure>
     <p>見た人に最後にできてほしいことを一つ書こう。短い案内なら「星を見つける」と決めて、出会いと発見の二場面を描けるよ。</p>
-    <p>場面カードに「だれが」「何に気づく」「次に何をする」を一行ずつ書くと、セリフを選びやすい。</p>
+    <p>一つの場面を「シーン」と呼びます。昼の場面は greet、夜は find。Day と Night はそれぞれに使う背景の絵の名前です。</p>
+    <p>紙を二つに区切って、昼と夜の場面カードを作ろう。各カードに「だれが」「何に気づく」「次に何をする」を一行ずつ書くと、セリフを選びやすい。</p>
     <p><strong>練習</strong> <a href="#start">ページ上部の②「組み立て用の台本を開く」</a>を押します。すでに開いていたら、そのタブに戻りましょう。「ステージ」の「コード」で greet の枠に Day があり、find の枠が離れていれば準備完了です。</p>
     <details><summary>確認する</summary><p>見終わった人の行動から必要な場面を決めよう。</p></details>
   </section>
@@ -100,24 +103,24 @@
     <h2>2. 舞台とセリフを書く</h2>
     <figure><img src="images/first-story.png" width="690" height="655" loading="lazy" alt="組み立て前の台本。greet の中に Day があり、その下に登場、セリフ、find の枠、移動が離れている。"><figcaption>組み立てる前のステージ。緑色の部分をつかんで、長い方から順に Day の下へ運びます。<a href="#sample">完成見本と見比べる</a></figcaption></figure>
 <figure><img src="images/lesson/scene.svg" width="480" height="360" loading="lazy" alt="昼の背景・最初に舞台を変える。案内役を表示・話す人が登場。セリフを表示・読む時間を取る。"><figcaption>実行される順序</figcaption></figure>
-    <p>どちらも場面内のアクションにできるよ。背景を置き、役者を表示して、誰が何を言うか順に決める。</p>
-    <p>完成見本の台本は「背景を Day にする」「登場人物 Pura をコスチューム PuraIdle で出す」「Pura が言う」の順。先に登場させてから短いセリフを言わせる。</p>
+    <p>命令を一つずつ並べたものが台本です。命令一つを「ブロック」と呼びます。つないだ順に上から動くので、まず背景を置き、その前に役者を出してから話してもらいましょう。</p>
+    <p>プラの名前は Pura、プラの見た目を決める絵は「コスチューム」と呼び、ここでは PuraIdle を使います。完成見本の台本は「背景を Day にする」「登場人物 Pura をコスチューム PuraIdle で出す」「Pura が言う」の順。先に登場させてから短いセリフを言わせる。</p>
     <p><strong>練習</strong> greet の Day の下に、プラを表示するブロックとセリフを順につなぎます。白い欄にヒントを書いて緑の旗を押し、「紙芝居を始める」を選びます。</p>
     <details><summary>確認する</summary><p>背景・登場・セリフを並べると、演出を一つずつ調整できる。</p></details>
   </section>
   <section class="unit" id="assets">
     <h2>3. 画像を指定する</h2>
 <figure><img src="images/lesson/assets.svg" width="480" height="360" loading="lazy" alt="背景の指定・「昼」の名前。ステージの背景・同じ名前の画像。再生結果・どこで切り替わるか確認。"><figcaption>名前から画像へ</figcaption></figure>
-    <p>素材の名前を決めて、ブロックからその名前を指す。同じ名前の絵を描き直せば、その名前を使う場面で新しい絵が表示される。</p>
+    <p>背景や役者の絵など、作品に使うものを「素材」と呼びます。ブロックには使う素材の名前を書きます。同じ名前の絵を描き直せば、その名前を使う場面で新しい絵が表示される。</p>
     <p>Night はステージの背景、PuraIdle は Pura のコスチュームの名前。役者の名前 Pura と、着せるコスチュームは別々に選べるよ。</p>
     <p><strong>練習</strong> 「ステージ」の「背景画像」で Night を選びます。星を選択して「塗りつぶし」で色を変えます。名前は Night のままにします。</p>
     <details><summary>確認する</summary><p>素材の名前、絵、役者、場面のつながりを追えるようにしよう。</p></details>
   </section>
   <section class="unit" id="navigate">
     <h2>4. 場面をつなぐ</h2>
-<figure><img src="images/lesson/navigate.svg" width="480" height="360" loading="lazy" alt="昼の場面・「シーン find へ移る」。夜の場面・夜の背景とセリフ。初めから見る・緑の旗を押す。"><figcaption>選ぶと場面が切り替わる</figcaption></figure>
+<figure><img src="images/lesson/navigate.svg" width="480" height="360" loading="lazy" alt="昼の場面・「シーン find へ移る」。夜の場面・夜の背景とセリフ。初めから見る・緑の旗を押す。"><figcaption>昼のセリフが終わると夜に移る</figcaption></figure>
     <p>完成見本の「シーン find へ移る」ブロックが、次の場面を名前で指す。連続して見せる部分は順序に沿って、選ぶ部分は入力から行き先を決める。</p>
-    <p>本講座では、台本の goto で次の場面へ移る。ステージをクリックしてセリフを一つずつ進める。Space キーで一時停止と再生を切り替える。</p>
+    <p>①の会話はクリックして進めます。②では昼のセリフが終わると「シーン find へ移る」が動き、自動で夜になります。台本でこの移動を表す言葉が goto です。</p>
     <p><strong>練習</strong> 紫の find を greet の外側の下につなぎます。オレンジの「シーン find へ移る」は greet の中のセリフの下です。</p>
     <p id="night-dialog">find の「星を見つけた！」で始まる白い欄をクリックします。「テキストを編集」で自分の星に合わせて文を書き替え、右下の<strong>「保存」</strong>を押します。</p>
     <figure><img src="images/night-dialog.png" width="600" height="365" loading="lazy" alt="「テキストを編集」に「右上にピンクの星、見つけた！」と入力した例。右下に赤い「保存」ボタンがあります。"><figcaption>白い欄に新しい文が出たら、セリフの変更は完了です。作品全体は<a href="#finish">第6単元</a>で保存します。</figcaption></figure>
@@ -126,15 +129,15 @@
   <section class="unit" id="guide">
     <h2>5. Editor の中を案内する</h2>
 <figure><img src="images/lesson/guide.svg" width="480" height="360" loading="lazy" alt="作品のステージ・背景・役者・セリフ。Editor の Guide・作品の検索欄を指す。続き・案内先を操作して舞台へ。"><figcaption>どこに案内を出す？</figcaption></figure>
-    <p>Guide は Editor 内に案内役を出せるよ。この講座は、検索欄を指定して、クリックを待つ。</p>
-    <p>案内は作品の途中で起こる。対応する案内先を選んで、その操作のあとは紙芝居へ戻る。場面の中だけで説明するときは、セリフのブロックを使えるよ。</p>
-    <p><strong>練習</strong> 発展編です。講座用スプライトの A のかたまりをクリックし、案内された検索欄をクリックします。星の紙芝居には変更を加えません。</p>
-    <details><summary>確認する</summary><p>Guide の案内先は対応する Editor 上の名前で指定し、操作も省略経路も確かめよう。</p></details>
+    <p>星の紙芝居はもうできています。先に保存したい人は<a href="#finish">第6単元</a>へ。ここでは作品を作る画面（Editor）で、押す場所を示す機能（Guide）を試します。</p>
+    <p>第5単元の会話用タブに移ります。左の一覧で選べる、絵と動きのひとまとまりを「スプライト」と呼びます。ここで使うのは練習用のスプライトです。</p>
+    <p><strong>練習</strong> 発展編です。講座用スプライトの「a キーが押されたとき」で始まるかたまりをクリックし、案内された検索欄をクリックします。星の紙芝居には変更を加えません。</p>
+    <details><summary>確認する</summary><p>検索欄を押すと案内が閉じましたか？　次は②のタブに戻って作品を保存します。</p></details>
   </section>
   <section class="unit" id="finish">
     <h2>6. 書き出して開き直す</h2>
 <figure><img src="images/lesson/finish.svg" width="480" height="360" loading="lazy" alt="編集した作品・動きとセリフを確認。SB3 を保存・渡すファイルを選ぶ。開き直す・変えたセリフと背景を確認。"><figcaption>渡す SB3 を確認する</figcaption></figure>
-    <p>配布する SB3 そのものを別の状態で開こう。昼から夜へ進むところを確認する。</p>
+    <p>作品をあとで開けるように、台本と絵を一つにまとめたファイルが SB3 です。セリフの編集画面の「保存」はその欄だけの確定です。ここで作品全体を保存しましょう。</p>
     <p>台本ブロックと素材は SB3 の中にある。Plus Editor で保存した SB3 を作品の元として残し、配布先には動くエディターと最初の操作を書く。</p>
     <p><strong>練習</strong> ②のタブで「ファイル」→「プロジェクトを保存」を選びます。名前を「ぼくの星」にして「SB3 ファイル」を選び、保存した場所を覚えておきます。</p>
     <ol>
@@ -143,9 +146,9 @@
       <li id="open-run-view">緑の旗が見えない場合は、上部の<strong>「実行画面を開く」</strong>を押します。別のウィンドウが開いたらそちらの左上を見ます。
         <figure><img src="images/open-run-view.png" width="560" height="98" loading="lazy" alt="Plus Editor の上部にある赤い「実行画面を開く」ボタン"><figcaption>「Pura」のコードが空でも、台本は「ステージ」にあります。</figcaption></figure>
       </li>
-      <li>緑の旗を押して「紙芝居を始める」を選び、昼のヒント、夜の星の色、答えを確かめます。</li>
+      <li>緑の旗を押して「紙芝居を始める」を選びます。「TurboWarp紙芝居」とだけ表示されたら、アプリ名のすぐ下の余白を1回押します。昼のヒント、夜の星の色、答えを確かめます。</li>
     </ol>
-    <p><a class="download" data-catalog href="blocks/index.html">完成したら第7〜24単元のブロック台本編へ</a></p>
+    <p><a class="download" data-catalog href="blocks/index.html">完成したら第7〜25単元のブロック台本編へ</a></p>
     <details><summary>古いセリフが出たら</summary><p>開いたファイルの名前と保存した時刻を確認します。②のタブは、保存した作品を最後まで再生できるまで残しておきましょう。</p></details>
   </section>
   <section>

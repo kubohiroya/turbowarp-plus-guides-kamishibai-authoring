@@ -58,7 +58,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: feature-2
-        text: "count の最初に「台本の変数 stars を 0 にする」があるよ。型は数だね。"
+        text: "count の最初に「台本の変数 stars を 0 にする」があるよ。入れるものの種類を「型」と呼ぶんだね。点を足すから「数値」だ！"
         waitFor: advance
     - Pura.say:
         styles: [pura]

@@ -57,7 +57,8 @@ export async function buildBlockPractice(units: string[]) {
             blocks.titleFlag.x = blocks.titleStageClick.x = 2400;
             const settings = Object.values(blocks).find((b: any) => b.opcode.endsWith('__kamishibaiConfig'));
             assert.ok(settings);
-            Object.assign(settings, id === 'ending' ? {x: 0, y: 510} : {x: 1480, y: 0});
+            Object.assign(settings, id === 'ending' ? {x: 0, y: 510} :
+                id === 'finale' ? {x: 0, y: 1490} : {x: 1480, y: 0});
             files['project.json'] = strToU8(JSON.stringify(project));
             files['tw-plus/workspace.json'] = strToU8(JSON.stringify(editorWorkspace(project, {
                 'lesson-practice': {kind: 'sprite', name: 'Stage', stage: true, section: 0,

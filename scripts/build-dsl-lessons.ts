@@ -143,9 +143,14 @@ export async function buildDslLessons() {
             }
             project.targets.push(sprite);
         }
+        // Plus Editor keys saved layouts by each target's first costume. Keep lessons
+        // with different embedded documents from restoring the previous unit's tabs.
+        const headingCostume = isBlockLesson
+            ? strToU8(`<svg xmlns="http://www.w3.org/2000/svg" width="2" height="2"><title>${job.id}</title></svg>`)
+            : blankCostume;
         const heading = structuredClone(project.targets.at(-1));
         Object.assign(heading, {name: 'Heading', visible: false, blocks: {}, variables: {}, lists: {}, broadcasts: {}, comments: {},
-            costumes: [addAsset('Heading', blankCostume, 'svg', [1, 1])], currentCostume: 0, sounds: [],
+            costumes: [addAsset('Heading', headingCostume, 'svg', [1, 1])], currentCostume: 0, sounds: [],
             layerOrder: project.targets.length, x: 0, y: 146, size: 100, direction: 90, draggable: false});
         project.targets.push(heading);
         if (Object.values(project.targets).some((target: any) => Object.values(target.blocks).some((b: any) => b.opcode.startsWith('kubohiroyaeditorguide_'))))

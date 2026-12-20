@@ -2,7 +2,7 @@
 import {readFile, writeFile, mkdir} from 'node:fs/promises';
 import path from 'node:path';
 import YAML from 'yaml';
-import {readBlockLessons} from './block-lessons.ts';
+import {readBlockLessons, runViewHelp} from './block-lessons.ts';
 
 const html = (s: string) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const page = (title: string, body: string) => `<!doctype html>
@@ -30,7 +30,8 @@ export async function buildBlockPages(root: string, publicRoot: string, editorHr
     const chapters = [
         ['basic', '第7〜12単元　台本の基本', '点数を数えるなら第9→10単元、読み手の動きで進めるなら第11→12単元の順に試しましょう。'],
         ['story', '第13〜18単元　物語を設計する', 'まず星の数でセリフを変えます。第14→15単元はボタンで選んだ道を覚えて、結末を分ける練習です。'],
-        ['finish', '第19〜24単元　作品を仕上げる', '音や動きで見せ方を工夫し、最後に表紙と、読む言葉を選べる作品を作ります。']
+        ['finish', '第19〜24単元　作品を仕上げる', '音や動きで見せ方を工夫し、最後に表紙と、読む言葉を選べる作品を作ります。'],
+        ['finale', '第25単元　総合演習', '第14・17・23単元の仕掛けを一つの作品で使います。二つの結末を書き、保存後に両方とも読めることが目標です。']
     ];
     await writeFile(path.join(out, 'index.html'), page(title, `<header><h1>${title}</h1>
 <p>「星を見つけよう」を使って、台本を整理したり、読む人が参加できる仕掛けを作ったりします。各単元に練習用の作品があるので、気になるところから始められます。</p>
@@ -40,34 +41,53 @@ ${chapters.map(([anchor, label, intro], i) => `<h2 id="${anchor}">${label}</h2><
 <div class="cards">${units.slice(i * 6, i * 6 + 6).map(unit => `<article><h3>${link(unit)}</h3><p>${html(unit.manifest.summary)}</p><b>${html(guides[unit.id].path)}</b></article>`).join('\n')}</div>`).join('\n')}`));
     for (const [i, {id, manifest}] of units.entries()) {
         const g = guides[id], camera = id === 'pose';
+        const finale = id === 'finale';
         const [why, how, change, check] = manifest.sections;
         const steps = g.steps ?? change.steps.filter(step => step.actor === 'pura').map(step => step.text);
-        const samples = (g.samples ?? []).map(({label, value}) => {
-            JSON.parse(value);
-            return `<div class="example"><h3>${html(label)}</h3><pre><code>${html(value)}</code></pre></div>`;
+        const samples = (g.samples ?? []).map(({label, value, field}, index) => {
+            if (field !== 'plain') JSON.parse(value);
+            const input = field ? `<label hidden>自分の言葉<input data-field="${html(field)}" aria-labelledby="sample-${index}" maxlength="48" required></label>②に貼る内容` : '';
+            return `<div class="example"><h3 id="sample-${index}">${html(label)}</h3>${input}<pre><code>${html(value)}</code></pre></div>`;
         }).join('');
         await writeFile(path.join(out, id + '.html'), page(manifest.title, `<header>
 <h1>${html(manifest.title).replace(/^(第\d+単元)　/, '<span>$1</span> ')}</h1><p>${html(manifest.summary)}</p>
-<div class="start"><p>作りかけの作品は先に保存しましょう。<span data-opening>①の実行画面をクリックして会話を進め、②の案内が出たらここに戻ります。</span> ${id === 'sound' ? '②は音が出ます。小さな音量で始めましょう。' : id === 'sparkle' ? '②では星がゆっくり点滅します。苦手な人は図と手順だけでも進められます。' : ''}</p>
+<div class="start"><p>作りかけの作品は先に保存しましょう。<span data-opening>①の実行画面をクリックして会話を進めます。②の話が出たらこのページに戻り、②を開きましょう。</span> ${id === 'sound' ? '②は音が出ます。小さな音量で始めましょう。' : id === 'sparkle' ? '②では星がゆっくり点滅します。苦手な人は図と手順だけでも進められます。' : ''}</p>
 <div class="start-links">${launch(id + '-talk-4.0', '① プラとモコの会話')}${launch(camera ? 'manual' : id, camera ? '② 手動練習' : '② 練習用の作品')}</div>
-<p>①は会話用です。②の「ステージ」→「コード」を編集します。緑の旗→「紙芝居を始める」で再生し、赤い停止ボタンで止めます。拡張は内容と製作者を確認し、信頼できる場合だけ有効にしてください。</p>
+${runViewHelp}
+<p>①は会話用です。②はこの単元専用です。左下の「ステージ」を選び、「コード」を編集します。緑の旗→「紙芝居を始める」で再生し、赤い停止ボタンで止めます。拡張は内容と製作者を確認し、信頼できる場合だけ有効にしてください。</p>
 <details><summary>SB3ファイルを自分で開くには</summary><p><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja" target="_blank" rel="noopener">Plus Editor</a> の「ファイル」→「SB3ファイルを開く」から選びます。新しいタブに移り、緑の旗が見えないときは上部の<a href="../index.html#open-run-view">「実行画面を開く」</a>を押します。</p></details></div>
-<a href="#try">②の操作手順へ</a>　<a href="#check">答えとヒントへ</a>
+<a href="#try">②の操作手順へ</a>　${finale ? '<a href="#draft">わたしの台本へ</a>　<a href="#complete">完成チェックへ</a>' : '<a href="#check">答えとヒントへ</a>'}
 </header>
-<section><h2>どんな仕組み？</h2>${talk(why.steps)}
+<section><h2>どんな仕組み？</h2><p>${html(g.intro)}</p>
+${finale ? '<p>もう一度試すなら <a data-catalog href="reader.html">第17単元のクリック待ち</a>、<a data-catalog href="choice.html">第14単元のボタン</a>、<a data-catalog href="ending.html">第23単元の表紙とカード</a>へ。</p>' : ''}${talk(why.steps)}
 <figure><a href="${id}.png" target="_blank" rel="noopener"><img src="${id}.png" alt="${html(g.caption)}"></a><figcaption>${html(g.caption)}　図を押すと拡大できます。</figcaption></figure>
 ${talk(how.steps)}</section>
-<section id="try"><h2>見本を変えてみよう</h2><p class="route">${html(g.path)}</p>
+<section id="try"><h2>${finale ? '自分のお話を作ろう' : '見本を変えてみよう'}</h2><p class="route">${html(g.path)}</p>
 <p>②のタブに移りましょう。図と違って見えたら「ステージ」の「コード」を選び、何もない所をドラッグして探します。編集前には赤い停止ボタンを押します。</p>
+${finale || id === 'ending' ? '<p><strong>題名や開始ボタンが見えないとき</strong>　「TurboWarp紙芝居」のすぐ下の余白を1回押して始めます。表紙に戻ると再びアプリ名が出ます。題名は「紙芝居の設定」の「起動画面の作品情報」で確かめましょう。</p>' : ''}
+<p>白い欄の中身を全部選び、書き替えたら Enter キーで確定します。「テキストを編集」が開いた場合は<a href="../index.html#night-dialog">右下の「保存」</a>を押します。再生は緑の旗から始め直します。</p>
+${samples ? '<p>名前と中身を組にして書く方法を JSON といいます。例えば <code>{"title":"星の丘"}</code> の title は項目名、星の丘はその中身です。例を使うときは、かっこや半角の二重引用符も含めてコピーしましょう。</p>' : ''}
 ${camera ? `<div class="start"><strong>③はカメラを使う人だけ</strong><p>再生開始時にカメラを使います。周りの人が映らない場所で、使用してよいときだけ許可します。使わない場合は②と図で進めましょう。</p>${launch(id,'③ カメラ版')}${poses}</div>` : ''}
 <ol>${steps.map(step => '<li>' + html(step) + '</li>').join('')}</ol>
-${samples ? '<p>JSON は名前と値を組にした書き方です。例は白い欄全体に入れます。半角の記号と二重引用符も残しましょう。</p>' + samples : ''}
-<p>白い欄で直接書いたら Enter キーで確定します。「テキストを編集」が開いた場合は<a href="../index.html#night-dialog">右下の「保存」</a>を押します。</p>
+${id === 'signal' ? '<figure><img src="signal-tabs.png" alt="右側上部に実行画面と Moko のタブが並んでいる"><figcaption>コードを見たら、Moko の左隣の「実行画面」を押します。台本を直すときは左下の「ステージ」を選びます。</figcaption></figure>' : ''}
+${finale ? `<h3 id="draft">わたしの台本</h3><a href="#try">②の操作手順に戻る</a><p>それぞれ短い一文にしましょう。最初の言葉には「読めたら空を押してね」を残すと、読む人が迷いません。</p>
+<p>ここは下書き用です。入力すると、その下に貼り付ける内容が出ます。上から一つずつコピーし、②の同じ名前の欄に貼って確定してください。ページを閉じると下書きは消えます。②に移して作品を保存しましょう。</p>
+<noscript>入力欄とコピーボタンが使えない場合は、下の例を選択してコピーし、②で日本語の部分だけ書き替えてください。</noscript>` : ''}
+${samples}
 <details><summary>プラとモコの操作手順を読み返す</summary>${talk(change.steps)}</details>
 <h3>自分で組むときのヒント</h3><p>${html(g.tip)}</p></section>
 <section id="check"><h2>確かめよう</h2>${talk(check.steps.slice(0,1))}<details><summary>答えと、うまくいかないときのヒント</summary>${talk(check.steps.slice(1))}</details>
 <p>元の見本と比べたいときは、今の作品を別名で保存してから、<a href="#top">ページ上部</a>の②をもう一度開きます。</p>
-<p>できたら、編集した作品の「ファイル」→「プロジェクトを保存」で SB3 に別名を付けます。<a href="../index.html#finish">開き直して再生</a>し、変えたところを確かめましょう。</p></section>
+${finale ? '' : '<p>できたら、②の「ファイル」→「プロジェクトを保存」で「SB3 ファイル」を選び、見本と違う名前を付けて保存します。<a href="../index.html#finish">開き直して再生</a>し、変えたところを確かめましょう。</p>'}
+${finale ? `<div class="checklist" id="complete"><h3>完成チェック</h3>
+<p>②の「ファイル」→「プロジェクトを保存」で「SB3 ファイル」を選び、題名を使って別名で保存します。<a href="../index.html#finish">保存と開き直しの図を見る</a></p>
+<p>保存したファイルを「ファイル」→「SB3ファイルを開く」で選び、新しいタブで緑の旗を押します。次の四つを確かめてください。</p>
+<p>アプリ名だけが出たら、題名は「起動画面の作品情報」の白い欄で確認します。アプリ名のすぐ下の余白を1回押すと本編が始まります。</p>
+<label><input type="checkbox">自分の題名を確認でき、最初の言葉がクリックするまで残る。</label>
+<label><input type="checkbox">「空を見上げる」でプラが空の結末だけを話す。</label>
+<label><input type="checkbox">表紙からもう一度始め、「丘に登る」でモコが丘の結末だけを話す。</label>
+<label><input type="checkbox">どちらも自分のカードが出て、表紙に戻る。</label>
+<p>四つともできたら完成です。読む人に「最初は空を1回押して、行きたい方を選んでね」と伝えましょう。</p></div>` : ''}</section>
 <footer>${i ? link(units[i-1]) : '<a href="../index.html#finish">第6単元へ</a>'}<span>次へ　${units[i+1] ? link(units[i+1]) : '<a href="index.html" data-catalog>単元一覧</a>'}</span></footer>`));
     }
 }

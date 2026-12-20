@@ -58,7 +58,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: feature-2
-        text: "白い欄の params は受け取るものの一覧。line は言葉を入れる場所、string は文字を受け取るという意味だよ。"
+        text: "白い欄には、項目の名前と中身を組にした JSON が入っているよ。params は受け取るものの一覧。line は言葉を入れる場所、string は文字を受け取るという意味だよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -68,7 +68,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: feature-4
-        text: "そう。セリフの中の param が line を指しているね。呼ぶときに渡した言葉が、ここに入るよ。"
+        text: "渡す言葉が「引数」だよ。セリフの中の param が line を指しているね。呼ぶときに渡した言葉が、ここに入るよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]

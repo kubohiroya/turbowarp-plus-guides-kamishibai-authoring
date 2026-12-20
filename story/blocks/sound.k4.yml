@@ -36,7 +36,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: motivation-2
-        text: "歩いている間の音楽を BGM、発見を知らせる短い音を効果音にしよう。二つの音はもう②に入っているよ。"
+        text: "お話の後ろで流れる音楽を BGM、発見を知らせる短い音を効果音にしよう。二つの音はもう②に入っているよ。"
         waitFor: advance
     - goto: feature
   feature:

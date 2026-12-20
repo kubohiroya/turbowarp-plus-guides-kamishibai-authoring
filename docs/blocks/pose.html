@@ -5,13 +5,16 @@
 <body id="top"><main><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a data-catalog href="index.html">↑ 上へ　ブロック台本編の目次</a><a data-catalog href="../index.html">講座トップ</a><a href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/talk-lessons/specialists.html">専門講座の目次</a><a href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/">プラとモコの講座一覧</a><a href="https://kubohiroya.github.io/turbowarp-plus-packages/">TurboWarp Plus プロジェクト</a></div><div class="trail"><a href="../talk-lessons/index.html" data-catalog>第1〜6単元の会話を読む</a></div>
 <header>
 <h1><span>第12単元</span> ポーズで物語を進める</h1><p>ひじを曲げる、腕を広げる。二つのポーズを順に認識すると、昼から星の夜に進みます。</p>
-<div class="start"><p>作りかけの作品は先に保存しましょう。<span data-opening>①の実行画面をクリックして会話を進め、②の案内が出たらここに戻ります。</span> </p>
+<div class="start"><p>作りかけの作品は先に保存しましょう。<span data-opening>①の実行画面をクリックして会話を進めます。②の話が出たらこのページに戻り、②を開きましょう。</span> </p>
 <div class="start-links"><a data-project="pose-talk-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-kamishibai-authoring%2Fblocks%2Fpose-talk-4.0.sb3" target="_blank" rel="noopener">① プラとモコの会話を開く</a><a data-project="manual.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-kamishibai-authoring%2Fblocks%2Fmanual.sb3" target="_blank" rel="noopener">② 手動練習を開く</a></div>
-<p>①は会話用です。②の「ステージ」→「コード」を編集します。緑の旗→「紙芝居を始める」で再生し、赤い停止ボタンで止めます。拡張は内容と製作者を確認し、信頼できる場合だけ有効にしてください。</p>
+<p class="run-help"><strong>会話や緑の旗が見えないとき</strong><br>プラのコードが空でも大丈夫。右側に「実行画面」タブがあれば押します。なければエディター上部の赤い「実行画面を開く」を押し、開いた別のウィンドウを見ましょう。①の会話が始まらなければ緑の旗を押します。</p>
+<p class="title-help"><strong>②で「TurboWarp紙芝居」とだけ出たら</strong><br>緑の旗を押したのに「紙芝居を始める」が見えないときは、実行画面のアプリ名のすぐ下の余白を1回クリックします。読み終わって同じ画面に戻ったときも、ここからもう一度始められます。</p>
+<p>①は会話用です。②はこの単元専用です。左下の「ステージ」を選び、「コード」を編集します。緑の旗→「紙芝居を始める」で再生し、赤い停止ボタンで止めます。拡張は内容と製作者を確認し、信頼できる場合だけ有効にしてください。</p>
 <details><summary>SB3ファイルを自分で開くには</summary><p><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja" target="_blank" rel="noopener">Plus Editor</a> の「ファイル」→「SB3ファイルを開く」から選びます。新しいタブに移り、緑の旗が見えないときは上部の<a href="../index.html#open-run-view">「実行画面を開く」</a>を押します。</p></details></div>
 <a href="#try">②の操作手順へ</a>　<a href="#check">答えとヒントへ</a>
 </header>
-<section><h2>どんな仕組み？</h2><div class="line moko">
+<section><h2>どんな仕組み？</h2><p>第11単元ではクリックを合図にしました。今回は体の形を合図にします。まずカメラを使わない②で、合図の前と後を比べましょう。</p>
+<div class="line moko">
 <img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.png"><p>今度は、ぼくがポーズを決めたら星を出したいな。</p></div>
 <div class="line pura">
 <img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.png"><p>まずは②の「手動練習」を開こう。ここではカメラを使わずに、場面が変わるところを作るよ。</p></div>
@@ -32,13 +35,17 @@
 <img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.png"><p>そう。名前を書き替えるだけでは新しいポーズは覚えないよ。見本に入っているモデルのラベルを正確に使おう。</p></div></section>
 <section id="try"><h2>見本を変えてみよう</h2><p class="route">dance1 → dance2 → 夜の find</p>
 <p>②のタブに移りましょう。図と違って見えたら「ステージ」の「コード」を選び、何もない所をドラッグして探します。編集前には赤い停止ボタンを押します。</p>
+
+<p>白い欄の中身を全部選び、書き替えたら Enter キーで確定します。「テキストを編集」が開いた場合は<a href="../index.html#night-dialog">右下の「保存」</a>を押します。再生は緑の旗から始め直します。</p>
+<p>名前と中身を組にして書く方法を JSON といいます。例えば <code>{"title":"星の丘"}</code> の title は項目名、星の丘はその中身です。例を使うときは、かっこや半角の二重引用符も含めてコピーしましょう。</p>
 <div class="start"><strong>③はカメラを使う人だけ</strong><p>再生開始時にカメラを使います。周りの人が映らない場所で、使用してよいときだけ許可します。使わない場合は②と図で進めましょう。</p><a data-project="pose.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-kamishibai-authoring%2Fblocks%2Fpose.sb3" target="_blank" rel="noopener">③ カメラ版を開く</a><figure class="poses">
 <div><img alt="片方のひじを曲げて拳を上げ、反対の手を腰に寄せる" src="dance1.png">① dance1</div>
 <div><img alt="片腕を高く、もう片方を横に広げる" src="dance2.png">② dance2</div>
 <figcaption>腕の形に注目して、無理のない姿勢で試しましょう。絵とモデルは<a href="https://github.com/kubohiroya/turbowarp-kamishibai-samples/tree/main/stories/urashima">浦島太郎の教材</a>から。</figcaption></figure></div>
 <ol><li>②の手動練習で、案内が消えたらプラをクリックします。find のセリフを「星がこたえてくれた！」に直し、もう一度試します。</li><li>図で③の dance を探します。属性の Dance は同梱の認識モデル名です。赤い枠に並ぶ dance1 と dance2 は、そのモデルが覚えたポーズ名です。</li><li>③で試す場合は、顔と両腕が映る位置で見本の腕の形を順にまねます。最初の認識が終わってから次の形に変え、二つ目が終わると夜へ進むか見ます。判定が外れることもあります。</li><li>③を止めて、赤い枠の中の二つ目の手順 dance2 を外し、dance1 だけで進むか試しましょう。元の手順に戻すには dance2 を枠の中の dance1 の下へ戻します。</li></ol>
-<p>JSON は名前と値を組にした書き方です。例は白い欄全体に入れます。半角の記号と二重引用符も残しましょう。</p><div class="example"><h3>③のシーン dance の属性欄（見本では設定済み）</h3><pre><code>{&quot;recognitionModel&quot;:&quot;Dance&quot;}</code></pre></div>
-<p>白い欄で直接書いたら Enter キーで確定します。「テキストを編集」が開いた場合は<a href="../index.html#night-dialog">右下の「保存」</a>を押します。</p>
+
+
+<div class="example"><h3 id="sample-0">③のシーン dance の属性欄（見本では設定済み）</h3><pre><code>{&quot;recognitionModel&quot;:&quot;Dance&quot;}</code></pre></div>
 <details><summary>プラとモコの操作手順を読み返す</summary><div class="line pura">
 <img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.png"><p>②を止めて、find のセリフを「星がこたえてくれた！」に変えよう。クリックのあとにその文が出れば成功だよ。</p></div>
 <div class="line moko">
@@ -60,5 +67,6 @@
 <div class="line moko">
 <img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.png"><p>試し終えたら停止して、カメラを使ったタブと実行画面を閉じるよ。手動版もあるから、カメラを使わない人も遊べるね。</p></div></details>
 <p>元の見本と比べたいときは、今の作品を別名で保存してから、<a href="#top">ページ上部</a>の②をもう一度開きます。</p>
-<p>できたら、編集した作品の「ファイル」→「プロジェクトを保存」で SB3 に別名を付けます。<a href="../index.html#finish">開き直して再生</a>し、変えたところを確かめましょう。</p></section>
+<p>できたら、②の「ファイル」→「プロジェクトを保存」で「SB3 ファイル」を選び、見本と違う名前を付けて保存します。<a href="../index.html#finish">開き直して再生</a>し、変えたところを確かめましょう。</p>
+</section>
 <footer><a data-catalog href="click.html">第11単元　クリックで道を選ぶ</a><span>次へ　<a data-catalog href="condition.html">第13単元　星の数でセリフを変える</a></span></footer></main><script src="../local-links.js"></script><script src="examples.js"></script></body></html>
