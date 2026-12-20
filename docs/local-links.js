@@ -9,7 +9,7 @@
     const opening = document.querySelector('[data-opening]');
     if (!preview) for (const item of document.querySelectorAll('[data-paired]')) item.remove();
     if (!preview && opening) {
-        opening.textContent = '使うSB3を保存し、下の「SB3ファイルを自分で開くには」を見て、別々のタブで開きます。';
+        opening.textContent = '練習の進め方を開き、①と②のSB3を保存して別々のタブで開きます。';
         for (const item of document.querySelectorAll('[data-manual], [data-download]')) item.hidden = true;
     }
     for (const link of document.querySelectorAll('[data-project], [data-lesson]')) {
@@ -43,7 +43,7 @@
         url.searchParams.set(project ? 'project_url' : 'twPlusLesson', new URL(file, location.href).href);
         link.href = url.href;
     }
-    if (preview) for (const link of document.querySelectorAll('[data-catalog], a.di-unit')) {
+    if (preview) for (const link of document.querySelectorAll('[data-catalog]')) {
         const url = new URL(link.href);
         if (url.pathname === location.pathname) continue;
         url.searchParams.set('editor', base.href);
