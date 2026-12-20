@@ -9,13 +9,13 @@
 作りかけの作品は先に保存してください。[講座一覧](docs/talk-lessons/index.html#start)の上にある①で会話を始め、プラに案内されたら一覧に戻って②を開きます。ローカルでは下の SB3 を [TurboWarp Plus Editor](https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja) の別々のタブで「ファイル」→「SB3ファイルを開く」から開きます。拡張は内容と製作者を確認し、信頼できる場合にだけ有効にします。
 
 1. [プラとモコの第1単元](docs/work/kamishibai-authoring-plan-4.0.sb3)を開くと、左に練習用スプライトのブロックが表示され、右の実行画面でプラとモコの会話が始まります。昼にヒントを出して夜に星を見つける話を考えます。ステージをクリックして次のセリフへ進みます。ステージにポインターを置いて Space キーを押すと、一時停止と再生を切り替えられます。左右の矢印で説明、上下で場面を移動できます。
-2. [組み立て用の台本](docs/work/first-story.sb3)で、ステージのブロックをつなぎます。昼のセリフを自分で書き、夜の星の色を変えて、二場面をつなぎます。第2単元以降もこのタブで作り続けます。
+2. [組み立て用の台本](docs/work/first-story.sb3)で、ステージのブロックをつなぎます。昼のセリフを自分で書き、夜の星の色を変えて、二場面をつなぎます。第6単元の保存まで、このタブで作り続けます。
 3. 第4単元で夜のセリフをクリックし、「テキストを編集」で書き替えて右下の「保存」を押します。これでセリフが決まります。第5単元は講座側で検索欄の案内を試す発展編です。
 4. 第6単元では②の「ファイル」→「プロジェクトを保存」で作品全体を保存します。SB3 を開き直したら、新しく開いたタブで作品名を確認します。緑の旗が見えなければ上部の「実行画面を開く」を押し、緑の旗→「紙芝居を始める」で昼から夜まで見てみましょう。
 
 [図と操作手順](docs/index.html)・[練習の進め方](exercises/starter/README.md)・[完成見本](docs/work/starter-4.0.sb3)・[第1〜6単元の通し版](docs/work/kamishibai-authoring-4.0.sb3)
 
-## ブロック台本編（第7〜24単元）
+## ブロック台本編（第7〜25単元）
 
 [ブロック台本編の一覧](docs/blocks/index.html)から単元を選び、①でプラとモコの会話を進め、②で見本を編集します。各単元は独立した作品です。前の単元で保存した作品がなくても始められます。
 
@@ -39,6 +39,9 @@
 | [22　表情と重なりを変える](docs/blocks/faces.html) | モコの驚いた顔を笑顔に替えます。二人が重なったとき、どちらが手前に見えるかを決めます。 |
 | [23　表紙とおしまいを作る](docs/blocks/ending.html) | 作品名と最後の一言を自分の言葉に替えて、読み終わったらもう一度始められるようにします。 |
 | [24　日本語と英語で届ける](docs/blocks/language.html) | 最初に読む言葉を選べる作品を作ります。同じ場面のセリフを日本語と英語で書いて、両方を読み比べます。 |
+| [25　総合演習](docs/blocks/finale.html) | 第14・17・23単元を組み合わせ、自分の題名と二つの結末を作ります。別名で保存し、開き直して両方を確かめます。 |
+
+会話が表示されない場合は右側の「実行画面」タブ、または上部の赤い「実行画面を開く」を押します。第25単元の「わたしの台本」は下書き用です。作品に残すには②の各欄に貼り付け、SB3 ファイルを保存してください。
 
 各ページの「↑ 上へ」は一つ上の目次に戻ります。ページ上部の「専門講座の目次」「プラとモコの講座一覧」「TurboWarp Plus プロジェクト」は公開サイトに移動します。
 
@@ -46,7 +49,7 @@
 
 ## 講座の台本を編集する（教材の作者向け）
 
-第7〜24単元の会話は [story/blocks](story/blocks)、操作の補足と入力例は [practice.yml](story/blocks/practice.yml)、編集用の見本は [exercises/blocks](exercises/blocks) が正本です。`npm run build` で `docs/blocks` に解説ページ、会話用SB3、練習用ブロック台本のSB3を生成します。第13〜24単元の番号付き手順は、会話の practice 場面でプラが話した指示から作ります。第19〜22単元の音、星、受信ブロック、表情は [practice-assets.ts](scripts/practice-assets.ts) で組み込みます。練習のブロック配置や値を変更したら、対応する画面例の PNG も見直してください。
+第7〜25単元の会話は [story/blocks](story/blocks)、操作の補足と入力例は [practice.yml](story/blocks/practice.yml)、編集用の見本は [exercises/blocks](exercises/blocks) が正本です。`npm run build` で `docs/blocks` に解説ページ、会話用SB3、練習用ブロック台本のSB3を生成します。第13〜24単元の番号付き手順は、会話の practice 場面でプラが話した指示から作ります。第19〜22単元の音、星、受信ブロック、表情は [practice-assets.ts](scripts/practice-assets.ts) で組み込みます。練習のブロック配置や値を変更したら、対応する画面例の PNG も見直してください。
 
 
 第1〜6単元の正本は [story/lessons/](story/lessons/) の各 `.k4.yml` です。例は [lessons/kamishibai-authoring-plan.k4.yml](story/lessons/kamishibai-authoring-plan.k4.yml) です。`variables.title`、`variables.summary`、4場面の `Pura.say` / `Moko.say` を編集します。会話は「動機 → 機能 → 使い方 → 補足」の順です。セリフの追加は台本だけで行えます。各セリフに重複しない `stableId` と、話者に合わせた `styles: [pura]`（薄い青の吹き出し）または `styles: [moko]`（薄い緑の吹き出し）を付け、`waitFor: advance` を指定します。ステージ上部の見出しは、各場面の `Heading.setText` が `variables.title` と `<場面>_title` から表示します。背景画像は全場面で共通の1枚です。

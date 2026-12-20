@@ -30,3 +30,8 @@
 }
 .start a[data-project]:hover { background: #422580 }
 .start a[data-project]:focus-visible { outline: 3px solid var(--link, #5937a6); outline-offset: 3px }
+.start .run-help {
+    border-left: .28rem solid var(--link, #5937a6);
+    padding-left: .9rem;
+    margin-bottom: 1rem;
+}

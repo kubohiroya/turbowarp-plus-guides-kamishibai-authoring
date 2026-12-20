@@ -5,13 +5,16 @@
 <body id="top"><main><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a data-catalog href="index.html">↑ 上へ　ブロック台本編の目次</a><a data-catalog href="../index.html">講座トップ</a><a href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/talk-lessons/specialists.html">専門講座の目次</a><a href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/">プラとモコの講座一覧</a><a href="https://kubohiroya.github.io/turbowarp-plus-packages/">TurboWarp Plus プロジェクト</a></div><div class="trail"><a href="../talk-lessons/index.html" data-catalog>第1〜6単元の会話を読む</a></div>
 <header>
 <h1><span>第23単元</span> 表紙とおしまいを作る</h1><p>作品名と最後の一言を自分の言葉に替えて、読み終わったらもう一度始められるようにします。</p>
-<div class="start"><p>作りかけの作品は先に保存しましょう。<span data-opening>①の実行画面をクリックして会話を進め、②の案内が出たらここに戻ります。</span> </p>
+<div class="start"><p>作りかけの作品は先に保存しましょう。<span data-opening>①の実行画面をクリックして会話を進めます。②の話が出たらこのページに戻り、②を開きましょう。</span> </p>
 <div class="start-links"><a data-project="ending-talk-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-kamishibai-authoring%2Fblocks%2Fending-talk-4.0.sb3" target="_blank" rel="noopener">① プラとモコの会話を開く</a><a data-project="ending.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-kamishibai-authoring%2Fblocks%2Fending.sb3" target="_blank" rel="noopener">② 練習用の作品を開く</a></div>
-<p>①は会話用です。②の「ステージ」→「コード」を編集します。緑の旗→「紙芝居を始める」で再生し、赤い停止ボタンで止めます。拡張は内容と製作者を確認し、信頼できる場合だけ有効にしてください。</p>
+<p class="run-help"><strong>会話や緑の旗が見えないとき</strong><br>プラのコードが空でも大丈夫。右側に「実行画面」タブがあれば押します。なければエディター上部の赤い「実行画面を開く」を押し、開いた別のウィンドウを見ましょう。①の会話が始まらなければ緑の旗を押します。</p>
+<p class="title-help"><strong>②で「TurboWarp紙芝居」とだけ出たら</strong><br>緑の旗を押したのに「紙芝居を始める」が見えないときは、実行画面のアプリ名のすぐ下の余白を1回クリックします。読み終わって同じ画面に戻ったときも、ここからもう一度始められます。</p>
+<p>①は会話用です。②はこの単元専用です。左下の「ステージ」を選び、「コード」を編集します。緑の旗→「紙芝居を始める」で再生し、赤い停止ボタンで止めます。拡張は内容と製作者を確認し、信頼できる場合だけ有効にしてください。</p>
 <details><summary>SB3ファイルを自分で開くには</summary><p><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja" target="_blank" rel="noopener">Plus Editor</a> の「ファイル」→「SB3ファイルを開く」から選びます。新しいタブに移り、緑の旗が見えないときは上部の<a href="../index.html#open-run-view">「実行画面を開く」</a>を押します。</p></details></div>
 <a href="#try">②の操作手順へ</a>　<a href="#check">答えとヒントへ</a>
 </header>
-<section><h2>どんな仕組み？</h2><div class="line moko">
+<section><h2>どんな仕組み？</h2><p>始める前に見るのが表紙、最後のセリフの後に見るのが終わりのカード。どちらも本編の外で、作品全体の設定として決めます。</p>
+<div class="line moko">
 <img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.png"><p>友だちに見せるなら、最初に題名、最後に「読んでくれてありがとう」って出したい！</p></div>
 <div class="line pura">
 <img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.png"><p>表紙と終わりのカードを付けよう。読み終わったら表紙に戻って、何度でも始められるよ。</p></div>
@@ -24,21 +27,25 @@
 <img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.png"><p>台本を最後まで読み終えたときのこと。card の title は最後の一言で、seconds は表示する秒数。returnToTitle が true なら表紙に戻るよ。</p></div></section>
 <section id="try"><h2>見本を変えてみよう</h2><p class="route">起動画面 → 本編 → 終わりのカード → 起動画面</p>
 <p>②のタブに移りましょう。図と違って見えたら「ステージ」の「コード」を選び、何もない所をドラッグして探します。編集前には赤い停止ボタンを押します。</p>
+<p><strong>題名や開始ボタンが見えないとき</strong>　「TurboWarp紙芝居」のすぐ下の余白を1回押して始めます。表紙に戻ると再びアプリ名が出ます。題名は「紙芝居の設定」の「起動画面の作品情報」で確かめましょう。</p>
+<p>白い欄の中身を全部選び、書き替えたら Enter キーで確定します。「テキストを編集」が開いた場合は<a href="../index.html#night-dialog">右下の「保存」</a>を押します。再生は緑の旗から始め直します。</p>
+<p>名前と中身を組にして書く方法を JSON といいます。例えば <code>{"title":"星の丘"}</code> の title は項目名、星の丘はその中身です。例を使うときは、かっこや半角の二重引用符も含めてコピーしましょう。</p>
 
-<ol><li>②を開き、「星を見つけよう」から始めよう。「星を見つけた！」の後は何も押さず、「おしまい」から表紙に戻るのを待とう。</li><li>止めて、コードの下の方にある「紙芝居の設定」を見つけよう。「起動画面の作品情報」に下の「新しい題名」を入れよう。</li><li>その下の「自然終演の設定」に「最後のカード」の例を入れよう。緑の旗で新しい題名を確認して始めよう。</li><li>最後の一言が約5秒見えて題名に戻ったら、もう一度「紙芝居を始める」を押そう。最初のセリフを読めたら完成だよ。</li></ol>
-<p>JSON は名前と値を組にした書き方です。例は白い欄全体に入れます。半角の記号と二重引用符も残しましょう。</p><div class="example"><h3>新しい題名</h3><pre><code>{&quot;title&quot;:&quot;プラと星の丘&quot;}</code></pre></div><div class="example"><h3>最後のカード</h3><pre><code>{&quot;card&quot;:{&quot;title&quot;:&quot;読んでくれてありがとう&quot;,&quot;seconds&quot;:5},&quot;returnToTitle&quot;:true}</code></pre></div>
-<p>白い欄で直接書いたら Enter キーで確定します。「テキストを編集」が開いた場合は<a href="../index.html#night-dialog">右下の「保存」</a>を押します。</p>
+<ol><li>②の緑の旗から「紙芝居を始める」を押そう。アプリ名しか見えないときは、そのすぐ下の余白を1回押そう。「星を見つけた！」の後は何も押さず、「おしまい」から表紙に戻るのを待とう。</li><li>止めて、コードの下の方にある「紙芝居の設定」を見つけよう。「起動画面の作品情報」に下の「新しい題名」を入れよう。</li><li>その下の「自然終演の設定」に「最後のカード」の例を入れよう。題名の白い欄に新しい題名が入ったら、緑の旗から始めよう。</li><li>最後の一言が約5秒見えて最初の画面に戻ったら、同じ方法でもう一度始めよう。最初のセリフを読めたら完成だよ。</li></ol>
+
+
+<div class="example"><h3 id="sample-0">新しい題名</h3><pre><code>{&quot;title&quot;:&quot;プラと星の丘&quot;}</code></pre></div><div class="example"><h3 id="sample-1">最後のカード</h3><pre><code>{&quot;card&quot;:{&quot;title&quot;:&quot;読んでくれてありがとう&quot;,&quot;seconds&quot;:5},&quot;returnToTitle&quot;:true}</code></pre></div>
 <details><summary>プラとモコの操作手順を読み返す</summary><div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.png"><p>②を開き、「星を見つけよう」から始めよう。「星を見つけた！」の後は何も押さず、「おしまい」から表紙に戻るのを待とう。</p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.png"><p>②の緑の旗から「紙芝居を始める」を押そう。アプリ名しか見えないときは、そのすぐ下の余白を1回押そう。「星を見つけた！」の後は何も押さず、「おしまい」から表紙に戻るのを待とう。</p></div>
 <div class="line pura">
 <img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.png"><p>止めて、コードの下の方にある「紙芝居の設定」を見つけよう。「起動画面の作品情報」に下の「新しい題名」を入れよう。</p></div>
 <div class="line moko">
 <img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.png"><p>背景の Day が入った「表紙」はそのままにするんだね。</p></div>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.png"><p>その下の「自然終演の設定」に「最後のカード」の例を入れよう。緑の旗で新しい題名を確認して始めよう。</p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.png"><p>その下の「自然終演の設定」に「最後のカード」の例を入れよう。題名の白い欄に新しい題名が入ったら、緑の旗から始めよう。</p></div>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.png"><p>最後の一言が約5秒見えて題名に戻ったら、もう一度「紙芝居を始める」を押そう。最初のセリフを読めたら完成だよ。</p></div></details>
-<h3>自分で組むときのヒント</h3><p>下が見えない場合はブロックのないところを上へドラッグします。表紙に使う絵、起動画面の文字、最後のカードにはそれぞれ別の欄があります。一つずつ変えると区別できます。</p></section>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.png"><p>最後の一言が約5秒見えて最初の画面に戻ったら、同じ方法でもう一度始めよう。最初のセリフを読めたら完成だよ。</p></div></details>
+<h3>自分で組むときのヒント</h3><p>下が見えない場合は、右下の小さな地図を避けてブロックのないところを上へドラッグします。表紙に使う絵、起動画面の文字、最後のカードにはそれぞれ別の欄があります。一つずつ変えると区別できます。</p></section>
 <section id="check"><h2>確かめよう</h2><div class="line pura">
 <img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.png"><p>カードを待っても出ないとき、どうやって終わったか思い出そう。</p></div><details><summary>答えと、うまくいかないときのヒント</summary><div class="line moko">
 <img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.png"><p>赤い停止ボタンで途中で止めていたよ。最後のセリフが終わるまで待つんだね。</p></div>
@@ -47,5 +54,6 @@
 <div class="line moko">
 <img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.png"><p>読んだ後にもう一度始められたよ！</p></div></details>
 <p>元の見本と比べたいときは、今の作品を別名で保存してから、<a href="#top">ページ上部</a>の②をもう一度開きます。</p>
-<p>できたら、編集した作品の「ファイル」→「プロジェクトを保存」で SB3 に別名を付けます。<a href="../index.html#finish">開き直して再生</a>し、変えたところを確かめましょう。</p></section>
+<p>できたら、②の「ファイル」→「プロジェクトを保存」で「SB3 ファイル」を選び、見本と違う名前を付けて保存します。<a href="../index.html#finish">開き直して再生</a>し、変えたところを確かめましょう。</p>
+</section>
 <footer><a data-catalog href="faces.html">第22単元　表情と重なりを変える</a><span>次へ　<a data-catalog href="language.html">第24単元　日本語と英語で届ける</a></span></footer></main><script src="../local-links.js"></script><script src="examples.js"></script></body></html>

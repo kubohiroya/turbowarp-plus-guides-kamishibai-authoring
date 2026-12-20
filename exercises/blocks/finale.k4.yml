@@ -1,0 +1,34 @@
+kamishibai: '4.0'
+assets: {Day: backdrop, Night: backdrop, PuraIdle: 'costume:Pura', MokoIdle: 'costume:Moko'}
+actors: {Pura: PuraIdle, Moko: MokoIdle}
+cover: {backdrop: Day}
+titleScreen: {title: ふたつの星}
+ending:
+  card: {title: おしまい, seconds: 3}
+  returnToTitle: true
+scenes:
+  choose:
+    - stage: Day
+    - Pura.show: {skin: PuraIdle, x: -110, y: -65, scale: 18}
+    - Pura.say: {text: 星を探そう。読めたら空を押してね。, waitFor: advance}
+    - choice:
+        options:
+          sky: {scene: sky, button: {text: 空を見上げる}}
+          hill: {scene: hill, button: {text: 丘に登る}}
+  sky:
+    - stage: Night
+    - Pura.show: {skin: PuraIdle, x: -110, y: -65, scale: 18}
+    - Pura.say: {text: 一番星を見つけたよ！, seconds: 4}
+    - goto: finish
+  hill:
+    - stage: Night
+    - Moko.show: {skin: MokoIdle, x: 110, y: -65, scale: 72}
+    - Moko.say: {text: 丘の上にも星が出たよ！, seconds: 4}
+    - goto: finish
+  finish:
+    - stage: Night
+    - wait: 1
+controls:
+  keymaps:
+    production:
+      Space: navigation.nextAction

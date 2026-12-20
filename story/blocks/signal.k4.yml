@@ -36,7 +36,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: motivation-2
-        text: "台本とモコを同じ名前のメッセージでつないでみよう。"
+        text: "左の一覧にある Moko が、モコの絵と動きをまとめた「スプライト」だよ。台本からモコに合図を送ろう。この合図をメッセージと呼ぶよ。"
         waitFor: advance
     - goto: feature
   feature:
@@ -90,7 +90,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: practice-5
-        text: "仕組みも見てみよう。停止後、Moko のコードを開き、jump と step を受け取る二つのまとまりを探そう。"
+        text: "赤い停止ボタンを押し、左の一覧の Moko をダブルクリックしよう。右側のコードで jump と step を受け取る二つのまとまりを探そう。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: practice-return
+        text: "ぼくのコードが出たら、緑の旗が見えなくなったよ。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: practice-replay
+        text: "右側の上で Moko の左隣にある「実行画面」タブを押そう。緑の旗が戻ったら、もう一度始めてモコが左に動くか見よう。"
         waitFor: advance
     - goto: more
   more:

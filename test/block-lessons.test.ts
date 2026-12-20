@@ -25,12 +25,13 @@ const manifest = JSON.parse(await read('manifest.json'));
 const guides = YAML.parse(await readFile(root + '/story/blocks/practice.yml', 'utf8'));
 const sha = (bytes: Uint8Array | string) => createHash('sha256').update(bytes).digest('hex');
 
-test('eighteen block lessons link the right scripts and share their editable conversation with the page', async () => {
+test('nineteen block lessons link the right scripts and share their editable conversation with the page', async () => {
     const catalog = await read('index.html');
     const lessons = await readBlockLessons(root);
-    assert.equal(lessons.length, 18);
-    assert.equal(manifest.talks.length, 18);
-    assert.equal(manifest.practice.length, 19);
+    assert.equal(lessons.length, 19);
+    assert.equal(manifest.talks.length, 19);
+    assert.equal(manifest.practice.length, 20);
+    const signatures = new Set<string>();
     for (const [i, lesson] of lessons.entries()) {
         const {id, source} = lesson;
         const talk = manifest.talks[i];
@@ -48,7 +49,12 @@ test('eighteen block lessons link the right scripts and share their editable con
         const component = project.extensionStorage.kubohiroyakamishibai4.components.kubohiroyakamishibairuntime4;
         assert.equal(component.sourceDocuments.files[id + '.k4.yml'].source, source);
         assert.equal(component.application.startup, 'story');
-        const {panels} = JSON.parse(strFromU8(archive['tw-plus/workspace.json'])).slices.workspace;
+        const {panels, project: signature} = JSON.parse(strFromU8(archive['tw-plus/workspace.json'])).slices.workspace;
+        assert.ok(!signatures.has(signature), id + ' shares another lesson’s saved layout');
+        signatures.add(signature);
+        assert.ok(page.includes(guides[id].intro));
+        assert.match(page.split('<details>')[0], /実行画面を開く/);
+        assert.match(page.split('<details>')[0], /アプリ名のすぐ下の余白を1回/);
         assert.ok(panels['lesson-practice'].stage);
         assert.ok(panels['tw-plus-stage-display']);
         for (const section of lesson.manifest.sections) {
@@ -262,5 +268,48 @@ test('every tutorial page offers a parent link and a direct route to the three u
         assert.equal(links[0], parent, file);
         assert.deepEqual(links.slice(-3), [catalog, intro, project]);
         assert.match(navs[0][1], /↑ 上へ/);
+    }
+});
+
+test('the numbered instructions cover the click and the return to the stage', async () => {
+    const instructions = async (id: string) => (await read(id + '.html')).split('<ol>')[1].split('</ol>')[0];
+    assert.match(await instructions('reader'), /5秒間.*空を1回だけクリック.*夜空を見てね/);
+    assert.match(await instructions('signal'), /Moko をダブルクリック.*「実行画面」タブ.*緑の旗/);
+    assert.match(await read('language.html'), /次へ.*finale.html/);
+});
+
+test('the final project waits for the reader and takes only the chosen path back to the title', async () => {
+    const book = await practice('finale');
+    assert.deepEqual((await book.play('sky')).lines, ['星を探そう。読めたら空を押してね。', '一番星を見つけたよ！']);
+    assert.deepEqual((await book.play('hill')).lines, ['星を探そう。読めたら空を押してね。', '丘の上にも星が出たよ！']);
+    const [sky, hill, opening, title, end] = guides.finale.samples.map(s => s.value);
+    book.by('sayText')[0].inputs.TEXT[1][1] = sky;
+    book.by('sayText')[1].inputs.TEXT[1][1] = hill;
+    book.by('say')[0].inputs.SPEC[1][1] = opening;
+    book.by('titleScreen')[0].inputs.VALUE[1][1] = title;
+    book.by('ending')[0].inputs.VALUE[1][1] = end;
+    for (const [route, line] of [['sky', sky], ['hill', hill]]) {
+        const {lines, events, story} = await book.play(route);
+        assert.deepEqual(lines, [JSON.parse(opening).text, line]);
+        assert.equal(events[0].args.waitFor, 'advance');
+        assert.equal(events[1].command, 'choice');
+        assert.equal(story.titleScreen.title, '星からの手紙');
+        assert.deepEqual(story.ending, {card: {title: 'きみにも届いたかな？', seconds: 4}, returnToTitle: true});
+    }
+});
+
+test('the author worksheet and the saved-file checks are reachable from the last lesson', async () => {
+    const last = await read('finale.html');
+    for (const id of ['draft', 'complete']) {
+        assert.ok(last.includes('href="#' + id + '"'));
+        assert.ok(last.includes('id="' + id + '"'));
+    }
+    assert.deepEqual([...last.matchAll(/data-field="([^"]+)"/g)].map(m => m[1]),
+        ['plain', 'plain', 'text', 'title', 'card.title']);
+    assert.equal([...last.matchAll(/type="checkbox"/g)].length, 4);
+    for (const file of ['../index.html', '../talk-lessons/index.html', '../work/kamishibai-authoring-index.html']) {
+        const page = await read(file);
+        assert.match(page, /第7〜25単元/);
+        assert.match(page, /class="run-help"/);
     }
 });
