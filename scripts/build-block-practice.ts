@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 import assert from 'node:assert/strict';
+import {bindRuntime, runtimeReference} from './kamishibai-loader.ts';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {mkdir, mkdtemp, readFile, writeFile, rm} from 'node:fs/promises';
@@ -59,6 +60,10 @@ export async function buildBlockPractice(units: string[]) {
             assert.ok(settings);
             Object.assign(settings, id === 'ending' ? {x: 0, y: 510} :
                 id === 'finale' ? {x: 0, y: 1490} : {x: 1480, y: 0});
+            const official = await readFile(path.join(app, 'dist/extensions/kubohiroyakamishibai4/authored.js'));
+            const digest = createHash('sha256').update(official).digest('hex');
+            assert.equal(createHash('sha256').update(Buffer.from(project.extensionURLs.kubohiroyakamishibai4.split(',')[1], 'base64')).digest('hex'), digest);
+            bindRuntime(project, runtimeReference(release.version, 'authoring', digest));
             files['project.json'] = strToU8(JSON.stringify(project));
             files['tw-plus/workspace.json'] = strToU8(JSON.stringify(editorWorkspace(project, {
                 'lesson-practice': {kind: 'sprite', name: 'Stage', stage: true, section: 0,

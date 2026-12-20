@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 import {storyBase} from './story-base.ts';
 import assert from 'node:assert/strict';
+import {bindRuntime, runtimeReference} from './kamishibai-loader.ts';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {mkdir, mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
@@ -42,6 +43,10 @@ try {
   const hat = authoredStage.blocks.dsl4SourceHat;
   assert.ok(hat?.topLevel, 'author-block-dsl must emit the story hat as dsl4SourceHat');
   Object.assign(hat, {x: 0, y: 260});
+  const official = await readFile(path.join(builder, 'dist/extensions/kubohiroyakamishibai4/authored.js'));
+  const digest = createHash('sha256').update(official).digest('hex');
+  assert.equal(createHash('sha256').update(Buffer.from(authoredProject.extensionURLs.kubohiroyakamishibai4.split(',')[1], 'base64')).digest('hex'), digest);
+  bindRuntime(authoredProject, runtimeReference(release.version, 'authoring', digest));
   output['project.json'] = strToU8(JSON.stringify(authoredProject));
   const bytes = zipSync(output, {mtime: new Date(1980, 0, 1)});
 

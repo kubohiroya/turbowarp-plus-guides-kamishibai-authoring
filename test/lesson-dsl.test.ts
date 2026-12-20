@@ -293,14 +293,16 @@ test('the six lessons and combined player keep the source without editor control
         assert.equal(stage.blocks.titleFlagShow.opcode, 'kubohiroyakamishibai4_kubohiroyakamishibairuntime4__startStory');
         const waits = Object.values(stage.blocks).filter((b: any) => b.opcode === 'kubohiroyaeditorguide_showAndWait');
         assert.equal(waits.length, artifact.operationWaits);
-        const runtime = Buffer.from(project.extensionURLs.kubohiroyakamishibai4.split(',')[1], 'base64');
-        assert.equal(sha(runtime), build.app.runtimeSha256);
-        assert.match(runtime.toString(), /Kamishibai capabilities: direct-story-start-v1/);
+        assert.equal(project.extensionURLs?.kubohiroyakamishibai4, undefined);
+        const url = `https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-kamishibai-app@${build.app.version}/dist/builder/generated/dsl4-playback-runtime-extension.js`;
+        assert.equal(build.app.runtimeUrl, url);
+        assert.deepEqual(project.turboWarpPlus.extensions, [{id: 'kubohiroyakamishibai4',
+            source: {type: 'remote-cacheable', url}, execution: 'unsandboxed', sha256: build.app.runtimeSha256}]);
         for (const target of project.targets) for (const asset of [...target.costumes, ...target.sounds]) assert.ok(files[asset.md5ext]);
     }
 });
 
-test('every Kamishibai SB3 embeds the pinned App version', async () => {
+test('every Kamishibai SB3 references the pinned App release without carrying its code', async () => {
     const {version} = await readJSON('app-release.json');
     const authored = await readFile(path.join(root, 'node_modules/@kubohiroya',
         'turbowarp-kamishibai-app/dist/extensions/kubohiroyakamishibai4/authored.js'));
@@ -317,13 +319,14 @@ test('every Kamishibai SB3 embeds the pinned App version', async () => {
             assert.deepEqual(project.extensions, ['kubohiroyaeditorguide']);
             continue;
         }
-        const data = project.extensionURLs.kubohiroyakamishibai4.split(',')[1];
+        assert.equal(project.extensionURLs?.kubohiroyakamishibai4, undefined);
+        const spec = project.turboWarpPlus.extensions.find((entry: any) => entry.id === 'kubohiroyakamishibai4');
+        assert.equal(spec.source.type, 'remote-cacheable');
         if (!name.endsWith('-4.0.sb3') || name === 'work/starter-4.0.sb3') {
-            assert.equal(sha(Buffer.from(data, 'base64')), sha(authored), name);
+            assert.equal(spec.sha256, sha(authored), name);
+            assert.ok(spec.source.url.endsWith('/dist/extensions/kubohiroyakamishibai4/authored.js'));
         }
-        const runtime = Buffer.from(data, 'base64').toString();
-        const embedded = runtime.match(/^\/\/ Version: (\S+)$/m)?.[1];
-        if (embedded !== version) mismatches.push(`${name} (${embedded})`);
+        if (!spec.source.url.includes('turbowarp-kamishibai-app@' + version + '/')) mismatches.push(name);
     }
     assert.deepEqual(mismatches, [], `Expected App ${version} in every SB3`);
 });
