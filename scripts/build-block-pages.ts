@@ -31,6 +31,8 @@ export async function buildBlockPages(root: string, publicRoot: string,
         items.map(({topic, ...item}) => ({...item, title: topic + '：' + item.title})),
         diagrams, '../talk-lessons/');
     const guides = YAML.parse(await readFile(path.join(root, 'story/blocks/practice.yml'), 'utf8'));
+    const assessments: Record<string, string> = JSON.parse(await readFile(path.join(root, 'story/blocks/assessment-checks.json'), 'utf8'));
+    if (Object.keys(assessments).length !== units.length || units.some(unit => !assessments[unit.id]?.trim())) throw Error('Missing block unit assessment');
     const folder = publicRoot + '/blocks';
     const link = ({id, manifest}: typeof units[number]) => `<a data-catalog href="${id}.html">${html(manifest.title)}</a>`;
     const title = 'ブロック台本編';
@@ -88,7 +90,7 @@ ${finale ? `<h3 id="draft">わたしの台本</h3><a href="#try">②の操作手
 ${samples}
 <details><summary>プラとモコの操作手順を読み返す</summary>${talk(change.steps)}</details>
 <h3>自分で組むときのヒント</h3><p>${html(g.tip)}</p></section>
-<section id="check"><h2>確かめよう</h2>${talk(check.steps.slice(0,1))}<details><summary>答えと、うまくいかないときのヒント</summary>${talk(check.steps.slice(1))}</details>
+<section id="check"><h2>確かめよう</h2><h3>自分で確かめる課題</h3><p>${html(assessments[id])}</p><p>予想と実際の結果を比べ、図解のみ・実行済み・未実施を区別しましょう。</p>${talk(check.steps.slice(0,1))}<details><summary>答えと、うまくいかないときのヒント</summary>${talk(check.steps.slice(1))}</details>
 <p>変更前の練習作品と比べたいときは、今の作品を別名で保存してから、<a href="#top">ページ上部</a>の②をもう一度開きます。</p>
 ${finale ? '' : '<p>できたら、②の「ファイル」→「プロジェクトを保存」で「SB3 ファイル」を選び、自分で名前を付けて保存します。<a href="../index.html#finish">開き直して再生</a>し、変えたところを確かめましょう。</p>'}
 ${finale ? `<div class="checklist" id="complete"><h3>完成チェック</h3>
