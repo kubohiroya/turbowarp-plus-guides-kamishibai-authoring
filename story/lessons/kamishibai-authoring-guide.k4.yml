@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: 紙芝居をつくる：Editor の中を案内する
   summary: 発展編です。検索の見本で、案内がどの操作を待つか読み取ります。星の紙芝居はそのまま残します。
@@ -65,7 +68,15 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: feature-1
-        text: Editor Guide だよ。案内したい場所に名前を付けて呼び出せるんだ。
+        text:
+          - span: {text: "Editor Guide", style: keyword}
+          - " だよ。"
+          - span: {text: "案内したい場所に名前", style: keyword}
+          - "を付けて呼び出せるんだ。"
+        figure:
+          asset: figure_kamishibai_authoring_guide
+          alt: "Editor の中を案内するの説明図"
+          caption: "Editor の中を案内する"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -160,6 +171,12 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_kamishibai_authoring_guide:
+    kind: image
+    file: figures/guide.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }
