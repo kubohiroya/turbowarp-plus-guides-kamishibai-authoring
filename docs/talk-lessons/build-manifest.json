@@ -60,8 +60,8 @@
     "exercises/talk/practice.ts": "54f1c13eb168adee6fa7bfedd01f2ae15a805087120b27ef4367863b545c867b",
     "exercises/starter/starter.k4.yml": "2219d30a0b43b02f492112488832af81f9ba11e0f3e3402150e0dfc64d6a4bf5",
     "scripts/build-first-story.ts": "7718113d0d908374a2926f289b3002fb2428a193f819e4001f7820d88be7ddb3",
-    "scripts/build-dsl-lessons.ts": "18032e4f94bbc8003b3a786e5cda4772404aa49c896d0676a589b816a7239fa5",
-    "docs/work/starter-4.0.sb3": "7ef72bc0b9bcd237bc2d02b3e69d5c3abac244aa69a87856f9b8456f241e9a55"
+    "scripts/build-dsl-lessons.ts": "ba8ee98810eec7a49dcebd38814f3939b0eb7312cb32fc9eb49aa989046de311",
+    "docs/work/starter-4.0.sb3": "2a35bfe3c6814c469cc9cfee7f2461eb9e19aa863c760dc0e95e03fdbb2774b0"
   },
   "files": {
     "../blocks/blocks.css": "dad1a56dfbc3fe73ceb6ccc308114ce178c1341cef8cd68a352b7739b2850068",
@@ -117,7 +117,7 @@
     "../images/first-story.png": "6aa19e133f9a199a6d14d3b75859945306376221f584b5bbceaac8a0f5713adc",
     "../images/night-dialog.png": "ffd4bd385278ac3d42141ae5a443c2f9a1fc7513d96444800cd7151c91239b5f",
     "../images/open-run-view.png": "e724d9857559b8604afb396798e8510ac10ff77aa7adc2f416a2df98ed46941b",
-    "../work/first-story.sb3": "d1777303bed80b5b67009c10c8ac0595b25a43dcff5eb2ea4785d44e8a8fda93",
+    "../work/first-story.sb3": "c64d20e459b0ef8ac25d9e6215e4b564302f0950f8ed77450a1450b1e09fd393",
     "../work/guide-example.sb3": "2eaecf3d16731dfb9e2666778bceff96a8ce6e295c3e0ff2b8ab3c6e370a4056",
     "../work/kamishibai-authoring-index.html": "405e0009013ff470aef334ae178833f500ea9763c6dbdc18182e108ce9daf683",
     "../index.html": "4860e8e26d8a3ff33c8280f654468d0a3a99c9c5ef5ea2bfd3019c65247466fb",
