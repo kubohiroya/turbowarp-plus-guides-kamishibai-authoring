@@ -7,9 +7,7 @@
     const base = editor && new URL(editor, location.href);
     const preview = local(location) && base && local(base) && ['http:', 'https:'].includes(base.protocol);
     const opening = document.querySelector('[data-opening]');
-    if (preview) for (const template of document.querySelectorAll('template[data-paired]')) {
-        template.replaceWith(template.content);
-    }
+    if (!preview) for (const item of document.querySelectorAll('[data-paired]')) item.remove();
     if (!preview && opening) {
         opening.textContent = '使うSB3を保存し、下の「SB3ファイルを自分で開くには」を見て、別々のタブで開きます。';
         for (const item of document.querySelectorAll('[data-manual], [data-download]')) item.hidden = true;
@@ -28,8 +26,7 @@
             continue;
         }
         const url = new URL(base);
-        const request = link.dataset.tutorial ? new URLSearchParams({mode: 'edit', screen: 'editor'}) :
-            new URL(link.href).searchParams;
+        const request = new URL(link.href).searchParams;
         // Preserve preview feature flags, but never inherit a previous lesson or its mode.
         for (const key of ['mode', 'readonly', 'autoplay', 'screen', 'tutorial_url', 'project_url', 'twPlusLesson', 'twPlusTutorialPanel']) {
             url.searchParams.delete(key);

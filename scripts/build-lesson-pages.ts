@@ -2,7 +2,7 @@
 import {addGuideNavigation} from './guide-navigation.mjs';
 import {readFile, writeFile, readdir} from 'node:fs/promises';
 import path from 'node:path';
-import {pairedPreview, projectLink} from './project-links.ts';
+import {pairedLink, projectLink} from './project-links.ts';
 import {runViewHelp} from './block-lessons.ts';
 import {buildBlockPages} from './build-block-pages.ts';
 import {prepareDiagrams} from './diagram-index.mjs';
@@ -31,8 +31,8 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
     const instructions = '<p>会話をクリックして次のセリフへ進みます。ステージにポインターを置いて Space キーで一時停止と再生、左右の矢印キーで説明、上下で場面を移動できます。</p>';
     const start = (work: string) => course.id !== 'kamishibai-authoring' ? '' : `<article class="start" id="start">
         <h2>はじめての紙芝居</h2>
-        <p>作りかけの作品は先に保存しましょう。<span data-opening>まず①で会話を聞きます。練習するときはこのページに戻って②を開きましょう。①と②はそれぞれ別のタブで開きます。</span></p>
-        ${pairedPreview(work + 'first-story.sb3', work + combined, '第1〜6単元をプラとモコと一緒に始める')}
+        <p>作りかけの作品は先に保存しましょう。<span data-opening>初めての人は会話と練習作品を一緒に開きましょう。</span></p>
+        ${pairedLink(folder, work + 'first-story.sb3', work + combined, '第1〜6単元をプラとモコと一緒に始める')}
         <div class="start-links">
             ${projectLink(folder, work + index[0].id + '-4.0.sb3', 'play', '① プラとモコの第1単元を開く')}
             ${projectLink(folder, work + 'first-story.sb3', 'edit', '② 組み立て用の台本を開く')}

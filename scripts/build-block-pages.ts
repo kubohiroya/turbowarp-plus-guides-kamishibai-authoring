@@ -2,7 +2,7 @@
 import {readFile, writeFile, mkdir} from 'node:fs/promises';
 import path from 'node:path';
 import YAML from 'yaml';
-import {pairedPreview, projectLink} from './project-links.ts';
+import {pairedLink, projectLink} from './project-links.ts';
 import {readBlockLessons, runViewHelp} from './block-lessons.ts';
 
 const html = (s: string) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -46,7 +46,7 @@ ${chapters.map(([anchor, label, intro], i) => `<h2 id="${anchor}">${label}</h2><
         const [why, how, change, check] = manifest.sections;
         const talkFile = id + '-talk-4.0.sb3';
         const exercise = (camera ? 'manual' : id) + '.sb3';
-        const together = pairedPreview(exercise, talkFile, 'プラとモコと一緒に練習を始める');
+        const together = pairedLink(folder, exercise, talkFile, 'プラとモコと一緒に練習を始める');
         const steps = g.steps ?? change.steps.filter(step => step.actor === 'pura').map(step => step.text);
         const samples = (g.samples ?? []).map(({label, value, field}, index) => {
             if (field !== 'plain') JSON.parse(value);
@@ -55,7 +55,7 @@ ${chapters.map(([anchor, label, intro], i) => `<h2 id="${anchor}">${label}</h2><
         }).join('');
         await writeFile(path.join(out, id + '.html'), page(manifest.title, `<header>
 <h1>${html(manifest.title).replace(/^(第\d+単元)　/, '<span>$1</span> ')}</h1><p>${html(manifest.summary)}</p>
-<div class="start"><p>作りかけの作品は先に保存しましょう。<span data-opening>まず①で会話を聞きます。練習するときはこのページに戻って②を開きましょう。①と②はそれぞれ別のタブで開きます。</span> ${id === 'sound' ? '②は音が出ます。小さな音量で始めましょう。' : id === 'sparkle' ? '②では星がゆっくり点滅します。苦手な人は図と手順だけでも進められます。' : ''}</p>
+<div class="start"><p>作りかけの作品は先に保存しましょう。<span data-opening>初めての人は会話と練習作品を一緒に開きましょう。</span> ${id === 'sound' ? '②は音が出ます。小さな音量で始めましょう。' : id === 'sparkle' ? '②では星がゆっくり点滅します。苦手な人は図と手順だけでも進められます。' : ''}</p>
 ${together}<div class="start-links">${projectLink(folder, talkFile, 'play', '① プラとモコの会話')}${projectLink(folder, exercise, 'edit', camera ? '② 手動練習' : '② 練習用の作品')}</div>
 ${runViewHelp}
 <p>入力例と手順を見るためにこのページも残しておきましょう。②はこの単元専用です。左下の「ステージ」を選び、「コード」を編集します。緑の旗→「紙芝居を始める」で再生し、赤い停止ボタンで止めます。拡張は内容と製作者を確認し、信頼できる場合だけ有効にしてください。</p>

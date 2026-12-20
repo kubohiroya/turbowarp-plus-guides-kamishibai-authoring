@@ -19,6 +19,30 @@ presentation:
 variables:
   title: プラとモコの紙芝居をつくる講座
   summary: 「星を見つけよう」を作ろう。昼にプラがヒントを出し、夜に星が現れる、二場面の紙芝居です。
+  kamishibai-authoring-plan__motivation_title: 第1単元　場面を二つ考える　動機
+  kamishibai-authoring-plan__feature_title: 第1単元　場面を二つ考える　機能
+  kamishibai-authoring-plan__practice_title: 第1単元　場面を二つ考える　使い方
+  kamishibai-authoring-plan__more_title: 第1単元　場面を二つ考える　補足
+  kamishibai-authoring-scene__motivation_title: 第2単元　舞台とセリフを書く　動機
+  kamishibai-authoring-scene__feature_title: 第2単元　舞台とセリフを書く　機能
+  kamishibai-authoring-scene__practice_title: 第2単元　舞台とセリフを書く　使い方
+  kamishibai-authoring-scene__more_title: 第2単元　舞台とセリフを書く　補足
+  kamishibai-authoring-assets__motivation_title: 第3単元　画像を指定する　動機
+  kamishibai-authoring-assets__feature_title: 第3単元　画像を指定する　機能
+  kamishibai-authoring-assets__practice_title: 第3単元　画像を指定する　使い方
+  kamishibai-authoring-assets__more_title: 第3単元　画像を指定する　補足
+  kamishibai-authoring-navigate__motivation_title: 第4単元　場面をつなぐ　動機
+  kamishibai-authoring-navigate__feature_title: 第4単元　場面をつなぐ　機能
+  kamishibai-authoring-navigate__practice_title: 第4単元　場面をつなぐ　使い方
+  kamishibai-authoring-navigate__more_title: 第4単元　場面をつなぐ　補足
+  kamishibai-authoring-guide__motivation_title: 第5単元　Editor の中を案内する　動機
+  kamishibai-authoring-guide__feature_title: 第5単元　Editor の中を案内する　機能
+  kamishibai-authoring-guide__practice_title: 第5単元　Editor の中を案内する　使い方
+  kamishibai-authoring-guide__more_title: 第5単元　Editor の中を案内する　補足
+  kamishibai-authoring-finish__motivation_title: 第6単元　書き出して開き直す　動機
+  kamishibai-authoring-finish__feature_title: 第6単元　書き出して開き直す　機能
+  kamishibai-authoring-finish__practice_title: 第6単元　書き出して開き直す　使い方
+  kamishibai-authoring-finish__more_title: 第6単元　書き出して開き直す　補足
 scenes:
   kamishibai-authoring-plan__motivation:
     - stage: board

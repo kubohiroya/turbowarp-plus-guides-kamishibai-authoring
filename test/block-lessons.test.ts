@@ -41,22 +41,19 @@ test('nineteen block lessons pair a play-only conversation with the matching edi
         const page = await read(id + '.html');
         const exercise = id === 'pose' ? 'manual.sb3' : id + '.sb3';
         const links = [...page.matchAll(/data-project="([^"]+)"(?: data-tutorial="([^"]+)")? href="([^"]+)"/g)];
-        assert.ok(page.includes(`data-project="${exercise}" data-tutorial="${talk.filename}" target="_blank"`));
-        assert.ok(page.includes('<template data-paired>'));
-        assert.ok(!page.includes('tutorial_url='));
         assert.match(page, /<small>再生専用<\/small>/);
-        const expected = [[talk.filename, 'play'], [exercise, 'edit']];
+        const expected = [[exercise, 'edit', talk.filename], [talk.filename, 'play'], [exercise, 'edit']];
         if (id === 'pose') expected.push(['pose.sb3', 'view']);
         assert.equal(links.length, expected.length, id);
         for (const [j, [, project, tutorial, href]] of links.entries()) {
-            const [file, mode] = expected[j];
+            const [file, mode, paired] = expected[j];
             const params = new URL(href.replaceAll('&amp;', '&')).searchParams;
             const root = 'https://kubohiroya.github.io/turbowarp-plus-guides-kamishibai-authoring/blocks/';
             assert.equal(project, file);
-            assert.equal(tutorial, undefined);
+            assert.equal(tutorial, paired);
             assert.equal(params.get('mode'), mode);
             assert.equal(params.get('project_url'), root + file);
-            assert.equal(params.has('tutorial_url'), false);
+            assert.equal(params.get('tutorial_url'), paired ? root + paired : null);
             assert.equal(params.get('autoplay'), mode === 'play' ? '1' : null);
         }
         const data = await readFile(docs + talk.filename);

@@ -24,11 +24,9 @@ test('the lesson and the working copy are accessible before the diagram index', 
         const diagrams = html.indexOf('id="diagram-index"');
         assert.ok(start >= 0 && diagrams > start, file);
         const links = [...html.slice(start, diagrams).matchAll(/data-project="([^"]+)"(?: data-tutorial="([^"]+)")? href="([^"]+)"/g)];
-        assert.ok(html.includes('<template data-paired>'));
-        assert.ok(html.includes(`${course.legacyName}-4.0.sb3" target="_blank"`));
-        assert.ok(!html.includes('tutorial_url='));
         assert.match(html, /<small>再生専用<\/small>/);
         const expected = [
+            ['first-story.sb3', 'edit', course.legacyName + '-4.0.sb3'],
             [lessons[0].entry.id + '-4.0.sb3', 'play'],
             ['first-story.sb3', 'edit'],
             ['guide-example.sb3', 'view'],
@@ -36,15 +34,15 @@ test('the lesson and the working copy are accessible before the diagram index', 
         ];
         assert.equal(links.length, expected.length);
         for (const [i, [, project, talk, href]] of links.entries()) {
-            const [name, mode] = expected[i];
+            const [name, mode, paired] = expected[i];
             const params = new URL(href.replaceAll('&amp;', '&')).searchParams;
             assert.equal(params.get('mode'), mode);
             assert.equal(params.get('autoplay'), mode === 'play' ? '1' : null);
             const root = 'https://kubohiroya.github.io/turbowarp-plus-guides-kamishibai-authoring/work/';
             assert.equal(path.basename(project), name);
-            assert.equal(talk, undefined);
+            assert.equal(talk && path.basename(talk), paired);
             assert.equal(params.get('project_url'), root + name);
-            assert.equal(params.has('tutorial_url'), false);
+            assert.equal(params.get('tutorial_url'), paired ? root + paired : null);
         }
         if (file.includes('talk-lessons')) {
             const firstCard = html.split('id="chapter-01"')[1].split('</article>')[0];
@@ -146,6 +144,11 @@ test('the whole course preserves every scene and connects units in order', () =>
     const {document, waits} = combineCourse(course, lessons);
     assert.equal(Object.keys(document.scenes).length, lessons.length * 4);
     for (const [i, lesson] of lessons.entries()) {
+        for (const section of sectionIds) {
+            const title = document.variables[lesson.entry.id + '__' + section + '_title'];
+            assert.ok(title.startsWith('第' + (i + 1) + '単元'));
+            assert.ok(title.endsWith(lesson.document.variables[section + '_title']));
+        }
         const last = document.scenes[lesson.entry.id + '__more'].at(-1);
         if (i < lessons.length - 1) assert.equal(last.goto, lessons[i + 1].entry.id + '__motivation');
         else assert.ok(!last.goto);

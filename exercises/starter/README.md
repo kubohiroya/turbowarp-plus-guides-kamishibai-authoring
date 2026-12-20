@@ -4,7 +4,7 @@
 
 ## 1　昼はヒント、夜は答え
 
-作りかけの作品を保存してから、[講座一覧](https://kubohiroya.github.io/turbowarp-plus-guides-kamishibai-authoring/talk-lessons/index.html#start)で①を開きます。練習するときは講座一覧に戻って②を開きます。①は再生専用の会話、②は編集できる組み立て用の台本です。第6単元まで同じ②で作りましょう。
+作りかけの作品を保存してから、[講座一覧](https://kubohiroya.github.io/turbowarp-plus-guides-kamishibai-authoring/talk-lessons/index.html#start)で「第1〜6単元をプラとモコと一緒に始める」を押します。①は再生専用の会話、②は編集できる組み立て用の台本です。第6単元まで同じ②で作りましょう。
 
 手動で開く場合は、[組み立て用の台本](../../docs/work/first-story.sb3)を保存し、別のタブの [TurboWarp Plus Editor](https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja) で「ファイル」→「SB3ファイルを開く」から選びます。拡張は内容と製作者を確認して信頼できる場合だけ有効にします。
 
