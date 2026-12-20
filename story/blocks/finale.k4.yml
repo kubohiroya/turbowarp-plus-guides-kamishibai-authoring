@@ -75,7 +75,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: practice-1
-        text: "②の緑の旗から「紙芝居を始める」を押そう。アプリ名しか出なければ、そのすぐ下の余白を1回押そう。最初の言葉で空を1回押して「空を見上げる」を選ぼう。"
+        text: "②の緑の旗を押そう。表紙に「ふたつの星」と出たら、その下の「紙芝居を始める」を押そう。最初の言葉で空を1回押して「空を見上げる」を選ぼう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -132,7 +132,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: more-3
-        text: "ボタンが出ないときは最初の一言で空を1回押そう。題名が見えないときは「起動画面の作品情報」の白い欄で確認しよう。"
+        text: "道を選ぶボタンが出ないときは、最初の一言が出たところで空を1回押そう。表紙の題名が前のままなら「起動画面の作品情報」の白い欄を確認しよう。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
