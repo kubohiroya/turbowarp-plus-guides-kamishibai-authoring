@@ -11,6 +11,11 @@ const md5 = (bytes: Uint8Array) => createHash('md5').update(bytes).digest('hex')
 export async function storyBase(base: Uint8Array, withMoko = false) {
     const files = unzipSync(base);
     const project = JSON.parse(strFromU8(files['project.json']));
+    // Seed every exercise with the same authoring build. Older CLIs retain the
+    // base runtime for action macros, producing different bytes after wrapping.
+    const runtime = await readFile(path.join(projectRoot, 'node_modules/@kubohiroya',
+        'turbowarp-kamishibai-app/dist/builder/generated/dsl4-narrative-authoring-runtime-extension.js'));
+    project.extensionURLs.kubohiroyakamishibai4 = 'data:text/javascript;base64,' + runtime.toString('base64');
     const stage = project.targets.find((target: {isStage: boolean}) => target.isStage);
     for (const name of ['Day', 'Night']) {
       const svg = await readFile(path.join(root, `assets/${name.toLowerCase()}.svg`));
