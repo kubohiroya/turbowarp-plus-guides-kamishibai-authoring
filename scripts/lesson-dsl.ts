@@ -105,6 +105,9 @@ export function combineCourse(course: any, lessons: any[]) {
         assert.deepEqual(lesson.document.assets, first.assets, `${lesson.entry.id}: assets differ from the first unit`);
         assert.deepEqual(lesson.document.textStyles, first.textStyles, `${lesson.entry.id}: text styles differ from the first unit`);
         for (const [id, actions] of Object.entries(lesson.document.scenes) as any) {
+            // The chat player looks up the section by its combined scene ID.
+            const {title, ...sections} = lesson.document.variables;
+            variables[prefix + id + '_title'] = `第${index + 1}単元　${title.split('：').at(-1)}　${sections[id + '_title']}`;
             scenes[prefix + id] = actions.map((action: any) => {
                 const copy = structuredClone(action);
                 // The whole course stays under the YAML node limit by fixing each heading to its text.

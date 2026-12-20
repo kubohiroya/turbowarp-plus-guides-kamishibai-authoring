@@ -106,10 +106,10 @@
     },
     {
       "filename": "kamishibai-authoring-4.0.sb3",
-      "bytes": 1881497,
-      "sha256": "a8599dc442a80f2904caec0b77ea697c32fdf45375a75d4603348bb92385a759",
+      "bytes": 1882133,
+      "sha256": "dd4c49ea2044849e95e0a18245ffc5113aae5ec0917211551d7a24335518430b",
       "source": "story/kamishibai-authoring.k4.yml",
-      "sourceSha256": "7e4733605bfc4f1c9fc933da58520827535868497e0eb78c697ef7112308a044",
+      "sourceSha256": "93c50c70261b7f9ba22f5c225df64423a24f7920a5567f3e3de34e8205986886",
       "sections": 24,
       "speeches": 120,
       "targets": [

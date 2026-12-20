@@ -3,7 +3,7 @@ export type ProjectMode = 'play' | 'view' | 'edit';
 
 const labels = {play: '再生専用', view: '閲覧専用', edit: '編集可能'};
 
-export function projectLink(root: string, file: string, mode: ProjectMode, label: string) {
+export function projectLink(root: string, file: string, mode: ProjectMode, label: string, tutorial?: string) {
     const url = new URL('https://kubohiroya.github.io/turbowarp-plus-editor/editor.html');
     const set = (key: string, value: string) => url.searchParams.set(key, value);
     set('lang', 'ja');
@@ -13,14 +13,19 @@ export function projectLink(root: string, file: string, mode: ProjectMode, label
         set('screen', 'player');
         set('autoplay', '1');
     }
-    set('project_url', root + '/' + file.split('/').at(-1));
-    return `<a data-project="${file}" href="${url.href.replaceAll('&', '&amp;')}" target="_blank" rel="noopener">${label}<small>${labels[mode]}</small></a>`;
+    const absolute = (name: string) => root + '/' + name.split('/').at(-1);
+    if (tutorial) {
+        if (mode !== 'edit' || absolute(file) === absolute(tutorial)) throw new Error('Expected a separate exercise');
+        set('tutorial_url', absolute(tutorial));
+    }
+    set('project_url', absolute(file));
+    const pair = tutorial ? ` data-tutorial="${tutorial}"` : '';
+    const badge = tutorial ? '' : `<small>${labels[mode]}</small>`;
+    return `<a data-project="${file}"${pair} href="${url.href.replaceAll('&', '&amp;')}" target="_blank" rel="noopener">${label}${badge}</a>`;
 }
 
-// Only a compatible local preview can open the two projects together.
-export function pairedPreview(exercise: string, tutorial: string, label: string) {
-    if (exercise === tutorial) throw new Error('Expected a separate editable exercise');
-    return `<template data-paired><div class="start-links">
-        <a data-project="${exercise}" data-tutorial="${tutorial}" target="_blank" rel="noopener">${label}</a>
-    </div><p>同時起動のプレビューでは、②を止めても①の会話は続きます。「講座を終了」で②の実行も止まります。閉じる前に作品を保存しましょう。</p></template>`;
+export function pairedLink(root: string, exercise: string, tutorial: string, label: string) {
+    return `<div class="start-links" data-paired>${projectLink(root, exercise, 'edit', label, tutorial)}</div>
+    <p data-paired>①の会話を聞きながら②の作品を編集できます。②を止めても会話は続きます。「講座を終了」で②の実行も止まり、編集した内容は残ります。閉じる前に保存しましょう。</p>
+    <p data-paired>別々のタブで開くときは、下の①と②を使います。</p>`;
 }

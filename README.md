@@ -6,7 +6,7 @@
 
 ## 初めて作る人へ
 
-作りかけの作品を先に保存し、[講座一覧](https://kubohiroya.github.io/turbowarp-plus-guides-kamishibai-authoring/talk-lessons/index.html#start)で「① プラとモコの第1単元を開く」を選びます。練習するときは講座一覧に戻り、「② 組み立て用の台本を開く」を選びます。
+作りかけの作品を先に保存し、[講座一覧](https://kubohiroya.github.io/turbowarp-plus-guides-kamishibai-authoring/talk-lessons/index.html#start)で「第1〜6単元をプラとモコと一緒に始める」を選びます。
 
 | 開き方 | 作品 | できること |
 | --- | --- | --- |
@@ -14,7 +14,7 @@
 | ② 編集可能 | [組み立て用の台本](docs/work/first-story.sb3)と第7〜25単元の練習作品 | ブロックやセリフを書き替え、緑の旗で試して SB3 に保存する |
 | 閲覧専用 | [完成見本](docs/work/starter-4.0.sb3)、[第5単元の検索の見本](docs/work/guide-example.sb3)、第12単元のカメラ版 | コードを読んで動きを確かめる。変更を試すときは「コピーを作って編集」を選ぶ |
 
-①と②は別々のタブで開きます。①で会話を聞き、②で作品を編集します。タブを閉じる前に作品を保存しましょう。拡張は内容と製作者を確認し、信頼できる場合にだけ有効にします。
+①の会話と②の作品は同じ画面で別々に動きます。②を停止しても会話は続きます。「講座を終了」で②の実行も止まり、編集内容は残ります。別々のタブで開く場合は①と②を選びます。タブを閉じる前に作品を保存しましょう。拡張は内容と製作者を確認し、信頼できる場合にだけ有効にします。
 
 1. 第1〜4単元は同じ②の「ステージ」で、昼のヒントと夜の星をつなぎます。途中から再開するときは会話だけを選び、作りかけの②か保存した SB3 を使います。②を開き直すと最初の状態になります。
 2. 第5単元は発展編です。②を残したまま検索の見本を開き、「星」の a キーのブロックで案内先と待つ操作を読み取ります。見本を読んだら第6単元へ進めます。
@@ -24,7 +24,7 @@
 
 ## ブロック台本編（第7〜25単元）
 
-[ブロック台本編の一覧](https://kubohiroya.github.io/turbowarp-plus-guides-kamishibai-authoring/blocks/index.html)から単元を選び、①で会話を聞いてから、同じ単元のページに戻り②で練習します。各単元で新しい②を使うので、前の単元で保存した作品がなくても始められます。第12単元の②はカメラを使わない手動版です。
+[ブロック台本編の一覧](https://kubohiroya.github.io/turbowarp-plus-guides-kamishibai-authoring/blocks/index.html)から単元を選び、「プラとモコと一緒に練習を始める」を押します。各単元で新しい②を使うので、前の単元で保存した作品がなくても始められます。第12単元の②はカメラを使わない手動版です。
 
 | 単元 | 練習 |
 | --- | --- |
@@ -73,9 +73,9 @@
 - `docs/talk-lessons/*.json`：同じDSLから生成する会話ガイド。スクロール履歴と「とびだすガイド」はEditor Guideの共通UIを使います。
 - `docs/work/dsl-build-manifest.json`：台本・Appランタイム・SB3のSHA-256と、発話数・実操作待ちを記録。
 
-[起動リンクの生成処理](scripts/project-links.ts)で、単独の会話に `mode=play`、見本に `mode=view`、練習作品に `mode=edit` を指定します。ダウンロードした SB3 自体には編集制限がありません。
+[起動リンクの生成処理](scripts/project-links.ts)で、単独の会話に `mode=play`、見本に `mode=view`、練習作品に `mode=edit` を指定します。同時起動では `project_url` に②、`tutorial_url` に①を指定します。Plus Editor は①を専用のプレーヤーで再生します。ダウンロードした SB3 自体には編集制限がありません。
 
-ローカルで `npm run preview` を実行すると、各リンクは SB3 のダウンロードになります。会話と練習の同時起動はローカルプレビュー用です。`tutorial_url` に対応する開発版で確認するには、エディターから教材を取得できる環境で、講座ページの `?editor=` にローカルの editor.html の URL を指定します。
+ローカルで `npm run preview` を実行すると、各リンクは SB3 のダウンロードになります。同時起動を確認するには、エディターから教材を取得できる環境で、講座ページの `?editor=` にローカルの editor.html の URL を指定します。
 
 ```sh
 npm ci --ignore-scripts
