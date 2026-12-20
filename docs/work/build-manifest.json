@@ -28,7 +28,7 @@
     "scripts/build-dsl-lessons.ts": "18032e4f94bbc8003b3a786e5cda4772404aa49c896d0676a589b816a7239fa5",
     "scripts/lesson-dsl.ts": "7cb89b8dff8d335c3257d1b1a1dd5f189c7d191f4e623093d29842564f7561cc",
     "scripts/editor-workspace.ts": "d9ae06dd486284b417b7e3228997bdaabcd5f78e7cd72baedb851cef3b0bacd2",
-    "scripts/story-base.ts": "10767b36f7fb642eaf677e8e5fa5c12ece5f7d2379ba8dd403f795b0683cba9e",
+    "scripts/story-base.ts": "f50cefcdeee64932e1d2ed508a8cd8a0665ce344c55d98c7852c4e095a984000",
     "scripts/practice-assets.ts": "da13bbee518d1a046bc15e7fa9db8abecab393617e9d30fba70fcec76c409940",
     "scripts/build-block-practice.ts": "64eef1f2ac6a336a2e776294947e422f614220b4f23555d04f76aec408e8a223",
     "scripts/block-lessons.ts": "587fbaef602e81bc7926370c343fb3a68a3d04eaf1384faed3e36a97d8e9b3f7",

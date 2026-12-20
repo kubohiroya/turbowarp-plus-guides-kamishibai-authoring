@@ -302,6 +302,8 @@ test('the six lessons and combined player keep the source without editor control
 
 test('every Kamishibai SB3 embeds the pinned App version', async () => {
     const {version} = await readJSON('app-release.json');
+    const authored = await readFile(path.join(root, 'node_modules/@kubohiroya',
+        'turbowarp-kamishibai-app/dist/extensions/kubohiroyakamishibai4/authored.js'));
     const docs = path.join(root, 'docs');
     const files = (await readdir(docs, {recursive: true})).filter(name => name.endsWith('.sb3'));
     assert.ok(files.length > 0);
@@ -316,6 +318,9 @@ test('every Kamishibai SB3 embeds the pinned App version', async () => {
             continue;
         }
         const data = project.extensionURLs.kubohiroyakamishibai4.split(',')[1];
+        if (!name.endsWith('-4.0.sb3') || name === 'work/starter-4.0.sb3') {
+            assert.equal(sha(Buffer.from(data, 'base64')), sha(authored), name);
+        }
         const runtime = Buffer.from(data, 'base64').toString();
         const embedded = runtime.match(/^\/\/ Version: (\S+)$/m)?.[1];
         if (embedded !== version) mismatches.push(`${name} (${embedded})`);
