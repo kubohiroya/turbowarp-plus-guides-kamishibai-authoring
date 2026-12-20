@@ -15,6 +15,23 @@
 <details><summary>SB3ファイルを自分で開くには</summary><p>①は<a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;mode=play" target="_blank" rel="noopener">再生専用</a>、見本は<a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;mode=view" target="_blank" rel="noopener">閲覧専用</a>で開きます。②は<a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja" target="_blank" rel="noopener">Plus Editor</a> の「ファイル」→「SB3ファイルを開く」から選びます。新しいタブに移り、緑の旗が見えないときは上部の<a href="../index.html#open-run-view">「実行画面を開く」</a>を押します。</p></details></div>
 <a href="#try">②の操作手順へ</a>　<a href="#check">答えとヒントへ</a>
 </header>
+<link rel="stylesheet" href="../talk-lessons/diagram-index.css">
+    <section id="diagram-index" aria-labelledby="di-title">
+        <h2 id="di-title">この単元の動く図解</h2>
+        <div class="di-tools" hidden>
+            <div role="group" aria-label="図解の切り口" class="di-tabs"><button type="button" data-category="0" aria-pressed="true">仕組み</button><button type="button" data-category="1" aria-pressed="false">用語</button><button type="button" data-category="2" aria-pressed="false">Plus Editorの操作</button><button type="button" data-category="3" aria-pressed="false">FAQ</button></div>
+        </div>
+        <ul class="di-grid"><li class="di-card" data-topic="">
+            <div class="di-sub"><span>18</span>ブロック台本編</div>
+            <h3>丘を登って夜にする</h3>
+            <div class="di-view" hidden></div>
+            <p class="di-desc">プラを丘の上へ動かし、背景を暗くしてから昼と夜を入れ替えます。</p>
+            <ol hidden></ol>
+            <a class="di-unit" href="#try" aria-label="単元18　丘を登って夜にするの操作手順へ">単元18<span class="di-name" hidden>　丘を登って夜にする</span>の操作手順へ <span aria-hidden="true">→</span></a>
+        </li></ul>
+        <script type="application/json">[[{"category":"仕組み","title":"丘を登って夜にする","description":"プラを丘の上へ動かし、背景を暗くしてから昼と夜を入れ替えます。","src":"../talk-lessons/assets/diagram-move-0.gif","captions":["昼にプラを出す","3秒で右の丘に登る","暗くして夜に替え、明るく戻す"]},{"category":"用語","title":"移動先","description":"動き終わったときの位置。移動後と夜の表示で同じ座標を使う。","src":"../talk-lessons/assets/diagram-move-1.gif","captions":["移動先とは？","動き終わったときの位置","移動後と夜の表示で同じ座標を使う"]},{"category":"Plus Editorの操作","title":"丘を登って夜にする（操作手順）","description":"移動の3秒だけを1秒に替える → 移動先のxを60から95にする → 夜の表示もxを95にそろえる","src":"../talk-lessons/assets/diagram-move-2.gif","captions":["移動の3秒だけを1秒に替える","移動先のxを60から95にする","夜の表示もxを95にそろえる"]},{"category":"FAQ","title":"夜に位置がずれる？","description":"夜にもう一度プラを表示する。移動先と夜の座標を合わせよう。","src":"../talk-lessons/assets/diagram-move-3.gif","captions":["夜に位置がずれる？","夜にもう一度プラを表示する","移動先と夜の座標を合わせよう"]}]]</script>
+    </section>
+    <script defer src="../talk-lessons/diagram-index.js"></script>
 <section><h2>どんな仕組み？</h2><p>絵を置く場所は、横の位置と高さを表す二つの数（座標）で決めます。出発点と到着点を決めて、その間を何秒で進むか試します。</p>
 <div class="line moko">
 <img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.png"><p>星を探しに行く途中も見せたいな。丘の上までプラが歩いていくようにできる？</p></div>
