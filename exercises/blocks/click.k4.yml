@@ -1,0 +1,20 @@
+kamishibai: '4.0'
+assets: {Day: backdrop, Night: backdrop, PuraIdle: 'costume:Pura', MokoIdle: 'costume:Moko'}
+actors: {Pura: PuraIdle, Moko: MokoIdle}
+cover: {backdrop: Day}
+scenes:
+  choose:
+    - stage: Day
+    - Pura.show: {skin: PuraIdle, x: -110, y: -65, scale: 18}
+    - Moko.show: {skin: MokoIdle, x: 110, y: -65, scale: 72}
+    - Pura.say: {text: この文が消えたら、どちらかをクリック！, seconds: 3}
+    - touchInputToChangeScene: {Pura: find, Moko: hint}
+  hint:
+    - stage: Day
+    - Moko.show: {skin: MokoIdle, x: 110, y: -65, scale: 72}
+    - Moko.say: {text: 夜空の右上を見てね！, seconds: 3}
+    - goto: find
+  find:
+    - stage: Night
+    - Pura.show: {skin: PuraIdle, x: -110, y: -65, scale: 18}
+    - Pura.say: {text: 星が見えた！, seconds: 5}

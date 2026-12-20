@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ブロック台本編｜プラとモコの紙芝居</title>
+<link rel="stylesheet" href="../guide.css"><link rel="stylesheet" href="../start.css"><link rel="stylesheet" href="blocks.css"></head>
+<body id="top"><main><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a data-catalog href="../index.html">↑ 上へ　講座トップ</a><a href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/talk-lessons/specialists.html">専門講座の目次</a><a href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/">プラとモコの講座一覧</a><a href="https://kubohiroya.github.io/turbowarp-plus-packages/">TurboWarp Plus プロジェクト</a></div><div class="trail"><a href="../talk-lessons/index.html" data-catalog>第1〜6単元の会話を読む</a></div>
+<header><h1>ブロック台本編</h1>
+<p>「星を見つけよう」を使って、台本を整理したり、読む人が参加できる仕掛けを作ったりします。各単元に練習用の作品があるので、気になるところから始められます。</p>
+<p>紙芝居が初めての人は<a data-catalog href="../talk-lessons/index.html#start">第1単元</a>から。ここでは①で二人の会話を読み、②で自分の作品を変えてみましょう。</p>
+<div class="jump"><a href="#basic">第7〜12単元　台本の基本</a><a href="#story">第13〜18単元　物語を設計する</a><a href="#finish">第19〜24単元　作品を仕上げる</a></div></header>
+<h2 id="basic">第7〜12単元　台本の基本</h2><p>点数を数えるなら第9→10単元、読み手の動きで進めるなら第11→12単元の順に試しましょう。</p>
+<div class="cards"><article><h3><a data-catalog href="include.html">第7単元　台本を分ける</a></h3><p>昼と夜の台本を分け、夜のセリフだけを書き替えて、昼から続けて再生します。</p><b>昼の greet → 夜の find</b></article>
+<article><h3><a data-catalog href="macro.html">第8単元　命令マクロで部品を作る</a></h3><p>プラの登場とセリフを一つの部品にし、昼と夜で違う言葉を渡します。</p><b>call を定義 → 昼と夜で呼ぶ</b></article>
+<article><h3><a data-catalog href="variable.html">第9単元　台本の変数で点を覚える</a></h3><p>星を見つける前と後の点数を覚え、プラのセリフに現在の値を入れます。</p><b>0 にする → 1 を足す → 点を読む</b></article>
+<article><h3><a data-catalog href="repeat.html">第10単元　回数を決めて繰り返す</a></h3><p>星が光るたびに1点ずつ増やし、最後に一度だけ合計を表示します。</p><b>0 にする → 3 回加点 → 合計</b></article>
+<article><h3><a data-catalog href="click.html">第11単元　クリックで道を選ぶ</a></h3><p>プラならすぐ夜へ、モコならヒントを聞いてから夜へ。二つの道を同じ結末につなぎます。</p><b>プラ → 夜　／　モコ → ヒント → 夜</b></article>
+<article><h3><a data-catalog href="pose.html">第12単元　ポーズで物語を進める</a></h3><p>ひじを曲げる、腕を広げる。二つのポーズを順に認識すると、昼から星の夜に進みます。</p><b>dance1 → dance2 → 夜の find</b></article></div>
+<h2 id="story">第13〜18単元　物語を設計する</h2><p>まず星の数でセリフを変えます。第14→15単元はボタンで選んだ道を覚えて、結末を分ける練習です。</p>
+<div class="cards"><article><h3><a data-catalog href="condition.html">第13単元　星の数でセリフを変える</a></h3><p>星が3つ以上なら「やった！」、足りなければ「もう少し」。数を変えて、どちらのセリフを読むか試します。</p><b>stars に数を入れる → 3以上か比べる → 片方だけ話す</b></article>
+<article><h3><a data-catalog href="choice.html">第14単元　ボタンで行き先を選ぶ</a></h3><p>「空を探す」「丘を探す」の二つのボタンを出し、読む人が選んだ場面へ進めます。</p><b>choose → sky または hill → finish</b></article>
+<article><h3><a data-catalog href="memory.html">第15単元　選んだ道を覚えておく</a></h3><p>昼の選択を変数に記録します。二つの道がいったん同じ夜の場面に集まり、そこから結末が分かれます。</p><b>昼の選択 → route に記録 → night で判定 → 結末 → finish</b></article>
+<article><h3><a data-catalog href="list.html">第16単元　ヒントを順番に読む</a></h3><p>星の名前とヒントを一組ずつ一覧に入れます。組を一つ足すだけで、同じ二つのセリフをもう一度使えます。</p><b>一覧から一組取り出す → 名前 → ヒント → 次の組</b></article>
+<article><h3><a data-catalog href="reader.html">第17単元　読み終わるまで待つ</a></h3><p>読む人がクリックして送るセリフと、秒数で自動的に進むセリフを使い分けます。</p><b>クリックを待つ → 2秒のヒント → 夜</b></article>
+<article><h3><a data-catalog href="move.html">第18単元　丘を登って夜にする</a></h3><p>プラを丘の上へ動かし、背景を暗くしてから昼と夜を入れ替えます。</p><b>3秒で移動 → 暗くする → Night → 明るくする</b></article></div>
+<h2 id="finish">第19〜24単元　作品を仕上げる</h2><p>音や動きで見せ方を工夫し、最後に表紙と、読む言葉を選べる作品を作ります。</p>
+<div class="cards"><article><h3><a data-catalog href="sound.html">第19単元　音で星の発見を知らせる</a></h3><p>背景で流れる曲と、一度だけ鳴る効果音を聞き分けます。効果音を鳴らすタイミングを自分で決めます。</p><b>BGM の Walk → 最初のセリフ → Bell → 発見のセリフ → BGM を止める</b></article>
+<article><h3><a data-catalog href="sparkle.html">第20単元　星をゆっくり点滅させる</a></h3><p>透明度を少しずつ変えて星を光らせます。繰り返す回数と、変化にかかる時間を調整します。</p><b>左の星を薄くする → 元に戻す → 3回繰り返す</b></article>
+<article><h3><a data-catalog href="signal.html">第21単元　合図でモコを動かす</a></h3><p>台本からメッセージを送り、モコの動きが終わるまで待ちます。合図を変えて、ジャンプと横移動を切り替えます。</p><b>プラのお願い → 合図を送って待つ → モコが戻る → プラの次の言葉</b></article>
+<article><h3><a data-catalog href="faces.html">第22単元　表情と重なりを変える</a></h3><p>モコの驚いた顔を笑顔に替えます。二人が重なったとき、どちらが手前に見えるかを決めます。</p><b>モコが手前 → 驚く → 2秒待つ → 笑う</b></article>
+<article><h3><a data-catalog href="ending.html">第23単元　表紙とおしまいを作る</a></h3><p>作品名と最後の一言を自分の言葉に替えて、読み終わったらもう一度始められるようにします。</p><b>起動画面 → 本編 → 終わりのカード → 起動画面</b></article>
+<article><h3><a data-catalog href="language.html">第24単元　日本語と英語で届ける</a></h3><p>最初に読む言葉を選べる作品を作ります。同じ場面のセリフを日本語と英語で書いて、両方を読み比べます。</p><b>日本語 → japanese ／ English → english → 共通の finish</b></article></div></main><script src="../local-links.js"></script><script src="examples.js"></script></body></html>

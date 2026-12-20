@@ -1,0 +1,13 @@
+kamishibai: '4.0'
+assets: {Day: backdrop, Night: backdrop, PuraIdle: 'costume:Pura'}
+actors: {Pura: PuraIdle}
+cover: {backdrop: Day}
+variables: {stars: 0}
+scenes:
+  count:
+    - stage: Night
+    - Pura.show: {skin: PuraIdle, x: -100, y: -85, scale: 15}
+    - setVariable: {name: stars, value: 0}
+    - Pura.say: {text: {interpolate: {join: ['いまは ', {join: [{variable: stars}, ' 点。']}]}}, seconds: 2}
+    - changeVariable: {name: stars, by: 1}
+    - Pura.say: {text: {interpolate: {join: ['星を見つけた！ ', {join: [{variable: stars}, ' 点！']}]}}, seconds: 5}

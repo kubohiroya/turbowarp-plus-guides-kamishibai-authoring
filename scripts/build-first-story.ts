@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-import {editorWorkspace} from './build-dsl-lessons.ts';
+import {editorWorkspace} from './editor-workspace.ts';
 import assert from 'node:assert/strict';
 import {readFile, writeFile} from 'node:fs/promises';
 import path from 'node:path';

@@ -1,0 +1,266 @@
+// SPDX-License-Identifier: MPL-2.0
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {unzipSync, strFromU8} from 'fflate';
+import YAML from 'yaml';
+import {readBlockLessons} from '../scripts/block-lessons.ts';
+import {projectRoot as root} from '../scripts/app-dependency.ts';
+
+const app = '../node_modules/@kubohiroya/turbowarp-kamishibai-app/';
+const {createDsl4ProductionSourceFrontend} = await import(app + 'dist/builder/index.js');
+const {createDsl4RuntimeController} = await import(app + 'dist/dsl4/runtime-controller.js');
+const {createRuntimeExpressionComposition} = await import('@kubohiroya/turbowarp-runtime-expression/composition');
+const {extractDsl4BlockSourcesFromProject} = await import(app + 'dist/dsl4/turbowarp-yaml-json-block-source.js');
+const {createDsl4BlockSourceGraph} = await import(app + 'dist/dsl4/block-source-export.js');
+const {createDsl4SourceGraphFrontend} = await import(app + 'dist/dsl4/source-graph-frontend.js');
+const schema = JSON.parse(await readFile(new URL(app + 'schema/dsl-4.schema.json', import.meta.url), 'utf8'));
+const frontend = createDsl4SourceGraphFrontend(createDsl4ProductionSourceFrontend(schema, {
+    narrativeControlEnabled: true, actionMacrosEnabled: true
+}));
+const docs = root + '/docs/blocks/';
+const read = (file: string) => readFile(docs + file, 'utf8');
+const manifest = JSON.parse(await read('manifest.json'));
+const guides = YAML.parse(await readFile(root + '/story/blocks/practice.yml', 'utf8'));
+const sha = (bytes: Uint8Array | string) => createHash('sha256').update(bytes).digest('hex');
+
+test('eighteen block lessons link the right scripts and share their editable conversation with the page', async () => {
+    const catalog = await read('index.html');
+    const lessons = await readBlockLessons(root);
+    assert.equal(lessons.length, 18);
+    assert.equal(manifest.talks.length, 18);
+    assert.equal(manifest.practice.length, 19);
+    for (const [i, lesson] of lessons.entries()) {
+        const {id, source} = lesson;
+        const talk = manifest.talks[i];
+        assert.equal(talk.id, id);
+        assert.equal(talk.sourceSha256, sha(source));
+        assert.ok(catalog.includes(`href="${id}.html">第${i + 7}単元`));
+        const page = await read(id + '.html');
+        const files = [talk.filename, ...(id === 'pose' ? ['manual.sb3'] : []), id + '.sb3'];
+        assert.deepEqual([...page.matchAll(/data-project="([^"]+)"/g)].map(m => m[1]), files);
+        for (const file of files) assert.ok(page.includes(encodeURIComponent('/blocks/' + file)));
+        const data = await readFile(docs + talk.filename);
+        assert.equal(sha(data), talk.sha256);
+        const archive = unzipSync(data);
+        const project = JSON.parse(strFromU8(archive['project.json']));
+        const component = project.extensionStorage.kubohiroyakamishibai4.components.kubohiroyakamishibairuntime4;
+        assert.equal(component.sourceDocuments.files[id + '.k4.yml'].source, source);
+        assert.equal(component.application.startup, 'story');
+        const {panels} = JSON.parse(strFromU8(archive['tw-plus/workspace.json'])).slices.workspace;
+        assert.ok(panels['lesson-practice'].stage);
+        assert.ok(panels['tw-plus-stage-display']);
+        for (const section of lesson.manifest.sections) {
+            for (const step of section.steps) assert.ok(page.includes(step.text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')), id + '/' + step.id);
+        }
+    }
+});
+
+async function practice(id: string) {
+    const data = await readFile(docs + id + '.sb3');
+    assert.equal(sha(data), manifest.practice.find(item => item.id === id).sha256);
+    const project = JSON.parse(strFromU8(unzipSync(data)['project.json']));
+    const blocks = Object.values(project.targets[0].blocks) as any[];
+    const by = (opcode: string) => blocks.filter(b => b.opcode.endsWith('__' + opcode));
+    // Exercise the authored blocks after each edit. Only physical inputs and display ports are simulated.
+    async function play(touch = 'Pura') {
+        const graph = await createDsl4BlockSourceGraph(extractDsl4BlockSourcesFromProject(project));
+        const parsed = frontend.parse(graph, {project, featureFlags: {dsl4Runtime: true, dsl4SourceIncludes: true},
+            maxComposedSourceBytes: graph.limits.maxTotalSourceBytes});
+        assert.ok(parsed.ok, JSON.stringify(parsed.diagnostics));
+        const lines: string[] = [], poses: string[] = [];
+        const events: {command: string, args: any}[] = [];
+        const record = (command: string) => (args: unknown) => { events.push({command, args}); };
+        const evaluator = createRuntimeExpressionComposition();
+        const controller = createDsl4RuntimeController({storyDocument: parsed.storyDocument,
+            evaluateCondition: (expression, vars) => evaluator.evaluateCondition(expression, vars),
+            narrativeControlEnabled: true, speechAdvanceTypewriterEnabled: true,
+            broadcastMessageAndWaitEnabled: true, presentationEffectsEnabled: true, port: {
+                ...Object.fromEntries(['moveTo', 'transition', 'bgm', 'sound', 'stopBgm', 'animate',
+                    'broadcastMessageAndWait', 'setLayer', 'setSkin', 'wait'].map(command => [command, record(command)])),
+                stage() {}, show() {}, hide() {},
+                say(value: any) { record('say')(value); lines.push(value.text); },
+                choiceButtonInput(value: any) { record('choice')(value); return touch; },
+                touchInputToChangeScene() { return touch; },
+                waitForPose(value: any) { poses.push(value.pose); }
+            }});
+        try {
+            const result = await controller.start();
+            assert.equal(result.status, 'finished', result.error?.message);
+            return {lines, poses, events, story: parsed.storyDocument};
+        } finally {
+            evaluator.releaseAll();
+        }
+    }
+    return {project, by, play};
+}
+
+test('an included scene can be edited independently and a macro takes a different argument at each call', async () => {
+    const split = await practice('include');
+    assert.equal(split.by('includeBlocks')[0].inputs.LABEL[1][1], 'night.k4.yml');
+    split.by('sayText')[1].inputs.TEXT[1][1] = '金色の一番星だ！';
+    assert.deepEqual((await split.play()).lines, ['夜になったら右上を見てね！', '金色の一番星だ！']);
+    const macro = await practice('macro');
+    macro.by('includeMacro')[1].inputs.ARGS[1][1] = guides.macro.samples[0].value;
+    macro.by('macro')[0].inputs.VALUE[1][1] = guides.macro.samples[1].value;
+    assert.deepEqual((await macro.play()).lines, ['空を見てね！', '一番星だよ！']);
+});
+
+test('initial score, increment, loop count and final total follow the learner edits', async () => {
+    const score = await practice('variable');
+    score.by('setVariable')[0].inputs.VALUE[1][1] = '5';
+    score.by('changeVariable')[0].inputs.BY[1][1] = '2';
+    assert.deepEqual((await score.play()).lines, ['いまは 5 点。', '星を見つけた！ 7 点！']);
+    const loop = await practice('repeat');
+    assert.deepEqual((await loop.play()).lines, ['きらり！ 1 点！', 'きらり！ 2 点！', 'きらり！ 3 点！', '合計 3 点！']);
+    loop.by('narrativeRepeat')[0].inputs.TIMES[1][1] = '2';
+    loop.by('changeVariable')[0].inputs.BY[1][1] = '2';
+    assert.deepEqual((await loop.play()).lines, ['きらり！ 2 点！', 'きらり！ 4 点！', '合計 4 点！']);
+});
+
+test('both click routes reach the star and swapping the routes reverses the hint', async () => {
+    const {by, play} = await practice('click');
+    const direct = (await play('Pura')).lines, hint = (await play('Moko')).lines;
+    assert.deepEqual(direct.slice(1), ['星が見えた！']);
+    assert.deepEqual(hint.slice(1), ['夜空の右上を見てね！', '星が見えた！']);
+    by('touchInputToChangeScene')[0].inputs.ROUTES[1][1] = guides.click.samples[0].value;
+    assert.deepEqual((await play('Pura')).lines, hint);
+    assert.deepEqual((await play('Moko')).lines, direct);
+});
+
+test('the camera exercise requests two bundled labels in order and the manual exercise needs no recognition', async () => {
+    const pose = await practice('pose'), manual = await practice('manual');
+    const component = pose.project.extensionStorage.kubohiroyakamishibai4.components.kubohiroyakamishibairuntime4;
+    const files = component.assets.files.filter(f => f.assetId === 'Dance');
+    assert.equal(files.length, 3);
+    for (const file of files) {
+        assert.equal(sha(Buffer.from(file.data, 'base64')), sha(await readFile(root + '/exercises/blocks/dance/' + file.path)));
+    }
+    const {labels} = JSON.parse(await readFile(root + '/exercises/blocks/dance/metadata.json', 'utf8'));
+    const result = await pose.play();
+    assert.deepEqual(result.poses, ['dance1', 'dance2']);
+    for (const label of result.poses) assert.ok(labels.includes(label));
+    const clicked = await manual.play();
+    assert.deepEqual(clicked.poses, []);
+    assert.equal(manual.by('poseSteps').length, 0);
+    assert.equal(clicked.lines.at(-1), '夜空に星が光ったよ！');
+    assert.equal(result.lines.at(-1), clicked.lines.at(-1));
+});
+
+test('a score equal to the threshold succeeds and each choice has just one ending', async () => {
+    const score = await practice('condition');
+    for (const n of [2, 3, 4]) {
+        score.by('setVariable')[0].inputs.VALUE[1][1] = String(n);
+        assert.deepEqual((await score.play()).lines, ['星の数は ' + n, n >= 3 ? 'やった！' : 'もう少し']);
+    }
+    const choice = await practice('choice');
+    choice.by('choice')[0].inputs.OPTIONS[1][1] = guides.choice.samples[0].value;
+    assert.deepEqual((await choice.play('sky')).lines, ['空の星だ！', 'また探そう！']);
+    assert.deepEqual((await choice.play('hill')).lines, ['丘の星だ！', 'また探そう！']);
+    const memory = await practice('memory');
+    const hill = ['夜になったよ', '丘の星', 'おしまい'];
+    assert.deepEqual((await memory.play('hill')).lines, hill);
+    assert.deepEqual((await memory.play('sky')).lines, ['夜になったよ', '空の星', 'おしまい']);
+    memory.by('setVariable')[0].inputs.VALUE[1][1] = 'hill';
+    assert.deepEqual((await memory.play('sky')).lines, hill);
+});
+
+test('the third pair supplies two more lines and language selection never reads both scripts', async () => {
+    const list = await practice('list');
+    list.by('narrativeForEach')[0].inputs.ITEMS[1][1] = guides.list.samples[0].value;
+    assert.deepEqual((await list.play()).lines, ['一番星', '右上を見てね', '二番星', '丘の上だよ', '三番星', '左を見てね']);
+    const language = await practice('language');
+    language.by('sayText')[0].inputs.TEXT[1][1] = '一番星だ！';
+    language.by('sayText')[1].inputs.TEXT[1][1] = 'The first star!';
+    assert.deepEqual((await language.play('ja')).lines, ['一番星だ！']);
+    assert.deepEqual((await language.play('en')).lines, ['The first star!']);
+});
+
+test('the reader controls the first line and the actor reaches the new position before the fade', async () => {
+    const reader = await practice('reader');
+    reader.by('say')[0].inputs.SPEC[1][1] = guides.reader.samples[0].value;
+    reader.by('sayText')[0].inputs.SECONDS[1][1] = '5';
+    const {events} = await reader.play();
+    assert.equal(events[0].args.waitFor, 'advance');
+    assert.equal(events[0].args.text, '準備ができたら空を押してね');
+    assert.equal(events[1].args.seconds, 5);
+    const walk = await practice('move');
+    const move = walk.by('moveTo')[0].inputs;
+    move.X[1][1] = walk.by('show')[1].inputs.X[1][1] = '95';
+    move.SECONDS[1][1] = '1';
+    const result = await walk.play();
+    assert.deepEqual(result.events[0].args, {target: 'Pura', x: 95, y: -25, seconds: 1});
+    assert.deepEqual(result.events.slice(1, 3).map(e => e.args.effect), ['fadeOut', 'fadeUp']);
+});
+
+test('the bundled bell can be moved before the question without interrupting the music', async () => {
+    const audio = await practice('sound');
+    assert.deepEqual(audio.project.targets[0].sounds.map(s => s.name), ['Walk', 'Bell']);
+    const order = async () => (await audio.play()).events.map(e => e.command);
+    assert.deepEqual(await order(), ['bgm', 'say', 'sound', 'say', 'stopBgm']);
+    const blocks = audio.project.targets[0].blocks;
+    const bell = audio.by('sound')[0], question = audio.by('sayText')[0];
+    const first = bell.parent, second = question.next, next = bell.next;
+    blocks[question.parent].next = second;
+    bell.parent = question.parent;
+    question.next = next;
+    blocks[next].parent = first;
+    question.parent = second;
+    bell.next = first;
+    assert.deepEqual(await order(), ['bgm', 'sound', 'say', 'say', 'stopBgm']);
+});
+
+test('two slow twinkles end fully visible and the new cue has a matching receiver', async () => {
+    const stars = await practice('sparkle');
+    stars.by('narrativeRepeat')[0].inputs.TIMES[1][1] = '2';
+    stars.by('animate').forEach((b, i) => b.inputs.SPEC[1][1] = guides.sparkle.samples[i].value);
+    const effects = (await stars.play()).events.filter(e => e.command === 'animate');
+    assert.deepEqual(effects.map(e => e.args.to.transparency), [90, 0, 90, 0]);
+    assert.ok(effects.every(e => e.args.seconds === 1));
+    const signal = await practice('signal');
+    const moko = signal.project.targets.find(t => t.name === 'Moko');
+    for (const message of ['jump', 'step']) {
+        signal.by('broadcastMessageAndWait')[0].inputs.MESSAGE[1][1] = message;
+        assert.equal((await signal.play()).events[1].args.message, message);
+        assert.equal(moko.blocks[message + 'Hat'].fields.BROADCAST_OPTION[0], message);
+        assert.equal(moko.blocks[message + 'End'].next, null);
+    }
+});
+
+test('the costumes swap behind Pura and the ending card returns to the edited title', async () => {
+    const faces = await practice('faces');
+    faces.by('setLayer')[0].inputs.LAYER[1][1] = 'back';
+    faces.by('setSkin')[0].inputs.SKIN[1][1] = 'Happy';
+    faces.by('setSkin')[1].inputs.SKIN[1][1] = 'Wow';
+    assert.deepEqual((await faces.play()).events.map(e => e.args.skin ?? e.args.layer ?? e.args.seconds),
+        ['back', 'Happy', 2, 'Wow', 3]);
+    const book = await practice('ending');
+    book.by('titleScreen')[0].inputs.VALUE[1][1] = guides.ending.samples[0].value;
+    book.by('ending')[0].inputs.VALUE[1][1] = guides.ending.samples[1].value;
+    const {story} = await book.play();
+    assert.equal(story.titleScreen.title, 'プラと星の丘');
+    assert.deepEqual(story.ending, {card: {title: '読んでくれてありがとう', seconds: 5}, returnToTitle: true});
+});
+
+test('every tutorial page offers a parent link and a direct route to the three upper indexes', async () => {
+    const intro = 'https://kubohiroya.github.io/turbowarp-plus-guides-intro/';
+    const catalog = intro + 'talk-lessons/specialists.html';
+    const project = 'https://kubohiroya.github.io/turbowarp-plus-packages/';
+    const pages = new Map([
+        ['../index.html', catalog],
+        ['../talk-lessons/index.html', '../index.html'],
+        ['../work/kamishibai-authoring-index.html', '../talk-lessons/index.html'],
+        ['index.html', '../index.html']
+    ]);
+    for (const lesson of await readBlockLessons(root)) pages.set(lesson.id + '.html', 'index.html');
+    for (const [file, parent] of pages) {
+        const page = await read(file);
+        const navs = [...page.matchAll(/data-guide-up[^>]*>(.*?)<\/div>/gs)];
+        assert.equal(navs.length, 1, file);
+        const links = [...navs[0][1].matchAll(/href="([^"]+)"/g)].map(m => m[1]);
+        assert.equal(links[0], parent, file);
+        assert.deepEqual(links.slice(-3), [catalog, intro, project]);
+        assert.match(navs[0][1], /↑ 上へ/);
+    }
+});

@@ -1,0 +1,18 @@
+kamishibai: '4.0'
+assets: {Day: backdrop, Night: backdrop, PuraIdle: 'costume:Pura'}
+actors: {Pura: PuraIdle}
+cover: {backdrop: Day}
+macros:
+  call:
+    params: {line: string}
+    actions:
+      - Pura.show: {skin: PuraIdle, x: -100, y: -85, scale: 15}
+      - Pura.say: {text: {param: line}, seconds: 3}
+scenes:
+  greet:
+    - stage: Day
+    - include: {macro: call, args: {line: 空を見てね！}}
+    - goto: find
+  find:
+    - stage: Night
+    - include: {macro: call, args: {line: 星が光ったよ！}}

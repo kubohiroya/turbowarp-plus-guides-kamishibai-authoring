@@ -8,7 +8,7 @@
     const preview = local(location) && base && local(base) && ['http:', 'https:'].includes(base.protocol);
     const opening = document.querySelector('[data-opening]');
     if (!preview && opening) {
-        opening.textContent = '①と②のSB3を保存し、下の「SB3ファイルを自分で開くには」を見て、別々のタブで開きます。';
+        opening.textContent = '使うSB3を保存し、下の「SB3ファイルを自分で開くには」を見て、別々のタブで開きます。';
         for (const item of document.querySelectorAll('[data-manual], [data-download]')) item.hidden = true;
     }
     for (const link of document.querySelectorAll('[data-project], [data-lesson]')) {

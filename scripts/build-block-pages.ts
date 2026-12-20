@@ -1,0 +1,73 @@
+// SPDX-License-Identifier: MPL-2.0
+import {readFile, writeFile, mkdir} from 'node:fs/promises';
+import path from 'node:path';
+import YAML from 'yaml';
+import {readBlockLessons} from './block-lessons.ts';
+
+const html = (s: string) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+const page = (title: string, body: string) => `<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${html(title)}｜プラとモコの紙芝居</title>
+<link rel="stylesheet" href="../guide.css"><link rel="stylesheet" href="../start.css"><link rel="stylesheet" href="blocks.css"></head>
+<body id="top"><main><div class="trail"><a href="../talk-lessons/index.html" data-catalog>第1〜6単元の会話を読む</a></div>
+${body}</main><script src="../local-links.js"></script><script src="examples.js"></script></body></html>
+`;
+const talk = (steps: any[]) => steps.map(({actor, text}) => `<div class="line ${actor}">
+<img width="54" height="50" alt="${actor === 'pura' ? 'プラ' : 'モコ'}" src="../talk-lessons/assets/${actor === 'pura' ? 'pura-explain' : 'moko-think'}.png"><p>${html(text)}</p></div>`).join('\n');
+const poses = `<figure class="poses">
+<div><img alt="片方のひじを曲げて拳を上げ、反対の手を腰に寄せる" src="dance1.png">① dance1</div>
+<div><img alt="片腕を高く、もう片方を横に広げる" src="dance2.png">② dance2</div>
+<figcaption>腕の形に注目して、無理のない姿勢で試しましょう。絵とモデルは<a href="https://github.com/kubohiroya/turbowarp-kamishibai-samples/tree/main/stories/urashima">浦島太郎の教材</a>から。</figcaption></figure>`;
+
+export async function buildBlockPages(root: string, publicRoot: string, editorHref: (url: string) => string) {
+    const out = path.join(root, 'docs/blocks');
+    await mkdir(out, {recursive: true});
+    const units = await readBlockLessons(root);
+    const guides = YAML.parse(await readFile(path.join(root, 'story/blocks/practice.yml'), 'utf8'));
+    const launch = (file: string, label: string) => `<a data-project="${file}.sb3" href="${editorHref(publicRoot + '/blocks/' + file + '.sb3')}" target="_blank" rel="noopener">${label}を開く</a>`;
+    const link = ({id, manifest}: typeof units[number]) => `<a data-catalog href="${id}.html">${html(manifest.title)}</a>`;
+    const title = 'ブロック台本編';
+    const chapters = [
+        ['basic', '第7〜12単元　台本の基本', '点数を数えるなら第9→10単元、読み手の動きで進めるなら第11→12単元の順に試しましょう。'],
+        ['story', '第13〜18単元　物語を設計する', 'まず星の数でセリフを変えます。第14→15単元はボタンで選んだ道を覚えて、結末を分ける練習です。'],
+        ['finish', '第19〜24単元　作品を仕上げる', '音や動きで見せ方を工夫し、最後に表紙と、読む言葉を選べる作品を作ります。']
+    ];
+    await writeFile(path.join(out, 'index.html'), page(title, `<header><h1>${title}</h1>
+<p>「星を見つけよう」を使って、台本を整理したり、読む人が参加できる仕掛けを作ったりします。各単元に練習用の作品があるので、気になるところから始められます。</p>
+<p>紙芝居が初めての人は<a data-catalog href="../talk-lessons/index.html#start">第1単元</a>から。ここでは①で二人の会話を読み、②で自分の作品を変えてみましょう。</p>
+<div class="jump">${chapters.map(([anchor, label]) => `<a href="#${anchor}">${label}</a>`).join('')}</div></header>
+${chapters.map(([anchor, label, intro], i) => `<h2 id="${anchor}">${label}</h2><p>${intro}</p>
+<div class="cards">${units.slice(i * 6, i * 6 + 6).map(unit => `<article><h3>${link(unit)}</h3><p>${html(unit.manifest.summary)}</p><b>${html(guides[unit.id].path)}</b></article>`).join('\n')}</div>`).join('\n')}`));
+    for (const [i, {id, manifest}] of units.entries()) {
+        const g = guides[id], camera = id === 'pose';
+        const [why, how, change, check] = manifest.sections;
+        const steps = g.steps ?? change.steps.filter(step => step.actor === 'pura').map(step => step.text);
+        const samples = (g.samples ?? []).map(({label, value}) => {
+            JSON.parse(value);
+            return `<div class="example"><h3>${html(label)}</h3><pre><code>${html(value)}</code></pre></div>`;
+        }).join('');
+        await writeFile(path.join(out, id + '.html'), page(manifest.title, `<header>
+<h1>${html(manifest.title).replace(/^(第\d+単元)　/, '<span>$1</span> ')}</h1><p>${html(manifest.summary)}</p>
+<div class="start"><p>作りかけの作品は先に保存しましょう。<span data-opening>①の実行画面をクリックして会話を進め、②の案内が出たらここに戻ります。</span> ${id === 'sound' ? '②は音が出ます。小さな音量で始めましょう。' : id === 'sparkle' ? '②では星がゆっくり点滅します。苦手な人は図と手順だけでも進められます。' : ''}</p>
+<div class="start-links">${launch(id + '-talk-4.0', '① プラとモコの会話')}${launch(camera ? 'manual' : id, camera ? '② 手動練習' : '② 練習用の作品')}</div>
+<p>①は会話用です。②の「ステージ」→「コード」を編集します。緑の旗→「紙芝居を始める」で再生し、赤い停止ボタンで止めます。拡張は内容と製作者を確認し、信頼できる場合だけ有効にしてください。</p>
+<details><summary>SB3ファイルを自分で開くには</summary><p><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja" target="_blank" rel="noopener">Plus Editor</a> の「ファイル」→「SB3ファイルを開く」から選びます。新しいタブに移り、緑の旗が見えないときは上部の<a href="../index.html#open-run-view">「実行画面を開く」</a>を押します。</p></details></div>
+<a href="#try">②の操作手順へ</a>　<a href="#check">答えとヒントへ</a>
+</header>
+<section><h2>どんな仕組み？</h2>${talk(why.steps)}
+<figure><a href="${id}.png" target="_blank" rel="noopener"><img src="${id}.png" alt="${html(g.caption)}"></a><figcaption>${html(g.caption)}　図を押すと拡大できます。</figcaption></figure>
+${talk(how.steps)}</section>
+<section id="try"><h2>見本を変えてみよう</h2><p class="route">${html(g.path)}</p>
+<p>②のタブに移りましょう。図と違って見えたら「ステージ」の「コード」を選び、何もない所をドラッグして探します。編集前には赤い停止ボタンを押します。</p>
+${camera ? `<div class="start"><strong>③はカメラを使う人だけ</strong><p>再生開始時にカメラを使います。周りの人が映らない場所で、使用してよいときだけ許可します。使わない場合は②と図で進めましょう。</p>${launch(id,'③ カメラ版')}${poses}</div>` : ''}
+<ol>${steps.map(step => '<li>' + html(step) + '</li>').join('')}</ol>
+${samples ? '<p>JSON は名前と値を組にした書き方です。例は白い欄全体に入れます。半角の記号と二重引用符も残しましょう。</p>' + samples : ''}
+<p>白い欄で直接書いたら Enter キーで確定します。「テキストを編集」が開いた場合は<a href="../index.html#night-dialog">右下の「保存」</a>を押します。</p>
+<details><summary>プラとモコの操作手順を読み返す</summary>${talk(change.steps)}</details>
+<h3>自分で組むときのヒント</h3><p>${html(g.tip)}</p></section>
+<section id="check"><h2>確かめよう</h2>${talk(check.steps.slice(0,1))}<details><summary>答えと、うまくいかないときのヒント</summary>${talk(check.steps.slice(1))}</details>
+<p>元の見本と比べたいときは、今の作品を別名で保存してから、<a href="#top">ページ上部</a>の②をもう一度開きます。</p>
+<p>できたら、編集した作品の「ファイル」→「プロジェクトを保存」で SB3 に別名を付けます。<a href="../index.html#finish">開き直して再生</a>し、変えたところを確かめましょう。</p></section>
+<footer>${i ? link(units[i-1]) : '<a href="../index.html#finish">第6単元へ</a>'}<span>次へ　${units[i+1] ? link(units[i+1]) : '<a href="index.html" data-catalog>単元一覧</a>'}</span></footer>`));
+    }
+}

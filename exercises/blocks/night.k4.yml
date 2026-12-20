@@ -1,0 +1,5 @@
+scenes:
+  find:
+    - stage: Night
+    - Pura.show: {skin: PuraIdle, x: -100, y: -85, scale: 15}
+    - Pura.say: {text: 星を見つけた！, seconds: 5}

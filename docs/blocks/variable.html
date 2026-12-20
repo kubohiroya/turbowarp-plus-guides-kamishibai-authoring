@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第9単元　台本の変数で点を覚える｜プラとモコの紙芝居</title>
+<link rel="stylesheet" href="../guide.css"><link rel="stylesheet" href="../start.css"><link rel="stylesheet" href="blocks.css"></head>
+<body id="top"><main><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a data-catalog href="index.html">↑ 上へ　ブロック台本編の目次</a><a data-catalog href="../index.html">講座トップ</a><a href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/talk-lessons/specialists.html">専門講座の目次</a><a href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/">プラとモコの講座一覧</a><a href="https://kubohiroya.github.io/turbowarp-plus-packages/">TurboWarp Plus プロジェクト</a></div><div class="trail"><a href="../talk-lessons/index.html" data-catalog>第1〜6単元の会話を読む</a></div>
+<header>
+<h1><span>第9単元</span> 台本の変数で点を覚える</h1><p>星を見つける前と後の点数を覚え、プラのセリフに現在の値を入れます。</p>
+<div class="start"><p>作りかけの作品は先に保存しましょう。<span data-opening>①の実行画面をクリックして会話を進め、②の案内が出たらここに戻ります。</span> </p>
+<div class="start-links"><a data-project="variable-talk-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-kamishibai-authoring%2Fblocks%2Fvariable-talk-4.0.sb3" target="_blank" rel="noopener">① プラとモコの会話を開く</a><a data-project="variable.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-kamishibai-authoring%2Fblocks%2Fvariable.sb3" target="_blank" rel="noopener">② 練習用の作品を開く</a></div>
+<p>①は会話用です。②の「ステージ」→「コード」を編集します。緑の旗→「紙芝居を始める」で再生し、赤い停止ボタンで止めます。拡張は内容と製作者を確認し、信頼できる場合だけ有効にしてください。</p>
+<details><summary>SB3ファイルを自分で開くには</summary><p><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja" target="_blank" rel="noopener">Plus Editor</a> の「ファイル」→「SB3ファイルを開く」から選びます。新しいタブに移り、緑の旗が見えないときは上部の<a href="../index.html#open-run-view">「実行画面を開く」</a>を押します。</p></details></div>
+<a href="#try">②の操作手順へ</a>　<a href="#check">答えとヒントへ</a>
+</header>
+<section><h2>どんな仕組み？</h2><div class="line moko">
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.png"><p>星を見つけたら点をもらえる紙芝居にしたいよ。どうやって点を覚えるの？</p></div>
+<div class="line pura">
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.png"><p>「台本の変数」を使おう。今回は stars という名前の箱に点数を一つ入れておくよ。</p></div>
+<div class="line moko">
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.png"><p>まず②で再生してみるね。「いまは 0 点。」が「星を見つけた！ 1 点！」に変わった！</p></div>
+<figure><a href="variable.png" target="_blank" rel="noopener"><img src="variable.png" alt="「にする」は数の入れ直し、「ずつ変える」は足し算。丸い「台本の変数」は今の値を読みます。"></a><figcaption>「にする」は数の入れ直し、「ずつ変える」は足し算。丸い「台本の変数」は今の値を読みます。　図を押すと拡大できます。</figcaption></figure>
+<div class="line pura">
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.png"><p>「素材と設定」の「変数」で stars に最初の数 0 を用意してあるよ。再生中の点を扱うのは「変数と状態」の台本用ブロックだよ。</p></div>
+<div class="line moko">
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.png"><p>count の最初に「台本の変数 stars を 0 にする」があるよ。型は数だね。</p></div>
+<div class="line pura">
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.png"><p>ここを通るたびに0に戻すんだ。「1 ずつ変える」は今の点に1を足す。今が5なら6になるよ。</p></div>
+<div class="line moko">
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.png"><p>同じ5から「1 にする」なら、答えは1だね！</p></div>
+<div class="line pura">
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.png"><p>セリフの丸い「台本の変数 stars」はその時の点を読むよ。「演算」の「〜と〜」で前後の言葉とつないでいるんだ。</p></div></section>
+<section id="try"><h2>見本を変えてみよう</h2><p class="route">0 にする → 1 を足す → 点を読む</p>
+<p>②のタブに移りましょう。図と違って見えたら「ステージ」の「コード」を選び、何もない所をドラッグして探します。編集前には赤い停止ボタンを押します。</p>
+
+<ol><li>「素材と設定」の変数で stars の初期値を 0 にします。見本は設定済みです。count の「台本の変数 stars を 0 にする」は、型を「数値」にします。</li><li>セリフの間にある「1 ずつ変える」の 1 だけを 2 に変えます。再生して、0点から2点になるか見ます。</li><li>最初の「0 にする」を 5 に変えます。再生すると5点から7点になり、次の再生でも5点から始まります。</li></ol>
+
+<p>白い欄で直接書いたら Enter キーで確定します。「テキストを編集」が開いた場合は<a href="../index.html#night-dialog">右下の「保存」</a>を押します。</p>
+<details><summary>プラとモコの操作手順を読み返す</summary><div class="line pura">
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.png"><p>②を止めて「ステージ」の count を開こう。最初の「0 にする」はそのままにしてね。</p></div>
+<div class="line moko">
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.png"><p>二つのセリフの間に「1 ずつ変える」があったよ。白い数字の 1 を 2 に変えるね。</p></div>
+<div class="line pura">
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.png"><p>再生する前に予想しよう。最初は何点？　星を見つけたら何点？</p></div>
+<div class="line moko">
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.png"><p>0点から2点になったよ。緑の旗でもう一度始めても、最初は0点だ。</p></div>
+<div class="line pura">
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.png"><p>今度は最初の「0 にする」を 5 に変えてみよう。5から7になったら、代入と足し算を使い分けられたね。</p></div></details>
+<h3>自分で組むときのヒント</h3><p>自分でセリフを組むには「演算」の緑の「〜と〜」を二つ使います。内側は丸い「台本の変数 stars」と「点！」、外側は「星を見つけた！」と内側の結果です。最後に外側をセリフ欄にはめます。数値を画面に書き込んでしまうと、加点しても表示は変わりません。</p></section>
+<section id="check"><h2>確かめよう</h2><div class="line pura">
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.png"><p>セリフに stars とそのまま表示されたよ。どこを直す？</p></div><details><summary>答えと、うまくいかないときのヒント</summary><div class="line moko">
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.png"><p>文字で stars と書く代わりに、丸い「台本の変数 stars」を「〜と〜」の入力欄にはめるよ。</p></div>
+<div class="line pura">
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.png"><p>そう。数字が変わらないときは、点を増やす命令が二つ目のセリフより前にあるか見てね。</p></div>
+<div class="line moko">
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.png"><p>第10単元では、点を増やすところを何度も使ってみたいな。</p></div></details>
+<p>元の見本と比べたいときは、今の作品を別名で保存してから、<a href="#top">ページ上部</a>の②をもう一度開きます。</p>
+<p>できたら、編集した作品の「ファイル」→「プロジェクトを保存」で SB3 に別名を付けます。<a href="../index.html#finish">開き直して再生</a>し、変えたところを確かめましょう。</p></section>
+<footer><a data-catalog href="macro.html">第8単元　命令マクロで部品を作る</a><span>次へ　<a data-catalog href="repeat.html">第10単元　回数を決めて繰り返す</a></span></footer></main><script src="../local-links.js"></script><script src="examples.js"></script></body></html>

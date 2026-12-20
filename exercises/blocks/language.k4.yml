@@ -1,0 +1,24 @@
+kamishibai: '4.0'
+assets: {Day: backdrop, Night: backdrop, PuraIdle: 'costume:Pura'}
+actors: {Pura: PuraIdle}
+cover: {backdrop: Day}
+scenes:
+  language:
+    - stage: Day
+    - choice:
+        options:
+          ja: {scene: japanese, button: {text: 日本語}}
+          en: {scene: english, button: {text: English}}
+  japanese:
+    - stage: Night
+    - Pura.show: {skin: PuraIdle, x: -110, y: -65, scale: 18}
+    - Pura.say: {text: 星を見つけた！, seconds: 4}
+    - goto: finish
+  english:
+    - stage: Night
+    - Pura.show: {skin: PuraIdle, x: -110, y: -65, scale: 18}
+    - Pura.say: {text: I found a star!, seconds: 4}
+    - goto: finish
+  finish:
+    - stage: Night
+    - wait: 2

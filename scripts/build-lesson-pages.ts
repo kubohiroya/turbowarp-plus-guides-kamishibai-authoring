@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MPL-2.0
+import {addGuideNavigation} from './guide-navigation.mjs';
 import {readFile, writeFile, readdir} from 'node:fs/promises';
 import path from 'node:path';
+import {buildBlockPages} from './build-block-pages.ts';
 import {prepareDiagrams} from './diagram-index.mjs';
 import {createHash} from 'node:crypto';
 const escape = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -13,6 +15,7 @@ const transcript = (sections: any[], withLinks = true) => sections.map(s => `<h3
 export async function buildLessonPages(root: string, course: any, lessons: any[]) {
     const output = path.join(root, 'docs/talk-lessons');
     const publicRoot = 'https://kubohiroya.github.io/turbowarp-plus-guides-' + course.id;
+    await buildBlockPages(root, publicRoot, editorHref);
     const index = lessons.map(({entry, manifest}: any) => ({...entry, title: manifest.title, summary: manifest.summary,
         project: '../work/' + entry.id + '-4.0.sb3', script: '../work/' + entry.id + '.k4.yml'}));
     await writeFile(path.join(output, 'index.json'), JSON.stringify({version: 1, course: course.id, title: course.title, lessons: index}, null, 2) + '\n');
@@ -28,14 +31,15 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
             <a data-project="${work}first-story.sb3" target="_blank" rel="noopener" href="${editorHref(publicRoot + '/work/first-story.sb3')}">② 組み立て用の台本を開く</a>
         </div>
         <p>①では右の実行画面をクリックして会話を進めます。②では「ステージ」で作ります。第2単元からも同じ②のタブを使いましょう。拡張は内容と製作者を確認し、信頼できる場合だけ有効にします。</p>
-        <details><summary>SB3ファイルを自分で開くには</summary><p><span data-manual><a download href="${work}${index[0].id}-4.0.sb3">第1単元</a> と <a download href="${work}first-story.sb3">組み立て用の台本</a> を保存し、</span><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja" target="_blank" rel="noopener">Plus Editor</a> の「ファイル」→「SB3ファイルを開く」を選びます。別のタブが開いたら、そちらで作品名を確認してください。緑の旗が見えないときは、上部の「実行画面を開く」を押します。</p></details></article>`;
+        <details><summary>SB3ファイルを自分で開くには</summary><p><span data-manual><a download href="${work}${index[0].id}-4.0.sb3">第1単元</a> と <a download href="${work}first-story.sb3">組み立て用の台本</a> を保存し、</span><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja" target="_blank" rel="noopener">Plus Editor</a> の「ファイル」→「SB3ファイルを開く」を選びます。別のタブが開いたら、そちらで作品名を確認してください。緑の旗が見えないときは、上部の「実行画面を開く」を押します。</p></details>
+        <p><a data-catalog href="${work === 'work/' ? '' : '../'}blocks/index.html">第7〜24単元　ブロック台本編へ</a>　台本の基本から、選べる結末・音・動き・表紙・二言語の作品まで</p></article>`;
     const native = (item: any) => `<a target="_blank" rel="noopener" data-project="${escape(item.project)}" href="${editorHref(publicRoot + '/work/' + item.id + '-4.0.sb3')}">${escape(item.title)}を開いて始める</a>`;
     const cards = index.map((item: any, i: number) => `<article id="chapter-${String(i + 1).padStart(2, '0')}"><h2>${i + 1}　${escape(item.title)}</h2><p>${escape(item.summary)}</p>${native(item)}${item.unit === 'plan' ? '<a href="#start">② 組み立て用の台本の入口へ</a><br>' : ''}<a href="${escape(item.script)}">DSL台本</a><span data-download> · <a href="${escape(item.project)}" download>作品を保存</a></span> · <a data-lesson="${escape(item.file)}" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=${encodeURIComponent(publicRoot + '/talk-lessons/' + item.file)}">今の作品で会話ガイドを開く</a><details><summary>会話と操作手順を読む</summary>${transcript(lessons[i].manifest.sections)}</details></article>`).join('\n');
     const nav = course.id === 'intro' ? '<nav><a data-catalog href="specialists.html">専門11講座・66単元</a> · <a href="../features/">機能ガイド</a></nav>' : '<nav><a data-catalog href="../index.html">図で見る手順と完成見本</a></nav>';
-    await writeFile(path.join(output, 'index.html'), page(course.title, `<h1>${escape(course.title)}</h1><p>${escape(course.summary)}</p>${start('../work/')}${diagrams.html()}${instructions}<p>第1単元が終わったら、この一覧で次の単元を選びます。第5単元は発展編です。先に作品を保存するには、第4単元から第6単元へ進みます。「会話と操作手順を読む」でも手順を確認できます。</p>${nav}${cards.replaceAll('</article>', '<a href="#diagram-index">図解目次に戻る</a></article>')}`));
+    await writeFile(path.join(output, 'index.html'), page(course.title, `<h1>${escape(course.title)}</h1><p>${escape(course.summary)}</p>${start('../work/')}${diagrams.html()}${instructions}<p>第1単元が終わったら、この一覧で次の単元を選びます。第5単元は発展編です。先に作品を保存するには、第4単元から第6単元へ進みます。「会話と操作手順を読む」でも手順を確認できます。</p>${nav}${cards.replaceAll('</article>', '<a href="#diagram-index">図解目次に戻る</a></article>')}<nav><a data-catalog href="../blocks/index.html">第7〜24単元のブロック台本編に進む</a></nav>`));
     const workLinks = index.map(item => `<li>${native({...item, project: item.id + '-4.0.sb3'})}</li>`).join('');
     await writeFile(path.join(root, 'docs/work', course.legacyName + '-index.html'), page(course.title,
-        `<h1>${escape(course.title)}</h1>${start('')}${instructions}<a data-catalog href="../talk-lessons/index.html">単元ごとの会話と操作手順</a><a data-project="${course.legacyName}-4.0.sb3" href="${editorHref(publicRoot + '/work/' + course.legacyName + '-4.0.sb3')}">全単元を続けて開く</a><ol>${workLinks}</ol>`));
+        `<h1>${escape(course.title)}</h1>${start('')}${instructions}<a data-catalog href="../talk-lessons/index.html">単元ごとの会話と操作手順</a><a data-project="${course.legacyName}-4.0.sb3" href="${editorHref(publicRoot + '/work/' + course.legacyName + '-4.0.sb3')}">第1〜6単元を続けて開く</a><ol>${workLinks}</ol>`));
     if (course.id === 'intro') {
         const courses = JSON.parse(await readFile(path.join(root, 'story/specialist-courses.json'), 'utf8'));
         await writeFile(path.join(output, 'specialists.html'), page('プラとモコの専門講座', '<h1>専門11講座・66単元</h1><p>すべての単元を編集可能な紙芝居DSLで用意しています。</p><a data-catalog href="index.html">入門56単元へ</a>' + courses.map((c: any) => `<article><h2>${escape(c.title)}</h2><p>${escape(c.summary)}</p><a data-course="${escape(c.id)}" href="https://kubohiroya.github.io/turbowarp-plus-guides-${c.id}/talk-lessons/">6単元の台本を選ぶ</a></article>`).join('')));
@@ -50,15 +54,20 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
 }
 
 export async function recordTalkBuild(root: string, course: any, lessons: any[]) {
+    await addGuideNavigation(root, course.id);
     const output = path.join(root, 'docs/talk-lessons');
     const sha = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
-    const sources = ['story/diagrams.tsv', 'story/diagram-frames.json', 'scripts/diagram-index.mjs',
+    const sources = ['scripts/guide-navigation.mjs', 'scripts/build-block-pages.ts', 'scripts/block-lessons.ts', 'story/blocks/practice.yml',
+        ...(await readdir(path.join(root, 'story/blocks'))).filter(f => f.endsWith('.k4.yml')).sort().map(f => 'story/blocks/' + f),
+        'story/diagrams.tsv', 'story/diagram-frames.json', 'scripts/diagram-index.mjs',
         'story/course.json', ...lessons.flatMap(({entry}: any) => ['story/' + entry.source, 'story/' + entry.presentation]),
         ...['build-talk-lessons.ts', 'build-talk-assets.ts', 'build-lesson-pages.ts', 'lesson-dsl.ts'].map(s => 'scripts/' + s),
         ...['pura-explain.png', 'moko-think.png', 'moko-celebrate.png'].map(s => 'story/assets/' + s),
         ...(course.id === 'intro' ? ['story/specialist-courses.json', 'exercises/talk/functions-practice.sprite3', 'exercises/talk/keyword-search.sprite3'] :
             ['scripts/talk-sprite-builder.ts', 'scripts/talk-star-practice.ts', 'exercises/talk/practice.ts', ...course.extraSources])];
-    const files = ['diagram-index.js', 'diagram-index.css', 'index.json', 'index.html', '../local-links.js', '../start.css',
+    const files = [
+        ...(await readdir(path.join(root, 'docs/blocks'))).filter(f => /\.(png|html|css|js)$/.test(f)).sort().map(f => '../blocks/' + f),
+        'diagram-index.js', 'diagram-index.css', 'index.json', 'index.html', '../local-links.js', '../start.css',
         '../images/first-story.png', '../images/night-dialog.png', '../images/open-run-view.png', '../work/first-story.sb3',
         ...(course.id === 'intro' ? ['specialists.html'] : ['../index.html', 'practice-checks.json']),
         ...lessons.map(({entry}: any) => entry.file), ...(await readdir(path.join(output, 'assets'))).map(file => 'assets/' + file)];
