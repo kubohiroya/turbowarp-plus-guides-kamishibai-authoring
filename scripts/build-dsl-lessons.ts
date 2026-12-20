@@ -7,6 +7,9 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 import {strToU8, strFromU8, unzipSync, zipSync} from 'fflate';
 import YAML from 'yaml';
 import {appBasePath, readAppRelease} from './app-dependency.ts';
+import {editorWorkspace} from './editor-workspace.ts';
+import {readBlockLessons} from './block-lessons.ts';
+import {buildBlockPractice} from './build-block-practice.ts';
 import {readCourse, combineCourse} from './lesson-dsl.ts';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -26,23 +29,6 @@ export function lessonWorkspace(project: any, providerId: string, documentId: st
             pane: {code: {scale: 0.56, x: 0, y: 50}}
         }
     });
-}
-
-export function editorWorkspace(project: any, panels: Record<string, object>) {
-    const views = Object.keys(panels);
-    const signature = JSON.stringify(project.targets.map((target: any) =>
-        JSON.stringify([target.isStage, target.isStage ? 'Stage' : target.name, target.costumes[0]?.assetId ?? ''])).sort());
-    return {version: 1, savedAt: Date.UTC(2026, 11, 13), slices: {workspace: {
-        version: 1, project: signature,
-        grid: {root: {type: 'branch', data: [{type: 'leaf', data: {
-            id: 'lesson-group', views, activeView: 'lesson-practice'
-        }, size: 660}, {type: 'leaf', data: {id: 'lesson-stage', views: ['tw-plus-stage-display'],
-            activeView: 'tw-plus-stage-display'}, size: 340}], size: 700}, width: 1000, height: 700, orientation: 'HORIZONTAL'},
-        activeGroup: 'lesson-group', editingView: 'lesson-practice',
-        panels: {...panels,
-            'tw-plus-stage-display': {kind: 'stage'}},
-        stageDrawer: {open: false, selected: false, pinned: false, width: 490}
-    }}};
 }
 
 /** Only a real Editor action may finish the bridge; cancellation stops this story. */
@@ -113,8 +99,13 @@ export async function buildDslLessons() {
         document: lesson.document, waits: lesson.presentation.operationWaits, lessons: [lesson], combined: false})),
     {name: course.legacyName, sourcePath: course.legacyName + '.k4.yml', source: combinedSource,
         document: combined.document, waits: combined.waits, lessons, combined: true}];
-    const records = [];
-    for (const job of jobs) {
+    const blocks = await readBlockLessons(root);
+    const blockOutput = path.join(root, 'docs/blocks');
+    const practice = await buildBlockPractice([...blocks.map(unit => unit.id), 'manual']);
+    const blockJobs = blocks.map(unit => ({...unit, lessons: [unit], waits: {}, combined: false}));
+    const records = [], talks = [];
+    for (const job of [...jobs, ...blockJobs]) {
+        const isBlockLesson = 'id' in job;
         const files: Record<string, Uint8Array> = unzipSync(base);
         const project = JSON.parse(strFromU8(files['project.json'])), stage = project.targets[0];
         project.extensionURLs.kubohiroyakamishibai4 = 'data:text/javascript;base64,' + Buffer.from(runtime).toString('base64');
@@ -130,7 +121,7 @@ export async function buildDslLessons() {
         const spriteFiles = new Set<string>();
         for (const lesson of job.lessons) {
             const filename = lesson.manifest.sprite;
-            if (spriteFiles.has(filename)) continue;
+            if (isBlockLesson || spriteFiles.has(filename)) continue;
             spriteFiles.add(filename);
             const archive = unzipSync(await readFile(path.join(root, 'docs/talk-lessons', filename)));
             let sprite = JSON.parse(strFromU8(archive['sprite.json']));
@@ -139,7 +130,7 @@ export async function buildDslLessons() {
             for (const [file, data] of Object.entries(archive)) if (file !== 'sprite.json') files[file] = data;
             project.targets.push(sprite);
         }
-        const practiceName = project.targets[1].name;
+        const practiceName = project.targets[1]?.name;
         for (const [actor, costume, filename] of [['Pura', 'PuraExplain', 'pura-explain.png'], ['Moko', 'MokoThink', 'moko-think.png']]) {
             const archive = unzipSync(await readFile(path.join(root, 'docs/talk-lessons/assets', actor.toLowerCase() + '.sprite3')));
             const sprite = JSON.parse(strFromU8(archive['sprite.json']));
@@ -176,9 +167,19 @@ export async function buildDslLessons() {
         assert.ok(hat, 'Missing editable source root');
         const reference = hat.fields.DOCUMENT[0].split(':');
         assert.equal(reference.length, 4); assert.equal(reference[0], 'tw-embedded-yaml');
-        built['tw-plus/workspace.json'] = strToU8(JSON.stringify(lessonWorkspace(builtProject,
-            decodeURIComponent(reference[2]), decodeURIComponent(reference[3]), practiceName)));
+        const providerId = decodeURIComponent(reference[2]), documentId = decodeURIComponent(reference[3]);
+        const workspace = isBlockLesson ? editorWorkspace(builtProject, {
+            'lesson-source': {kind: 'document', providerId, documentId},
+            'lesson-practice': {kind: 'sprite', name: 'Stage', stage: true, section: 0,
+                pane: {code: {scale: 0.5, x: 0, y: 45}}}
+        }) : lessonWorkspace(builtProject, providerId, documentId, practiceName);
+        built['tw-plus/workspace.json'] = strToU8(JSON.stringify(workspace));
         const bytes = zip(built), filename = job.name + '-4.0.sb3';
+        if (isBlockLesson) {
+            await writeFile(path.join(blockOutput, filename), bytes);
+            talks.push({id: job.id, filename, source: job.sourcePath, sourceSha256: sha(job.source), sha256: sha(bytes)});
+            continue;
+        }
         await writeFile(path.join(output, filename), bytes);
         await writeFile(path.join(output, job.name + '.k4.yml'), job.source);
         records.push({filename, bytes: bytes.length, sha256: sha(bytes), source: 'story/' + job.sourcePath, sourceSha256: sha(job.source),
@@ -186,6 +187,9 @@ export async function buildDslLessons() {
             targets: builtProject.targets.map((t: any) => t.name), operationWaits: Object.keys(job.waits).length});
         console.log(`${course.id}: ${filename} (${bytes.length} bytes)`);
     }
+    await writeFile(path.join(blockOutput, 'manifest.json'), JSON.stringify({
+        version: 1, app: release.version, practice, talks
+    }, null, 2) + '\n');
     const manifest = {version: 1, course: course.id,
         app: {version: release.version, baseSha256: release.artifact.sha256, runtimeSha256: sha(runtime), requiredCapability: 'direct-story-start-v1'},
         artifacts: records};
@@ -196,7 +200,8 @@ export async function buildDslLessons() {
 
 /** Keep the original release manifest location in sync with the DSL artifacts. */
 export async function recordCourseBuild(root: string, course: any, manifest: any) {
-    const scripts = ['scripts/build.ts', 'scripts/build-dsl-lessons.ts', 'scripts/lesson-dsl.ts'];
+    const scripts = ['scripts/build.ts', 'scripts/build-dsl-lessons.ts', 'scripts/lesson-dsl.ts',
+        'scripts/editor-workspace.ts', 'scripts/story-base.ts', 'scripts/practice-assets.ts', 'scripts/build-block-practice.ts', 'scripts/block-lessons.ts'];
     const sources = Object.fromEntries(await Promise.all([...scripts, 'story/course.json'].map(async file =>
         [file, sha(await readFile(path.join(root, file)))])));
     for (const artifact of manifest.artifacts) sources[artifact.source] = artifact.sourceSha256;

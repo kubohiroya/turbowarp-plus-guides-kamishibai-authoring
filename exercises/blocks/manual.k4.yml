@@ -1,0 +1,14 @@
+kamishibai: '4.0'
+assets: {Day: backdrop, Night: backdrop, PuraIdle: 'costume:Pura'}
+actors: {Pura: PuraIdle}
+cover: {backdrop: Day}
+scenes:
+  practice:
+    - stage: Day
+    - Pura.show: {skin: PuraIdle, x: -110, y: -65, scale: 18}
+    - Pura.say: {text: ポーズを決めたら、プラをクリック！, seconds: 3}
+    - touchInputToChangeScene: {Pura: find}
+  find:
+    - stage: Night
+    - Pura.show: {skin: PuraIdle, x: -110, y: -65, scale: 18}
+    - Pura.say: {text: 夜空に星が光ったよ！, seconds: 5}

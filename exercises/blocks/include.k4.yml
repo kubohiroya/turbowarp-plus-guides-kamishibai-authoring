@@ -1,0 +1,11 @@
+kamishibai: '4.0'
+assets: {Day: backdrop, Night: backdrop, PuraIdle: 'costume:Pura'}
+actors: {Pura: PuraIdle}
+cover: {backdrop: Day}
+include: [night.k4.yml]
+scenes:
+  greet:
+    - stage: Day
+    - Pura.show: {skin: PuraIdle, x: -100, y: -85, scale: 15}
+    - Pura.say: {text: 夜になったら右上を見てね！, seconds: 3}
+    - goto: find

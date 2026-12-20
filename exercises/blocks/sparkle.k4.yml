@@ -1,0 +1,41 @@
+kamishibai: "4.0"
+assets:
+  Day: backdrop
+  Night: backdrop
+  PuraIdle: costume:Pura
+  MokoIdle: costume:Moko
+  Gold: costume:Star
+actors:
+  Pura: PuraIdle
+  Moko: MokoIdle
+  Star: Gold
+cover:
+  backdrop: Day
+scenes:
+  find:
+    - stage: Night
+    - Pura.show:
+        skin: PuraIdle
+        x: -110
+        y: -65
+        scale: 18
+    - Star.show:
+        skin: Gold
+        x: -95
+        y: 75
+        scale: 100
+    - repeat:
+        times: 3
+        as: turn
+        do:
+          - Star.animate:
+              to:
+                transparency: 90
+              seconds: 0.6
+          - Star.animate:
+              to:
+                transparency: 0
+              seconds: 0.6
+    - Pura.say:
+        text: 星を見つけた！
+        seconds: 4

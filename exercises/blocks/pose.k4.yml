@@ -1,0 +1,26 @@
+kamishibai: '4.0'
+assets: {Day: backdrop, Night: backdrop, PuraIdle: 'costume:Pura', Dance: {kind: recognitionModel, file: dance}, MokoIdle: 'costume:Moko'}
+actors: {Pura: PuraIdle, Moko: MokoIdle}
+cover: {backdrop: Day}
+recognition:
+  sequence:
+    confidenceThreshold: 0.8
+    requireTopMatch: true
+    idleChargePerSecond: 0
+    fullConfidenceHoldSeconds: 0.5
+scenes:
+  dance:
+    recognitionModel: Dance
+    actions:
+      - stage: Day
+      - Moko.show: {skin: MokoIdle, x: 110, y: -65, scale: 72}
+      - Moko.say: {text: まずひじを曲げて、次は両腕を広げよう！, seconds: 4}
+      - Moko.pose:
+          steps:
+            - {pose: dance1, skin: MokoIdle}
+            - {pose: dance2, skin: MokoIdle}
+      - goto: find
+  find:
+    - stage: Night
+    - Pura.show: {skin: PuraIdle, x: -110, y: -65, scale: 18}
+    - Pura.say: {text: 夜空に星が光ったよ！, seconds: 5}

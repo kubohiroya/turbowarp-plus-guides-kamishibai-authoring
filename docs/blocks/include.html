@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第7単元　台本を分ける｜プラとモコの紙芝居</title>
+<link rel="stylesheet" href="../guide.css"><link rel="stylesheet" href="../start.css"><link rel="stylesheet" href="blocks.css"></head>
+<body id="top"><main><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a data-catalog href="index.html">↑ 上へ　ブロック台本編の目次</a><a data-catalog href="../index.html">講座トップ</a><a href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/talk-lessons/specialists.html">専門講座の目次</a><a href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/">プラとモコの講座一覧</a><a href="https://kubohiroya.github.io/turbowarp-plus-packages/">TurboWarp Plus プロジェクト</a></div><div class="trail"><a href="../talk-lessons/index.html" data-catalog>第1〜6単元の会話を読む</a></div>
+<header>
+<h1><span>第7単元</span> 台本を分ける</h1><p>昼と夜の台本を分け、夜のセリフだけを書き替えて、昼から続けて再生します。</p>
+<div class="start"><p>作りかけの作品は先に保存しましょう。<span data-opening>①の実行画面をクリックして会話を進め、②の案内が出たらここに戻ります。</span> </p>
+<div class="start-links"><a data-project="include-talk-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-kamishibai-authoring%2Fblocks%2Finclude-talk-4.0.sb3" target="_blank" rel="noopener">① プラとモコの会話を開く</a><a data-project="include.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-kamishibai-authoring%2Fblocks%2Finclude.sb3" target="_blank" rel="noopener">② 練習用の作品を開く</a></div>
+<p>①は会話用です。②の「ステージ」→「コード」を編集します。緑の旗→「紙芝居を始める」で再生し、赤い停止ボタンで止めます。拡張は内容と製作者を確認し、信頼できる場合だけ有効にしてください。</p>
+<details><summary>SB3ファイルを自分で開くには</summary><p><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja" target="_blank" rel="noopener">Plus Editor</a> の「ファイル」→「SB3ファイルを開く」から選びます。新しいタブに移り、緑の旗が見えないときは上部の<a href="../index.html#open-run-view">「実行画面を開く」</a>を押します。</p></details></div>
+<a href="#try">②の操作手順へ</a>　<a href="#check">答えとヒントへ</a>
+</header>
+<section><h2>どんな仕組み？</h2><div class="line moko">
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.png"><p>昼と夜のブロックが長くなってきたよ。夜だけ別にしても、続けて読める？</p></div>
+<div class="line pura">
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.png"><p>読めるよ。「ブロックを取り込む」で別のまとまりを使えるようにするんだ。これをインクルードと呼ぶよ。</p></div>
+<div class="line moko">
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.png"><p>夜の部分を別の人が直すときも、どこからが夜か分かりやすいね。</p></div>
+<figure><a href="include.png" target="_blank" rel="noopener"><img src="include.png" alt="上の「ブロックを取り込む」と下の「紙芝居 4.0」に、同じ night.k4.yml が入ります。"></a><figcaption>上の「ブロックを取り込む」と下の「紙芝居 4.0」に、同じ night.k4.yml が入ります。　図を押すと拡大できます。</figcaption></figure>
+<div class="line pura">
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.png"><p>②の「ステージ」→「コード」を見てね。紫の「紙芝居 4.0」が縦に二つあるよ。上の名前が空の方が出発点だよ。</p></div>
+<div class="line moko">
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.png"><p>下の方には night.k4.yml と書いてある。同じ名前が上の「ブロックを取り込む」にもあるね。</p></div>
+<div class="line pura">
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.png"><p>その二つが対だよ。下の台本も同じSB3に入っているから、別のファイルを探す必要はないよ。</p></div>
+<div class="line moko">
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.png"><p>じゃあ、取り込んだところですぐ夜になるの？</p></div>
+<div class="line pura">
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.png"><p>夜になるのは「シーン find へ移る」に着いたとき。取り込む名前は night.k4.yml、移る先のシーン名は find だよ。</p></div></section>
+<section id="try"><h2>見本を変えてみよう</h2><p class="route">昼の greet → 夜の find</p>
+<p>②のタブに移りましょう。図と違って見えたら「ステージ」の「コード」を選び、何もない所をドラッグして探します。編集前には赤い停止ボタンを押します。</p>
+
+<ol><li>紫の「紙芝居 4.0」のうち、名前が空の上の台本を探します。「ブロックを取り込む」の名前を読みます。</li><li>下の night.k4.yml の中で、find の「星を見つけた！」を「金色の一番星だ！」に変えます。</li><li>昼のヒントが元のままで、夜の言葉だけ変われば成功です。次は台本名を上下とも sky.k4.yml に変え、同じように動くか試しましょう。</li></ol>
+
+<p>白い欄で直接書いたら Enter キーで確定します。「テキストを編集」が開いた場合は<a href="../index.html#night-dialog">右下の「保存」</a>を押します。</p>
+<details><summary>プラとモコの操作手順を読み返す</summary><div class="line pura">
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.png"><p>②で緑の旗を押し「紙芝居を始める」を選ぼう。昼のヒントのあと、夜に「星を見つけた！」と出るね。</p></div>
+<div class="line moko">
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.png"><p>止めて、下の night.k4.yml の中にある find を探すよ。上の greet は触らずにおくね。</p></div>
+<div class="line pura">
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.png"><p>「星を見つけた！」の白い欄だけを「金色の一番星だ！」に直そう。編集画面が開いたら「保存」を押すよ。</p></div>
+<div class="line moko">
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.png"><p>もう一度、緑の旗から。昼のセリフは同じで、夜だけ変わった！</p></div>
+<div class="line pura">
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.png"><p>自分で分けるときは「台本の骨組み」から「紙芝居 4.0」をもう一つ出して名前を付けるよ。夜のシーンを丸ごと下につなごう。</p></div>
+<div class="line pura">
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.png"><p>出発点に「ブロックを取り込む」をつなぎ、同じ名前を入れよう。夜のシーンは元の場所に残さず、一つだけにしてね。</p></div></details>
+<h3>自分で組むときのヒント</h3><p>自分の作品を分けるなら、シーンの下につながった不要なブロックを先に外します。紫の枠ごと移動し、元の台本にはその行き先だけを残します。台本名は上下で一致させ、同じシーン名を二重に作らないようにします。</p></section>
+<section id="check"><h2>確かめよう</h2><div class="line pura">
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.png"><p>もし下の台本名を sky.k4.yml に変えたら、ほかのどこを直す？</p></div><details><summary>答えと、うまくいかないときのヒント</summary><div class="line moko">
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.png"><p>上の「ブロックを取り込む」も sky.k4.yml にするよ。シーン名は変えていないから、行き先は find のままだね。</p></div>
+<div class="line pura">
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.png"><p>そう！　読み込めないときはまず二つの台本名を、行き先がないときは二つの find を見比べよう。</p></div>
+<div class="line moko">
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.png"><p>分けた台本も一緒に「プロジェクトを保存」で一つのSB3に残すよ。</p></div></details>
+<p>元の見本と比べたいときは、今の作品を別名で保存してから、<a href="#top">ページ上部</a>の②をもう一度開きます。</p>
+<p>できたら、編集した作品の「ファイル」→「プロジェクトを保存」で SB3 に別名を付けます。<a href="../index.html#finish">開き直して再生</a>し、変えたところを確かめましょう。</p></section>
+<footer><a href="../index.html#finish">第6単元へ</a><span>次へ　<a data-catalog href="macro.html">第8単元　命令マクロで部品を作る</a></span></footer></main><script src="../local-links.js"></script><script src="examples.js"></script></body></html>

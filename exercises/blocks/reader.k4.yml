@@ -1,0 +1,33 @@
+kamishibai: "4.0"
+assets:
+  Day: backdrop
+  Night: backdrop
+  PuraIdle: costume:Pura
+  MokoIdle: costume:Moko
+actors:
+  Pura: PuraIdle
+  Moko: MokoIdle
+cover:
+  backdrop: Day
+scenes:
+  greet:
+    - stage: Day
+    - Pura.show:
+        skin: PuraIdle
+        x: -110
+        y: -65
+        scale: 18
+    - Pura.say:
+        text: 読めたら進もう
+        waitFor: advance
+    - Pura.say:
+        text: 夜空を見てね
+        seconds: 2
+    - stage: Night
+    - Pura.say:
+        text: 星を見つけた！
+        seconds: 4
+controls:
+  keymaps:
+    production:
+      Space: navigation.nextAction

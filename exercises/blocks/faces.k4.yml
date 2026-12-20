@@ -1,0 +1,31 @@
+kamishibai: "4.0"
+assets:
+  Day: backdrop
+  Night: backdrop
+  PuraIdle: costume:Pura
+  MokoIdle: costume:Moko
+  Wow: costume:Moko
+  Happy: costume:Moko
+actors:
+  Pura: PuraIdle
+  Moko: MokoIdle
+cover:
+  backdrop: Day
+scenes:
+  find:
+    - stage: Night
+    - Pura.show:
+        skin: PuraIdle
+        x: -30
+        y: -65
+        scale: 18
+    - Moko.show:
+        skin: MokoIdle
+        x: 30
+        y: -65
+        scale: 72
+    - Moko.setLayer: front
+    - Moko.setSkin: Wow
+    - wait: 2
+    - Moko.setSkin: Happy
+    - wait: 3

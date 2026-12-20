@@ -1,0 +1,46 @@
+kamishibai: "4.0"
+assets:
+  Day: backdrop
+  Night: backdrop
+  PuraIdle: costume:Pura
+  MokoIdle: costume:Moko
+actors:
+  Pura: PuraIdle
+  Moko: MokoIdle
+cover:
+  backdrop: Day
+scenes:
+  find:
+    - stage: Night
+    - Pura.show:
+        skin: PuraIdle
+        x: -110
+        y: -65
+        scale: 18
+    - setVariable:
+        name: stars
+        value: 2
+    - Pura.say:
+        text:
+          interpolate:
+            join:
+              - "星の数は "
+              - variable: stars
+        seconds: 2
+    - if:
+        condition:
+          compare:
+            left:
+              variable: stars
+            operator: ">="
+            right: 3
+        then:
+          - Pura.say:
+              text: やった！
+              seconds: 2
+        else:
+          - Pura.say:
+              text: もう少し
+              seconds: 2
+variables:
+  stars: 0

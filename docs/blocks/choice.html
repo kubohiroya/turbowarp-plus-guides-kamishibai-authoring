@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第14単元　ボタンで行き先を選ぶ｜プラとモコの紙芝居</title>
+<link rel="stylesheet" href="../guide.css"><link rel="stylesheet" href="../start.css"><link rel="stylesheet" href="blocks.css"></head>
+<body id="top"><main><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a data-catalog href="index.html">↑ 上へ　ブロック台本編の目次</a><a data-catalog href="../index.html">講座トップ</a><a href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/talk-lessons/specialists.html">専門講座の目次</a><a href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/">プラとモコの講座一覧</a><a href="https://kubohiroya.github.io/turbowarp-plus-packages/">TurboWarp Plus プロジェクト</a></div><div class="trail"><a href="../talk-lessons/index.html" data-catalog>第1〜6単元の会話を読む</a></div>
+<header>
+<h1><span>第14単元</span> ボタンで行き先を選ぶ</h1><p>「空を探す」「丘を探す」の二つのボタンを出し、読む人が選んだ場面へ進めます。</p>
+<div class="start"><p>作りかけの作品は先に保存しましょう。<span data-opening>①の実行画面をクリックして会話を進め、②の案内が出たらここに戻ります。</span> </p>
+<div class="start-links"><a data-project="choice-talk-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-kamishibai-authoring%2Fblocks%2Fchoice-talk-4.0.sb3" target="_blank" rel="noopener">① プラとモコの会話を開く</a><a data-project="choice.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-kamishibai-authoring%2Fblocks%2Fchoice.sb3" target="_blank" rel="noopener">② 練習用の作品を開く</a></div>
+<p>①は会話用です。②の「ステージ」→「コード」を編集します。緑の旗→「紙芝居を始める」で再生し、赤い停止ボタンで止めます。拡張は内容と製作者を確認し、信頼できる場合だけ有効にしてください。</p>
+<details><summary>SB3ファイルを自分で開くには</summary><p><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja" target="_blank" rel="noopener">Plus Editor</a> の「ファイル」→「SB3ファイルを開く」から選びます。新しいタブに移り、緑の旗が見えないときは上部の<a href="../index.html#open-run-view">「実行画面を開く」</a>を押します。</p></details></div>
+<a href="#try">②の操作手順へ</a>　<a href="#check">答えとヒントへ</a>
+</header>
+<section><h2>どんな仕組み？</h2><div class="line moko">
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.png"><p>第11単元では、どの絵を押すかでお話が変わったね。行き先を文字で教えられる？</p></div>
+<div class="line pura">
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.png"><p>選択肢のボタンを使おう。読む人は「空を探す」と「丘を探す」を見てから選べるよ。</p></div>
+<figure><a href="choice.png" target="_blank" rel="noopener"><img src="choice.png" alt="choose のオレンジ色の選択肢と、その下の sky、hill、finish の三つのシーンをたどります。"></a><figcaption>choose のオレンジ色の選択肢と、その下の sky、hill、finish の三つのシーンをたどります。　図を押すと拡大できます。</figcaption></figure>
+<div class="line pura">
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.png"><p>choose は選ぶ場面。選択肢の白い欄を開くと、空の分が sky、丘の分が hill にまとまっているよ。</p></div>
+<div class="line moko">
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.png"><p>空の方に scene と button があるよ。どこがボタンに出るの？</p></div>
+<div class="line pura">
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.png"><p>button の中の text が見せる言葉。scene は飛んでいく場面の名前だよ。今回は言葉だけを変えよう。</p></div>
+<div class="line moko">
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.png"><p>どちらの道にも finish へ移るブロックがあるから、最後は一緒だね。</p></div></section>
+<section id="try"><h2>見本を変えてみよう</h2><p class="route">choose → sky または hill → finish</p>
+<p>②のタブに移りましょう。図と違って見えたら「ステージ」の「コード」を選び、何もない所をドラッグして探します。編集前には赤い停止ボタンを押します。</p>
+
+<ol><li>②で「空を探す」を押そう。プラの「空の星だ！」を読んだら、緑の旗から始め直して「丘を探す」も押そう。</li><li>停止し、choose の最後の選択肢の白い欄を開こう。下の「ボタンの言葉を替えた例」を全部コピーして、欄全体を置き換えよう。</li><li>確定して再生し、「空を見上げる」を押してみよう。プラが同じ「空の星だ！」と言えば成功だよ。</li><li>もう一度始め、「丘を探す」でモコが話すことも確かめよう。</li></ol>
+<p>JSON は名前と値を組にした書き方です。例は白い欄全体に入れます。半角の記号と二重引用符も残しましょう。</p><div class="example"><h3>ボタンの言葉を替えた例</h3><pre><code>{&quot;sky&quot;:{&quot;scene&quot;:&quot;sky&quot;,&quot;button&quot;:{&quot;text&quot;:&quot;空を見上げる&quot;}},&quot;hill&quot;:{&quot;scene&quot;:&quot;hill&quot;,&quot;button&quot;:{&quot;text&quot;:&quot;丘を探す&quot;}}}</code></pre></div>
+<p>白い欄で直接書いたら Enter キーで確定します。「テキストを編集」が開いた場合は<a href="../index.html#night-dialog">右下の「保存」</a>を押します。</p>
+<details><summary>プラとモコの操作手順を読み返す</summary><div class="line pura">
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.png"><p>②で「空を探す」を押そう。プラの「空の星だ！」を読んだら、緑の旗から始め直して「丘を探す」も押そう。</p></div>
+<div class="line moko">
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.png"><p>今度はモコが「丘の星だ！」と言ったよ。</p></div>
+<div class="line pura">
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.png"><p>停止し、choose の最後の選択肢の白い欄を開こう。下の「ボタンの言葉を替えた例」を全部コピーして、欄全体を置き換えよう。</p></div>
+<div class="line pura">
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.png"><p>確定して再生し、「空を見上げる」を押してみよう。プラが同じ「空の星だ！」と言えば成功だよ。</p></div>
+<div class="line pura">
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.png"><p>もう一度始め、「丘を探す」でモコが話すことも確かめよう。</p></div></details>
+<h3>自分で組むときのヒント</h3><p>選択肢を増やすときは先に行き先のシーンを作りましょう。選択肢ごとに異なる名前を付け、scene に行き先、button の text に短い動作を書きます。</p></section>
+<section id="check"><h2>確かめよう</h2><div class="line pura">
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.png"><p>ボタンの文字を変えたのに、行き先が見つからないときは？</p></div><details><summary>答えと、うまくいかないときのヒント</summary><div class="line moko">
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.png"><p>scene の右を日本語にしていないか見るよ。行き先は sky のままだよね。</p></div>
+<div class="line pura">
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.png"><p>欄が途中までしか見えなくても、開くと続きがあるよ。例の最初の { から最後の } までを入れ直してみよう。</p></div>
+<div class="line moko">
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.png"><p>読む人に見える言葉と、台本で使う名前を別々にできたよ！</p></div></details>
+<p>元の見本と比べたいときは、今の作品を別名で保存してから、<a href="#top">ページ上部</a>の②をもう一度開きます。</p>
+<p>できたら、編集した作品の「ファイル」→「プロジェクトを保存」で SB3 に別名を付けます。<a href="../index.html#finish">開き直して再生</a>し、変えたところを確かめましょう。</p></section>
+<footer><a data-catalog href="condition.html">第13単元　星の数でセリフを変える</a><span>次へ　<a data-catalog href="memory.html">第15単元　選んだ道を覚えておく</a></span></footer></main><script src="../local-links.js"></script><script src="examples.js"></script></body></html>

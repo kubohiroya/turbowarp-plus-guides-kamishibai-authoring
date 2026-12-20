@@ -13,11 +13,43 @@
 3. 第4単元で夜のセリフをクリックし、「テキストを編集」で書き替えて右下の「保存」を押します。これでセリフが決まります。第5単元は講座側で検索欄の案内を試す発展編です。
 4. 第6単元では②の「ファイル」→「プロジェクトを保存」で作品全体を保存します。SB3 を開き直したら、新しく開いたタブで作品名を確認します。緑の旗が見えなければ上部の「実行画面を開く」を押し、緑の旗→「紙芝居を始める」で昼から夜まで見てみましょう。
 
-[図と操作手順](docs/index.html)・[練習の進め方](exercises/starter/README.md)・[完成見本](docs/work/starter-4.0.sb3)・[全6単元の通し版](docs/work/kamishibai-authoring-4.0.sb3)
+[図と操作手順](docs/index.html)・[練習の進め方](exercises/starter/README.md)・[完成見本](docs/work/starter-4.0.sb3)・[第1〜6単元の通し版](docs/work/kamishibai-authoring-4.0.sb3)
+
+## ブロック台本編（第7〜24単元）
+
+[ブロック台本編の一覧](docs/blocks/index.html)から単元を選び、①でプラとモコの会話を進め、②で見本を編集します。各単元は独立した作品です。前の単元で保存した作品がなくても始められます。
+
+| 単元 | 練習 |
+| --- | --- |
+| [7　台本を分ける](docs/blocks/include.html) | インクルードで読み込む夜の場面だけを書き替える |
+| [8　命令マクロ](docs/blocks/macro.html) | 登場とセリフを部品にし、昼と夜で違う引数を渡す |
+| [9　台本の変数](docs/blocks/variable.html) | 点数を初期化し、加点の前後でセリフに表示する |
+| [10　繰り返し](docs/blocks/repeat.html) | 枠の内側で加点し、枠の外側で合計を一度だけ表示する |
+| [11　クリック分岐](docs/blocks/click.html) | プラとモコの行き先を入れ替え、両方の道で結末まで進む |
+| [12　ポーズ認識](docs/blocks/pose.html) | 手動版で結末を確認し、希望者は③で二つのポーズを順番に試す |
+| [13　星の数でセリフを変える](docs/blocks/condition.html) | 星が3つ以上なら「やった！」、足りなければ「もう少し」。数を変えて、どちらのセリフを読むか試します。 |
+| [14　ボタンで行き先を選ぶ](docs/blocks/choice.html) | 「空を探す」「丘を探す」の二つのボタンを出し、読む人が選んだ場面へ進めます。 |
+| [15　選んだ道を覚えておく](docs/blocks/memory.html) | 昼の選択を変数に記録します。二つの道がいったん同じ夜の場面に集まり、そこから結末が分かれます。 |
+| [16　ヒントを順番に読む](docs/blocks/list.html) | 星の名前とヒントを一組ずつ一覧に入れます。組を一つ足すだけで、同じ二つのセリフをもう一度使えます。 |
+| [17　読み終わるまで待つ](docs/blocks/reader.html) | 読む人がクリックして送るセリフと、秒数で自動的に進むセリフを使い分けます。 |
+| [18　丘を登って夜にする](docs/blocks/move.html) | プラを丘の上へ動かし、背景を暗くしてから昼と夜を入れ替えます。 |
+| [19　音で星の発見を知らせる](docs/blocks/sound.html) | 背景で流れる曲と、一度だけ鳴る効果音を聞き分けます。効果音を鳴らすタイミングを自分で決めます。 |
+| [20　星をゆっくり点滅させる](docs/blocks/sparkle.html) | 透明度を少しずつ変えて星を光らせます。繰り返す回数と、変化にかかる時間を調整します。 |
+| [21　合図でモコを動かす](docs/blocks/signal.html) | 台本からメッセージを送り、モコの動きが終わるまで待ちます。合図を変えて、ジャンプと横移動を切り替えます。 |
+| [22　表情と重なりを変える](docs/blocks/faces.html) | モコの驚いた顔を笑顔に替えます。二人が重なったとき、どちらが手前に見えるかを決めます。 |
+| [23　表紙とおしまいを作る](docs/blocks/ending.html) | 作品名と最後の一言を自分の言葉に替えて、読み終わったらもう一度始められるようにします。 |
+| [24　日本語と英語で届ける](docs/blocks/language.html) | 最初に読む言葉を選べる作品を作ります。同じ場面のセリフを日本語と英語で書いて、両方を読み比べます。 |
+
+各ページの「↑ 上へ」は一つ上の目次に戻ります。ページ上部の「専門講座の目次」「プラとモコの講座一覧」「TurboWarp Plus プロジェクト」は公開サイトに移動します。
+
+第12単元の②はカメラを使いません。③は起動時からカメラを使用する場合があるため、使用できる環境でだけ開きます。③に含めたモデルとポーズ見本の出典は [素材とライセンス](NOTICE.md) に記載しています。
 
 ## 講座の台本を編集する（教材の作者向け）
 
-正本は [story/lessons/](story/lessons/) の各 `.k4.yml` です。例は [lessons/kamishibai-authoring-plan.k4.yml](story/lessons/kamishibai-authoring-plan.k4.yml) です。`variables.title`、`variables.summary`、4場面の `Pura.say` / `Moko.say` を編集します。会話は「動機 → 機能 → 使い方 → 補足」の順です。セリフの追加は台本だけで行えます。各セリフに重複しない `stableId` と、話者に合わせた `styles: [pura]`（薄い青の吹き出し）または `styles: [moko]`（薄い緑の吹き出し）を付け、`waitFor: advance` を指定します。ステージ上部の見出しは、各場面の `Heading.setText` が `variables.title` と `<場面>_title` から表示します。背景画像は全場面で共通の1枚です。
+第7〜24単元の会話は [story/blocks](story/blocks)、操作の補足と入力例は [practice.yml](story/blocks/practice.yml)、編集用の見本は [exercises/blocks](exercises/blocks) が正本です。`npm run build` で `docs/blocks` に解説ページ、会話用SB3、練習用ブロック台本のSB3を生成します。第13〜24単元の番号付き手順は、会話の practice 場面でプラが話した指示から作ります。第19〜22単元の音、星、受信ブロック、表情は [practice-assets.ts](scripts/practice-assets.ts) で組み込みます。練習のブロック配置や値を変更したら、対応する画面例の PNG も見直してください。
+
+
+第1〜6単元の正本は [story/lessons/](story/lessons/) の各 `.k4.yml` です。例は [lessons/kamishibai-authoring-plan.k4.yml](story/lessons/kamishibai-authoring-plan.k4.yml) です。`variables.title`、`variables.summary`、4場面の `Pura.say` / `Moko.say` を編集します。会話は「動機 → 機能 → 使い方 → 補足」の順です。セリフの追加は台本だけで行えます。各セリフに重複しない `stableId` と、話者に合わせた `styles: [pura]`（薄い青の吹き出し）または `styles: [moko]`（薄い緑の吹き出し）を付け、`waitFor: advance` を指定します。ステージ上部の見出しは、各場面の `Heading.setText` が `variables.title` と `<場面>_title` から表示します。背景画像は全場面で共通の1枚です。
 
 同名の `.presentation.json` は、会話画面用の配置・スタンプ・参照先と実操作待ちの接続情報です。セリフや会話の順序は持ちません。[story/course.json](story/course.json) は単元の一覧と順序を持ちます。以前の `story/lesson.ts`、`story/talk-lessons.json`、章一覧テキスト等は移行前の比較資料で、現在のビルドは読みません。
 
@@ -27,7 +59,7 @@
 
 - `docs/work/first-story.sb3` は完成見本の `starter-4.0.sb3` から登場・セリフ・夜のシーン・移動を切り離して生成します。完成見本を変更した場合は先に `npm run build:starter` を実行します。
 - `docs/work/<単元ID>-4.0.sb3`：単元ごとの台本・プラ・モコ・実際の練習コードを同梱。
-- `docs/work/kamishibai-authoring-4.0.sb3`：従来のURLを保つ通し再生版。全単元の会話を一つの編集可能な台本にまとめています。
+- `docs/work/kamishibai-authoring-4.0.sb3`：従来のURLを保つ通し再生版。第1〜6単元の会話を一つの編集可能な台本にまとめています。
 - `docs/talk-lessons/*.json`：同じDSLから生成する会話ガイド。スクロール履歴と「とびだすガイド」はEditor Guideの共通UIを使います。
 - `docs/work/dsl-build-manifest.json`：台本・Appランタイム・SB3のSHA-256と、発話数・実操作待ちを記録。
 
