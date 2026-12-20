@@ -3,7 +3,7 @@ import {addGuideNavigation} from './guide-navigation.mjs';
 import {readFile, writeFile, readdir} from 'node:fs/promises';
 import path from 'node:path';
 import {pairedHelp, projectHref, projectLink} from './project-links.ts';
-import {runViewHelp} from './block-lessons.ts';
+import {readBlockLessons, runViewHelp} from './block-lessons.ts';
 import {buildBlockPages} from './build-block-pages.ts';
 import {prepareDiagrams} from './diagram-index.mjs';
 import {createHash} from 'node:crypto';
@@ -16,7 +16,11 @@ const transcript = (sections: any[], withLinks = true) => sections.map(s => `<h3
 export async function buildLessonPages(root: string, course: any, lessons: any[]) {
     const output = path.join(root, 'docs/talk-lessons');
     const publicRoot = 'https://kubohiroya.github.io/turbowarp-plus-guides-' + course.id;
-    await buildBlockPages(root, publicRoot);
+    const blocks = await readBlockLessons(root);
+    const blockIndex = blocks.map(({id, manifest}, i) => ({
+        id, number: i + 7, title: manifest.title.split('　').slice(1).join('　'),
+        summary: manifest.summary, page: '../blocks/' + id + '.html', topic: 'ブロック台本編'
+    }));
     const folder = publicRoot + '/work';
     const combined = course.legacyName + '-4.0.sb3';
     const guide = (work: string) => projectLink(folder, work + 'guide-example.sb3', 'view', '検索の見本を開く');
@@ -25,9 +29,11 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
     const index = lessons.map(({entry, manifest}: any) => ({...entry, title: manifest.title, summary: manifest.summary,
         project: '../work/' + entry.id + '-4.0.sb3', script: '../work/' + entry.id + '.k4.yml'}));
     await writeFile(path.join(output, 'index.json'), JSON.stringify({version: 1, course: course.id, title: course.title, lessons: index}, null, 2) + '\n');
-    const diagrams = await prepareDiagrams(root, index.map(item => ({
-        ...item, launchHref: projectHref(folder, item.project, 'play')
-    })));
+    const diagrams = await prepareDiagrams(root, [
+        ...index.map(item => ({...item, topic: '紙芝居の基本', launchHref: projectHref(folder, item.project, 'play')})),
+        ...blockIndex
+    ]);
+    await buildBlockPages(root, publicRoot, blocks, blockIndex, diagrams.byId);
     for (const {entry, manifest} of lessons) await writeFile(path.join(output, entry.file),
         JSON.stringify({...manifest, diagrams: diagrams.byId.get(entry.id)}, null, 2) + '\n');
     const instructions = '<p>会話をクリックして次のセリフへ進みます。ステージにポインターを置いて Space キーで一時停止と再生、左右の矢印キーで説明、上下で場面を移動できます。</p>';
@@ -78,7 +84,7 @@ export async function recordTalkBuild(root: string, course: any, lessons: any[])
     const sha = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
     const sources = ['scripts/project-links.ts', 'scripts/editor-workspace.ts', 'scripts/guide-navigation.mjs', 'scripts/build-block-pages.ts', 'scripts/block-lessons.ts', 'story/blocks/practice.yml',
         ...(await readdir(path.join(root, 'story/blocks'))).filter(f => f.endsWith('.k4.yml')).sort().map(f => 'story/blocks/' + f),
-        'story/diagrams.tsv', 'story/diagram-frames.json', 'scripts/diagram-index.mjs',
+        'story/diagrams.tsv', 'story/diagram-frames.json', 'scripts/diagram-index.mjs', 'scripts/diagram-index-view.mjs',
         'story/course.json', ...lessons.flatMap(({entry}: any) => ['story/' + entry.source, 'story/' + entry.presentation]),
         ...['build-talk-lessons.ts', 'build-talk-assets.ts', 'build-lesson-pages.ts', 'lesson-dsl.ts'].map(s => 'scripts/' + s),
         ...['pura-explain.png', 'moko-think.png', 'moko-celebrate.png'].map(s => 'story/assets/' + s),

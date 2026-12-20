@@ -7,6 +7,7 @@ import path from 'node:path';
 import YAML from 'yaml';
 import {createHash} from 'node:crypto';
 import {unzipSync, strFromU8} from 'fflate';
+import {readBlockLessons} from '../scripts/block-lessons.ts';
 import {readCourse, lessonManifest, sectionIds, combineCourse} from '../scripts/lesson-dsl.ts';
 import {staleAppVersionLabels, withAppVersion} from '../scripts/app-version-labels.ts';
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -66,7 +67,25 @@ test('both indexes present the same GIFs and captions as the help dialog', async
         const file = prefix ? 'docs/index.html' : 'docs/talk-lessons/index.html';
         const html = await readFile(path.join(root, file), 'utf8');
         const data = JSON.parse(html.match(/<script type="application\/json">(.+?)<\/script>/)![1]!);
-        assert.equal(data.length, units.length);
+        const blocks = await readBlockLessons(root);
+        assert.equal(data.length, units.length + blocks.length);
+        const catalog = await readFile(path.join(root, 'docs/blocks/index.html'), 'utf8');
+        const figures = (page: string) => JSON.parse(page.match(/<script type="application\/json">(.+?)<\/script>/)![1]!);
+        for (const [i, {id}] of blocks.entries()) {
+            const block = data[units.length + i];
+            assert.equal(block.length, 4);
+            assert.ok(html.includes('class="di-unit" href="' + prefix + '../blocks/' + id + '.html"'));
+            const page = await readFile(path.join(root, 'docs/blocks', id + '.html'), 'utf8');
+            const expected = block.map((d: any, m: number) => {
+                const asset = 'assets/diagram-' + id + '-' + m + '.gif';
+                assert.equal(d.src, prefix + asset);
+                assert.equal(d.captions.length, 3);
+                return {...d, src: '../talk-lessons/' + asset};
+            });
+            assert.deepEqual(figures(catalog)[i], expected);
+            assert.deepEqual(figures(page), [expected]);
+            assert.ok(page.includes('class="di-unit" href="#try"'));
+        }
         assert.doesNotMatch(html, /di-play|di-bar|di-cycle|data-frame=|GIF保存/);
         const launches = Array.from(html.matchAll(/class="di-unit" href="([^"]+)"/g), m => m[1].replaceAll('&amp;', '&'));
         for (const [i, unit] of units.entries()) {

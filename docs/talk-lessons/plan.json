@@ -392,7 +392,7 @@
       "src": "assets/diagram-kamishibai-authoring-plan-0.gif",
       "captions": [
         "自分で組み立てる台本を開く",
-        "昼にプラがあいさつする",
+        "昼にプラが右を見てとヒントを出す",
         "夜に星を見つける"
       ]
     },
@@ -410,12 +410,12 @@
     {
       "category": "Plus Editorの操作",
       "title": "場面を二つ考える（操作手順）",
-      "description": "①と②を一緒に開く → ②でステージを選ぶ → 昼と夜で何を話すか決める",
+      "description": "①の会話と②の組み立て用を開く → ②でステージの「コード」を見る → greetの中の「背景をDayにする」を探す",
       "src": "assets/diagram-kamishibai-authoring-plan-2.gif",
       "captions": [
-        "①と②を一緒に開く",
-        "②でステージを選ぶ",
-        "昼と夜で何を話すか決める"
+        "①の会話と②の組み立て用を開く",
+        "②でステージの「コード」を見る",
+        "greetの中の「背景をDayにする」を探す"
       ]
     },
     {

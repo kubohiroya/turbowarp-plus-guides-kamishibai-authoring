@@ -398,12 +398,12 @@
     {
       "category": "Plus Editorの操作",
       "title": "Editor の中を案内する（操作手順）",
-      "description": "検索の見本を開く → 星のAのかたまりを読む → 検索欄とクリックの指定を探す",
+      "description": "検索の見本で星の「aキー」を探す → project.searchが検索欄を指す → clickでクリックを待つ",
       "src": "assets/diagram-kamishibai-authoring-guide-2.gif",
       "captions": [
-        "検索の見本を開く",
-        "星のAのかたまりを読む",
-        "検索欄とクリックの指定を探す"
+        "検索の見本で星の「aキー」を探す",
+        "project.searchが検索欄を指す",
+        "clickでクリックを待つ"
       ]
     },
     {

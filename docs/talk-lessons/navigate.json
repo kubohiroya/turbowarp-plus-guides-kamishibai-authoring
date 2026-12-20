@@ -436,31 +436,31 @@
       "description": "夜の場面を台本につなぎ、昼のヒントのあとで星と答えが出るようにします。",
       "src": "assets/diagram-kamishibai-authoring-navigate-0.gif",
       "captions": [
-        "昼の場面を先に置く",
-        "紫の枠を丸ごとつなぐ",
-        "夜の場面へ順番に進む"
+        "昼のヒントを話す",
+        "オレンジの命令がfindを指す",
+        "紫のfindで夜の星を見せる"
       ]
     },
     {
       "category": "用語",
-      "title": "場面の順序",
-      "description": "紙芝居が進む場面の並び。greetの次にfindをつなぐと昼から夜に移る。",
+      "title": "場面の移動",
+      "description": "台本の途中で指定した場面へ進むこと。紫のfindは行き先、オレンジは合図。",
       "src": "assets/diagram-kamishibai-authoring-navigate-1.gif",
       "captions": [
-        "場面の順序とは？",
-        "紙芝居が進む場面の並び",
-        "greetの次にfindをつなぐと昼から夜に移る"
+        "場面の移動とは？",
+        "台本の途中で指定した場面へ進むこと",
+        "紫のfindは行き先、オレンジは合図"
       ]
     },
     {
       "category": "Plus Editorの操作",
       "title": "場面をつなぐ（操作手順）",
-      "description": "夜の紫の枠の上部をつかむ → greetの外側の底につなぐ → findの背景、登場、セリフを確認する",
+      "description": "紫のfindの上部をつかむ → greetの枠の外側の底につなぐ → greet内の昼のセリフ直下に「シーン find へ移る」を入れる",
       "src": "assets/diagram-kamishibai-authoring-navigate-2.gif",
       "captions": [
-        "夜の紫の枠の上部をつかむ",
-        "greetの外側の底につなぐ",
-        "findの背景、登場、セリフを確認する"
+        "紫のfindの上部をつかむ",
+        "greetの枠の外側の底につなぐ",
+        "greet内の昼のセリフ直下に「シーン find へ移る」を入れる"
       ]
     },
     {

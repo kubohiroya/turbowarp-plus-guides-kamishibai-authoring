@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 import {readFile, writeFile, mkdir} from 'node:fs/promises';
 import path from 'node:path';
+import {diagramIndex} from './diagram-index-view.mjs';
 import YAML from 'yaml';
 import {pairedLink, projectLink} from './project-links.ts';
 import {readBlockLessons, runViewHelp} from './block-lessons.ts';
@@ -20,10 +21,15 @@ const poses = `<figure class="poses">
 <div><img alt="片腕を高く、もう片方を横に広げる" src="dance2.png">② dance2</div>
 <figcaption>腕の形に注目して、無理のない姿勢で試しましょう。絵とモデルは<a href="https://github.com/kubohiroya/turbowarp-kamishibai-samples/tree/main/stories/urashima">浦島太郎の教材</a>から。</figcaption></figure>`;
 
-export async function buildBlockPages(root: string, publicRoot: string) {
+export async function buildBlockPages(root: string, publicRoot: string,
+    units: Awaited<ReturnType<typeof readBlockLessons>>,
+    index: {id: string; number: number; page: string; title: string; summary: string; topic: string}[],
+    diagrams: Map<string, unknown[]>) {
     const out = path.join(root, 'docs/blocks');
     await mkdir(out, {recursive: true});
-    const units = await readBlockLessons(root);
+    const figures = (items: typeof index) => diagramIndex(
+        items.map(({topic, ...item}) => ({...item, title: topic + '：' + item.title})),
+        diagrams, '../talk-lessons/');
     const guides = YAML.parse(await readFile(path.join(root, 'story/blocks/practice.yml'), 'utf8'));
     const folder = publicRoot + '/blocks';
     const link = ({id, manifest}: typeof units[number]) => `<a data-catalog href="${id}.html">${html(manifest.title)}</a>`;
@@ -38,6 +44,7 @@ export async function buildBlockPages(root: string, publicRoot: string) {
 <p>「星を見つけよう」を使って、台本を整理したり、読む人が参加できる仕掛けを作ったりします。各単元に練習用の作品があるので、気になるところから始められます。</p>
 <p>紙芝居が初めての人は<a data-catalog href="../talk-lessons/index.html#start">第1単元</a>から。①の会話は再生専用です。書き替えるのは②の練習作品です。見本は閲覧専用で開きます。</p>
 <div class="jump">${chapters.map(([anchor, label]) => `<a href="#${anchor}">${label}</a>`).join('')}</div></header>
+${figures(index)}
 ${chapters.map(([anchor, label, intro], i) => `<h2 id="${anchor}">${label}</h2><p>${intro}</p>
 <div class="cards">${units.slice(i * 6, i * 6 + 6).map(unit => `<article><h3>${link(unit)}</h3><p>${html(unit.manifest.summary)}</p><b>${html(guides[unit.id].path)}</b></article>`).join('\n')}</div>`).join('\n')}`));
     for (const [i, {id, manifest}] of units.entries()) {
@@ -62,6 +69,7 @@ ${runViewHelp}
 <details><summary>SB3ファイルを自分で開くには</summary><p>①は<a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;mode=play" target="_blank" rel="noopener">再生専用</a>、見本は<a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;mode=view" target="_blank" rel="noopener">閲覧専用</a>で開きます。②は<a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja" target="_blank" rel="noopener">Plus Editor</a> の「ファイル」→「SB3ファイルを開く」から選びます。新しいタブに移り、緑の旗が見えないときは上部の<a href="../index.html#open-run-view">「実行画面を開く」</a>を押します。</p></details></div>
 <a href="#try">②の操作手順へ</a>　${finale ? '<a href="#draft">わたしの台本へ</a>　<a href="#complete">完成チェックへ</a>' : '<a href="#check">答えとヒントへ</a>'}
 </header>
+${figures([{...index[i], page: '#try'}])}
 <section><h2>どんな仕組み？</h2><p>${html(g.intro)}</p>
 ${finale ? '<p>もう一度試すなら <a data-catalog href="reader.html">第17単元のクリック待ち</a>、<a data-catalog href="choice.html">第14単元のボタン</a>、<a data-catalog href="ending.html">第23単元の表紙とカード</a>へ。</p>' : ''}${talk(why.steps)}
 <figure><a href="${id}.png" target="_blank" rel="noopener"><img src="${id}.png" alt="${html(g.caption)}"></a><figcaption>${html(g.caption)}　図を押すと拡大できます。</figcaption></figure>

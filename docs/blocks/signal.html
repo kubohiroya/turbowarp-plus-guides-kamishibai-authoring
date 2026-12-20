@@ -15,6 +15,23 @@
 <details><summary>SB3ファイルを自分で開くには</summary><p>①は<a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;mode=play" target="_blank" rel="noopener">再生専用</a>、見本は<a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;mode=view" target="_blank" rel="noopener">閲覧専用</a>で開きます。②は<a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja" target="_blank" rel="noopener">Plus Editor</a> の「ファイル」→「SB3ファイルを開く」から選びます。新しいタブに移り、緑の旗が見えないときは上部の<a href="../index.html#open-run-view">「実行画面を開く」</a>を押します。</p></details></div>
 <a href="#try">②の操作手順へ</a>　<a href="#check">答えとヒントへ</a>
 </header>
+<link rel="stylesheet" href="../talk-lessons/diagram-index.css">
+    <section id="diagram-index" aria-labelledby="di-title">
+        <h2 id="di-title">この単元の動く図解</h2>
+        <div class="di-tools" hidden>
+            <div role="group" aria-label="図解の切り口" class="di-tabs"><button type="button" data-category="0" aria-pressed="true">仕組み</button><button type="button" data-category="1" aria-pressed="false">用語</button><button type="button" data-category="2" aria-pressed="false">Plus Editorの操作</button><button type="button" data-category="3" aria-pressed="false">FAQ</button></div>
+        </div>
+        <ul class="di-grid"><li class="di-card" data-topic="">
+            <div class="di-sub"><span>21</span>ブロック台本編</div>
+            <h3>合図でモコを動かす</h3>
+            <div class="di-view" hidden></div>
+            <p class="di-desc">台本からメッセージを送り、モコの動きが終わるまで待ちます。合図を変えて、ジャンプと横移動を切り替えます。</p>
+            <ol hidden></ol>
+            <a class="di-unit" href="#try" aria-label="単元21　合図でモコを動かすの操作手順へ">単元21<span class="di-name" hidden>　合図でモコを動かす</span>の操作手順へ <span aria-hidden="true">→</span></a>
+        </li></ul>
+        <script type="application/json">[[{"category":"仕組み","title":"合図でモコを動かす","description":"台本からメッセージを送り、モコの動きが終わるまで待ちます。合図を変えて、ジャンプと横移動を切り替えます。","src":"../talk-lessons/assets/diagram-signal-0.gif","captions":["台本からjumpを送る","モコが跳んでいる間は台本が待つ","モコが戻ると次の言葉が出る"]},{"category":"用語","title":"送って待つ","description":"受け手の処理が終わるまで先へ進まない命令。モコの動きが終わってから話せる。","src":"../talk-lessons/assets/diagram-signal-1.gif","captions":["送って待つとは？","受け手の処理が終わるまで先へ進まない命令","モコの動きが終わってから話せる"]},{"category":"Plus Editorの操作","title":"合図でモコを動かす（操作手順）","description":"jumpで上に動くのを見る → 合図を小文字のstepに替える → 左に寄って戻ってから話すか見る","src":"../talk-lessons/assets/diagram-signal-2.gif","captions":["jumpで上に動くのを見る","合図を小文字のstepに替える","左に寄って戻ってから話すか見る"]},{"category":"FAQ","title":"合図を替えたら動かない？","description":"受け取る名前と合わないと動かない。Mokoの受信名とつづりを比べよう。","src":"../talk-lessons/assets/diagram-signal-3.gif","captions":["合図を替えたら動かない？","受け取る名前と合わないと動かない","Mokoの受信名とつづりを比べよう"]}]]</script>
+    </section>
+    <script defer src="../talk-lessons/diagram-index.js"></script>
 <section><h2>どんな仕組み？</h2><p>これまではステージの台本から絵を動かしました。今回はモコ自身にも動き方を書いておき、台本から動きの名前を知らせます。</p>
 <div class="line moko">
 <img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.png"><p>プラが合図したら、ぼくがジャンプするよ。着地するまで次の言葉を待っていてね。</p></div>
