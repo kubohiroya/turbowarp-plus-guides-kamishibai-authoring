@@ -54,7 +54,8 @@ test('nineteen block lessons link the right scripts and share their editable con
         signatures.add(signature);
         assert.ok(page.includes(guides[id].intro));
         assert.match(page.split('<details>')[0], /実行画面を開く/);
-        assert.match(page.split('<details>')[0], /アプリ名のすぐ下の余白を1回/);
+        assert.match(page.split('<details>')[0], /表紙が出たら、緑色の「紙芝居を始める」/);
+        assert.doesNotMatch(page, /すぐ下の余白を1回/);
         assert.ok(panels['lesson-practice'].stage);
         assert.ok(panels['tw-plus-stage-display']);
         for (const section of lesson.manifest.sections) {

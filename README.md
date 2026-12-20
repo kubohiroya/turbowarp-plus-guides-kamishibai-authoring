@@ -60,7 +60,7 @@
 
 ## 生成物と依存
 
-- `docs/work/first-story.sb3` は完成見本の `starter-4.0.sb3` から登場・セリフ・夜のシーン・移動を切り離して生成します。完成見本を変更した場合は先に `npm run build:starter` を実行します。
+- `npm run build` は指定した App で完成見本の `starter-4.0.sb3` を作り直し、登場・セリフ・夜のシーン・移動を切り離して `docs/work/first-story.sb3` を生成します。
 - `docs/work/<単元ID>-4.0.sb3`：単元ごとの台本・プラ・モコ・実際の練習コードを同梱。
 - `docs/work/kamishibai-authoring-4.0.sb3`：従来のURLを保つ通し再生版。第1〜6単元の会話を一つの編集可能な台本にまとめています。
 - `docs/talk-lessons/*.json`：同じDSLから生成する会話ガイド。スクロール履歴と「とびだすガイド」はEditor Guideの共通UIを使います。

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {readFile} from 'node:fs/promises';
+import {readdir, readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import YAML from 'yaml';
@@ -215,6 +215,25 @@ test('every SB3 starts on practice blocks beside the stage and keeps its editabl
         assert.match(runtime.toString(), /Kamishibai capabilities: direct-story-start-v1/);
         for (const target of project.targets) for (const asset of [...target.costumes, ...target.sounds]) assert.ok(files[asset.md5ext]);
     }
+});
+
+test('every published SB3 embeds the pinned App version', async () => {
+    const {version} = await readJSON('app-release.json');
+    const docs = path.join(root, 'docs');
+    const files = (await readdir(docs, {recursive: true})).filter(name => name.endsWith('.sb3'));
+    assert.ok(files.length > 0);
+    const mismatches: string[] = [];
+    for (const name of files) {
+        const archive = unzipSync(await readFile(path.join(docs, name)), {
+            filter: entry => entry.name === 'project.json'
+        });
+        const project = JSON.parse(strFromU8(archive['project.json']));
+        const data = project.extensionURLs.kubohiroyakamishibai4.split(',')[1];
+        const runtime = Buffer.from(data, 'base64').toString();
+        const embedded = runtime.match(/^\/\/ Version: (\S+)$/m)?.[1];
+        if (embedded !== version) mismatches.push(`${name} (${embedded})`);
+    }
+    assert.deepEqual(mismatches, [], `Expected App ${version} in every SB3`);
 });
 
 test('pages name the App release the SB3 is built from', async () => {
