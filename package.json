@@ -12,6 +12,9 @@
     "build:starter": "node scripts/build-starter.ts",
     "build:talk": "node scripts/build-talk-lessons.ts",
     "check:talk": "node scripts/check-talk-lessons.ts",
+    "check:runtimes": "node scripts/check-runtimes.ts",
+    "check:launch": "node scripts/check-launch.ts",
+    "test:runtimes": "node --test test/check-runtimes.test.ts",
     "build:dsl": "node scripts/build-dsl-lessons.ts",
     "check:dsl": "node --test test/lesson-dsl.test.ts test/block-lessons.test.ts"
   },
@@ -21,6 +24,7 @@
     "yaml": "2.9.1"
   },
   "devDependencies": {
-    "@kubohiroya/turbowarp-runtime-expression": "0.13.2"
+    "@kubohiroya/turbowarp-runtime-expression": "0.13.2",
+    "playwright": "1.64.1"
   }
 }
