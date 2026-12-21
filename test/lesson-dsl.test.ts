@@ -55,7 +55,8 @@ test('the lesson and the working copy are accessible before the diagram index', 
 test('practice distinguishes saving the line from reopening and running the saved project', () => {
     const practice = (unit: string) => lessons.find(l => l.entry.unit === unit)!.manifest.sections
         .find(s => s.id === 'practice')!.steps.map(step => step.text).join('\n');
-    assert.match(practice('plan'), /② 組み立て用の台本を開く/);
+    assert.match(practice('plan'), /練習作品を開く/);
+    assert.ok(lessons.every(l => l.manifest.sections.every(s => s.steps.every(step => !/[①②③]/.test(step.text)))), 'call the exercise by name, not by a link number');
     assert.match(practice('navigate'), /星を見つけた！.*テキストを編集.*「保存」.*緑の旗/s);
     assert.match(practice('finish'), /プロジェクトを保存.*SB3ファイルを開く.*別のタブ.*実行画面を開く.*緑の旗.*紙芝居を始める/s);
 });
@@ -140,7 +141,7 @@ test('all unit conversations are generated from the editable DSL', async () => {
 
 test('authors can insert and edit a speech without a duplicate conversation source', () => {
     const lesson = lessons[0], document = structuredClone(lesson.document);
-    document.scenes.motivation.splice(6, 0, {'Moko.say': {stableId: 'new-question', text: '別の方法も試せる？', styles: ['moko'], waitFor: 'advance'}});
+    document.scenes.motivation.splice(6, 0, {'Moko.say': {anchor: 'new-question', text: '別の方法も試せる？', styles: ['moko'], waitFor: 'advance'}});
     const manifest = lessonManifest(document, lesson.presentation);
     assert.equal(manifest.sections[0].steps[1].text, '別の方法も試せる？');
     assert.deepEqual(manifest.sections[0].steps[1].placement, lesson.presentation.placement);
@@ -153,7 +154,7 @@ test('each speaker keeps its own bubble colour', () => {
         assert.deepEqual(document.bubbleStyles, {pura: {fillColor: '#cfe2ff'}, moko: {fillColor: '#d3f1c8'}});
     }
     const lesson = lessons[0], document = structuredClone(lesson.document);
-    document.scenes.motivation.splice(6, 0, {'Pura.say': {stableId: 'uncoloured', text: '色がないよ。', waitFor: 'advance'}});
+    document.scenes.motivation.splice(6, 0, {'Pura.say': {anchor: 'uncoloured', text: '色がないよ。', waitFor: 'advance'}});
     assert.throws(() => lessonManifest(document, lesson.presentation), /needs styles: \[pura\]/);
 });
 
@@ -284,6 +285,8 @@ test('the six lessons and combined player keep the source without editor control
         for (const actor of ['Pura', 'Moko', 'Heading']) {
             const target = project.targets.find((t: any) => t.name === actor);
             assert.ok(target); assert.deepEqual(target.blocks, {});
+            // Plus Editor's chat shows a speaker only when the costume is a PNG.
+            if (actor !== 'Heading') assert.ok(target.costumes.every((c: any) => c.dataFormat === 'png'), actor + ' would vanish from the chat');
         }
         const workspace = JSON.parse(strFromU8(files['tw-plus/workspace.json']));
         assert.deepEqual(project.targets.map(t => t.name), ['Stage', 'Pura', 'Moko', 'Heading']);
@@ -384,6 +387,11 @@ test('first story opens the Stage and the four joins reproduce the working examp
     for (const [id, block] of Object.entries(blocks) as [string, any][]) {
         if (block.topLevel) Object.assign(block, {x: expected[id].x, y: expected[id].y});
     }
+    const cover = (all: any) => (Object.values(all) as any[]).find(b => b.opcode.endsWith('__titleScreen')).inputs.VALUE;
+    const subtitle = '第1〜6単元　昼と夜の紙芝居を作る';
+    assert.deepEqual(JSON.parse(cover(blocks)[1][1]), {title: '練習作品', subtitle});
+    assert.deepEqual(JSON.parse(cover(expected)[1][1]), {title: '完成見本', subtitle});
+    cover(blocks)[1][1] = cover(expected)[1][1];
     assert.deepEqual(blocks, expected);
     for (const file of ['docs/index.html', 'docs/talk-lessons/index.html', 'docs/work/kamishibai-authoring-index.html']) {
         const page = await readFile(path.join(root, file), 'utf8');

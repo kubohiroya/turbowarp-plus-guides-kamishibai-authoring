@@ -6,12 +6,12 @@
   "actors": {
     "pura": {
       "name": "プラ",
-      "icon": "assets/pura-explain.png",
+      "icon": "assets/pura-explain.svg",
       "sprite": "assets/pura.sprite3"
     },
     "moko": {
       "name": "モコ",
-      "icon": "assets/moko-think.png",
+      "icon": "assets/moko-think.svg",
       "sprite": "assets/moko.sprite3"
     }
   },
@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "夜空を描いたのに、お話はまだ昼だけだよ。",
+          "text": "夜空を描いたのに、お話はまだ昼だけだよ。このままだと、ずっとお昼寝の紙芝居になっちゃう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -37,7 +37,7 @@
             }
           },
           "stamp": {
-            "src": "assets/moko-think.png",
+            "src": "assets/moko-think.svg",
             "alt": "やりたいことを考えるモコ"
           }
         },
@@ -161,7 +161,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "組み立て用の「ステージ」の「コード」を開こう。下へスクロールして、紫の「シーン find」を探してね。",
+          "text": "練習作品の「ステージ」の「コード」を開こう。下へスクロールして、紫の「シーン find」を探してね。",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -404,7 +404,7 @@
             }
           },
           "stamp": {
-            "src": "assets/moko-celebrate.png",
+            "src": "assets/moko-celebrate.svg",
             "alt": "確認するポイントを整理したモコ"
           },
           "links": [

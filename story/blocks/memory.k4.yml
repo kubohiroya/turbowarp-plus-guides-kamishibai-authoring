@@ -19,7 +19,7 @@ variables:
   summary: 昼の選択を変数に記録します。二つの道がいったん同じ夜の場面に集まり、そこから結末が分かれます。
   motivation_title: やってみたいこと
   feature_title: ブロックの読み方
-  practice_title: ②の練習作品を変えてみよう
+  practice_title: 練習作品を変えてみよう
   more_title: 確かめよう
 scenes:
   motivation:
@@ -30,13 +30,16 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: motivation-1
+        anchor: motivation-1
         text: "昼に選んだことを、夜になってから思い出せる？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: motivation-2
-        text: "第14単元のボタンと第9単元の変数を組み合わせよう。route という箱に、選んだ道の名前を入れるよ。"
+        anchor: motivation-2
+        text:
+          - "第14単元のボタンと第9単元の変数を組み合わせよう。"
+          - { span: { text: "route", style: keyword } }
+          - " という箱に、選んだ道の名前を入れるよ。"
         waitFor: advance
     - goto: feature
   feature:
@@ -47,22 +50,29 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: feature-1
+        anchor: feature-1
         text: "空なら sky、丘なら hill を route に入れて、両方とも night に移るよ。"
+        figure:
+          asset: figure_memory
+          alt: "昼の選択をrouteの箱に入れ、同じ夜の場面を通ったあと、箱の中身で結末が分かれる。"
+          caption: "選んだ道を、箱に覚えておく"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-2
+        anchor: feature-2
         text: "同じ「夜になったよ」を聞いてから、どうして別々の星を見つけられるの？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-3
-        text: "night の分岐 dest が、台本の上の方にある同じ名前の決まりを使うんだ。route が sky なら skyEnd、それ以外なら hillEnd だよ。"
+        anchor: feature-3
+        text:
+          - "night の"
+          - { span: { text: "分岐", style: keyword } }
+          - " dest が、台本の上の方にある同じ名前の決まりを使うんだ。route が sky なら skyEnd、それ以外なら hillEnd だよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-4
+        anchor: feature-4
         text: "どちらの結末からも finish に移るね。片方が終わったら、もう片方まで続けて読まないようにするんだ！"
         waitFor: advance
     - goto: practice
@@ -74,27 +84,27 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: practice-1
-        text: "②で空と丘を一度ずつ選ぼう。毎回、緑の旗から始めて「夜になったよ」の次の言葉を比べよう。"
+        anchor: practice-1
+        text: "練習作品で空と丘を一度ずつ選ぼう。毎回、緑の旗から始めて「夜になったよ」の次の言葉を比べよう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-2
+        anchor: practice-2
         text: "空なら「空の星」、丘なら「丘の星」。最後はどちらも「おしまい」だったよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-3
+        anchor: practice-3
         text: "停止して、紫のシーン sky の内側にある route の右の sky だけを小文字の hill に変えよう。シーンの名前は残すよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-4
+        anchor: practice-4
         text: "再生し「空を探す」を押そう。「夜になったよ」→「丘の星」→「おしまい」の順になれば、記録が効いているよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-5
+        anchor: practice-5
         text: "最後に hill を sky に戻そう。両方のボタンから違う結末に戻ることを確かめて保存しよう。"
         waitFor: advance
     - goto: more
@@ -106,33 +116,42 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: more-1
+        anchor: more-1
         text: "二つの結末が続けて出たら、どこを調べる？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: more-2
+        anchor: more-2
         text: "skyEnd と hillEnd の最後に、どちらも finish へ移るブロックがあるか見るよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: more-3
+        anchor: more-3
         text: "いつも丘なら、sky の中の route に半角小文字で sky と入れたか見よう。空白が付いても違う文字になるよ。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: more-4
+        anchor: more-4
         text: "最初に選んだ道で、ずっと後の結末を変えられたよ！"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
   pura: { fillColor: '#cfe2ff' }
   moko: { fillColor: '#d3f1c8' }
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_memory:
+    kind: image
+    file: figures/memory.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

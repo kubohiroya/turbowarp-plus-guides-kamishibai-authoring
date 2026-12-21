@@ -20,8 +20,7 @@ scenes:
     - Pura.say:
         text: 星を見つけた！
         seconds: 4
-titleScreen:
-  title: 星を見つけよう
+titleScreen: {title: 練習作品, subtitle: "第23単元　表紙とおしまいを作る"}
 ending:
   card:
     title: おしまい

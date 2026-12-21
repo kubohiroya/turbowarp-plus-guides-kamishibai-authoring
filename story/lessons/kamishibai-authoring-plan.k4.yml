@@ -34,17 +34,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: want
-        text: 紙芝居を作るのは初めて。ぼくにもできるかな？
+        anchor: want
+        text: "紙芝居を作るのは初めて。ぼくにもできるかな？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: clarify
+        anchor: clarify
         text: うん！　絵を一枚ずつ見せながら、お話をするんだ。最後に何を見せたい？
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: answer
+        anchor: answer
         text: 夜空の星！　昼のうちにどこを見ればいいか、ヒントを出したいな。
         waitFor: advance
     - goto: feature
@@ -57,17 +57,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: capability
+        anchor: capability
         text: 昼に星のヒントを出し、夜に答えを見せる紙芝居を作ります。まず練習用の台本を開きましょう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-0
+        anchor: feature-0
         text: 絵が昼から夜に変わるところで、お話を区切るんだね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-1
+        anchor: feature-1
         text:
           - "そう。一つの場面を「"
           - span: {text: "シーン", style: keyword}
@@ -78,17 +78,17 @@ scenes:
           - " にしよう。"
         figure:
           asset: figure_kamishibai_authoring_plan
-          alt: "場面を二つ考えるの説明図"
-          caption: "場面を二つ考える"
+          alt: "昼の場面でプラが右上を見てねと話し、次の夜の場面で星が見つかる。"
+          caption: "紙芝居は場面の絵を順番に見せる"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-2
+        anchor: feature-2
         text: どんな絵を見せて、だれが何を言うか。これを順番に並べたものが台本だよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: how
+        anchor: how
         text: 昼はプラが「右上を見てね」。夜は「星を見つけた！」。どこに書けばいい？
         waitFor: advance
     - goto: practice
@@ -101,32 +101,36 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: prepare
+        anchor: prepare
         text: この会話の画面は残しておこう。別の作品を開く前に、作りかけのものは保存してね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-0
-        text: ②が見えるかな？　まだ開いていなければ、講座一覧の「② 組み立て用の台本を開く」を押そう。
+        anchor: practice-0
+        text: 画面を見てみよう。ぼくたちの会話と、ブロックが並ぶ「練習作品」の二つがあるよ。練習作品が見えないときは、講座のページで「練習作品を開く」を押してね。
+        figure:
+          asset: figure_kamishibai_authoring_screen
+          alt: "パソコンの画面の図。広いところがブロックを動かす練習作品、横の細いところがプラとモコの会話。"
+          caption: "会話を聞いて、練習作品で作る"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-1
-        text: ここがぼくの作業場所だね。次の単元でも同じ②を使うから、開いたままにしておくよ。
+        anchor: practice-1
+        text: ここがぼくの作業場所だね。次の単元でも同じ練習作品を使うから、開いたままにしておくよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: trust
+        anchor: trust
         text: 拡張の確認が出たら、名前と作った人を確かめてね。信頼できるときだけ有効にしよう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-2
+        anchor: practice-2
         text: 「ステージ」の「コード」を見よう。紫の「シーン greet」の中に青い「背景を Day にする」があれば準備完了！
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-3
+        anchor: practice-3
         text: 下に離れたブロックもあるよ。次はこれをつないで、昼のプラに話してもらおう。
         waitFor: advance
     - goto: more
@@ -139,33 +143,43 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: question
+        anchor: question
         text: |-
           最初にどこを編集する？
-          A　組み立て用のステージ
+          A　練習作品のステージ
           B　講座のモコのコード
           答えを考えてから次へ進もう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: explanation
-        text: A。自分の物語は、組み立て用の「ステージ」にあるよ。
+        anchor: explanation
+        text: A。自分の物語は、練習作品の「ステージ」にあるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: caution-0
+        anchor: caution-0
         text: コードが空なら、左の一覧で「ステージ」を開こう。下の方にあるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: caution-1
-        text: ①はお話を聞くところ。②は自分で作るところだね。
+        anchor: caution-1
+        text: 会話はお話を聞くところ。練習作品は自分で作るところだね。
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        anchor: why-script
+        text: "プラの動きは、プラのところに書くと思ってた。どうして台本にまとめるの？"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        anchor: why-script-answer
+        text: "お話の順番を、一か所で上から読めるからだよ。セリフを足したいときも、入れたい所にはさむだけなんだ。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: takeaway
-        text: 昼はヒント、夜は答え。②はそのままで、第2単元ではプラに話してもらおう！
+        anchor: takeaway
+        text: 昼はヒント、夜は答え。練習作品は開いたままで、第2単元ではプラに話してもらおう！
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
@@ -178,6 +192,12 @@ assets:
   figure_kamishibai_authoring_plan:
     kind: image
     file: figures/plan.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_kamishibai_authoring_screen:
+    kind: image
+    file: figures/screen.svg
     delivery: embedded
     loading: eager
     retention: story

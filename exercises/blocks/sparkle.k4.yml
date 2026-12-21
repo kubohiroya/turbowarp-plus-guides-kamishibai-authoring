@@ -11,6 +11,7 @@ actors:
   Star: Gold
 cover:
   backdrop: Day
+titleScreen: {title: 練習作品, subtitle: "第20単元　星をゆっくり点滅させる"}
 scenes:
   find:
     - stage: Night

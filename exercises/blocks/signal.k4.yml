@@ -9,6 +9,7 @@ actors:
   Moko: MokoIdle
 cover:
   backdrop: Day
+titleScreen: {title: 練習作品, subtitle: "第21単元　合図でモコを動かす"}
 scenes:
   find:
     - stage: Night

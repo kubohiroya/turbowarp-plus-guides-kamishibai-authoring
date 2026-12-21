@@ -75,11 +75,13 @@ export async function buildDslLessons() {
         stage.currentCostume = stage.costumes.length - 1;
         // A player has no editor controls. The search exercise runs in a separate project.
         assert.deepEqual(job.waits, {}, 'A tutorial cannot wait for controls in another project');
+        // Plus Editor's chat takes the speakers' faces and the closing stamp from these costumes, and reads
+        // only PNG ones (Workbench 0.77.2, portrait()). With SVG costumes the characters vanish from the chat.
         for (const [actor, costume, filename] of [['Pura', 'PuraExplain', 'pura-explain.png'], ['Moko', 'MokoThink', 'moko-think.png']]) {
             const archive = unzipSync(await readFile(path.join(root, 'docs/talk-lessons/assets', actor.toLowerCase() + '.sprite3')));
             const sprite = JSON.parse(strFromU8(archive['sprite.json']));
             const image = await readFile(path.join(storyRoot, 'assets', filename));
-            sprite.name = actor; sprite.visible = false;
+            sprite.name = actor; sprite.visible = false; sprite.size = 18000 / image.readUInt32BE(16);
             sprite.costumes = [addAsset(costume, image, 'png', [image.readUInt32BE(16) / 2, image.readUInt32BE(20) / 2])];
             if (actor === 'Moko') {
                 const image = await readFile(path.join(storyRoot, 'assets/moko-celebrate.png'));
@@ -169,7 +171,7 @@ export async function buildDslLessons() {
 /** Keep the original release manifest location in sync with the DSL artifacts. */
 export async function recordCourseBuild(root: string, course: any, manifest: any) {
     const scripts = ['scripts/build.ts', 'scripts/kamishibai-loader.ts', 'scripts/build-dsl-lessons.ts', 'scripts/lesson-dsl.ts',
-        'scripts/editor-workspace.ts', 'scripts/story-base.ts', 'scripts/practice-assets.ts', 'scripts/build-block-practice.ts', 'scripts/block-lessons.ts'];
+        'scripts/editor-workspace.ts', 'scripts/story-base.ts', 'scripts/practice-assets.ts', 'scripts/build-block-practice.ts', 'scripts/cast-art.ts', 'scripts/block-lessons.ts'];
     const sources = Object.fromEntries(await Promise.all([...scripts, 'story/course.json'].map(async file =>
         [file, sha(await readFile(path.join(root, file)))])));
     for (const artifact of manifest.artifacts) sources[artifact.source] = artifact.sourceSha256;

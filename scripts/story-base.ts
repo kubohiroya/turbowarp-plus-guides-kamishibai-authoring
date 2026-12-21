@@ -4,6 +4,7 @@ import {readFile} from 'node:fs/promises';
 import path from 'node:path';
 import {strFromU8, strToU8, unzipSync, zipSync} from 'fflate';
 import {projectRoot} from './app-dependency.ts';
+import {drawingSize, mokoScale, practiceDrawing, puraScale} from './cast-art.ts';
 
 const root = path.join(projectRoot, 'exercises/starter');
 const md5 = (bytes: Uint8Array) => createHash('md5').update(bytes).digest('hex');
@@ -25,26 +26,24 @@ export async function storyBase(base: Uint8Array, withMoko = false) {
         name, assetId, md5ext: `${assetId}.svg`, dataFormat: 'svg', rotationCenterX: 240, rotationCenterY: 180,
       });
     }
-    const spriteArt = await readFile(path.join(root, 'assets/pura.png'));
-    const spriteId = md5(spriteArt);
-    files[`${spriteId}.png`] = spriteArt;
+    const drawing = async (pose: string, scale: number) => {
+        const image = practiceDrawing(await readFile(path.join(projectRoot, 'story/assets', pose + '.svg')), scale);
+        const assetId = md5(image), [width, height] = drawingSize(image);
+        files[assetId + '.svg'] = image;
+        return {assetId, md5ext: assetId + '.svg', dataFormat: 'svg', rotationCenterX: width / 2, rotationCenterY: height / 2};
+    };
     project.targets.push({
       isStage: false, name: 'Pura', variables: {}, lists: {}, broadcasts: {}, blocks: {}, comments: {},
       currentCostume: 0, costumes: [{
-        name: 'PuraIdle', assetId: spriteId, md5ext: `${spriteId}.png`, dataFormat: 'png', bitmapResolution: 2,
-        rotationCenterX: 656, rotationCenterY: 599.5,
+        name: 'PuraIdle', ...await drawing('pura-explain', puraScale),
       }],
       sounds: [], volume: 100, layerOrder: project.targets.length,
       visible: false, x: 0, y: 0, size: 18, direction: 90, draggable: false, rotationStyle: "don't rotate",
     });
     if (withMoko) {
-        const image = await readFile(path.join(projectRoot, 'story/assets/moko-think.png'));
-        const assetId = md5(image);
-        files[assetId + '.png'] = image;
         const sprite = structuredClone(project.targets.at(-1));
         Object.assign(sprite, {name: 'Moko', layerOrder: project.targets.length});
-        Object.assign(sprite.costumes[0], {name: 'MokoIdle', assetId, md5ext: assetId + '.png',
-            rotationCenterX: image.readUInt32BE(16) / 2, rotationCenterY: image.readUInt32BE(20) / 2});
+        Object.assign(sprite.costumes[0], {name: 'MokoIdle', ...await drawing('moko-think', mokoScale)});
         project.targets.push(sprite);
     }
     files['project.json'] = strToU8(JSON.stringify(project));

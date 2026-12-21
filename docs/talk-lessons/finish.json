@@ -6,12 +6,12 @@
   "actors": {
     "pura": {
       "name": "プラ",
-      "icon": "assets/pura-explain.png",
+      "icon": "assets/pura-explain.svg",
       "sprite": "assets/pura.sprite3"
     },
     "moko": {
       "name": "モコ",
-      "icon": "assets/moko-think.png",
+      "icon": "assets/moko-think.svg",
       "sprite": "assets/moko.sprite3"
     }
   },
@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "できた！　友だちにも見せたいな。どのファイルを渡せばいいの？",
+          "text": "できた！　友だちにも見せたいな。どのファイルを渡せばいいの？ お弁当箱ごと渡すわけにはいかないし。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -37,7 +37,7 @@
             }
           },
           "stamp": {
-            "src": "assets/moko-think.png",
+            "src": "assets/moko-think.svg",
             "alt": "やりたいことを考えるモコ"
           }
         },
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "最初に開いた組み立て用の台本と、見分けられるようにするんだね。",
+          "text": "最初に開いた練習作品と、見分けられるようにするんだね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -332,7 +332,7 @@
         {
           "id": "question",
           "actor": "pura",
-          "text": "友だちに渡す前に、何を開いて試す？\nA　最初の組み立て用の台本\nB　自分が保存したSB3ファイル",
+          "text": "友だちに渡す前に、何を開いて試す？\nA　最初の練習作品\nB　自分が保存したSB3ファイル",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -404,7 +404,7 @@
             }
           },
           "stamp": {
-            "src": "assets/moko-celebrate.png",
+            "src": "assets/moko-celebrate.svg",
             "alt": "確認するポイントを整理したモコ"
           },
           "links": [

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
+import {speechFigures} from '../scripts/lesson-dsl.ts';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readFile} from 'node:fs/promises';
@@ -65,7 +66,12 @@ test('nineteen block lessons pair a play-only conversation with the matching edi
         assert.equal(component.application.startup, 'story');
         assert.equal(component.artifact.controlProfile, 'tutorial');
         const practiceTitle = lesson.manifest.sections[2].title;
-        assert.match(practiceTitle, /^②/);
+        assert.equal(practiceTitle, '練習作品を変えてみよう');
+        // Link numbers are not shown on the exercise, so the conversation calls it by name.
+        assert.doesNotMatch(source, /[①②③]/);
+        const practice = JSON.parse(strFromU8(unzipSync(await readFile(docs + exercise))['project.json']));
+        const title = JSON.parse((Object.values(practice.targets[0].blocks) as any[]).find(b => b.opcode.endsWith('__titleScreen')).inputs.VALUE[1][1]);
+        assert.deepEqual(title, {title: '練習作品', subtitle: lesson.document.variables.title});
         assert.ok(page.includes('<h2>' + practiceTitle + '</h2>'));
         const {panels, project: signature} = JSON.parse(strFromU8(archive['tw-plus/workspace.json'])).slices.workspace;
         assert.ok(!signatures.has(signature), id + ' shares another lesson’s saved layout');
@@ -120,6 +126,18 @@ async function practice(id: string) {
     }
     return {project, by, play};
 }
+
+test('the practice works draw both characters as SVG at the size their scripts expect', async () => {
+    const sizes: Record<string, number[]> = {Pura: [328, 300], Moko: [82, 75]};
+    for (const {id} of manifest.practice) {
+        for (const target of (await practice(id)).project.targets.filter((t: any) => t.name in sizes)) {
+            for (const costume of target.costumes) {
+                assert.equal(costume.dataFormat, 'svg', id);
+                assert.deepEqual([costume.rotationCenterX, costume.rotationCenterY], sizes[target.name], id);
+            }
+        }
+    }
+});
 
 test('an included scene can be edited independently and a macro takes a different argument at each call', async () => {
     const split = await practice('include');
@@ -283,21 +301,49 @@ test('every tutorial page offers a parent link and a direct route to the three u
         const navs = [...page.matchAll(/data-guide-up[^>]*>(.*?)<\/div>/gs)];
         assert.equal(navs.length, 1, file);
         const links = [...navs[0][1].matchAll(/href="([^"]+)">([^<]+)<\/a>/g)].map(m => [m[1], m[2]]);
-        assert.equal(links[0][0], parent, file);
-        assert.match(links[0][1], /^↑ /, file);
-        assert.deepEqual(links.slice(-3), [
-            [catalog, parent === catalog ? '↑ 専門講座一覧' : '専門講座一覧'],
+        // A breadcrumb: from the whole project down to the page's own parent.
+        assert.deepEqual(links.slice(0, 3), [
+            [project, 'TurboWarp Plus プロジェクト'],
             [project + 'courses.html', '全講座一覧'],
-            [project, 'TurboWarp Plus プロジェクト']
+            [catalog, '専門講座一覧']
         ], file);
+        assert.equal(links.at(-1)![0], parent, file);
+    }
+});
+
+test('every unit explains its idea with a picture in the conversation and on its page', async () => {
+    for (const {id, document} of await readBlockLessons(root)) {
+        const pictures = [...speechFigures(document).values()];
+        assert.equal(pictures.length, id === 'signal' ? 4 : 1, id);
+        const page = await read(id + '.html');
+        for (const {file, alt} of pictures) {
+            assert.ok(alt.length > 15, file);
+            assert.ok(page.includes(`src="${file}"`), id + ': ' + file);
+            assert.deepEqual(await readFile(docs + file), await readFile(root + '/story/blocks/' + file));
+            // The chat view shows only the alt text when a picture has an image or another reference.
+            assert.doesNotMatch(await read(file), /<image|<style|href=|url\(/, file);
+        }
+    }
+});
+
+test('every editable exercise opens with the stage pinned in the drawer, not in a tab', async () => {
+    const works = new URL('../docs/work/', import.meta.url).pathname;
+    for (const file of [...manifest.practice.map((item: any) => docs + item.id + '.sb3'),
+        works + 'first-story.sb3', works + 'guide-example.sb3']) {
+        const {panels, grid, stageDrawer} = JSON.parse(strFromU8(unzipSync(await readFile(file))['tw-plus/workspace.json'])).slices.workspace;
+        assert.deepEqual(stageDrawer, {open: true, selected: true, pinned: true}, file);
+        assert.ok(!panels['tw-plus-stage-display'], file);
+        assert.doesNotMatch(JSON.stringify(grid), /tw-plus-stage-display/, file);
     }
 });
 
 test('the numbered instructions cover the click and the return to the stage', async () => {
     const instructions = async (id: string) => (await read(id + '.html')).split('<ol>')[1].split('</ol>')[0];
     assert.match(await instructions('reader'), /5秒間.*空を1回だけクリック.*夜空を見てね/);
-    assert.match(await instructions('signal'), /Moko をダブルクリック.*「実行画面」タブ.*緑の旗/);
+    assert.match(await instructions('signal'), /Moko をダブルクリック.*コードを開いたまま、実行画面の緑の旗/);
     assert.match(await read('language.html'), /次へ.*finale.html/);
+    const compare = (await read('signal.html')).split('<section id="compare">')[1].split('</section>')[0];
+    assert.equal([...compare.matchAll(/<th scope="row">/g)].length, 4);
 });
 
 test('the final project waits for the reader and takes only the chosen path back to the title', async () => {

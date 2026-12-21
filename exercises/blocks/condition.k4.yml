@@ -9,6 +9,7 @@ actors:
   Moko: MokoIdle
 cover:
   backdrop: Day
+titleScreen: {title: 練習作品, subtitle: "第13単元　星の数でセリフを変える"}
 scenes:
   find:
     - stage: Night

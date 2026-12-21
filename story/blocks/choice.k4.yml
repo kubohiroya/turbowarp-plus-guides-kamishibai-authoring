@@ -19,7 +19,7 @@ variables:
   summary: 「空を探す」「丘を探す」の二つのボタンを出し、読む人が選んだ場面へ進めます。
   motivation_title: やってみたいこと
   feature_title: ブロックの読み方
-  practice_title: ②の練習作品を変えてみよう
+  practice_title: 練習作品を変えてみよう
   more_title: 確かめよう
 scenes:
   motivation:
@@ -30,13 +30,15 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: motivation-1
+        anchor: motivation-1
         text: "第11単元では、どの絵を押すかでお話が変わったね。行き先を文字で教えられる？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: motivation-2
-        text: "選択肢のボタンを使おう。読む人は「空を探す」と「丘を探す」を見てから選べるよ。"
+        anchor: motivation-2
+        text:
+          - { span: { text: "選択肢のボタン", style: keyword } }
+          - "を使おう。読む人は「空を探す」と「丘を探す」を見てから選べるよ。"
         waitFor: advance
     - goto: feature
   feature:
@@ -47,22 +49,31 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: feature-1
+        anchor: feature-1
         text: "choose は選ぶ場面。選択肢の白い欄を開くと、空の分が sky、丘の分が hill にまとまっているよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-2
+        anchor: feature-2
         text: "空の方に scene と button があるよ。どこがボタンに出るの？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-3
-        text: "button の中の text が見せる言葉。scene は飛んでいく場面の名前だよ。今回は言葉だけを変えよう。"
+        anchor: feature-3
+        text:
+          - "button の中の text が"
+          - { span: { text: "見せる言葉", style: keyword } }
+          - "。scene は飛んでいく"
+          - { span: { text: "場面の名前", style: keyword } }
+          - "だよ。今回は言葉だけを変えよう。"
+        figure:
+          asset: figure_choice
+          alt: "空を探すボタンはskyへ、丘を探すボタンはhillへ進み、最後は同じ場面に集まる。"
+          caption: "ボタンの言葉と、行き先は別"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-4
+        anchor: feature-4
         text: "どちらの道にも finish へ移るブロックがあるから、最後は一緒だね。"
         waitFor: advance
     - goto: practice
@@ -74,27 +85,27 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: practice-1
-        text: "②で「空を探す」を押そう。プラの「空の星だ！」を読んだら、緑の旗から始め直して「丘を探す」も押そう。"
+        anchor: practice-1
+        text: "練習作品で「空を探す」を押そう。プラの「空の星だ！」を読んだら、緑の旗から始め直して「丘を探す」も押そう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-2
+        anchor: practice-2
         text: "今度はモコが「丘の星だ！」と言ったよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-3
+        anchor: practice-3
         text: "停止し、choose の最後の選択肢の白い欄を開こう。単元ページの「ボタンの言葉を替えた例」を全部コピーして、欄全体を置き換えよう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-4
+        anchor: practice-4
         text: "確定して再生し、「空を見上げる」を押してみよう。プラが同じ「空の星だ！」と言えば成功だよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-5
+        anchor: practice-5
         text: "もう一度始め、「丘を探す」でモコが話すことも確かめよう。"
         waitFor: advance
     - goto: more
@@ -106,33 +117,42 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: more-1
+        anchor: more-1
         text: "ボタンの文字を変えたのに、行き先が見つからないときは？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: more-2
+        anchor: more-2
         text: "scene の右を日本語にしていないか見るよ。行き先は sky のままだよね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: more-3
+        anchor: more-3
         text: "欄が途中までしか見えなくても、開くと続きがあるよ。例の最初の { から最後の } までを入れ直してみよう。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: more-4
+        anchor: more-4
         text: "読む人に見える言葉と、台本で使う名前を別々にできたよ！"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
   pura: { fillColor: '#cfe2ff' }
   moko: { fillColor: '#d3f1c8' }
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_choice:
+    kind: image
+    file: figures/choice.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

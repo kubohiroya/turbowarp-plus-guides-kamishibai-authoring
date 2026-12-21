@@ -11,6 +11,7 @@ actors:
   Moko: MokoIdle
 cover:
   backdrop: Day
+titleScreen: {title: 練習作品, subtitle: "第22単元　表情と重なりを変える"}
 scenes:
   find:
     - stage: Night

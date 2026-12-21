@@ -6,12 +6,12 @@
   "actors": {
     "pura": {
       "name": "プラ",
-      "icon": "assets/pura-explain.png",
+      "icon": "assets/pura-explain.svg",
       "sprite": "assets/pura.sprite3"
     },
     "moko": {
       "name": "モコ",
-      "icon": "assets/moko-think.png",
+      "icon": "assets/moko-think.svg",
       "sprite": "assets/moko.sprite3"
     }
   },
@@ -28,7 +28,7 @@
   "annotations": {
     "want": {
       "stamp": {
-        "src": "assets/moko-think.png",
+        "src": "assets/moko-think.svg",
         "alt": "やりたいことを考えるモコ"
       }
     },
@@ -56,7 +56,7 @@
           "url": "../index.html#talk-plan"
         },
         {
-          "label": "組み立て用の台本をダウンロード",
+          "label": "練習作品をダウンロード",
           "url": "../work/first-story.sb3"
         },
         {
@@ -72,7 +72,7 @@
     "practice-0": {
       "links": [
         {
-          "label": "② 組み立て用の台本の入口へ",
+          "label": "練習作品の入口へ",
           "url": "../index.html#start"
         }
       ]
@@ -90,7 +90,7 @@
       },
       "links": [
         {
-          "label": "組み立て用の台本をダウンロード",
+          "label": "練習作品をダウンロード",
           "url": "../work/first-story.sb3"
         }
       ]
@@ -103,7 +103,7 @@
     "caution-1": {},
     "takeaway": {
       "stamp": {
-        "src": "assets/moko-celebrate.png",
+        "src": "assets/moko-celebrate.svg",
         "alt": "確認するポイントを整理したモコ"
       },
       "links": [

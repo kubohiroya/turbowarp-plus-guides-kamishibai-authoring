@@ -2,6 +2,7 @@ kamishibai: '4.0'
 assets: {Day: backdrop, Night: backdrop, PuraIdle: 'costume:Pura'}
 actors: {Pura: PuraIdle}
 cover: {backdrop: Day}
+titleScreen: {title: 練習作品, subtitle: "第12単元　ポーズで物語を進める"}
 scenes:
   practice:
     - stage: Day

@@ -9,6 +9,7 @@ actors:
   Moko: MokoIdle
 cover:
   backdrop: Day
+titleScreen: {title: 練習作品, subtitle: "第15単元　選んだ道を覚えておく"}
 scenes:
   choose:
     - stage: Day

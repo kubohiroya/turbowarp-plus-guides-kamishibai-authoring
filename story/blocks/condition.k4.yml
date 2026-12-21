@@ -19,7 +19,7 @@ variables:
   summary: 星が3つ以上なら「やった！」、足りなければ「もう少し」。数を変えて、どちらのセリフを読むか試します。
   motivation_title: やってみたいこと
   feature_title: ブロックの読み方
-  practice_title: ②の練習作品を変えてみよう
+  practice_title: 練習作品を変えてみよう
   more_title: 確かめよう
 scenes:
   motivation:
@@ -30,17 +30,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: motivation-1
+        anchor: motivation-1
         text: "星を集めた数に合わせて、プラに違う言葉を言ってほしいな。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: motivation-2
+        anchor: motivation-2
         text: "第9単元の変数を使おう。stars は星の数をしまう箱だよ。今回は星を数え終わったところから始めるよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: motivation-3
+        anchor: motivation-3
         text: "星がちょうど3つなら、もう成功にしよう！"
         waitFor: advance
     - goto: feature
@@ -52,18 +52,28 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: feature-1
-        text: "「もし」の後ろに置く約束が条件だよ。stars >= 3 は「星の数が3以上」。同じ3も入るよ。"
+        anchor: feature-1
+        text:
+          - "「もし」の後ろに置く約束が"
+          - { span: { text: "条件", style: keyword } }
+          - "だよ。stars >= 3 は「星の数が3以上」。同じ3も入るよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-2
+        anchor: feature-2
         text: "条件に合ったら上の「やった！」、合わなかったら下の「もう少し」か。"
+        figure:
+          asset: figure_condition
+          alt: "星が3以上ならやった、3より少なければもう少しと話す分かれ道。"
+          caption: "条件に合うかで、セリフが変わる"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-3
-        text: "そう。一度に読むのは片方だけ。枠の外につなぐと、どちらの後でも読むセリフになるよ。"
+        anchor: feature-3
+        text:
+          - "そう。一度に読むのは"
+          - { span: { text: "片方だけ", style: keyword } }
+          - "。枠の外につなぐと、どちらの後でも読むセリフになるよ。"
         waitFor: advance
     - goto: practice
   practice:
@@ -74,32 +84,32 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: practice-1
-        text: "②で緑の旗から始めよう。「星の数は 2」の後の言葉を覚えてね。"
+        anchor: practice-1
+        text: "練習作品で緑の旗から始めよう。「星の数は 2」の後の言葉を覚えてね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-2
+        anchor: practice-2
         text: "「もう少し」だったよ。あと一つ集めたことにしてみたい！"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-3
+        anchor: practice-3
         text: "赤い停止ボタンを押そう。シーン find の中で、プラを表示したすぐ下の stars の 2 を 3 に変えよう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-4
+        anchor: practice-4
         text: "Enter キーで決め、緑の旗からもう一度。「星の数は 3」の次に「やった！」だけが出れば成功だよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-5
+        anchor: practice-5
         text: "4ならどうかな？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-6
+        anchor: practice-6
         text: "同じ場所を 4 にして再生しよう。比べる側の 3 はそのままにしてね。"
         waitFor: advance
     - goto: more
@@ -111,33 +121,42 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: more-1
+        anchor: more-1
         text: "4個で成功した？　3に変えたはずなのに2個と表示されたら、どこを見る？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: more-2
+        anchor: more-2
         text: "4個でも成功！　上の変数の初期値を変えても、find の中で 2 を入れ直すんだね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: more-3
+        anchor: more-3
         text: "数が合っていたら、条件の右側が 3 か、記号が >= かを確認しよう。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: more-4
+        anchor: more-4
         text: "2、3、4で試すと、約束どおりに動くか分かるね！"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
   pura: { fillColor: '#cfe2ff' }
   moko: { fillColor: '#d3f1c8' }
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_condition:
+    kind: image
+    file: figures/condition.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

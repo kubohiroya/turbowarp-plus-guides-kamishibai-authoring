@@ -11,6 +11,7 @@ actors:
   Moko: MokoIdle
 cover:
   backdrop: Day
+titleScreen: {title: 練習作品, subtitle: "第19単元　音で星の発見を知らせる"}
 scenes:
   find:
     - stage: Night

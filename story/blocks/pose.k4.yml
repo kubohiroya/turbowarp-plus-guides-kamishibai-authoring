@@ -19,7 +19,7 @@ variables:
   summary: ひじを曲げる、腕を広げる。二つのポーズを順に認識すると、昼から星の夜に進みます。
   motivation_title: やってみたいこと
   feature_title: ブロックの読み方
-  practice_title: ②の練習作品を変えてみよう
+  practice_title: 練習作品を変えてみよう
   more_title: 確かめよう
 scenes:
   motivation:
@@ -30,23 +30,23 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: motivation-1
+        anchor: motivation-1
         text: "今度は、ぼくがポーズを決めたら星を出したいな。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: motivation-2
-        text: "まずは②の「手動練習」を見よう。ここではカメラを使わずに、場面が変わるところを作るよ。"
+        anchor: motivation-2
+        text: "まずは練習作品を見よう。ここではカメラを使わずに、場面が変わるところを作るよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: motivation-3
+        anchor: motivation-3
         text: "緑の旗から始めて、文が消えたらポーズを決めてプラをクリック。夜になった！"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: motivation-4
-        text: "今の合図はクリック。今度は③の見本の図で、ポーズを合図にする仕組みを見てみよう。"
+        anchor: motivation-4
+        text: "今の合図はクリック。今度はカメラ版の図で、ポーズを合図にする仕組みを見てみよう。"
         waitFor: advance
     - goto: feature
   feature:
@@ -57,27 +57,37 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: feature-1
-        text: "紫の dance の属性にある recognitionModel は、使う認識モデルの名前を指定するよ。"
+        anchor: feature-1
+        text:
+          - "紫の dance の属性にある recognitionModel は、使う"
+          - { span: { text: "認識モデル", style: keyword } }
+          - "の名前を指定するよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-2
+        anchor: feature-2
         text: "Dance だね。モデルって何をするの？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-3
-        text: "カメラに映った姿勢が、学習したどのポーズに近いかを調べるよ。ポーズに付けた名前をラベルと呼ぶよ。"
+        anchor: feature-3
+        text:
+          - "カメラに映った姿勢が、学習したどのポーズに近いかを調べるよ。ポーズに付けた名前を"
+          - { span: { text: "ラベル", style: keyword } }
+          - "と呼ぶよ。"
+        figure:
+          asset: figure_pose
+          alt: "カメラに映ったポーズをモデルが見分け、dance1とdance2の順にそろうと夜へ進む。"
+          caption: "ポーズが、進む合図になる"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-4
+        anchor: feature-4
         text: "赤い「ポーズを順に認識する」の中に dance1 と dance2 がある！　認識が終わると下の「シーン find へ移る」に進むんだね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-5
+        anchor: feature-5
         text: "そう。名前を書き替えるだけでは新しいポーズは覚えないよ。見本に入っているモデルのラベルを正確に使おう。"
         waitFor: advance
     - goto: practice
@@ -89,33 +99,33 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: practice-1
-        text: "②を止めて、find のセリフを「星がこたえてくれた！」に変えよう。クリックのあとにその文が出れば成功だよ。"
+        anchor: practice-1
+        text: "練習作品を止めて、find のセリフを「星がこたえてくれた！」に変えよう。クリックのあとにその文が出れば成功だよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-2
-        text: "③は別のファイルだね。カメラを使わないときは図だけ見て進めるよ。"
+        anchor: practice-2
+        text: "カメラ版は別のファイルだね。カメラを使わないときは図だけ見て進めるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-3
-        text: "カメラを使ってよいときは、周りの人が映らない場所で③を開こう。再生開始時にカメラの許可を求められることがあるよ。"
+        anchor: practice-3
+        text: "カメラを使ってよいときは、周りの人が映らない場所でカメラ版を開こう。再生開始時にカメラの許可を求められることがあるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-4
+        anchor: practice-4
         text: "顔と両腕が映る位置で、まず見本のようにひじを曲げよう。一つ目が終わったら、片腕を高く、もう片方を横に広げてね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-5
+        anchor: practice-5
         text: "それぞれ少しずつ姿勢を保つよ。二つ目まで認識すると、今度はプラを押さなくても夜になるんだね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-6
-        text: "自分で組むときは③の「コピーを作って編集」を押そう。dance の属性を残し、「ポーズ」から赤い枠と手順を出し、二つのラベルを順に入れるよ。"
+        anchor: practice-6
+        text: "自分で組むときはカメラ版の「コピーを作って編集」を押そう。dance の属性を残し、「ポーズ」から赤い枠と手順を出し、二つのラベルを順に入れるよ。"
         waitFor: advance
     - goto: more
   more:
@@ -126,33 +136,42 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: more-1
+        anchor: more-1
         text: "夜のシーン名を sky に変えたら、Dance、dance2、find のどれを直す？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: more-2
+        anchor: more-2
         text: "行き先の find だよ。赤い枠の下の「シーン find へ移る」を sky にするんだね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: more-3
+        anchor: more-3
         text: "正解。進まないときは、カメラの許可、明るさ、腕の映り方、ラベルの順番を確かめよう。判定が外れることもあるよ。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: more-4
+        anchor: more-4
         text: "試し終えたら停止して、カメラを使ったタブと実行画面を閉じるよ。手動版もあるから、カメラを使わない人も遊べるね。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
   pura: { fillColor: '#cfe2ff' }
   moko: { fillColor: '#d3f1c8' }
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_pose:
+    kind: image
+    file: figures/pose.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }
