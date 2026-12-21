@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "夜空を描いたのに、お話はまだ昼だけだよ。",
+          "text": "夜空を描いたのに、お話はまだ昼だけだよ。このままだと、ずっとお昼寝の紙芝居になっちゃう。",
           "placement": {
             "pura": {
               "target": "code.workspace",

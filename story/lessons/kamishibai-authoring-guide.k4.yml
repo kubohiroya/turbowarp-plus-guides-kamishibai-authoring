@@ -35,7 +35,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 星の場所は言葉で伝えられたよ。エディターの検索欄も指させる？
+        text: "星の場所は言葉で伝えられたよ。エディターの検索欄も指させる？ 指さし棒、どこかにないかな。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

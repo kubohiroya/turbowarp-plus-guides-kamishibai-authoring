@@ -35,7 +35,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 昼の空は用意できたよ。プラ、もう話せる？
+        text: "昼の空は用意できたよ。プラ、もう話せる？ ぼく、まだ心の準備ができてないけど。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

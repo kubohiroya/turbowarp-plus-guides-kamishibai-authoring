@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "夜の星をピンクにしたいな。プラの絵を開けばいい？",
+          "text": "夜の星をピンクにしたいな。プラの絵を開けばいい？ 勝手に塗ったら、怒られそう……。",
           "placement": {
             "pura": {
               "target": "code.workspace",

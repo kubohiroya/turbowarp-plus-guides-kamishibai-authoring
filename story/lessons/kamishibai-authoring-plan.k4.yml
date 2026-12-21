@@ -35,7 +35,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 紙芝居を作るのは初めて。ぼくにもできるかな？
+        text: "紙芝居を作るのは初めて。ぼくにもできるかな？ ……でも、拍子木はどこで鳴らせばいいの？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
