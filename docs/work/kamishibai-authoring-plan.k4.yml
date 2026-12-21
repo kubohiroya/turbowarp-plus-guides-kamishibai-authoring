@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: 紙芝居をつくる：場面を二つ考える
   summary: 昼に星のヒントを出し、夜に答えを見せる紙芝居を作ります。まず練習用の台本を開きましょう。
@@ -65,7 +68,18 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: feature-1
-        text: そう。一つの場面を「シーン」と呼ぶよ。昼の名前は greet、夜の名前は find にしよう。
+        text:
+          - "そう。一つの場面を「"
+          - span: {text: "シーン", style: keyword}
+          - "」と呼ぶよ。昼の名前は "
+          - span: {text: "greet", style: keyword}
+          - "、夜の名前は "
+          - span: {text: "find", style: keyword}
+          - " にしよう。"
+        figure:
+          asset: figure_kamishibai_authoring_plan
+          alt: "場面を二つ考えるの説明図"
+          caption: "場面を二つ考える"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -161,6 +175,12 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_kamishibai_authoring_plan:
+    kind: image
+    file: figures/plan.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

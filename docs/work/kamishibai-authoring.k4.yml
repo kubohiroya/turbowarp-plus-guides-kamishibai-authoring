@@ -123,7 +123,24 @@ scenes:
         styles:
           - pura
         stableId: kamishibai-authoring-plan__feature-1
-        text: そう。一つの場面を「シーン」と呼ぶよ。昼の名前は greet、夜の名前は find にしよう。
+        text:
+          - そう。一つの場面を「
+          - span:
+              text: シーン
+              style: keyword
+          - "」と呼ぶよ。昼の名前は "
+          - span:
+              text: greet
+              style: keyword
+          - "、夜の名前は "
+          - span:
+              text: find
+              style: keyword
+          - " にしよう。"
+        figure:
+          asset: figure_kamishibai_authoring_plan
+          alt: 場面を二つ考えるの説明図
+          caption: 場面を二つ考える
         waitFor: advance
     - Pura.say:
         styles:
@@ -334,7 +351,16 @@ scenes:
         styles:
           - pura
         stableId: kamishibai-authoring-scene__feature-1
-        text: ぼくの名前だよ。PuraIdle は、ぼくの立ち姿の絵の名前なんだ。
+        text:
+          - ぼくの名前だよ。
+          - span:
+              text: PuraIdle
+              style: keyword
+          - " は、ぼくの立ち姿の絵の名前なんだ。"
+        figure:
+          asset: figure_kamishibai_authoring_scene
+          alt: 舞台とセリフを書くの説明図
+          caption: 舞台とセリフを書く
         waitFor: advance
     - Pura.say:
         styles:
@@ -550,7 +576,20 @@ scenes:
         styles:
           - pura
         stableId: kamishibai-authoring-assets__feature-1
-        text: ステージだよ。Day は昼の背景、Night は夜の背景。台本からこの名前で絵を選ぶんだ。
+        text:
+          - ステージだよ。
+          - span:
+              text: Day
+              style: keyword
+          - " は昼の背景、"
+          - span:
+              text: Night
+              style: keyword
+          - " は夜の背景。台本からこの名前で絵を選ぶんだ。"
+        figure:
+          asset: figure_kamishibai_authoring_assets
+          alt: 画像を指定するの説明図
+          caption: 画像を指定する
         waitFor: advance
     - Pura.say:
         styles:
@@ -754,7 +793,16 @@ scenes:
         styles:
           - pura
         stableId: kamishibai-authoring-navigate__feature-1
-        text: うん。紫の「シーン find」は夜に見せるものを入れた枠だよ。
+        text:
+          - うん。紫の「
+          - span:
+              text: シーン find
+              style: keyword
+          - 」は夜に見せるものを入れた枠だよ。
+        figure:
+          asset: figure_kamishibai_authoring_navigate
+          alt: 場面をつなぐの説明図
+          caption: 場面をつなぐ
         waitFor: advance
     - Pura.say:
         styles:
@@ -982,7 +1030,19 @@ scenes:
         styles:
           - pura
         stableId: kamishibai-authoring-guide__feature-1
-        text: Editor Guide だよ。案内したい場所に名前を付けて呼び出せるんだ。
+        text:
+          - span:
+              text: Editor Guide
+              style: keyword
+          - " だよ。"
+          - span:
+              text: 案内したい場所に名前
+              style: keyword
+          - を付けて呼び出せるんだ。
+        figure:
+          asset: figure_kamishibai_authoring_guide
+          alt: Editor の中を案内するの説明図
+          caption: Editor の中を案内する
         waitFor: advance
     - Pura.say:
         styles:
@@ -1192,7 +1252,16 @@ scenes:
         styles:
           - pura
         stableId: kamishibai-authoring-finish__feature-1
-        text: この作品では、台本のブロック、昼と夜の背景、プラの絵を一つにまとめたファイルだよ。
+        text:
+          - この作品では、
+          - span:
+              text: 台本のブロック、昼と夜の背景、プラの絵
+              style: keyword
+          - を一つにまとめたファイルだよ。
+        figure:
+          asset: figure_kamishibai_authoring_finish
+          alt: 書き出して開き直すの説明図
+          caption: 書き出して開き直す
         waitFor: advance
     - Pura.say:
         styles:
@@ -1371,6 +1440,48 @@ assets:
     kind: costume
     target: Heading
     name: Heading
+  figure_kamishibai_authoring_plan:
+    kind: image
+    file: lessons/figures/plan.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_kamishibai_authoring_scene:
+    kind: image
+    file: lessons/figures/scene.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_kamishibai_authoring_assets:
+    kind: image
+    file: lessons/figures/assets.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_kamishibai_authoring_navigate:
+    kind: image
+    file: lessons/figures/navigate.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_kamishibai_authoring_guide:
+    kind: image
+    file: lessons/figures/guide.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_kamishibai_authoring_finish:
+    kind: image
+    file: lessons/figures/finish.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
 actors:
   Pura: PuraExplain
   Moko: MokoThink
