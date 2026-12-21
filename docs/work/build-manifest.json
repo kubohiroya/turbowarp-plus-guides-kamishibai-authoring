@@ -27,8 +27,8 @@
   "sources": {
     "scripts/build.ts": "f9089a1f3fbb34ed3c24ecbd2fddda53d8739d7b96d847e81dfbf246e27184d7",
     "scripts/kamishibai-loader.ts": "779d7308f028f49beef6f6dde9198f88c717cabd03559b99f68e58c868f502d4",
-    "scripts/build-dsl-lessons.ts": "9f2e13b633758e74bd2daccc4014d6bbf76217e987bb5dfbee9b9911998cc7f1",
-    "scripts/lesson-dsl.ts": "dfd7933f9705574ae15ede2847e1b63cae47fd99210e9608d7bd699f9a933b30",
+    "scripts/build-dsl-lessons.ts": "3cef55b1958654ad8027152cf4ac0e5973cc38ad0859b6f882bf3c6c00beb83d",
+    "scripts/lesson-dsl.ts": "6283453c9dedb11af28dc00a430ee515b6c0434e7a7aa6f09dfbe1813f13f498",
     "scripts/editor-workspace.ts": "32fff140dc085f01065f5f2f2418bb46d003af77f70c516d5b9f4864fee35685",
     "scripts/story-base.ts": "0ea271f43a96f80f70ce885498dd070bcfb9863bba11c1b6be18cb3bde135a82",
     "scripts/practice-assets.ts": "bbb1b26e0c09e55eb20479789bf6e84e494b9bdaacd79a26e1efd66e87384233",

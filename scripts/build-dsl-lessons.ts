@@ -22,6 +22,16 @@ function board() {
     return strToU8('<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360"><rect width="480" height="360" fill="#eef2fb"/><rect width="480" height="68" fill="#343c78"/><text x="18" y="340" font-family="sans-serif" font-size="12" fill="#343c78">ステージをクリックして進む　Space で一時停止・再生</text></svg>');
 }
 
+/** Targets the Editor Guide registers (turbowarp-plus-editor-guide src/host.tsx); other names would show as unavailable. */
+// Editor Guide 0.12.0 targets (turbowarp-plus-editor-guide src/targets.ts, plus code.zoom in src/point.ts).
+export const guideTargets = new Set(['editor.fileMenu', 'editor.editMenu', 'editor.codeMenu', 'editor.logo',
+    'editor.projectTitle', 'editor.runView', 'editor.stage', 'editor.runMenu', 'editor.displayMenu',
+    'editor.sourceTab', 'palette.events', 'palette.guide', 'tutorial.references', 'tutorial.notes',
+    'tutorial.toggle', 'editor.pair', 'editor.account', 'editor.greenFlag', 'sprite.list', 'sprite.search',
+    'drawer.projectFolder', 'drawer.gitHistory', 'drawer.agents', 'project.search', 'panel.layout', 'panel.code',
+    'panel.functions', 'panel.calls', 'panel.costumes', 'panel.sounds', 'panel.variables', 'panel.messages',
+    'palette.categories', 'palette.variables', 'palette.menu', 'code.find', 'code.workspace', 'code.zoom']);
+
 export async function buildDslLessons() {
     const {course, lessons} = await readCourse(root);
     const storyRoot = path.join(root, 'story'), output = path.join(root, 'docs/work');
@@ -87,6 +97,15 @@ export async function buildDslLessons() {
             costumes: [addAsset('Heading', headingCostume, 'svg', [1, 1])], currentCostume: 0, sounds: [],
             layerOrder: project.targets.length, x: 0, y: 146, size: 100, direction: 90, draggable: false});
         project.targets.push(heading);
+        // The practice is the Stage, which the popout guide cannot bind. Lines may point at named
+        // editor controls only; the guide borrows the unique Heading sprite as its practice binding.
+        const guides = new Map<string, {name: string; prefix: string}>();
+        for (const lesson of job.lessons) for (const section of lesson.manifest.sections) for (const {point} of section.steps) {
+            if (point === undefined) continue;
+            const unit = isBlockLesson ? job.id : lesson.entry.id;
+            assert.ok(typeof point === 'string' && guideTargets.has(point), unit + ': unknown guide target ' + JSON.stringify(point));
+            guides.set(unit, {name: heading.name, prefix: ''});
+        }
         project.meta.agent = 'Pura and Moko / editable tutorial DSL';
         files['project.json'] = strToU8(JSON.stringify(project));
         const sourceName = path.basename(job.sourcePath);
@@ -98,6 +117,19 @@ export async function buildDslLessons() {
                 dsl4NarrativeControl: true, dsl4TurboWarpActionSurface: true, dsl4SpeechAdvanceTypewriter: true},
             replaceExisting: true, distributionProfile: 'source', embeddedSourceDocuments: true});
         const built = unzipSync(result.bytes), builtProject = JSON.parse(strFromU8(built['project.json']));
+        if (guides.size) {
+            // Lines with `point` turn on the popout guide for these units.
+            const comments = Object.values(builtProject.targets[0].comments) as {text: string}[];
+            const marker = ' // _twconfig_';
+            const comment = comments.find(c => c.text.split('\n').some(line => line.endsWith(marker)));
+            assert.ok(comment, 'Missing chat configuration');
+            comment.text = comment.text.split('\n').map(line => {
+                if (!line.endsWith(marker)) return line;
+                const config = JSON.parse(line.slice(0, -marker.length));
+                config.plusPresentation.guidePractices = Object.fromEntries(guides);
+                return JSON.stringify(config) + marker;
+            }).join('\n');
+        }
         builtProject.extensionStorage.kubohiroyakamishibai4.components.kubohiroyakamishibairuntime4.application.startup = 'story';
         bindRuntime(builtProject, playback);
         built['project.json'] = strToU8(JSON.stringify(builtProject));

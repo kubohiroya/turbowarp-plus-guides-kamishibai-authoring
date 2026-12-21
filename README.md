@@ -64,6 +64,14 @@
 
 講座の会話用 SB3 を教材の作者が通常の編集画面で開くと、`.k4.yml` タブで台本を編集・検証・適用できます。ファイルメニューからSB3を保存すると、編集した台本も作品内に保存されます。作品内の変更がリポジトリへ自動反映されることはありません。
 
+### とびだすガイドで操作場所を指す
+
+`Pura.say` または `Moko.say` の `text` と同じ深さに `point` を書くと、とびだすガイドがエディター上の操作場所を赤い矢印と点線枠で示します。`point` が1つ以上ある単元だけ、会話画面に「とびだすガイド」のチェックボックスが出ます。
+
+- 名前で指せる対象は、Editor Guide 0.12.0 が登録している38か所です。メニューバーの `editor.fileMenu`・`editor.editMenu`・`editor.codeMenu`・`editor.logo`・`editor.projectTitle`・`editor.runView`・`editor.runMenu`（実行画面の開き方）・`editor.pair`・`editor.account`・`editor.greenFlag`、実行画面の `editor.stage`・`editor.displayMenu`、教材の台本タブ `editor.sourceTab`、会話画面の `tutorial.references`（参考）・`tutorial.notes`（解説）・`tutorial.toggle`（とびだすガイドの切り替え）、引き出しの `drawer.projectFolder`・`drawer.gitHistory`・`drawer.agents`・`sprite.list`・`sprite.search`、`project.search`、編集パネルの `panel.layout`・`panel.code`（自由配置）・`panel.functions`・`panel.calls`・`panel.costumes`・`panel.sounds`・`panel.variables`・`panel.messages`、ブロックパレットの `palette.categories`・`palette.events`・`palette.variables`・`palette.guide`（エディター案内）・`palette.menu`、コードの `code.find`・`code.workspace`・`code.zoom`（拡大・縮小ボタン）です。ほかの名前は生成時に止まります。
+- この講座の練習はステージで行うため、ブロックを `{block: ...}` で指すことはできません（生成時に止まります）。とびだすガイドは会話と同じエディターの画面を指すので、会話を再生専用や①のパネルで開く単元では表示されません。
+- 指すのは操作する場所を伝える行です。答えを考えさせる問いかけの行や、自分で探してもらう行には付けません。
+
 ## 生成物と依存
 
 - `npm run build` は指定した App で完成見本の `starter-4.0.sb3` を作り直し、登場・セリフ・夜のシーン・移動を切り離して `docs/work/first-story.sb3` を生成します。
