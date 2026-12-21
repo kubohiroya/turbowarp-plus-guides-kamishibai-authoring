@@ -69,19 +69,19 @@ scenes:
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-plan__want
+        anchor: kamishibai-authoring-plan__want
         text: 紙芝居を作るのは初めて。ぼくにもできるかな？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-plan__clarify
+        anchor: kamishibai-authoring-plan__clarify
         text: うん！　絵を一枚ずつ見せながら、お話をするんだ。最後に何を見せたい？
         waitFor: advance
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-plan__answer
+        anchor: kamishibai-authoring-plan__answer
         text: 夜空の星！　昼のうちにどこを見ればいいか、ヒントを出したいな。
         waitFor: advance
     - goto: kamishibai-authoring-plan__feature
@@ -110,19 +110,19 @@ scenes:
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-plan__capability
+        anchor: kamishibai-authoring-plan__capability
         text: 昼に星のヒントを出し、夜に答えを見せる紙芝居を作ります。まず練習用の台本を開きましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-plan__feature-0
+        anchor: kamishibai-authoring-plan__feature-0
         text: 絵が昼から夜に変わるところで、お話を区切るんだね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-plan__feature-1
+        anchor: kamishibai-authoring-plan__feature-1
         text:
           - そう。一つの場面を「
           - span:
@@ -145,13 +145,13 @@ scenes:
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-plan__feature-2
+        anchor: kamishibai-authoring-plan__feature-2
         text: どんな絵を見せて、だれが何を言うか。これを順番に並べたものが台本だよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-plan__how
+        anchor: kamishibai-authoring-plan__how
         text: 昼はプラが「右上を見てね」。夜は「星を見つけた！」。どこに書けばいい？
         waitFor: advance
     - goto: kamishibai-authoring-plan__practice
@@ -180,37 +180,37 @@ scenes:
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-plan__prepare
+        anchor: kamishibai-authoring-plan__prepare
         text: この会話の画面は残しておこう。別の作品を開く前に、作りかけのものは保存してね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-plan__practice-0
+        anchor: kamishibai-authoring-plan__practice-0
         text: ②が見えるかな？　まだ開いていなければ、講座一覧の「② 組み立て用の台本を開く」を押そう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-plan__practice-1
+        anchor: kamishibai-authoring-plan__practice-1
         text: ここがぼくの作業場所だね。次の単元でも同じ②を使うから、開いたままにしておくよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-plan__trust
+        anchor: kamishibai-authoring-plan__trust
         text: 拡張の確認が出たら、名前と作った人を確かめてね。信頼できるときだけ有効にしよう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-plan__practice-2
+        anchor: kamishibai-authoring-plan__practice-2
         text: 「ステージ」の「コード」を見よう。紫の「シーン greet」の中に青い「背景を Day にする」があれば準備完了！
         waitFor: advance
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-plan__practice-3
+        anchor: kamishibai-authoring-plan__practice-3
         text: 下に離れたブロックもあるよ。次はこれをつないで、昼のプラに話してもらおう。
         waitFor: advance
     - goto: kamishibai-authoring-plan__more
@@ -239,7 +239,7 @@ scenes:
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-plan__question
+        anchor: kamishibai-authoring-plan__question
         text: |-
           最初にどこを編集する？
           A　組み立て用のステージ
@@ -249,26 +249,26 @@ scenes:
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-plan__explanation
+        anchor: kamishibai-authoring-plan__explanation
         text: A。自分の物語は、組み立て用の「ステージ」にあるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-plan__caution-0
+        anchor: kamishibai-authoring-plan__caution-0
         text: コードが空なら、左の一覧で「ステージ」を開こう。下の方にあるよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-plan__caution-1
+        anchor: kamishibai-authoring-plan__caution-1
         text: ①はお話を聞くところ。②は自分で作るところだね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-plan__takeaway
+        anchor: kamishibai-authoring-plan__takeaway
         text: 昼はヒント、夜は答え。②はそのままで、第2単元ではプラに話してもらおう！
         waitFor: advance
     - goto: kamishibai-authoring-scene__motivation
@@ -297,19 +297,19 @@ scenes:
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-scene__want
+        anchor: kamishibai-authoring-scene__want
         text: 昼の空は用意できたよ。プラ、もう話せる？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-scene__clarify
+        anchor: kamishibai-authoring-scene__clarify
         text: まずぼくを絵の中に出してね。それからセリフをつなごう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-scene__answer
+        anchor: kamishibai-authoring-scene__answer
         text: そっか。背景、登場、セリフの順だね！
         waitFor: advance
     - goto: kamishibai-authoring-scene__feature
@@ -338,19 +338,19 @@ scenes:
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-scene__capability
+        anchor: kamishibai-authoring-scene__capability
         text: 昼の場面にプラを登場させて、星を探すヒントを自分の言葉で書きます。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-scene__feature-0
+        anchor: kamishibai-authoring-scene__feature-0
         text: 緑色のブロックが二つあるね。長い方の Pura って？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-scene__feature-1
+        anchor: kamishibai-authoring-scene__feature-1
         text:
           - ぼくの名前だよ。
           - span:
@@ -365,19 +365,19 @@ scenes:
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-scene__feature-2
+        anchor: kamishibai-authoring-scene__feature-2
         text: 短い方の白い欄に、ぼくが言う言葉を書くよ。最後の数字は見せる秒数だよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-scene__feature-3
+        anchor: kamishibai-authoring-scene__feature-3
         text: 長い方でプラを出して、短い方でしゃべらせるんだ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-scene__how
+        anchor: kamishibai-authoring-scene__how
         text: どこにくっつけたら、昼の場面で話せるの？
         waitFor: advance
     - goto: kamishibai-authoring-scene__practice
@@ -406,37 +406,37 @@ scenes:
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-scene__prepare
+        anchor: kamishibai-authoring-scene__prepare
         text: 第1単元で開いた組み立て用のタブに戻ろう。「ステージ」の「コード」で greet を探してね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-scene__practice-0
+        anchor: kamishibai-authoring-scene__practice-0
         text: 長い「登場人物 Pura を…」の緑の部分をつかんで、紫の枠の内側、青い Day のすぐ下に重ねて離そう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-scene__practice-1
+        anchor: kamishibai-authoring-scene__practice-1
         text: 次は「ここにセリフを書く」を含むブロックを、今つないだ登場ブロックの下にはめるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-scene__practice-2
+        anchor: kamishibai-authoring-scene__practice-2
         text: 白い文の欄をクリックして、例えば「夜になったら、空の右上を見てね！」と書いてみよう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-scene__play
+        anchor: kamishibai-authoring-scene__play
         text: 緑の旗を押して、タイトルの「紙芝居を始める」を押そう。まず昼の場面だけを試すよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-scene__practice-3
+        anchor: kamishibai-authoring-scene__practice-3
         text: 昼の空にプラが出て、書いたヒントを言ったよ。短すぎたら、5秒を7秒にしてみよう。
         waitFor: advance
     - goto: kamishibai-authoring-scene__more
@@ -465,7 +465,7 @@ scenes:
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-scene__question
+        anchor: kamishibai-authoring-scene__question
         text: |-
           プラが話す直前に置くのは？
           A　夜へ移るブロック
@@ -474,26 +474,26 @@ scenes:
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-scene__explanation
+        anchor: kamishibai-authoring-scene__explanation
         text: B。プラが登場してから、言葉が出るよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-scene__caution-0
+        anchor: kamishibai-authoring-scene__caution-0
         text: 動かせないときは左端の絵を避けて、緑の部分をつかもう。背景しか見えないときは greet の中のつなぎ目を見てね。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-scene__caution-1
+        anchor: kamishibai-authoring-scene__caution-1
         text: 枠の下に置いただけだと、昼のセリフにならないんだね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-scene__takeaway
+        anchor: kamishibai-authoring-scene__takeaway
         text: 最初の一場面ができた！　次は夜空に自分の色の星を描こう。
         waitFor: advance
     - goto: kamishibai-authoring-assets__motivation
@@ -522,19 +522,19 @@ scenes:
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-assets__want
+        anchor: kamishibai-authoring-assets__want
         text: 夜の星をピンクにしたいな。プラの絵を開けばいい？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-assets__clarify
+        anchor: kamishibai-authoring-assets__clarify
         text: 星がどの絵に描いてあるか、探してみよう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-assets__answer
+        anchor: kamishibai-authoring-assets__answer
         text: 昼には見えないから、夜空の絵かもしれないね。
         waitFor: advance
     - goto: kamishibai-authoring-assets__feature
@@ -563,19 +563,19 @@ scenes:
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-assets__capability
+        anchor: kamishibai-authoring-assets__capability
         text: 夜の背景を開いて星の色を変えます。背景とプラの絵がどこにあるかも確かめます。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-assets__feature-0
+        anchor: kamishibai-authoring-assets__feature-0
         text: 背景はどこにしまってあるの？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-assets__feature-1
+        anchor: kamishibai-authoring-assets__feature-1
         text:
           - ステージだよ。
           - span:
@@ -594,13 +594,13 @@ scenes:
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-assets__feature-2
+        anchor: kamishibai-authoring-assets__feature-2
         text: プラの立ち姿は、Pura の「コスチューム」にある PuraIdle だよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-assets__how
+        anchor: kamishibai-authoring-assets__how
         text: じゃあ、星を変えるときはステージを選ぶんだね。
         waitFor: advance
     - goto: kamishibai-authoring-assets__practice
@@ -629,31 +629,31 @@ scenes:
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-assets__prepare
+        anchor: kamishibai-authoring-assets__prepare
         text: 昼のセリフを書いたタブで、赤い停止ボタンを押そう。「ステージ」で左の絵のアイコン「背景画像」を開こう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-assets__practice-0
+        anchor: kamishibai-authoring-assets__practice-0
         text: 背景の一覧で Night を選ぼう。右上に黄色い星があるかな？
         waitFor: advance
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-assets__practice-1
+        anchor: kamishibai-authoring-assets__practice-1
         text: あった！　「選択」の矢印で星をクリックして、「塗りつぶし」で好きな色を選ぶね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-assets__practice-2
+        anchor: kamishibai-authoring-assets__practice-2
         text: 名前は Night のままにしよう。Day と Night を交互に選んで、夜だけ星が見えるか確かめてね。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-assets__practice-3
+        anchor: kamishibai-authoring-assets__practice-3
         text: できた！　「コード」に戻ると、まだ find は離れているね。次は夜まで再生したいな。
         waitFor: advance
     - goto: kamishibai-authoring-assets__more
@@ -682,7 +682,7 @@ scenes:
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-assets__question
+        anchor: kamishibai-authoring-assets__question
         text: |-
           星の色を変えるのはどこ？
           A　ステージの背景 Night
@@ -691,26 +691,26 @@ scenes:
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-assets__explanation
+        anchor: kamishibai-authoring-assets__explanation
         text: A。星は夜空と同じ絵に入っているよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-assets__caution-0
+        anchor: kamishibai-authoring-assets__caution-0
         text: 絵全体を選んだら、一度余白をクリックして、星の真ん中を選び直そう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-assets__caution-1
+        anchor: kamishibai-authoring-assets__caution-1
         text: 色を変えすぎたら「元に戻す」でやり直せるね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-assets__takeaway
+        anchor: kamishibai-authoring-assets__takeaway
         text: 背景はステージ、立ち姿は登場人物。それぞれに名前があるんだ。
         waitFor: advance
     - goto: kamishibai-authoring-navigate__motivation
@@ -739,19 +739,19 @@ scenes:
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-navigate__want
+        anchor: kamishibai-authoring-navigate__want
         text: 夜空を描いたのに、お話はまだ昼だけだよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-navigate__clarify
+        anchor: kamishibai-authoring-navigate__clarify
         text: 夜のシーンを台本につなごう。それから、いつ夜へ移るかを決めるよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-navigate__answer
+        anchor: kamishibai-authoring-navigate__answer
         text: ヒントを読み終わったところで、星を見せたい！
         waitFor: advance
     - goto: kamishibai-authoring-navigate__feature
@@ -780,19 +780,19 @@ scenes:
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-navigate__capability
+        anchor: kamishibai-authoring-navigate__capability
         text: 夜の場面を台本につなぎ、昼のヒントのあとで星と答えが出るようにします。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-navigate__feature-0
+        anchor: kamishibai-authoring-navigate__feature-0
         text: 紫の find と、オレンジの find があるよ。両方使うの？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-navigate__feature-1
+        anchor: kamishibai-authoring-navigate__feature-1
         text:
           - うん。紫の「
           - span:
@@ -807,13 +807,13 @@ scenes:
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-navigate__feature-2
+        anchor: kamishibai-authoring-navigate__feature-2
         text: オレンジの「シーン find へ移る」は、ここから夜に進んでね、という合図だよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-navigate__how
+        anchor: kamishibai-authoring-navigate__how
         text: 紫は行き先、オレンジは合図。どちらを先につなぐの？
         waitFor: advance
     - goto: kamishibai-authoring-navigate__practice
@@ -842,55 +842,55 @@ scenes:
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-navigate__prepare
+        anchor: kamishibai-authoring-navigate__prepare
         text: 組み立て用の「ステージ」の「コード」を開こう。下へスクロールして、紫の「シーン find」を探してね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-navigate__practice-0
+        anchor: kamishibai-authoring-navigate__practice-0
         text: 紫の上の部分をつかんで、夜の場面を丸ごと動かそう。greet の枠の外側、底のすぐ下につなぐよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-navigate__practice-1
+        anchor: kamishibai-authoring-navigate__practice-1
         text: 紫の枠が縦に二つ並んだ！　find の中は Night、プラの登場、セリフの順だね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-navigate__practice-2
+        anchor: kamishibai-authoring-navigate__practice-2
         text: オレンジの「シーン find へ移る」を、greet の枠の中、昼のセリフのすぐ下にはめよう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-navigate__edit-night-line
+        anchor: kamishibai-authoring-navigate__edit-night-line
         text: 次は夜のセリフだよ。find の中で「星を見つけた！」から始まる白い欄をクリックしよう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-navigate__night-line
+        anchor: kamishibai-authoring-navigate__night-line
         text: 「テキストを編集」が開いたよ。元の文を消して「右上にピンクの星、見つけた！」と書くね。色は自分の星に合わせるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-navigate__save-night-line
+        anchor: kamishibai-authoring-navigate__save-night-line
         text: 右下の「保存」を押そう。画面が閉じて、白い欄に新しい言葉が見えたかな？　ここで決まるのはセリフだけ。作品全体は第6単元で保存するよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-navigate__replay
+        anchor: kamishibai-authoring-navigate__replay
         text: 緑の旗を押して「紙芝居を始める」を選ぼう。キーを押さずに昼のセリフが終わるのを待ってね。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-navigate__practice-3
+        anchor: kamishibai-authoring-navigate__practice-3
         text: 昼のヒントのあとで夜になった！　ぼくが選んだ色の星と、答えのセリフが出たよ。
         waitFor: advance
     - goto: kamishibai-authoring-navigate__more
@@ -919,7 +919,7 @@ scenes:
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-navigate__question
+        anchor: kamishibai-authoring-navigate__question
         text: |-
           夜へ移る合図はどこに入れる？
           A　昼のセリフの前
@@ -928,26 +928,26 @@ scenes:
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-navigate__explanation
+        anchor: kamishibai-authoring-navigate__explanation
         text: B。ヒントを見せてから夜に進むよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-navigate__caution-0
+        anchor: kamishibai-authoring-navigate__caution-0
         text: 夜にならなければ、紫の枠同士がつながっているか、オレンジの行き先が find かを見直そう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-navigate__caution-1
+        anchor: kamishibai-authoring-navigate__caution-1
         text: もう一度、緑の旗から試すよ。昼から始まれば大成功！
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-navigate__takeaway
+        anchor: kamishibai-authoring-navigate__takeaway
         text: 第5単元は検索の案内を試すおまけだよ。先に保存するなら第6単元へ進もう。
         waitFor: advance
     - goto: kamishibai-authoring-guide__motivation
@@ -976,19 +976,19 @@ scenes:
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-guide__want
+        anchor: kamishibai-authoring-guide__want
         text: 星の場所は言葉で伝えられたよ。エディターの検索欄も指させる？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-guide__clarify
+        anchor: kamishibai-authoring-guide__clarify
         text: できるよ。案内する場所と、次に進む合図を見てみよう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-guide__answer
+        anchor: kamishibai-authoring-guide__answer
         text: 星の紙芝居にも何か足すの？
         waitFor: advance
     - goto: kamishibai-authoring-guide__feature
@@ -1017,19 +1017,19 @@ scenes:
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-guide__capability
+        anchor: kamishibai-authoring-guide__capability
         text: 発展編です。検索の見本で、案内がどの操作を待つか読み取ります。星の紙芝居はそのまま残します。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-guide__feature-0
+        anchor: kamishibai-authoring-guide__feature-0
         text: ここで使うのはどんな仕組み？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-guide__feature-1
+        anchor: kamishibai-authoring-guide__feature-1
         text:
           - span:
               text: Editor Guide
@@ -1047,13 +1047,13 @@ scenes:
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-guide__feature-2
+        anchor: kamishibai-authoring-guide__feature-2
         text: 例えば project.search は検索欄を指すよ。そこをクリックするまでお話を待たせられるよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-guide__how
+        anchor: kamishibai-authoring-guide__how
         text: 実際に案内が出るところを見たいな。
         waitFor: advance
     - goto: kamishibai-authoring-guide__practice
@@ -1082,31 +1082,31 @@ scenes:
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-guide__prepare
+        anchor: kamishibai-authoring-guide__prepare
         text: ②の星の紙芝居は閉じずに、講座一覧から「検索の見本」を開こう。読むだけでいいよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-guide__practice-0
+        anchor: kamishibai-authoring-guide__practice-0
         text: 星のスプライトで「a キーが押されたとき」を探そう。案内先と、待っている操作は何かな？
         waitFor: advance
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-guide__practice-1
+        anchor: kamishibai-authoring-guide__practice-1
         text: project.search は検索欄、click はクリックだね。操作の結果が変数「案内結果」に入るよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-guide__practice-2
+        anchor: kamishibai-authoring-guide__practice-2
         text: 実際に試すなら、見本の「コピーを作って編集」を押そう。コピーで a のかたまりをクリックすると、検索欄に案内が出るよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-guide__practice-3
+        anchor: kamishibai-authoring-guide__practice-3
         text: 検索欄を押すと案内が閉じるんだね。コピーを作らずに、見本を読んだだけでも次へ進めるよ。
         waitFor: advance
     - goto: kamishibai-authoring-guide__more
@@ -1135,7 +1135,7 @@ scenes:
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-guide__question
+        anchor: kamishibai-authoring-guide__question
         text: |-
           案内が待っているのはどっち？
           A　検索欄のクリック
@@ -1144,32 +1144,32 @@ scenes:
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-guide__explanation
+        anchor: kamishibai-authoring-guide__explanation
         text: A。検索欄をクリックしたら案内が閉じるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-guide__caution-0
+        anchor: kamishibai-authoring-guide__caution-0
         text: 検索欄はコピーを開いた編集画面の上にあるよ。会話や閲覧専用の画面には出ないよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-guide__caution-1
+        anchor: kamishibai-authoring-guide__caution-1
         text: クリックできても、探しているブロックが見つかったかは自分で確かめるんだね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-guide__caution-2
+        anchor: kamishibai-authoring-guide__caution-2
         text: Guideを組み込む作品を配る場合は、対応するPlus Editorと案内先が使えることを確認する。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-guide__takeaway
+        anchor: kamishibai-authoring-guide__takeaway
         text: 星の紙芝居を作ったタブに戻って、作品を保存しよう！
         waitFor: advance
     - goto: kamishibai-authoring-finish__motivation
@@ -1198,19 +1198,19 @@ scenes:
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-finish__want
+        anchor: kamishibai-authoring-finish__want
         text: できた！　友だちにも見せたいな。どのファイルを渡せばいいの？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-finish__clarify
+        anchor: kamishibai-authoring-finish__clarify
         text: いま作った紙芝居に名前を付けて保存しよう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-finish__answer
+        anchor: kamishibai-authoring-finish__answer
         text: 最初に開いた組み立て用の台本と、見分けられるようにするんだね。
         waitFor: advance
     - goto: kamishibai-authoring-finish__feature
@@ -1239,19 +1239,19 @@ scenes:
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-finish__capability
+        anchor: kamishibai-authoring-finish__capability
         text: 自分の紙芝居をSB3ファイルに保存します。開き直して、セリフ、星の色、場面の順を確かめます。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-finish__feature-0
+        anchor: kamishibai-authoring-finish__feature-0
         text: SB3って、何が入っているの？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-finish__feature-1
+        anchor: kamishibai-authoring-finish__feature-1
         text:
           - この作品では、
           - span:
@@ -1266,13 +1266,13 @@ scenes:
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-finish__feature-2
+        anchor: kamishibai-authoring-finish__feature-2
         text: 開き直して、書いたヒントが出るか、星が自分の色かを確かめよう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-finish__how
+        anchor: kamishibai-authoring-finish__how
         text: どのタブで保存すればいい？
         waitFor: advance
     - goto: kamishibai-authoring-finish__practice
@@ -1301,55 +1301,55 @@ scenes:
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-finish__prepare
+        anchor: kamishibai-authoring-finish__prepare
         text: 自分で組み立てたタブに戻ろう。ステージのコードに greet と find が縦に並んでいるかな？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-finish__practice-0
+        anchor: kamishibai-authoring-finish__practice-0
         text: 「ファイル」から「プロジェクトを保存」を選ぼう。名前の欄が出たら「ぼくの星」と書いてね。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-finish__practice-1
+        anchor: kamishibai-authoring-finish__practice-1
         text: 保存先に「SB3 ファイル」を選んで保存するよ。保存したフォルダーとファイル名も覚えておくね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-finish__practice-2
+        anchor: kamishibai-authoring-finish__practice-2
         text: 新しいタブで Plus Editor を開こう。「ファイル」→「SB3ファイルを開く」で、さっき保存した「ぼくの星.sb3」を選んでね。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-finish__opened-tab
+        anchor: kamishibai-authoring-finish__opened-tab
         text: 元の画面がそのままでも、別のタブが開いていたら、そっちを見ればいいんだね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-finish__confirm-project
+        anchor: kamishibai-authoring-finish__confirm-project
         text: 拡張の確認が出たら、内容と作った人を確かめて、信頼できるときだけ有効にしよう。左上に自分の作品名が出たかな？
         waitFor: advance
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-finish__missing-flag
+        anchor: kamishibai-authoring-finish__missing-flag
         text: 「ぼくの星」って出てる！　でも、緑の旗が見つからないよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-finish__open-run-view
+        anchor: kamishibai-authoring-finish__open-run-view
         text: 緑の旗が見えないときは、画面の上にある「実行画面を開く」を押そう。別のウィンドウが開いたら、そちらの左上を見てね。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-finish__practice-3
+        anchor: kamishibai-authoring-finish__practice-3
         text: 緑の旗を押して「紙芝居を始める」。昼にぼくのヒントが出た！　夜の星の色も、答えも合ってるよ。
         waitFor: advance
     - goto: kamishibai-authoring-finish__more
@@ -1378,7 +1378,7 @@ scenes:
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-finish__question
+        anchor: kamishibai-authoring-finish__question
         text: |-
           友だちに渡す前に、何を開いて試す？
           A　最初の組み立て用の台本
@@ -1387,26 +1387,26 @@ scenes:
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-finish__explanation
+        anchor: kamishibai-authoring-finish__explanation
         text: B。渡すファイルを自分で開いて、最後まで再生してみよう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
-        stableId: kamishibai-authoring-finish__caution-0
+        anchor: kamishibai-authoring-finish__caution-0
         text: 古いセリフが出たら、開いたファイル名と保存した時刻を確かめよう。編集したタブは確認が終わるまで残してね。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-finish__caution-1
+        anchor: kamishibai-authoring-finish__caution-1
         text: 友だちにも「Plus Editor で作品を開いて、旗がなければ『実行画面を開く』を押してね。緑の旗、紙芝居を始めるの順だよ」って伝えるね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
-        stableId: kamishibai-authoring-finish__takeaway
+        anchor: kamishibai-authoring-finish__takeaway
         text: これで完成！　次は星を月に描き替えて、ヒントと答えも変えてみよう。
         waitFor: advance
 bubbleStyles:

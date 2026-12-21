@@ -30,12 +30,12 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: motivation-1
+        anchor: motivation-1
         text: "目を閉じても、星を見つけた瞬間が分かるといいね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: motivation-2
+        anchor: motivation-2
         text: "お話の後ろで流れる音楽を BGM、発見を知らせる短い音を効果音にしよう。二つの音はもう②に入っているよ。"
         waitFor: advance
     - goto: feature
@@ -47,17 +47,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: feature-1
+        anchor: feature-1
         text: "Walk は繰り返し流れる曲だよ。その上にある追加設定の loop が繰り返し、volume が曲の音量だよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-2
+        anchor: feature-2
         text: "プラが話している間も、曲は続くんだね。Bell はいつ鳴るの？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-3
+        anchor: feature-3
         text: "「星はどこかな？」の後だよ。「終わるまで音」とあるから、ベルが鳴り終わってから次のセリフが始まるんだ。"
         waitFor: advance
     - goto: practice
@@ -69,27 +69,27 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: practice-1
+        anchor: practice-1
         text: "②は音が出るよ。小さめの音量で始めよう。曲の途中で、短い高い音がどの言葉の前に鳴るか聞いてね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-2
+        anchor: practice-2
         text: "「星を見つけた！」の直前だね。次は最初のセリフの前に鳴らしたいな。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-3
+        anchor: practice-3
         text: "止めて、まず「星を見つけた！」から下をまとめて横に外そう。残った青い Bell を横に外すと、一つだけ動かせるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-4
+        anchor: practice-4
         text: "「星を見つけた！」から下を「星はどこかな？」の下につなぎ直そう。Bell を紫の枠のすぐ下と最初のセリフの間へ差し込もう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-5
+        anchor: practice-5
         text: "再生し、最初にベル、その後に質問と発見の順になれば成功だよ。最後は曲も止まるか聞いてみよう。"
         waitFor: advance
     - goto: more
@@ -101,23 +101,23 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: more-1
+        anchor: more-1
         text: "ベルの後にセリフが出なくなったら、何を確かめる？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: more-2
+        anchor: more-2
         text: "外したセリフが find の枠の中につながったか見るよ。末尾の「BGM を止める」も一緒にね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: more-3
+        anchor: more-3
         text: "音だけ聞こえないときは、タブや実行画面の消音表示と Walk、Bell の名前を確認しよう。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: more-4
+        anchor: more-4
         text: "同じ音でも置く場所を変えると、発見の合図が始まりの合図になったよ！"
         waitFor: advance
 bubbleStyles:

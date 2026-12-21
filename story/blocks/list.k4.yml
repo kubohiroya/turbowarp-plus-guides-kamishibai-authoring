@@ -30,12 +30,12 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: motivation-1
+        anchor: motivation-1
         text: "一番星、二番星、三番星……星が増えるたびに、話すブロックを増やすの？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: motivation-2
+        anchor: motivation-2
         text: "第10単元では回数を決めたね。今回は一覧の中の組を、先頭から一つずつ使うよ。"
         waitFor: advance
     - goto: feature
@@ -47,22 +47,22 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: feature-1
+        anchor: feature-1
         text: "一組は { } で囲まれているよ。star が名前、clue がヒント。二つを一緒に入れておくと、取り違えにくいね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-2
+        anchor: feature-2
         text: "茶色の枠にある hint は何？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-3
+        anchor: feature-3
         text: "今手に取っている一組の呼び名だよ。上のセリフは hint.star で名前を、下は hint.clue でヒントを読むよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-4
+        anchor: feature-4
         text: "一組を読み終えたら次の組に持ち替えるんだ。だから同じ二つのブロックでいいんだね。"
         waitFor: advance
     - goto: practice
@@ -74,27 +74,27 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: practice-1
+        anchor: practice-1
         text: "②を再生し、「一番星」→「右上を見てね」→「二番星」→「丘の上だよ」と出るのを見よう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-2
+        anchor: practice-2
         text: "止めて、find の茶色い「一覧」のすぐ右を開こう。単元ページの「三組の一覧」を角かっこごと入れてね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-3
+        anchor: practice-3
         text: "枠の中の二つのセリフはそのままだね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-4
+        anchor: practice-4
         text: "確定して最初から再生しよう。三番星のヒントまで、名前とヒントが交互に合計6回出たら成功だよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-5
+        anchor: practice-5
         text: "慣れたら「左を見てね」だけ自分のヒントに替えて、最後だけ変わるか試してね。"
         waitFor: advance
     - goto: more
@@ -106,23 +106,23 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: more-1
+        anchor: more-1
         text: "三番星のヒントだけが読めない。どこを見直そう？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: more-2
+        anchor: more-2
         text: "三組目にも clue と書いたか、つづりと二重引用符を見るよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: more-3
+        anchor: more-3
         text: "全部読めなければ、一覧の外側の [ ] と組の間のコンマを確かめよう。入力例をもう一度貼ってもいいよ。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: more-4
+        anchor: more-4
         text: "次は登場人物の名前とあいさつを組にしてみたいな！"
         waitFor: advance
 bubbleStyles:

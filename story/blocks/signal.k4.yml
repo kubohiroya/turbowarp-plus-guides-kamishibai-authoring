@@ -30,12 +30,12 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: motivation-1
+        anchor: motivation-1
         text: "プラが合図したら、ぼくがジャンプするよ。着地するまで次の言葉を待っていてね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: motivation-2
+        anchor: motivation-2
         text: "左の一覧にある Moko が、モコの絵と動きをまとめた「スプライト」だよ。台本からモコに合図を送ろう。この合図をメッセージと呼ぶよ。"
         waitFor: advance
     - goto: feature
@@ -47,17 +47,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: feature-1
+        anchor: feature-1
         text: "プラが「モコ、お願い！」と言った下に、jump を送って待つブロックがあるよ。これは読む人には聞こえない合図だよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-2
+        anchor: feature-2
         text: "ぼくのスプライトには jump を受け取ったときに上へ、step なら左へ動くブロックがあるんだ。どちらも元の位置に戻るよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-3
+        anchor: feature-3
         text: "「送って待つ」だから、動きが終わってから「もどってきたね！」と話すよ。"
         waitFor: advance
     - goto: practice
@@ -69,37 +69,37 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: practice-1
+        anchor: practice-1
         text: "②を再生し、右のモコが上に動いて戻ってから、次の言葉が出るか見よう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-2
+        anchor: practice-2
         text: "止めて、ステージの find の中で「を送って待つ」の jump を半角小文字の step に替えよう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-3
+        anchor: practice-3
         text: "セリフの「モコ、お願い！」は変えなくていいんだね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-4
+        anchor: practice-4
         text: "再生し、モコが左に寄って元の位置に戻れば成功だよ。最後のセリフが出る時も見てね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-5
+        anchor: practice-5
         text: "赤い停止ボタンを押し、左の一覧の Moko をダブルクリックしよう。右側のコードで jump と step を受け取る二つのまとまりを探そう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-return
+        anchor: practice-return
         text: "ぼくのコードが出たら、緑の旗が見えなくなったよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-replay
+        anchor: practice-replay
         text: "右側の上で Moko の左隣にある「実行画面」タブを押そう。緑の旗が戻ったら、もう一度始めてモコが左に動くか見よう。"
         waitFor: advance
     - goto: more
@@ -111,23 +111,23 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: more-1
+        anchor: more-1
         text: "モコが動かずすぐ次の言葉が出たよ。まずどこを見る？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: more-2
+        anchor: more-2
         text: "送った step と受け取る step が同じか見るよ。大文字や余分な空白にも気をつけるね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: more-3
+        anchor: more-3
         text: "モコのコードを見た後、台本を直すときはステージのコードに戻ろう。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: more-4
+        anchor: more-4
         text: "合図の名前を変えるだけで別の動きを頼めたよ！"
         waitFor: advance
 bubbleStyles:
