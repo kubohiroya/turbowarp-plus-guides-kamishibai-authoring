@@ -139,8 +139,8 @@ scenes:
           - " にしよう。"
         figure:
           asset: figure_kamishibai_authoring_plan
-          alt: 場面を二つ考えるの説明図
-          caption: 場面を二つ考える
+          alt: 昼の場面でプラが右上を見てねと話し、次の夜の場面で星が見つかる。
+          caption: 紙芝居は場面の絵を順番に見せる
         waitFor: advance
     - Pura.say:
         styles:
@@ -187,13 +187,17 @@ scenes:
         styles:
           - pura
         anchor: kamishibai-authoring-plan__practice-0
-        text: ②が見えるかな？　まだ開いていなければ、講座一覧の「② 組み立て用の台本を開く」を押そう。
+        text: 画面を見てみよう。ぼくたちの会話と、ブロックが並ぶ「練習作品」の二つがあるよ。練習作品が見えないときは、講座のページで「練習作品を開く」を押してね。
+        figure:
+          asset: figure_kamishibai_authoring_screen
+          alt: パソコンの画面の図。広いところがブロックを動かす練習作品、横の細いところがプラとモコの会話。
+          caption: 会話を聞いて、練習作品で作る
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: kamishibai-authoring-plan__practice-1
-        text: ここがぼくの作業場所だね。次の単元でも同じ②を使うから、開いたままにしておくよ。
+        text: ここがぼくの作業場所だね。次の単元でも同じ練習作品を使うから、開いたままにしておくよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -242,7 +246,7 @@ scenes:
         anchor: kamishibai-authoring-plan__question
         text: |-
           最初にどこを編集する？
-          A　組み立て用のステージ
+          A　練習作品のステージ
           B　講座のモコのコード
           答えを考えてから次へ進もう。
         waitFor: advance
@@ -250,7 +254,7 @@ scenes:
         styles:
           - pura
         anchor: kamishibai-authoring-plan__explanation
-        text: A。自分の物語は、組み立て用の「ステージ」にあるよ。
+        text: A。自分の物語は、練習作品の「ステージ」にあるよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -262,7 +266,7 @@ scenes:
         styles:
           - moko
         anchor: kamishibai-authoring-plan__caution-1
-        text: ①はお話を聞くところ。②は自分で作るところだね。
+        text: 会話はお話を聞くところ。練習作品は自分で作るところだね。
         waitFor: advance
     - Moko.say:
         styles:
@@ -281,7 +285,7 @@ scenes:
         styles:
           - moko
         anchor: kamishibai-authoring-plan__takeaway
-        text: 昼はヒント、夜は答え。②はそのままで、第2単元ではプラに話してもらおう！
+        text: 昼はヒント、夜は答え。練習作品は開いたままで、第2単元ではプラに話してもらおう！
         waitFor: advance
     - goto: kamishibai-authoring-scene__motivation
   kamishibai-authoring-scene__motivation:
@@ -371,8 +375,8 @@ scenes:
           - " は、ぼくの立ち姿の絵の名前なんだ。"
         figure:
           asset: figure_kamishibai_authoring_scene
-          alt: 舞台とセリフを書くの説明図
-          caption: 舞台とセリフを書く
+          alt: 背景、登場、セリフの順に三つのブロックが並び、右の舞台でプラが話している。
+          caption: 台本は上から順番に動く
         waitFor: advance
     - Pura.say:
         styles:
@@ -419,7 +423,7 @@ scenes:
         styles:
           - pura
         anchor: kamishibai-authoring-scene__prepare
-        text: 第1単元で開いた組み立て用のタブに戻ろう。「ステージ」の「コード」で greet を探してね。
+        text: 第1単元で開いた練習作品に戻ろう。「ステージ」の「コード」で greet を探してね。
         waitFor: advance
     - Pura.say:
         styles:
@@ -600,8 +604,8 @@ scenes:
           - " は夜の背景。台本からこの名前で絵を選ぶんだ。"
         figure:
           asset: figure_kamishibai_authoring_assets
-          alt: 画像を指定するの説明図
-          caption: 画像を指定する
+          alt: 背景をNightにするブロックが、Nightという名札の付いた夜の絵につながる。
+          caption: 名前が同じ絵が出てくる
         waitFor: advance
     - Pura.say:
         styles:
@@ -813,8 +817,8 @@ scenes:
           - 」は夜に見せるものを入れた枠だよ。
         figure:
           asset: figure_kamishibai_authoring_navigate
-          alt: 場面をつなぐの説明図
-          caption: 場面をつなぐ
+          alt: 昼の台本の最後にシーンfindへ移るブロックがあり、夜の台本へ矢印が伸びる。
+          caption: 「へ移る」で次の場面へ
         waitFor: advance
     - Pura.say:
         styles:
@@ -855,7 +859,7 @@ scenes:
         styles:
           - pura
         anchor: kamishibai-authoring-navigate__prepare
-        text: 組み立て用の「ステージ」の「コード」を開こう。下へスクロールして、紫の「シーン find」を探してね。
+        text: 練習作品の「ステージ」の「コード」を開こう。下へスクロールして、紫の「シーン find」を探してね。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1053,8 +1057,8 @@ scenes:
           - を付けて呼び出せるんだ。
         figure:
           asset: figure_kamishibai_authoring_guide
-          alt: Editor の中を案内するの説明図
-          caption: Editor の中を案内する
+          alt: 左は作品のステージで話すプラ、右はエディターの検索欄を囲む案内。
+          caption: 案内できる場所は二つある
         waitFor: advance
     - Pura.say:
         styles:
@@ -1095,7 +1099,7 @@ scenes:
         styles:
           - pura
         anchor: kamishibai-authoring-guide__prepare
-        text: ②の星の紙芝居は閉じずに、講座一覧から「検索の見本」を開こう。読むだけでいいよ。
+        text: 星の紙芝居を作っている練習作品は閉じずに、講座のページから「検索の見本」を開こう。読むだけでいいよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1223,7 +1227,7 @@ scenes:
         styles:
           - moko
         anchor: kamishibai-authoring-finish__answer
-        text: 最初に開いた組み立て用の台本と、見分けられるようにするんだね。
+        text: 最初に開いた練習作品と、見分けられるようにするんだね。
         waitFor: advance
     - goto: kamishibai-authoring-finish__feature
   kamishibai-authoring-finish__feature:
@@ -1272,8 +1276,8 @@ scenes:
           - を一つにまとめたファイルだよ。
         figure:
           asset: figure_kamishibai_authoring_finish
-          alt: 書き出して開き直すの説明図
-          caption: 書き出して開き直す
+          alt: 作品をSB3ファイルに保存し、開き直して緑の旗で再生する三つの手順。
+          caption: 保存して、開き直して確かめる
         waitFor: advance
     - Pura.say:
         styles:
@@ -1393,7 +1397,7 @@ scenes:
         anchor: kamishibai-authoring-finish__question
         text: |-
           友だちに渡す前に、何を開いて試す？
-          A　最初の組み立て用の台本
+          A　最初の練習作品
           B　自分が保存したSB3ファイル
         waitFor: advance
     - Pura.say:
@@ -1455,6 +1459,12 @@ assets:
   figure_kamishibai_authoring_plan:
     kind: image
     file: lessons/figures/plan.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_kamishibai_authoring_screen:
+    kind: image
+    file: lessons/figures/screen.svg
     delivery: embedded
     loading: eager
     retention: story

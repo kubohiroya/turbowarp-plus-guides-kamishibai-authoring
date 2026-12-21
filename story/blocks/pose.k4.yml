@@ -19,7 +19,7 @@ variables:
   summary: ひじを曲げる、腕を広げる。二つのポーズを順に認識すると、昼から星の夜に進みます。
   motivation_title: やってみたいこと
   feature_title: ブロックの読み方
-  practice_title: ②の練習作品を変えてみよう
+  practice_title: 練習作品を変えてみよう
   more_title: 確かめよう
 scenes:
   motivation:
@@ -36,7 +36,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: motivation-2
-        text: "まずは②の「手動練習」を見よう。ここではカメラを使わずに、場面が変わるところを作るよ。"
+        text: "まずは練習作品を見よう。ここではカメラを使わずに、場面が変わるところを作るよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -46,7 +46,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: motivation-4
-        text: "今の合図はクリック。今度は③の見本の図で、ポーズを合図にする仕組みを見てみよう。"
+        text: "今の合図はクリック。今度はカメラ版の図で、ポーズを合図にする仕組みを見てみよう。"
         waitFor: advance
     - goto: feature
   feature:
@@ -58,7 +58,10 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: feature-1
-        text: "紫の dance の属性にある recognitionModel は、使う認識モデルの名前を指定するよ。"
+        text:
+          - "紫の dance の属性にある recognitionModel は、使う"
+          - { span: { text: "認識モデル", style: keyword } }
+          - "の名前を指定するよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -68,7 +71,14 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: feature-3
-        text: "カメラに映った姿勢が、学習したどのポーズに近いかを調べるよ。ポーズに付けた名前をラベルと呼ぶよ。"
+        text:
+          - "カメラに映った姿勢が、学習したどのポーズに近いかを調べるよ。ポーズに付けた名前を"
+          - { span: { text: "ラベル", style: keyword } }
+          - "と呼ぶよ。"
+        figure:
+          asset: figure_pose
+          alt: "カメラに映ったポーズをモデルが見分け、dance1とdance2の順にそろうと夜へ進む。"
+          caption: "ポーズが、進む合図になる"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -90,17 +100,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-1
-        text: "②を止めて、find のセリフを「星がこたえてくれた！」に変えよう。クリックのあとにその文が出れば成功だよ。"
+        text: "練習作品を止めて、find のセリフを「星がこたえてくれた！」に変えよう。クリックのあとにその文が出れば成功だよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-2
-        text: "③は別のファイルだね。カメラを使わないときは図だけ見て進めるよ。"
+        text: "カメラ版は別のファイルだね。カメラを使わないときは図だけ見て進めるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-3
-        text: "カメラを使ってよいときは、周りの人が映らない場所で③を開こう。再生開始時にカメラの許可を求められることがあるよ。"
+        text: "カメラを使ってよいときは、周りの人が映らない場所でカメラ版を開こう。再生開始時にカメラの許可を求められることがあるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -115,7 +125,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-6
-        text: "自分で組むときは③の「コピーを作って編集」を押そう。dance の属性を残し、「ポーズ」から赤い枠と手順を出し、二つのラベルを順に入れるよ。"
+        text: "自分で組むときはカメラ版の「コピーを作って編集」を押そう。dance の属性を残し、「ポーズ」から赤い枠と手順を出し、二つのラベルを順に入れるよ。"
         waitFor: advance
     - goto: more
   more:
@@ -149,10 +159,19 @@ bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
   pura: { fillColor: '#cfe2ff' }
   moko: { fillColor: '#d3f1c8' }
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_pose:
+    kind: image
+    file: figures/pose.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

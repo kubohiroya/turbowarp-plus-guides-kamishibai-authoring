@@ -78,8 +78,8 @@ scenes:
           - " にしよう。"
         figure:
           asset: figure_kamishibai_authoring_plan
-          alt: "場面を二つ考えるの説明図"
-          caption: "場面を二つ考える"
+          alt: "昼の場面でプラが右上を見てねと話し、次の夜の場面で星が見つかる。"
+          caption: "紙芝居は場面の絵を順番に見せる"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -107,12 +107,16 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-0
-        text: ②が見えるかな？　まだ開いていなければ、講座一覧の「② 組み立て用の台本を開く」を押そう。
+        text: 画面を見てみよう。ぼくたちの会話と、ブロックが並ぶ「練習作品」の二つがあるよ。練習作品が見えないときは、講座のページで「練習作品を開く」を押してね。
+        figure:
+          asset: figure_kamishibai_authoring_screen
+          alt: "パソコンの画面の図。広いところがブロックを動かす練習作品、横の細いところがプラとモコの会話。"
+          caption: "会話を聞いて、練習作品で作る"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-1
-        text: ここがぼくの作業場所だね。次の単元でも同じ②を使うから、開いたままにしておくよ。
+        text: ここがぼくの作業場所だね。次の単元でも同じ練習作品を使うから、開いたままにしておくよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -142,14 +146,14 @@ scenes:
         anchor: question
         text: |-
           最初にどこを編集する？
-          A　組み立て用のステージ
+          A　練習作品のステージ
           B　講座のモコのコード
           答えを考えてから次へ進もう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: explanation
-        text: A。自分の物語は、組み立て用の「ステージ」にあるよ。
+        text: A。自分の物語は、練習作品の「ステージ」にあるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -159,7 +163,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: caution-1
-        text: ①はお話を聞くところ。②は自分で作るところだね。
+        text: 会話はお話を聞くところ。練習作品は自分で作るところだね。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -175,7 +179,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: takeaway
-        text: 昼はヒント、夜は答え。②はそのままで、第2単元ではプラに話してもらおう！
+        text: 昼はヒント、夜は答え。練習作品は開いたままで、第2単元ではプラに話してもらおう！
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
@@ -188,6 +192,12 @@ assets:
   figure_kamishibai_authoring_plan:
     kind: image
     file: figures/plan.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_kamishibai_authoring_screen:
+    kind: image
+    file: figures/screen.svg
     delivery: embedded
     loading: eager
     retention: story

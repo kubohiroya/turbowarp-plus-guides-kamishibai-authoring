@@ -2,7 +2,7 @@ kamishibai: '4.0'
 assets: {Day: backdrop, Night: backdrop, PuraIdle: 'costume:Pura', MokoIdle: 'costume:Moko'}
 actors: {Pura: PuraIdle, Moko: MokoIdle}
 cover: {backdrop: Day}
-titleScreen: {title: ふたつの星}
+titleScreen: {title: 練習作品, subtitle: "第25単元　総合演習　自分だけの紙芝居"}
 ending:
   card: {title: おしまい, seconds: 3}
   returnToTitle: true

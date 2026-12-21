@@ -4,7 +4,7 @@ for (const example of document.querySelectorAll('.example')) {
     const input = example.querySelector('input[data-field]');
     const button = document.createElement('button');
     button.type = 'button';
-    button.textContent = input ? '②に貼る内容をコピー' : '例をコピー';
+    button.textContent = input ? '練習作品に貼る内容をコピー' : '例をコピー';
     button.setAttribute('aria-label', example.querySelector('h3').textContent + 'をコピー');
     const status = document.createElement('span');
     status.setAttribute('role', 'status');

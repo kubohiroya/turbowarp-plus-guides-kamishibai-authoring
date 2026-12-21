@@ -74,8 +74,8 @@ scenes:
           - " は、ぼくの立ち姿の絵の名前なんだ。"
         figure:
           asset: figure_kamishibai_authoring_scene
-          alt: "舞台とセリフを書くの説明図"
-          caption: "舞台とセリフを書く"
+          alt: "背景、登場、セリフの順に三つのブロックが並び、右の舞台でプラが話している。"
+          caption: "台本は上から順番に動く"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -103,7 +103,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: prepare
-        text: 第1単元で開いた組み立て用のタブに戻ろう。「ステージ」の「コード」で greet を探してね。
+        text: 第1単元で開いた練習作品に戻ろう。「ステージ」の「コード」で greet を探してね。
         waitFor: advance
     - Pura.say:
         styles: [pura]

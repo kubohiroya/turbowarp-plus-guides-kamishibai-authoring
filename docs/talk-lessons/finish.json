@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "最初に開いた組み立て用の台本と、見分けられるようにするんだね。",
+          "text": "最初に開いた練習作品と、見分けられるようにするんだね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -332,7 +332,7 @@
         {
           "id": "question",
           "actor": "pura",
-          "text": "友だちに渡す前に、何を開いて試す？\nA　最初の組み立て用の台本\nB　自分が保存したSB3ファイル",
+          "text": "友だちに渡す前に、何を開いて試す？\nA　最初の練習作品\nB　自分が保存したSB3ファイル",
           "placement": {
             "pura": {
               "target": "code.workspace",

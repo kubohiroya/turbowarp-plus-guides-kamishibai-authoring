@@ -9,6 +9,7 @@ actors:
   Moko: MokoIdle
 cover:
   backdrop: Day
+titleScreen: {title: 練習作品, subtitle: "第14単元　ボタンで行き先を選ぶ"}
 scenes:
   choose:
     - stage: Day

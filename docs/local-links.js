@@ -9,7 +9,7 @@
     const opening = document.querySelector('[data-opening]');
     if (!preview) for (const item of document.querySelectorAll('[data-paired]')) item.remove();
     if (!preview && opening) {
-        opening.textContent = '練習の進め方を開き、①と②のSB3を保存して別々のタブで開きます。';
+        opening.textContent = '練習の進め方を開き、会話と練習作品のSB3を保存して別々のタブで開きます。';
         for (const item of document.querySelectorAll('[data-manual], [data-download]')) item.hidden = true;
     }
     for (const link of document.querySelectorAll('[data-project], [data-lesson]')) {

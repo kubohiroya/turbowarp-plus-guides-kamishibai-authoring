@@ -2,6 +2,7 @@ kamishibai: '4.0'
 assets: {Day: backdrop, Night: backdrop, PuraIdle: 'costume:Pura', MokoIdle: 'costume:Moko'}
 actors: {Pura: PuraIdle, Moko: MokoIdle}
 cover: {backdrop: Day}
+titleScreen: {title: 練習作品, subtitle: "第11単元　クリックで道を選ぶ"}
 scenes:
   choose:
     - stage: Day

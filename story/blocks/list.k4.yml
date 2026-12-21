@@ -19,7 +19,7 @@ variables:
   summary: 星の名前とヒントを一組ずつ一覧に入れます。組を一つ足すだけで、同じ二つのセリフをもう一度使えます。
   motivation_title: やってみたいこと
   feature_title: ブロックの読み方
-  practice_title: ②の練習作品を変えてみよう
+  practice_title: 練習作品を変えてみよう
   more_title: 確かめよう
 scenes:
   motivation:
@@ -36,7 +36,10 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: motivation-2
-        text: "第10単元では回数を決めたね。今回は一覧の中の組を、先頭から一つずつ使うよ。"
+        text:
+          - "第10単元では回数を決めたね。今回は"
+          - { span: { text: "一覧", style: keyword } }
+          - "の中の組を、先頭から一つずつ使うよ。"
         waitFor: advance
     - goto: feature
   feature:
@@ -58,7 +61,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: feature-3
-        text: "今手に取っている一組の呼び名だよ。上のセリフは hint.star で名前を、下は hint.clue でヒントを読むよ。"
+        text:
+          - { span: { text: "今手に取っている一組", style: keyword } }
+          - "の呼び名だよ。上のセリフは hint.star で名前を、下は hint.clue でヒントを読むよ。"
+        figure:
+          asset: figure_list
+          alt: "星の名前とヒントの組が三つ並び、hintが今読む一組を指す。"
+          caption: "一覧を、上から一つずつ読む"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -75,7 +84,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-1
-        text: "②を再生し、「一番星」→「右上を見てね」→「二番星」→「丘の上だよ」と出るのを見よう。"
+        text: "練習作品を再生し、「一番星」→「右上を見てね」→「二番星」→「丘の上だよ」と出るのを見よう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -129,10 +138,19 @@ bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
   pura: { fillColor: '#cfe2ff' }
   moko: { fillColor: '#d3f1c8' }
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_list:
+    kind: image
+    file: figures/list.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

@@ -19,7 +19,7 @@ variables:
   summary: 昼の選択を変数に記録します。二つの道がいったん同じ夜の場面に集まり、そこから結末が分かれます。
   motivation_title: やってみたいこと
   feature_title: ブロックの読み方
-  practice_title: ②の練習作品を変えてみよう
+  practice_title: 練習作品を変えてみよう
   more_title: 確かめよう
 scenes:
   motivation:
@@ -36,7 +36,10 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: motivation-2
-        text: "第14単元のボタンと第9単元の変数を組み合わせよう。route という箱に、選んだ道の名前を入れるよ。"
+        text:
+          - "第14単元のボタンと第9単元の変数を組み合わせよう。"
+          - { span: { text: "route", style: keyword } }
+          - " という箱に、選んだ道の名前を入れるよ。"
         waitFor: advance
     - goto: feature
   feature:
@@ -49,6 +52,10 @@ scenes:
         styles: [pura]
         anchor: feature-1
         text: "空なら sky、丘なら hill を route に入れて、両方とも night に移るよ。"
+        figure:
+          asset: figure_memory
+          alt: "昼の選択をrouteの箱に入れ、同じ夜の場面を通ったあと、箱の中身で結末が分かれる。"
+          caption: "選んだ道を、箱に覚えておく"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -58,7 +65,10 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: feature-3
-        text: "night の分岐 dest が、台本の上の方にある同じ名前の決まりを使うんだ。route が sky なら skyEnd、それ以外なら hillEnd だよ。"
+        text:
+          - "night の"
+          - { span: { text: "分岐", style: keyword } }
+          - " dest が、台本の上の方にある同じ名前の決まりを使うんだ。route が sky なら skyEnd、それ以外なら hillEnd だよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -75,7 +85,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-1
-        text: "②で空と丘を一度ずつ選ぼう。毎回、緑の旗から始めて「夜になったよ」の次の言葉を比べよう。"
+        text: "練習作品で空と丘を一度ずつ選ぼう。毎回、緑の旗から始めて「夜になったよ」の次の言葉を比べよう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -129,10 +139,19 @@ bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
   pura: { fillColor: '#cfe2ff' }
   moko: { fillColor: '#d3f1c8' }
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_memory:
+    kind: image
+    file: figures/memory.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

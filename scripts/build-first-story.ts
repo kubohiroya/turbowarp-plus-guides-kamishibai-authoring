@@ -16,6 +16,9 @@ export async function buildFirstStory(root: string) {
     files['tw-plus/workspace.json'] = strToU8(JSON.stringify(editorWorkspace(project, {
         'lesson-practice': {kind: 'sprite', name: 'Stage', stage: true, section: 0}
     }, 'drawer')));
+    const titleScreen = Object.values(blocks).find((b: any) => b.opcode.endsWith('__titleScreen')) as any;
+    const info = JSON.parse(titleScreen.inputs.VALUE[1][1]);
+    titleScreen.inputs.VALUE[1][1] = JSON.stringify({...info, title: '練習作品'});
     const greet = Object.values(blocks).find((b: any) =>
         b.opcode.endsWith('__scene') && b.inputs.SCENE[1][1] === 'greet') as any;
     const detach = (parent: any, command: string, y: number) => {

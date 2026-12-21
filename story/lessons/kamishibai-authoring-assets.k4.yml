@@ -76,8 +76,8 @@ scenes:
           - " は夜の背景。台本からこの名前で絵を選ぶんだ。"
         figure:
           asset: figure_kamishibai_authoring_assets
-          alt: "画像を指定するの説明図"
-          caption: "画像を指定する"
+          alt: "背景をNightにするブロックが、Nightという名札の付いた夜の絵につながる。"
+          caption: "名前が同じ絵が出てくる"
         waitFor: advance
     - Pura.say:
         styles: [pura]

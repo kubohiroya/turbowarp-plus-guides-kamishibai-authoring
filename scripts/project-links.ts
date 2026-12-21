@@ -33,5 +33,5 @@ export function pairedLink(root: string, exercise: string, tutorial: string, lab
     ${pairedHelp}`;
 }
 
-export const pairedHelp = `<p data-paired>①の会話を聞きながら②の作品を編集できます。②を止めても会話は続きます。「講座を終了」で②の実行も止まり、編集した内容は残ります。閉じる前に保存しましょう。</p>
-    <p data-paired>別々のタブで開くときは、下の①と②を使います。</p>`;
+export const pairedHelp = `<p data-paired>会話を聞きながら練習作品を編集できます。練習作品を止めても会話は続きます。「講座を終了」で練習作品の実行も止まり、編集した内容は残ります。閉じる前に保存しましょう。</p>
+    <p data-paired>別々のタブで開くときは、下の「会話」と「練習作品」を使います。</p>`;

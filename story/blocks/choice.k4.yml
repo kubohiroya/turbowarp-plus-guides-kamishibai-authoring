@@ -19,7 +19,7 @@ variables:
   summary: 「空を探す」「丘を探す」の二つのボタンを出し、読む人が選んだ場面へ進めます。
   motivation_title: やってみたいこと
   feature_title: ブロックの読み方
-  practice_title: ②の練習作品を変えてみよう
+  practice_title: 練習作品を変えてみよう
   more_title: 確かめよう
 scenes:
   motivation:
@@ -36,7 +36,9 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: motivation-2
-        text: "選択肢のボタンを使おう。読む人は「空を探す」と「丘を探す」を見てから選べるよ。"
+        text:
+          - { span: { text: "選択肢のボタン", style: keyword } }
+          - "を使おう。読む人は「空を探す」と「丘を探す」を見てから選べるよ。"
         waitFor: advance
     - goto: feature
   feature:
@@ -58,7 +60,16 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: feature-3
-        text: "button の中の text が見せる言葉。scene は飛んでいく場面の名前だよ。今回は言葉だけを変えよう。"
+        text:
+          - "button の中の text が"
+          - { span: { text: "見せる言葉", style: keyword } }
+          - "。scene は飛んでいく"
+          - { span: { text: "場面の名前", style: keyword } }
+          - "だよ。今回は言葉だけを変えよう。"
+        figure:
+          asset: figure_choice
+          alt: "空を探すボタンはskyへ、丘を探すボタンはhillへ進み、最後は同じ場面に集まる。"
+          caption: "ボタンの言葉と、行き先は別"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -75,7 +86,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-1
-        text: "②で「空を探す」を押そう。プラの「空の星だ！」を読んだら、緑の旗から始め直して「丘を探す」も押そう。"
+        text: "練習作品で「空を探す」を押そう。プラの「空の星だ！」を読んだら、緑の旗から始め直して「丘を探す」も押そう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -129,10 +140,19 @@ bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
   pura: { fillColor: '#cfe2ff' }
   moko: { fillColor: '#d3f1c8' }
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_choice:
+    kind: image
+    file: figures/choice.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

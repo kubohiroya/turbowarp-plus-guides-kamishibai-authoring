@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
+import {speechFigures} from '../scripts/lesson-dsl.ts';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readFile} from 'node:fs/promises';
@@ -65,7 +66,12 @@ test('nineteen block lessons pair a play-only conversation with the matching edi
         assert.equal(component.application.startup, 'story');
         assert.equal(component.artifact.controlProfile, 'tutorial');
         const practiceTitle = lesson.manifest.sections[2].title;
-        assert.match(practiceTitle, /^②/);
+        assert.equal(practiceTitle, '練習作品を変えてみよう');
+        // Link numbers are not shown on the exercise, so the conversation calls it by name.
+        assert.doesNotMatch(source, /[①②③]/);
+        const practice = JSON.parse(strFromU8(unzipSync(await readFile(docs + exercise))['project.json']));
+        const title = JSON.parse((Object.values(practice.targets[0].blocks) as any[]).find(b => b.opcode.endsWith('__titleScreen')).inputs.VALUE[1][1]);
+        assert.deepEqual(title, {title: '練習作品', subtitle: lesson.document.variables.title});
         assert.ok(page.includes('<h2>' + practiceTitle + '</h2>'));
         const {panels, project: signature} = JSON.parse(strFromU8(archive['tw-plus/workspace.json'])).slices.workspace;
         assert.ok(!signatures.has(signature), id + ' shares another lesson’s saved layout');
@@ -290,6 +296,21 @@ test('every tutorial page offers a parent link and a direct route to the three u
             [catalog, '専門講座一覧']
         ], file);
         assert.equal(links.at(-1)![0], parent, file);
+    }
+});
+
+test('every unit explains its idea with a picture in the conversation and on its page', async () => {
+    for (const {id, document} of await readBlockLessons(root)) {
+        const pictures = [...speechFigures(document).values()];
+        assert.equal(pictures.length, id === 'signal' ? 4 : 1, id);
+        const page = await read(id + '.html');
+        for (const {file, alt} of pictures) {
+            assert.ok(alt.length > 15, file);
+            assert.ok(page.includes(`src="${file}"`), id + ': ' + file);
+            assert.deepEqual(await readFile(docs + file), await readFile(root + '/story/blocks/' + file));
+            // The chat view shows only the alt text when a picture has an image or another reference.
+            assert.doesNotMatch(await read(file), /<image|<style|href=|url\(/, file);
+        }
     }
 });
 

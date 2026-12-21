@@ -176,7 +176,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "第1単元で開いた組み立て用のタブに戻ろう。「ステージ」の「コード」で greet を探してね。",
+          "text": "第1単元で開いた練習作品に戻ろう。「ステージ」の「コード」で greet を探してね。",
           "placement": {
             "pura": {
               "target": "sprite.list",
