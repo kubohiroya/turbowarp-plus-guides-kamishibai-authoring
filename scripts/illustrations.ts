@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-// The chat view refuses SVG images and external references, so the actors are paths traced from story/assets/*.png.
+// The chat view refuses SVG images and external references, so the actors are paths traced from the PNG expressions.
 // Pictures shown inside Pura and Moko's conversation. The chat column is narrow, so keep labels at 17px or larger.
 import {readFile, mkdir, writeFile} from 'node:fs/promises';
 import path from 'node:path';

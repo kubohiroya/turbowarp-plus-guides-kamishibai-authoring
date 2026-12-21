@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {strFromU8, strToU8, unzipSync, zipSync} from 'fflate';
 import {projectRoot} from './app-dependency.ts';
+import {drawingSize, mokoScale, practiceDrawing} from './cast-art.ts';
 
 // Short original cues, rendered as mono 16-bit PCM at build time.
 function melody(notes: number[], duration: number) {
@@ -52,9 +53,9 @@ export async function practiceAssets(base: Uint8Array, id: string) {
     }
     if (id === 'faces') {
         for (const [name, expression] of [['Wow', 'surprise'], ['Happy', 'celebrate']]) {
-            const image = await readFile(projectRoot + '/story/assets/moko-' + expression + '.png');
-            moko.costumes.push({...asset(name, 'png', image), bitmapResolution: 2,
-                rotationCenterX: image.readUInt32BE(16) / 2, rotationCenterY: image.readUInt32BE(20) / 2});
+            const image = practiceDrawing(await readFile(projectRoot + '/story/assets/moko-' + expression + '.svg'), mokoScale);
+            const [width, height] = drawingSize(image);
+            moko.costumes.push({...asset(name, 'svg', image), rotationCenterX: width / 2, rotationCenterY: height / 2});
         }
     }
     if (id === 'signal') {

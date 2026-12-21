@@ -281,6 +281,8 @@ test('the six lessons and combined player keep the source without editor control
         for (const actor of ['Pura', 'Moko', 'Heading']) {
             const target = project.targets.find((t: any) => t.name === actor);
             assert.ok(target); assert.deepEqual(target.blocks, {});
+            // Plus Editor's chat shows a speaker only when the costume is a PNG.
+            if (actor !== 'Heading') assert.ok(target.costumes.every((c: any) => c.dataFormat === 'png'), actor + ' would vanish from the chat');
         }
         const workspace = JSON.parse(strFromU8(files['tw-plus/workspace.json']));
         assert.deepEqual(project.targets.map(t => t.name), ['Stage', 'Pura', 'Moko', 'Heading']);
