@@ -269,8 +269,7 @@ test('the costumes swap behind Pura and the ending card returns to the edited ti
 });
 
 test('every tutorial page offers a parent link and a direct route to the three upper indexes', async () => {
-    const intro = 'https://kubohiroya.github.io/turbowarp-plus-guides-intro/';
-    const catalog = intro + 'talk-lessons/specialists.html';
+    const catalog = 'https://kubohiroya.github.io/turbowarp-plus-guides-intro/talk-lessons/specialists.html';
     const project = 'https://kubohiroya.github.io/turbowarp-plus-packages/';
     const pages = new Map([
         ['../index.html', catalog],
@@ -283,10 +282,14 @@ test('every tutorial page offers a parent link and a direct route to the three u
         const page = await read(file);
         const navs = [...page.matchAll(/data-guide-up[^>]*>(.*?)<\/div>/gs)];
         assert.equal(navs.length, 1, file);
-        const links = [...navs[0][1].matchAll(/href="([^"]+)"/g)].map(m => m[1]);
-        assert.equal(links[0], parent, file);
-        assert.deepEqual(links.slice(-3), [catalog, intro, project]);
-        assert.match(navs[0][1], /↑ 上へ/);
+        const links = [...navs[0][1].matchAll(/href="([^"]+)">([^<]+)<\/a>/g)].map(m => [m[1], m[2]]);
+        assert.equal(links[0][0], parent, file);
+        assert.match(links[0][1], /^↑ /, file);
+        assert.deepEqual(links.slice(-3), [
+            [catalog, parent === catalog ? '↑ 専門講座一覧' : '専門講座一覧'],
+            [project + 'courses.html', '全講座一覧'],
+            [project, 'TurboWarp Plus プロジェクト']
+        ], file);
     }
 });
 
