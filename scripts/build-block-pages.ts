@@ -16,7 +16,7 @@ const page = (title: string, body: string) => `<!doctype html>
 ${body}</main><script src="../local-links.js"></script><script src="examples.js"></script></body></html>
 `;
 const talkWith = (pictures: ReturnType<typeof speechFigures>) => (steps: any[]) => steps.map(({id, actor, text}) => `<div class="line ${actor}">
-<img width="54" height="50" alt="${actor === 'pura' ? 'プラ' : 'モコ'}" src="../talk-lessons/assets/${actor === 'pura' ? 'pura-explain' : 'moko-think'}.png"><p>${html(text)}</p></div>${picture(pictures.get(id))}`).join('\n');
+<img width="54" height="50" alt="${actor === 'pura' ? 'プラ' : 'モコ'}" src="../talk-lessons/assets/${actor === 'pura' ? 'pura-explain' : 'moko-think'}.svg"><p>${html(text)}</p></div>${picture(pictures.get(id))}`).join('\n');
 const picture = (item?: {file: string; alt: string}) => item ? `
 <figure class="picture"><img src="${item.file}" width="480" height="360" loading="lazy" alt="${html(item.alt)}"></figure>` : '';
 const poses = `<figure class="poses">

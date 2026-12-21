@@ -127,6 +127,18 @@ async function practice(id: string) {
     return {project, by, play};
 }
 
+test('the practice works draw both characters as SVG at the size their scripts expect', async () => {
+    const sizes: Record<string, number[]> = {Pura: [328, 300], Moko: [82, 75]};
+    for (const {id} of manifest.practice) {
+        for (const target of (await practice(id)).project.targets.filter((t: any) => t.name in sizes)) {
+            for (const costume of target.costumes) {
+                assert.equal(costume.dataFormat, 'svg', id);
+                assert.deepEqual([costume.rotationCenterX, costume.rotationCenterY], sizes[target.name], id);
+            }
+        }
+    }
+});
+
 test('an included scene can be edited independently and a macro takes a different argument at each call', async () => {
     const split = await practice('include');
     assert.equal(split.by('includeBlocks')[0].inputs.LABEL[1][1], 'night.k4.yml');

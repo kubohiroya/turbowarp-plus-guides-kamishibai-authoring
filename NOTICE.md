@@ -8,6 +8,8 @@ SB3は公式 [Kamishibai App 4.0.115](https://github.com/kubohiroya/turbowarp-ka
 
 会話版の練習スプライトと星のSVGは、このリポジトリの生成スクリプトから生成します。プラ・モコは既存の同梱画像を使用し、各素材の出典記録を保持します。会話版の画面・状態管理・案内は独立したEditor Guideパッケージが担当し、AppベースSB3は従来の紙芝居版と指定されたスターターに使用します。
 
+教材で使うプラとモコの絵は、原画のPNGをパスだけのSVGに変換したものです（AI支援を使用）。会話用のSB3には原画のPNGを使っています。原画と同じ条件で利用できます。
+
 ## ブロック台本編
 
 第12単元のポーズ認識モデルと見本の絵は [TurboWarp 紙芝居サンプルの浦島太郎](https://github.com/kubohiroya/turbowarp-kamishibai-samples/tree/eb85234a2bbb6f0ef091c5ffda9fa2ad2b27de47/stories/urashima) から使用しました。[配布元のライセンス表示](https://github.com/kubohiroya/turbowarp-kamishibai-samples/blob/eb85234a2bbb6f0ef091c5ffda9fa2ad2b27de47/stories/urashima/LICENSES.md) に従い、いずれも [MPL-2.0](LICENSE.MPL-2.0) で提供します。
@@ -17,4 +19,4 @@ SB3は公式 [Kamishibai App 4.0.115](https://github.com/kubohiroya/turbowarp-ka
 
 各単元のブロック図は、本講座の練習作品を TurboWarp Plus Editor で表示した画面です。
 
-第19単元の Walk と Bell は、本講座用に [生成スクリプト](scripts/practice-assets.ts) で合成した音です。第20単元の [星](exercises/blocks/gold.svg) は入門編の夜空の星をもとに作成しました。第22単元の表情には同梱の `moko-surprise.png` と `moko-celebrate.png` を使っています。
+第19単元の Walk と Bell は、本講座用に [生成スクリプト](scripts/practice-assets.ts) で合成した音です。第20単元の [星](exercises/blocks/gold.svg) は入門編の夜空の星をもとに作成しました。第22単元の表情には同梱の `moko-surprise.svg` と `moko-celebrate.svg` を使っています。
