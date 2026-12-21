@@ -35,7 +35,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: できた！　友だちにも見せたいな。どのファイルを渡せばいいの？
+        text: "できた！　友だちにも見せたいな。どのファイルを渡せばいいの？ お弁当箱ごと渡すわけにはいかないし。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

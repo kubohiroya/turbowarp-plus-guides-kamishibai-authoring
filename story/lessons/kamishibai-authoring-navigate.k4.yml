@@ -35,7 +35,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 夜空を描いたのに、お話はまだ昼だけだよ。
+        text: "夜空を描いたのに、お話はまだ昼だけだよ。このままだと、ずっとお昼寝の紙芝居になっちゃう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
