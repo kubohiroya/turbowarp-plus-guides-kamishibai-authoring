@@ -30,12 +30,12 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: motivation-1
+        anchor: motivation-1
         text: "友だちに見せるなら、最初に題名、最後に「読んでくれてありがとう」って出したい！"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: motivation-2
+        anchor: motivation-2
         text: "表紙と終わりのカードを付けよう。読み終わったら表紙に戻って、何度でも始められるよ。"
         waitFor: advance
     - goto: feature
@@ -47,17 +47,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: feature-1
+        anchor: feature-1
         text: "②のステージには紫のまとまりが二つあるよ。下にある「紙芝居の設定」を見よう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-2
+        anchor: feature-2
         text: "「起動画面の作品情報」の title が題名だね。「自然終演」って何？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-3
+        anchor: feature-3
         text: "台本を最後まで読み終えたときのこと。card の title は最後の一言で、seconds は表示する秒数。returnToTitle が true なら表紙に戻るよ。"
         waitFor: advance
     - goto: practice
@@ -69,27 +69,27 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: practice-1
+        anchor: practice-1
         text: "②の緑の旗を押そう。表紙に「星を見つけよう」と出たら、その下の「紙芝居を始める」を押そう。「星を見つけた！」の後は何も押さず、「おしまい」から表紙に戻るのを待とう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-2
+        anchor: practice-2
         text: "止めて、コードの下の方にある「紙芝居の設定」を見つけよう。「起動画面の作品情報」に単元ページの「新しい題名」を入れよう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-3
+        anchor: practice-3
         text: "背景の Day が入った「表紙」はそのままにするんだね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-4
+        anchor: practice-4
         text: "その下の「自然終演の設定」に「最後のカード」の例を入れよう。題名の白い欄に新しい題名が入ったら、緑の旗から始めよう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-5
+        anchor: practice-5
         text: "最後の一言が約5秒見えて最初の画面に戻ったら、同じ方法でもう一度始めよう。最初のセリフを読めたら完成だよ。"
         waitFor: advance
     - goto: more
@@ -101,23 +101,23 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: more-1
+        anchor: more-1
         text: "カードを待っても出ないとき、どうやって終わったか思い出そう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: more-2
+        anchor: more-2
         text: "赤い停止ボタンで途中で止めていたよ。最後のセリフが終わるまで待つんだね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: more-3
+        anchor: more-3
         text: "「次へ」を押すと早く進めるよ。時間を測るときは押さずに見よう。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: more-4
+        anchor: more-4
         text: "読んだ後にもう一度始められたよ！"
         waitFor: advance
 bubbleStyles:

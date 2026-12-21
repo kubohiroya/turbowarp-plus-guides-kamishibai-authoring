@@ -34,17 +34,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: want
+        anchor: want
         text: 夜空を描いたのに、お話はまだ昼だけだよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: clarify
+        anchor: clarify
         text: 夜のシーンを台本につなごう。それから、いつ夜へ移るかを決めるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: answer
+        anchor: answer
         text: ヒントを読み終わったところで、星を見せたい！
         waitFor: advance
     - goto: feature
@@ -57,17 +57,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: capability
+        anchor: capability
         text: 夜の場面を台本につなぎ、昼のヒントのあとで星と答えが出るようにします。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-0
+        anchor: feature-0
         text: 紫の find と、オレンジの find があるよ。両方使うの？
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-1
+        anchor: feature-1
         text:
           - "うん。紫の「"
           - span: {text: "シーン find", style: keyword}
@@ -79,12 +79,12 @@ scenes:
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-2
+        anchor: feature-2
         text: オレンジの「シーン find へ移る」は、ここから夜に進んでね、という合図だよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: how
+        anchor: how
         text: 紫は行き先、オレンジは合図。どちらを先につなぐの？
         waitFor: advance
     - goto: practice
@@ -97,47 +97,47 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: prepare
+        anchor: prepare
         text: 組み立て用の「ステージ」の「コード」を開こう。下へスクロールして、紫の「シーン find」を探してね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-0
+        anchor: practice-0
         text: 紫の上の部分をつかんで、夜の場面を丸ごと動かそう。greet の枠の外側、底のすぐ下につなぐよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-1
+        anchor: practice-1
         text: 紫の枠が縦に二つ並んだ！　find の中は Night、プラの登場、セリフの順だね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-2
+        anchor: practice-2
         text: オレンジの「シーン find へ移る」を、greet の枠の中、昼のセリフのすぐ下にはめよう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: edit-night-line
+        anchor: edit-night-line
         text: 次は夜のセリフだよ。find の中で「星を見つけた！」から始まる白い欄をクリックしよう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: night-line
+        anchor: night-line
         text: 「テキストを編集」が開いたよ。元の文を消して「右上にピンクの星、見つけた！」と書くね。色は自分の星に合わせるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: save-night-line
+        anchor: save-night-line
         text: 右下の「保存」を押そう。画面が閉じて、白い欄に新しい言葉が見えたかな？　ここで決まるのはセリフだけ。作品全体は第6単元で保存するよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: replay
+        anchor: replay
         text: 緑の旗を押して「紙芝居を始める」を選ぼう。キーを押さずに昼のセリフが終わるのを待ってね。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-3
+        anchor: practice-3
         text: 昼のヒントのあとで夜になった！　ぼくが選んだ色の星と、答えのセリフが出たよ。
         waitFor: advance
     - goto: more
@@ -150,7 +150,7 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: question
+        anchor: question
         text: |-
           夜へ移る合図はどこに入れる？
           A　昼のセリフの前
@@ -158,23 +158,23 @@ scenes:
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: explanation
+        anchor: explanation
         text: B。ヒントを見せてから夜に進むよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: caution-0
+        anchor: caution-0
         text: 夜にならなければ、紫の枠同士がつながっているか、オレンジの行き先が find かを見直そう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: caution-1
+        anchor: caution-1
         text: もう一度、緑の旗から試すよ。昼から始まれば大成功！
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: takeaway
+        anchor: takeaway
         text: 第5単元は検索の案内を試すおまけだよ。先に保存するなら第6単元へ進もう。
         waitFor: advance
 bubbleStyles:

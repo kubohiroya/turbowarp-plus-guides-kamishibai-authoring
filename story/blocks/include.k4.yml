@@ -30,17 +30,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: motivation-1
+        anchor: motivation-1
         text: "昼と夜のブロックが長くなってきたよ。夜だけ別にしても、続けて読める？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: motivation-2
+        anchor: motivation-2
         text: "読めるよ。「ブロックを取り込む」で別のまとまりを使えるようにするんだ。これをインクルードと呼ぶよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: motivation-3
+        anchor: motivation-3
         text: "夜の部分を別の人が直すときも、どこからが夜か分かりやすいね。"
         waitFor: advance
     - goto: feature
@@ -52,27 +52,27 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: feature-1
+        anchor: feature-1
         text: "②の「ステージ」→「コード」を見てね。紫の「紙芝居 4.0」が縦に二つあるよ。上の名前が空の方が出発点だよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-2
+        anchor: feature-2
         text: "下の方には night.k4.yml と書いてある。同じ名前が上の「ブロックを取り込む」にもあるね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-3
+        anchor: feature-3
         text: "その二つが対だよ。下の台本も同じSB3に入っているから、別のファイルを探す必要はないよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-4
+        anchor: feature-4
         text: "じゃあ、取り込んだところですぐ夜になるの？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-5
+        anchor: feature-5
         text: "夜になるのは「シーン find へ移る」に着いたとき。取り込む名前は night.k4.yml、移る先のシーン名は find だよ。"
         waitFor: advance
     - goto: practice
@@ -84,32 +84,32 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: practice-1
+        anchor: practice-1
         text: "②で緑の旗を押し「紙芝居を始める」を選ぼう。昼のヒントのあと、夜に「星を見つけた！」と出るね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-2
+        anchor: practice-2
         text: "止めて、下の night.k4.yml の中にある find を探すよ。上の greet は触らずにおくね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-3
+        anchor: practice-3
         text: "「星を見つけた！」の白い欄だけを「金色の一番星だ！」に直そう。編集画面が開いたら「保存」を押すよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-4
+        anchor: practice-4
         text: "もう一度、緑の旗から。昼のセリフは同じで、夜だけ変わった！"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-5
+        anchor: practice-5
         text: "自分で分けるときは「台本の骨組み」から「紙芝居 4.0」をもう一つ出して名前を付けるよ。夜のシーンを丸ごと下につなごう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-6
+        anchor: practice-6
         text: "出発点に「ブロックを取り込む」をつなぎ、同じ名前を入れよう。夜のシーンは元の場所に残さず、一つだけにしてね。"
         waitFor: advance
     - goto: more
@@ -121,23 +121,23 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: more-1
+        anchor: more-1
         text: "もし下の台本名を sky.k4.yml に変えたら、ほかのどこを直す？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: more-2
+        anchor: more-2
         text: "上の「ブロックを取り込む」も sky.k4.yml にするよ。シーン名は変えていないから、行き先は find のままだね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: more-3
+        anchor: more-3
         text: "そう！　読み込めないときはまず二つの台本名を、行き先がないときは二つの find を見比べよう。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: more-4
+        anchor: more-4
         text: "分けた台本も一緒に「プロジェクトを保存」で一つのSB3に残すよ。"
         waitFor: advance
 bubbleStyles:

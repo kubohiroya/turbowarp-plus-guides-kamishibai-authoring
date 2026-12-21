@@ -30,17 +30,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: motivation-1
+        anchor: motivation-1
         text: "すぐ星を探すか、先にヒントを聞くか。読む人が決められるようにしたいな。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: motivation-2
+        anchor: motivation-2
         text: "②の練習では左にプラ、右にモコが出るよ。案内が消えるまで待って、どちらか一人をクリックしてみて。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: motivation-3
+        anchor: motivation-3
         text: "左を押したらすぐ夜になったよ。右ならどうなるかな？"
         waitFor: advance
     - goto: feature
@@ -52,27 +52,27 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: feature-1
+        anchor: feature-1
         text: "紫の choose の最後にある「登場人物へのタッチで移る」を見よう。これはマウスのクリックにも反応するよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-2
+        anchor: feature-2
         text: "白い欄に Pura と find、Moko と hint が対になってるね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-3
+        anchor: feature-3
         text: "左側が押す登場人物、右側が行き先のシーン名。絵だけの背景を押しても、この二人のどちらも選んだことにならないよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-4
+        anchor: feature-4
         text: "hint に行くとモコが話すね。その下の「シーン find へ移る」があるから、こっちも夜になるのか！"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-5
+        anchor: feature-5
         text: "そう。各シーンで、話す人を先に表示しているところにも注目してね。"
         waitFor: advance
     - goto: practice
@@ -84,32 +84,32 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: practice-1
+        anchor: practice-1
         text: "最初から再生し直して、今度は案内が消えてから右のモコをクリックしてね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-2
+        anchor: practice-2
         text: "「夜空の右上を見てね！」と聞いてから星が出た！　次は左右の行き先を交換したいな。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-3
+        anchor: practice-3
         text: "②を止めて、choose の「登場人物へのタッチで移る」の白い欄を開こう。ページの「入れ替えた例」を欄全体に入れてね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-4
+        anchor: practice-4
         text: "Pura の右を hint、Moko の右を find に直したよ。登場人物やシーンの名前そのものは変えないんだね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-5
+        anchor: practice-5
         text: "今度は左でヒント、右ですぐ夜になるかな？　緑の旗から2回始めて一方ずつ試そう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-6
+        anchor: practice-6
         text: "自分で作るなら、二人の表示の下に「進行」からこの分岐を置こう。行き先のシーンを別々に作るのも忘れずに。"
         waitFor: advance
     - goto: more
@@ -121,23 +121,23 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: more-1
+        anchor: more-1
         text: "プラを押したのに動かない。何を確かめる？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: more-2
+        anchor: more-2
         text: "案内が消えて入力待ちになったか、実行画面のプラの絵を押したか、Pura の大文字が合っているかを見るよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: more-3
+        anchor: more-3
         text: "分岐して背景だけ出るなら、行き先で「登場人物を表示する」がセリフの前にあるか見てね。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: more-4
+        anchor: more-4
         text: "最後は二つの道が合流するから、星を見つける場面は一つでいいんだね。"
         waitFor: advance
 bubbleStyles:

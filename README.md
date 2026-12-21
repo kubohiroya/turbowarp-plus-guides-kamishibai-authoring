@@ -58,7 +58,7 @@
 
 第7〜25単元の会話は [story/blocks](story/blocks)、操作の補足と入力例は [practice.yml](story/blocks/practice.yml)、編集する練習作品は [exercises/blocks](exercises/blocks) が正本です。`npm run build` で `docs/blocks` に解説ページ、会話用SB3、練習用ブロック台本のSB3を生成します。第13〜24単元の番号付き手順は、会話の practice 場面でプラが話した指示から作ります。第19〜22単元の音、星、受信ブロック、表情は [practice-assets.ts](scripts/practice-assets.ts) で組み込みます。練習のブロック配置や値を変更したら、対応する画面例の PNG も見直してください。
 
-第1〜6単元の正本は [story/lessons/](story/lessons/) の各 `.k4.yml` です。例は [lessons/kamishibai-authoring-plan.k4.yml](story/lessons/kamishibai-authoring-plan.k4.yml) です。`variables.title`、`variables.summary`、4場面の `Pura.say` / `Moko.say` を編集します。会話は「動機 → 機能 → 使い方 → 補足」の順です。セリフの追加は台本だけで行えます。各セリフに重複しない `stableId` と、話者に合わせた `styles: [pura]`（薄い青の吹き出し）または `styles: [moko]`（薄い緑の吹き出し）を付け、`waitFor: advance` を指定します。ステージ上部の見出しは、各場面の `Heading.setText` が `variables.title` と `<場面>_title` から表示します。背景画像は全場面で共通の1枚です。
+第1〜6単元の正本は [story/lessons/](story/lessons/) の各 `.k4.yml` です。例は [lessons/kamishibai-authoring-plan.k4.yml](story/lessons/kamishibai-authoring-plan.k4.yml) です。`variables.title`、`variables.summary`、4場面の `Pura.say` / `Moko.say` を編集します。会話は「動機 → 機能 → 使い方 → 補足」の順です。セリフの追加は台本だけで行えます。各セリフに重複しない `anchor` と、話者に合わせた `styles: [pura]`（薄い青の吹き出し）または `styles: [moko]`（薄い緑の吹き出し）を付け、`waitFor: advance` を指定します。ステージ上部の見出しは、各場面の `Heading.setText` が `variables.title` と `<場面>_title` から表示します。背景画像は全場面で共通の1枚です。
 
 同名の `.presentation.json` は、会話画面用の配置・スタンプ・参照先を指定します。再生専用の会話はエディターの操作を待たないため、`operationWaits` は空にします。セリフや会話の順序は持ちません。[story/course.json](story/course.json) は単元の一覧と順序を持ちます。以前の `story/lesson.ts`、`story/talk-lessons.json`、章一覧テキスト等は移行前の比較資料で、現在のビルドは読みません。
 

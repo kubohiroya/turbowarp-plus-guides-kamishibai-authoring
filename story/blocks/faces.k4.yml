@@ -30,12 +30,12 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: motivation-1
+        anchor: motivation-1
         text: "星を見つけたとき、びっくりした顔の後に笑顔も見せたいな。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: motivation-2
+        anchor: motivation-2
         text: "同じ登場人物の絵を着替えよう。絵のことをコスチュームと言うよ。位置を変えずに表情だけ替えられるよ。"
         waitFor: advance
     - goto: feature
@@ -47,17 +47,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: feature-1
+        anchor: feature-1
         text: "Wow は驚いた顔、Happy は喜んだ顔だよ。間に2秒の待ち時間があるね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-2
+        anchor: feature-2
         text: "二人が少し重なっているところは、どちらが手前に見えるの？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-3
+        anchor: feature-3
         text: "重なりの front は一番手前、back は一番奥。二人の境目を見てみよう。"
         waitFor: advance
     - goto: practice
@@ -69,27 +69,27 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: practice-1
+        anchor: practice-1
         text: "②でモコの顔と、二人が重なるところを見よう。最初は驚いたモコが手前で、2秒後に笑うよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-2
+        anchor: practice-2
         text: "停止し、find の Moko の「重なりを」の front を back に替えよう。再生して、プラが手前に見えるか比べよう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-3
+        anchor: practice-3
         text: "顔が替わる順番は同じだ。次は先に笑って、後から驚くようにしたいな。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-4
+        anchor: practice-4
         text: "止めて、上のコスチューム Wow を Happy に、下の Happy を Wow に替えよう。間の「2 秒待つ」は残そう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-5
+        anchor: practice-5
         text: "再生し、プラの後ろでモコが笑い、次に驚いたら成功だよ。"
         waitFor: advance
     - goto: more
@@ -101,23 +101,23 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: more-1
+        anchor: more-1
         text: "最後の顔しか分からないときは？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: more-2
+        anchor: more-2
         text: "二つのコスチュームの間の待ち時間を見るよ。両方に同じ絵を選んでいないかも確かめるね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: more-3
+        anchor: more-3
         text: "姿が消えたら名前を確認しよう。Moko が着替える人、Wow と Happy が絵の名前だよ。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: more-4
+        anchor: more-4
         text: "言葉がなくても、どんな気持ちか伝えられたね！"
         waitFor: advance
 bubbleStyles:
