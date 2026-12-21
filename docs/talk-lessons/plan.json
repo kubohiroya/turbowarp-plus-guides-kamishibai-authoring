@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "紙芝居を作るのは初めて。ぼくにもできるかな？ ……でも、拍子木はどこで鳴らせばいいの？",
+          "text": "紙芝居を作るのは初めて。ぼくにもできるかな？",
           "placement": {
             "pura": {
               "target": "code.workspace",

@@ -70,7 +70,7 @@ scenes:
         styles:
           - moko
         anchor: kamishibai-authoring-plan__want
-        text: 紙芝居を作るのは初めて。ぼくにもできるかな？ ……でも、拍子木はどこで鳴らせばいいの？
+        text: 紙芝居を作るのは初めて。ぼくにもできるかな？
         waitFor: advance
     - Pura.say:
         styles:
