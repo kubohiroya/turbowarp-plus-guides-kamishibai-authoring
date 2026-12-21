@@ -206,8 +206,8 @@
       "id": "signal",
       "filename": "signal-talk-4.0.sb3",
       "source": "blocks/signal.k4.yml",
-      "sourceSha256": "6f2ca6627ec6d722b320b8fc67f3aee565de208d76cb5e546ea0cdcdb0a847c2",
-      "sha256": "6694f56f87c9fb32e12dcbfb02abe371a842b5f0b004272ba010f7cc61ea2196"
+      "sourceSha256": "b2778e77e4288128f13ead7957df28cea8380e3a0601801aa9e1aab8ae09f42e",
+      "sha256": "a90b2070ed65e0ca254fde5f1d84bfdeb181f27c0ba1b01bbde47c9fbac70383"
     },
     {
       "id": "faces",

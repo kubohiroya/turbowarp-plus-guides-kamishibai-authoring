@@ -124,6 +124,26 @@ scenes:
         anchor: more-3
         text: "モコのコードを見た後、台本を直すときはステージのコードに戻ろう。"
         waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        anchor: why-script
+        text: "合図だけでもお話は作れそう。どうして台本も使うの？"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        anchor: why-script-answer
+        text: "合図だけだと、お話の順番があちこちのスプライトに分かれるんだ。台本なら上から読めて、途中にセリフも足しやすいよ。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        anchor: why-script-roles
+        text: "お話の順番は台本に、ぼくの跳び方はぼくのコードに。その間を合図でつなぐんだね。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        anchor: why-script-games
+        text: "そう！　みんなが同時に動き回るゲームなら、合図を中心にした作り方が向いているよ。"
+        waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]

@@ -264,6 +264,18 @@ scenes:
         anchor: kamishibai-authoring-plan__caution-1
         text: ①はお話を聞くところ。②は自分で作るところだね。
         waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-plan__why-script
+        text: プラの動きは、プラのところに書くと思ってた。どうして台本にまとめるの？
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-plan__why-script-answer
+        text: お話の順番を、一か所で上から読めるからだよ。セリフを足したいときも、入れたい所にはさむだけなんだ。
+        waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:

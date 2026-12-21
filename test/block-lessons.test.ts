@@ -309,6 +309,8 @@ test('the numbered instructions cover the click and the return to the stage', as
     assert.match(await instructions('reader'), /5秒間.*空を1回だけクリック.*夜空を見てね/);
     assert.match(await instructions('signal'), /Moko をダブルクリック.*コードを開いたまま、実行画面の緑の旗/);
     assert.match(await read('language.html'), /次へ.*finale.html/);
+    const compare = (await read('signal.html')).split('<section id="compare">')[1].split('</section>')[0];
+    assert.equal([...compare.matchAll(/<th scope="row">/g)].length, 4);
 });
 
 test('the final project waits for the reader and takes only the chosen path back to the title', async () => {

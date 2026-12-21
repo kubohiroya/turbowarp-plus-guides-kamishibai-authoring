@@ -43,3 +43,5 @@ h1 span { display: block; font-size: 1rem; color: var(--link); margin-bottom: .4
 .example input:invalid { border: 2px solid #bf5252 }
 .checklist label { display: flex; gap: .6em; margin: .6em 0; align-items: baseline }
 .checklist input { flex: none; width: 1.1em; height: 1.1em }
+.compare table { width: 100%; border-collapse: collapse; background: var(--card) }
+.compare th, .compare td { padding: .6rem .7rem; border: 1px solid var(--line); text-align: left; vertical-align: top }

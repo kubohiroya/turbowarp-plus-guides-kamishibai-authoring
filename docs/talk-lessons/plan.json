@@ -345,6 +345,36 @@
           }
         },
         {
+          "id": "why-script",
+          "actor": "moko",
+          "text": "プラの動きは、プラのところに書くと思ってた。どうして台本にまとめるの？",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "why-script-answer",
+          "actor": "pura",
+          "text": "お話の順番を、一か所で上から読めるからだよ。セリフを足したいときも、入れたい所にはさむだけなんだ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
           "id": "takeaway",
           "actor": "moko",
           "text": "昼はヒント、夜は答え。②はそのままで、第2単元ではプラに話してもらおう！",
