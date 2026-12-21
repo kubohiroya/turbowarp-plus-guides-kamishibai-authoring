@@ -68,7 +68,7 @@
 
 `Pura.say` または `Moko.say` の `text` と同じ深さに `point` を書くと、とびだすガイドがエディター上の操作場所を赤い矢印と点線枠で示します。`point` が1つ以上ある単元だけ、会話画面に「とびだすガイド」のチェックボックスが出ます。
 
-- 名前で指せる対象は、Editor Guide が登録している `editor.fileMenu`、`editor.pair`、`editor.account`、`editor.greenFlag`、`sprite.list`、`project.search`、`code.find`、`code.workspace` です。ほかの名前は生成時に止まります。
+- 名前で指せる対象は、Editor Guide 0.11.0 が登録している28か所です。メニューバーの `editor.fileMenu`・`editor.editMenu`・`editor.codeMenu`・`editor.logo`・`editor.projectTitle`・`editor.runView`・`editor.pair`・`editor.account`・`editor.greenFlag`、引き出しの `drawer.projectFolder`・`drawer.gitHistory`・`drawer.agents`・`sprite.list`・`sprite.search`、`project.search`、編集パネルの `panel.layout`・`panel.code`（自由配置）・`panel.functions`・`panel.calls`・`panel.costumes`・`panel.sounds`・`panel.variables`・`panel.messages`、ブロックパレットの `palette.categories`・`palette.variables`・`palette.menu`、コードの `code.find`・`code.workspace` です。ほかの名前は生成時に止まります。
 - この講座の練習はステージで行うため、ブロックを `{block: ...}` で指すことはできません（生成時に止まります）。とびだすガイドは会話と同じエディターの画面を指すので、会話を再生専用や①のパネルで開く単元では表示されません。
 - 指すのは操作する場所を伝える行です。答えを考えさせる問いかけの行や、自分で探してもらう行には付けません。
 

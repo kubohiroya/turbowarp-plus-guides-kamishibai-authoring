@@ -23,8 +23,12 @@ function board() {
 }
 
 /** Targets the Editor Guide registers (turbowarp-plus-editor-guide src/host.tsx); other names would show as unavailable. */
-export const guideTargets = new Set(['editor.fileMenu', 'editor.pair', 'editor.account', 'editor.greenFlag',
-    'sprite.list', 'project.search', 'code.find', 'code.workspace']);
+// Editor Guide 0.11.0 targets (turbowarp-plus-editor-guide src/targets.ts).
+export const guideTargets = new Set(['editor.fileMenu', 'editor.editMenu', 'editor.codeMenu', 'editor.logo',
+    'editor.projectTitle', 'editor.runView', 'editor.pair', 'editor.account', 'editor.greenFlag', 'sprite.list',
+    'sprite.search', 'drawer.projectFolder', 'drawer.gitHistory', 'drawer.agents', 'project.search', 'panel.layout',
+    'panel.code', 'panel.functions', 'panel.calls', 'panel.costumes', 'panel.sounds', 'panel.variables',
+    'panel.messages', 'palette.categories', 'palette.variables', 'palette.menu', 'code.find', 'code.workspace']);
 
 export async function buildDslLessons() {
     const {course, lessons} = await readCourse(root);
