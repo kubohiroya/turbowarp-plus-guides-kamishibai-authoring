@@ -283,13 +283,13 @@ test('every tutorial page offers a parent link and a direct route to the three u
         const navs = [...page.matchAll(/data-guide-up[^>]*>(.*?)<\/div>/gs)];
         assert.equal(navs.length, 1, file);
         const links = [...navs[0][1].matchAll(/href="([^"]+)">([^<]+)<\/a>/g)].map(m => [m[1], m[2]]);
-        assert.equal(links[0][0], parent, file);
-        assert.match(links[0][1], /^↑ /, file);
-        assert.deepEqual(links.slice(-3), [
-            [catalog, parent === catalog ? '↑ 専門講座一覧' : '専門講座一覧'],
+        // A breadcrumb: from the whole project down to the page's own parent.
+        assert.deepEqual(links.slice(0, 3), [
+            [project, 'TurboWarp Plus プロジェクト'],
             [project + 'courses.html', '全講座一覧'],
-            [project, 'TurboWarp Plus プロジェクト']
+            [catalog, '専門講座一覧']
         ], file);
+        assert.equal(links.at(-1)![0], parent, file);
     }
 });
 
