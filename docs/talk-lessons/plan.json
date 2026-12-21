@@ -178,7 +178,7 @@
               "url": "../index.html#talk-plan"
             },
             {
-              "label": "組み立て用の台本をダウンロード",
+              "label": "練習作品をダウンロード",
               "url": "../work/first-story.sb3"
             },
             {
@@ -194,7 +194,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "②が見えるかな？　まだ開いていなければ、講座一覧の「② 組み立て用の台本を開く」を押そう。",
+          "text": "画面を見てみよう。ぼくたちの会話と、ブロックが並ぶ「練習作品」の二つがあるよ。練習作品が見えないときは、講座のページで「練習作品を開く」を押してね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -207,7 +207,7 @@
           },
           "links": [
             {
-              "label": "② 組み立て用の台本の入口へ",
+              "label": "練習作品の入口へ",
               "url": "../index.html#start"
             }
           ]
@@ -215,7 +215,7 @@
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "ここがぼくの作業場所だね。次の単元でも同じ②を使うから、開いたままにしておくよ。",
+          "text": "ここがぼくの作業場所だね。次の単元でも同じ練習作品を使うから、開いたままにしておくよ。",
           "placement": {
             "pura": {
               "target": "editor.fileMenu",
@@ -228,7 +228,7 @@
           },
           "links": [
             {
-              "label": "組み立て用の台本をダウンロード",
+              "label": "練習作品をダウンロード",
               "url": "../work/first-story.sb3"
             }
           ]
@@ -287,7 +287,7 @@
         {
           "id": "question",
           "actor": "pura",
-          "text": "最初にどこを編集する？\nA　組み立て用のステージ\nB　講座のモコのコード\n答えを考えてから次へ進もう。",
+          "text": "最初にどこを編集する？\nA　練習作品のステージ\nB　講座のモコのコード\n答えを考えてから次へ進もう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -302,7 +302,7 @@
         {
           "id": "explanation",
           "actor": "pura",
-          "text": "A。自分の物語は、組み立て用の「ステージ」にあるよ。",
+          "text": "A。自分の物語は、練習作品の「ステージ」にあるよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -332,7 +332,37 @@
         {
           "id": "caution-1",
           "actor": "moko",
-          "text": "①はお話を聞くところ。②は自分で作るところだね。",
+          "text": "会話はお話を聞くところ。練習作品は自分で作るところだね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "why-script",
+          "actor": "moko",
+          "text": "プラの動きは、プラのところに書くと思ってた。どうして台本にまとめるの？",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "why-script-answer",
+          "actor": "pura",
+          "text": "お話の順番を、一か所で上から読めるからだよ。セリフを足したいときも、入れたい所にはさむだけなんだ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -347,7 +377,7 @@
         {
           "id": "takeaway",
           "actor": "moko",
-          "text": "昼はヒント、夜は答え。②はそのままで、第2単元ではプラに話してもらおう！",
+          "text": "昼はヒント、夜は答え。練習作品は開いたままで、第2単元ではプラに話してもらおう！",
           "placement": {
             "pura": {
               "target": "code.workspace",

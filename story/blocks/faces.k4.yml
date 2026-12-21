@@ -19,7 +19,7 @@ variables:
   summary: モコの驚いた顔を笑顔に替えます。二人が重なったとき、どちらが手前に見えるかを決めます。
   motivation_title: やってみたいこと
   feature_title: ブロックの読み方
-  practice_title: ②の練習作品を変えてみよう
+  practice_title: 練習作品を変えてみよう
   more_title: 確かめよう
 scenes:
   motivation:
@@ -36,7 +36,10 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: motivation-2
-        text: "同じ登場人物の絵を着替えよう。絵のことをコスチュームと言うよ。位置を変えずに表情だけ替えられるよ。"
+        text:
+          - "同じ登場人物の絵を着替えよう。絵のことを"
+          - { span: { text: "コスチューム", style: keyword } }
+          - "と言うよ。位置を変えずに表情だけ替えられるよ。"
         waitFor: advance
     - goto: feature
   feature:
@@ -58,7 +61,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: feature-3
-        text: "重なりの front は一番手前、back は一番奥。二人の境目を見てみよう。"
+        text:
+          - { span: { text: "重なり", style: keyword } }
+          - "の front は一番手前、back は一番奥。二人の境目を見てみよう。"
+        figure:
+          asset: figure_faces
+          alt: "驚いたモコの絵が2秒後に笑顔の絵に替わる。右では手前のモコが奥のプラに重なる。"
+          caption: "絵を着替えると、表情が変わる"
         waitFor: advance
     - goto: practice
   practice:
@@ -70,7 +79,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-1
-        text: "②でモコの顔と、二人が重なるところを見よう。最初は驚いたモコが手前で、2秒後に笑うよ。"
+        text: "練習作品でモコの顔と、二人が重なるところを見よう。最初は驚いたモコが手前で、2秒後に笑うよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -124,10 +133,19 @@ bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
   pura: { fillColor: '#cfe2ff' }
   moko: { fillColor: '#d3f1c8' }
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_faces:
+    kind: image
+    file: figures/faces.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

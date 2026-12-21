@@ -19,7 +19,7 @@ variables:
   summary: 星を見つける前と後の点数を覚え、プラのセリフに現在の値を入れます。
   motivation_title: やってみたいこと
   feature_title: ブロックの読み方
-  practice_title: ②の練習作品を変えてみよう
+  practice_title: 練習作品を変えてみよう
   more_title: 確かめよう
 scenes:
   motivation:
@@ -36,12 +36,19 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: motivation-2
-        text: "「台本の変数」を使おう。今回は stars という名前の箱に点数を一つ入れておくよ。"
+        text:
+          - "「"
+          - { span: { text: "台本の変数", style: keyword } }
+          - "」を使おう。今回は stars という名前の箱に点数を一つ入れておくよ。"
+        figure:
+          asset: figure_variable
+          alt: "starsの箱の0に1を足すと1になり、プラが1点と話す。"
+          caption: "変数は、数をしまっておく箱"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: motivation-3
-        text: "まず②で再生してみるね。「いまは 0 点。」が「星を見つけた！ 1 点！」に変わった！"
+        text: "まず練習作品で再生してみるね。「いまは 0 点。」が「星を見つけた！ 1 点！」に変わった！"
         waitFor: advance
     - goto: feature
   feature:
@@ -58,7 +65,10 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: feature-2
-        text: "count の最初に「台本の変数 stars を 0 にする」があるよ。入れるものの種類を「型」と呼ぶんだね。点を足すから「数値」だ！"
+        text:
+          - "count の最初に「台本の変数 stars を 0 にする」があるよ。入れるものの種類を「型」と呼ぶんだね。点を足すから「"
+          - { span: { text: "数値", style: keyword } }
+          - "」だ！"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -85,7 +95,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-1
-        text: "②を止めて「ステージ」の count を開こう。最初の「0 にする」はそのままにしてね。"
+        text: "練習作品を止めて「ステージ」の count を開こう。最初の「0 にする」はそのままにしてね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -139,10 +149,19 @@ bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
   pura: { fillColor: '#cfe2ff' }
   moko: { fillColor: '#d3f1c8' }
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_variable:
+    kind: image
+    file: figures/variable.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

@@ -19,7 +19,7 @@ variables:
   summary: 昼と夜の台本を分け、夜のセリフだけを書き替えて、昼から続けて再生します。
   motivation_title: やってみたいこと
   feature_title: ブロックの読み方
-  practice_title: ②の練習作品を変えてみよう
+  practice_title: 練習作品を変えてみよう
   more_title: 確かめよう
 scenes:
   motivation:
@@ -36,7 +36,10 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: motivation-2
-        text: "読めるよ。「ブロックを取り込む」で別のまとまりを使えるようにするんだ。これをインクルードと呼ぶよ。"
+        text:
+          - "読めるよ。「ブロックを取り込む」で別のまとまりを使えるようにするんだ。これを"
+          - { span: { text: "インクルード", style: keyword } }
+          - "と呼ぶよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -53,17 +56,27 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: feature-1
-        text: "②の「ステージ」→「コード」を見てね。紫の「紙芝居 4.0」が縦に二つあるよ。上の名前が空の方が出発点だよ。"
+        text:
+          - "練習作品の「ステージ」→「コード」を見てね。紫の「紙芝居 4.0」が縦に二つあるよ。上の名前が空の方が"
+          - { span: { text: "出発点", style: keyword } }
+          - "だよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: feature-2
-        text: "下の方には night.k4.yml と書いてある。同じ名前が上の「ブロックを取り込む」にもあるね。"
+        text:
+          - "下の方には "
+          - { span: { text: "night.k4.yml", style: keyword } }
+          - " と書いてある。同じ名前が上の「ブロックを取り込む」にもあるね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: feature-3
         text: "その二つが対だよ。下の台本も同じSB3に入っているから、別のファイルを探す必要はないよ。"
+        figure:
+          asset: figure_include
+          alt: "昼の台本がnight.k4.ymlという名前で、夜の台本を取り込む。"
+          caption: "分けた台本を、名前で取り込む"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -85,7 +98,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-1
-        text: "②で緑の旗を押し「紙芝居を始める」を選ぼう。昼のヒントのあと、夜に「星を見つけた！」と出るね。"
+        text: "練習作品で緑の旗を押し「紙芝居を始める」を選ぼう。昼のヒントのあと、夜に「星を見つけた！」と出るね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -144,10 +157,19 @@ bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
   pura: { fillColor: '#cfe2ff' }
   moko: { fillColor: '#d3f1c8' }
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_include:
+    kind: image
+    file: figures/include.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

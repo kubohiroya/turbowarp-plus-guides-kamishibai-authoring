@@ -49,3 +49,5 @@ a[data-project] small {
 }
 .start .start-links:not([data-paired]) a[data-project]:hover { background: #e6dcfb }
 .start .examples a[data-project] small { color: #285967 }
+.picture { max-width: 480px; margin: 1rem auto }
+.picture img { width: 100%; height: auto; border-radius: 12px }

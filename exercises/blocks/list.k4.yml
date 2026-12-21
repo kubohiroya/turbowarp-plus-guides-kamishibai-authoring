@@ -9,6 +9,7 @@ actors:
   Moko: MokoIdle
 cover:
   backdrop: Day
+titleScreen: {title: 練習作品, subtitle: "第16単元　ヒントを順番に読む"}
 scenes:
   find:
     - stage: Night

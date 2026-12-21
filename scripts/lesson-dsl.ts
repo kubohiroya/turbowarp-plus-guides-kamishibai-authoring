@@ -67,6 +67,14 @@ export function lessonManifest(document: any, presentation: any) {
     return {...metadata, title: document.variables.title, summary: document.variables.summary, sections};
 }
 
+/** Pictures by speech anchor, for the pages that print the conversation. */
+export function speechFigures(document: any): Map<string, {file: string; alt: string; caption?: string}> {
+    return new Map(Object.values(document.scenes).flat().flatMap((action: any) => {
+        const {anchor, figure} = Object.values(action)[0] as any ?? {};
+        return figure ? [[anchor, {file: document.assets[figure.asset].file, alt: figure.alt, caption: figure.caption}]] : [];
+    }));
+}
+
 export async function readCourse(root: string) {
     const course = await readJSON(path.join(root, 'story/course.json'));
     const ids = new Set();

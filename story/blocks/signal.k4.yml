@@ -19,7 +19,7 @@ variables:
   summary: 台本からメッセージを送り、モコの動きが終わるまで待ちます。合図を変えて、ジャンプと横移動を切り替えます。
   motivation_title: やってみたいこと
   feature_title: ブロックの読み方
-  practice_title: ②の練習作品を変えてみよう
+  practice_title: 練習作品を変えてみよう
   more_title: 確かめよう
 scenes:
   motivation:
@@ -36,7 +36,10 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: motivation-2
-        text: "左の一覧にある Moko が、モコの絵と動きをまとめた「スプライト」だよ。台本からモコに合図を送ろう。この合図をメッセージと呼ぶよ。"
+        text:
+          - "左の一覧にある Moko が、モコの絵と動きをまとめた「スプライト」だよ。台本からモコに合図を送ろう。この合図を"
+          - { span: { text: "メッセージ", style: keyword } }
+          - "と呼ぶよ。"
         waitFor: advance
     - goto: feature
   feature:
@@ -58,7 +61,14 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: feature-3
-        text: "「送って待つ」だから、動きが終わってから「もどってきたね！」と話すよ。"
+        text:
+          - "「"
+          - { span: { text: "送って待つ", style: keyword } }
+          - "」だから、動きが終わってから「もどってきたね！」と話すよ。"
+        figure:
+          asset: figure_signal
+          alt: "台本がjumpの合図を送り、モコが跳んで戻るまで、次の言葉を待つ。"
+          caption: "合図を送って、終わるまで待つ"
         waitFor: advance
     - goto: practice
   practice:
@@ -70,7 +80,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-1
-        text: "②を再生し、右のモコが上に動いて戻ってから、次の言葉が出るか見よう。"
+        text: "練習作品を再生し、右のモコが上に動いて戻ってから、次の言葉が出るか見よう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -95,12 +105,12 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: practice-return
-        text: "ぼくのコードが出たら、緑の旗が見えなくなったよ。"
+        text: "ぼくのコードに変わっても、実行画面と緑の旗は見えたままだね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-replay
-        text: "右側の上で Moko の左隣にある「実行画面」タブを押そう。緑の旗が戻ったら、もう一度始めてモコが左に動くか見よう。"
+        text: "コードを開いたまま、実行画面の緑の旗を押そう。もう一度始めて、モコが左に動くか見よう。"
         waitFor: advance
     - goto: more
   more:
@@ -124,6 +134,94 @@ scenes:
         anchor: more-3
         text: "モコのコードを見た後、台本を直すときはステージのコードに戻ろう。"
         waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        anchor: why-ask
+        text: "ねえプラ。合図だけでも、お話は作れるよね。どうして台本も使うの？"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        anchor: why-relay
+        text: "いい質問！　もし合図だけで作ったらどうなるかな。この図で、お話の順番を指でたどってみて。"
+        figure:
+          asset: figure_signal_relay
+          alt: "プラ、モコ、背景がそれぞれ別のコードを持ち、合図の矢印があちこちに伸びる。"
+          caption: "合図だけでつなぐと…"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        anchor: why-lost
+        text: "プラを見て、ぼくを見て、背景を見て、またプラ……。あれ、今どこだっけ？"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        anchor: why-script
+        text:
+          - "同じお話を台本に書くと、こうなるよ。"
+          - { span: { text: "上から読むだけ", style: keyword } }
+          - "！"
+        figure:
+          asset: figure_signal_script
+          alt: "一つの台本に、プラが話す、モコが話す、夜にする、プラが話すが上から順に並ぶ。"
+          caption: "台本なら、上から読むだけ"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        anchor: why-insert
+        text: "これなら迷わない！　セリフを一つ足したいときは？"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        anchor: why-insert-answer
+        text:
+          - "台本なら、"
+          - { span: { text: "間にはさむだけ", style: keyword } }
+          - "。合図だけだと、送る側と受け取る側の両方を直すことになるんだ。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        anchor: why-remove
+        text: "じゃあ、もう合図はいらないの？"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        anchor: why-roles
+        text:
+          - "ううん、大事な仲間だよ。台本は順番を決める"
+          - { span: { text: "監督", style: keyword } }
+          - "、モコは自分の動きを知っている"
+          - { span: { text: "役者", style: keyword } }
+          - "。合図は「モコ、出番だよ！」の"
+          - { span: { text: "声かけ", style: keyword } }
+          - "なんだ。"
+        figure:
+          asset: figure_signal_roles
+          alt: "台本はお話の順番を決める監督、モコのコードは跳び方を知る役者で、合図が二つをつなぐ。"
+          caption: "台本とメッセージは仲間"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        anchor: why-mine
+        text: "跳び方は、ぼくにまかせてってことだね！"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        anchor: why-games
+        text:
+          - "そう！　たくさんのキャラクターが"
+          - { span: { text: "同時に動き回るゲーム", style: keyword } }
+          - "なら、合図を中心に作るのがぴったりだよ。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        anchor: why-rule
+        text:
+          - "順番に進むお話は"
+          - { span: { text: "台本", style: keyword } }
+          - "。みんなが自由に動くなら"
+          - { span: { text: "合図", style: keyword } }
+          - "。両方を組み合わせてもいいんだね！"
+        waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
@@ -134,10 +232,37 @@ bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
   pura: { fillColor: '#cfe2ff' }
   moko: { fillColor: '#d3f1c8' }
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_signal:
+    kind: image
+    file: figures/signal.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_signal_relay:
+    kind: image
+    file: figures/signal-relay.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_signal_script:
+    kind: image
+    file: figures/signal-script.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_signal_roles:
+    kind: image
+    file: figures/signal-roles.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

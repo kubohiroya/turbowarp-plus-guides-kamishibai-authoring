@@ -74,8 +74,8 @@ scenes:
           - "」は夜に見せるものを入れた枠だよ。"
         figure:
           asset: figure_kamishibai_authoring_navigate
-          alt: "場面をつなぐの説明図"
-          caption: "場面をつなぐ"
+          alt: "昼の台本の最後にシーンfindへ移るブロックがあり、夜の台本へ矢印が伸びる。"
+          caption: "「へ移る」で次の場面へ"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -98,7 +98,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: prepare
-        text: 組み立て用の「ステージ」の「コード」を開こう。下へスクロールして、紫の「シーン find」を探してね。
+        text: 練習作品の「ステージ」の「コード」を開こう。下へスクロールして、紫の「シーン find」を探してね。
         waitFor: advance
     - Pura.say:
         styles: [pura]

@@ -68,7 +68,7 @@ export async function buildBlockPractice(units: string[]) {
             files['tw-plus/workspace.json'] = strToU8(JSON.stringify(editorWorkspace(project, {
                 'lesson-practice': {kind: 'sprite', name: 'Stage', stage: true, section: 0,
                     pane: {code: {scale: 0.65, x: 0, y: 80}}}
-            })));
+            }, 'drawer')));
             const bytes = zipSync(files, {mtime: new Date(1980, 0, 1)});
             await writeFile(path.join(output, id + '.sb3'), bytes);
             results.push({id, sha256: hash(bytes), bytes: bytes.length});

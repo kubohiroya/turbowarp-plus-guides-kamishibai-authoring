@@ -75,8 +75,8 @@ scenes:
           - "を付けて呼び出せるんだ。"
         figure:
           asset: figure_kamishibai_authoring_guide
-          alt: "Editor の中を案内するの説明図"
-          caption: "Editor の中を案内する"
+          alt: "左は作品のステージで話すプラ、右はエディターの検索欄を囲む案内。"
+          caption: "案内できる場所は二つある"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -99,7 +99,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: prepare
-        text: ②の星の紙芝居は閉じずに、講座一覧から「検索の見本」を開こう。読むだけでいいよ。
+        text: 星の紙芝居を作っている練習作品は閉じずに、講座のページから「検索の見本」を開こう。読むだけでいいよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]

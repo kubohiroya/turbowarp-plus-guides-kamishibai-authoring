@@ -9,6 +9,7 @@ actors:
   Moko: MokoIdle
 cover:
   backdrop: Day
+titleScreen: {title: 練習作品, subtitle: "第18単元　丘を登って夜にする"}
 scenes:
   walk:
     - stage: Day

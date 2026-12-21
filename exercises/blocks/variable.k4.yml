@@ -2,6 +2,7 @@ kamishibai: '4.0'
 assets: {Day: backdrop, Night: backdrop, PuraIdle: 'costume:Pura'}
 actors: {Pura: PuraIdle}
 cover: {backdrop: Day}
+titleScreen: {title: 練習作品, subtitle: "第9単元　台本の変数で点を覚える"}
 variables: {stars: 0}
 scenes:
   count:

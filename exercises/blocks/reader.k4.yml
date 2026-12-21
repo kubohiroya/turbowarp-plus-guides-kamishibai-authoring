@@ -9,6 +9,7 @@ actors:
   Moko: MokoIdle
 cover:
   backdrop: Day
+titleScreen: {title: 練習作品, subtitle: "第17単元　読み終わるまで待つ"}
 scenes:
   greet:
     - stage: Day

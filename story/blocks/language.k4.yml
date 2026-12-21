@@ -19,7 +19,7 @@ variables:
   summary: 最初に読む言葉を選べる作品を作ります。同じ場面のセリフを日本語と英語で書いて、両方を読み比べます。
   motivation_title: やってみたいこと
   feature_title: ブロックの読み方
-  practice_title: ②の練習作品を変えてみよう
+  practice_title: 練習作品を変えてみよう
   more_title: 確かめよう
 scenes:
   motivation:
@@ -48,7 +48,10 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: feature-1
-        text: "最初のシーン language には「日本語」と「English」のボタンがあるよ。選んだ方の場面へ進むよ。"
+        text:
+          - "最初のシーン "
+          - { span: { text: "language", style: keyword } }
+          - " には「日本語」と「English」のボタンがあるよ。選んだ方の場面へ進むよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -58,7 +61,14 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: feature-3
-        text: "二つのセリフは自分で書き分けるんだ。どちらも最後に finish に移るから、選んだ方だけ読めるよ。"
+        text:
+          - "二つのセリフは自分で書き分けるんだ。どちらも最後に finish に移るから、"
+          - { span: { text: "選んだ方だけ", style: keyword } }
+          - "読めるよ。"
+        figure:
+          asset: figure_language
+          alt: "日本語とEnglishのボタンから、同じ夜の場面を選んだ言葉で読む。"
+          caption: "最初に、読む言葉を選ぶ"
         waitFor: advance
     - goto: practice
   practice:
@@ -70,7 +80,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-1
-        text: "②で「日本語」を選び、次は緑の旗から始め直して「English」を選ぼう。どちらも星を一つ見つけるお話だよ。"
+        text: "練習作品で「日本語」を選び、次は緑の旗から始め直して「English」を選ぼう。どちらも星を一つ見つけるお話だよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -124,10 +134,19 @@ bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
   pura: { fillColor: '#cfe2ff' }
   moko: { fillColor: '#d3f1c8' }
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_language:
+    kind: image
+    file: figures/language.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

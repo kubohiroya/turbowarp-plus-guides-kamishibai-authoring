@@ -54,7 +54,7 @@ export async function buildTalkAssets(root: string, course: any, lessons: any[])
             const workspace = editorWorkspace(project, {
                 'lesson-practice': {kind: 'sprite', name: star.name, stage: false, section: 0,
                     pane: {code: {scale: 0.56, x: 0, y: 50}}}
-            });
+            }, 'drawer');
             await writeFile(path.join(root, 'docs/work/guide-example.sb3'), zip({
                 'project.json': strToU8(JSON.stringify(project)), 'tw-plus/workspace.json': strToU8(JSON.stringify(workspace)),
                 [backgroundId + '.svg']: backdrop, [artId + '.svg']: art, ...(practice.files ?? {})
