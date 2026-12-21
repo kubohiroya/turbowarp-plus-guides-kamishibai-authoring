@@ -34,17 +34,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: want
+        anchor: want
         text: 紙芝居を作るのは初めて。ぼくにもできるかな？
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: clarify
+        anchor: clarify
         text: うん！　絵を一枚ずつ見せながら、お話をするんだ。最後に何を見せたい？
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: answer
+        anchor: answer
         text: 夜空の星！　昼のうちにどこを見ればいいか、ヒントを出したいな。
         waitFor: advance
     - goto: feature
@@ -57,17 +57,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: capability
+        anchor: capability
         text: 昼に星のヒントを出し、夜に答えを見せる紙芝居を作ります。まず練習用の台本を開きましょう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-0
+        anchor: feature-0
         text: 絵が昼から夜に変わるところで、お話を区切るんだね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-1
+        anchor: feature-1
         text:
           - "そう。一つの場面を「"
           - span: {text: "シーン", style: keyword}
@@ -83,12 +83,12 @@ scenes:
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-2
+        anchor: feature-2
         text: どんな絵を見せて、だれが何を言うか。これを順番に並べたものが台本だよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: how
+        anchor: how
         text: 昼はプラが「右上を見てね」。夜は「星を見つけた！」。どこに書けばいい？
         waitFor: advance
     - goto: practice
@@ -101,32 +101,32 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: prepare
+        anchor: prepare
         text: この会話の画面は残しておこう。別の作品を開く前に、作りかけのものは保存してね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-0
+        anchor: practice-0
         text: ②が見えるかな？　まだ開いていなければ、講座一覧の「② 組み立て用の台本を開く」を押そう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-1
+        anchor: practice-1
         text: ここがぼくの作業場所だね。次の単元でも同じ②を使うから、開いたままにしておくよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: trust
+        anchor: trust
         text: 拡張の確認が出たら、名前と作った人を確かめてね。信頼できるときだけ有効にしよう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-2
+        anchor: practice-2
         text: 「ステージ」の「コード」を見よう。紫の「シーン greet」の中に青い「背景を Day にする」があれば準備完了！
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-3
+        anchor: practice-3
         text: 下に離れたブロックもあるよ。次はこれをつないで、昼のプラに話してもらおう。
         waitFor: advance
     - goto: more
@@ -139,7 +139,7 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: question
+        anchor: question
         text: |-
           最初にどこを編集する？
           A　組み立て用のステージ
@@ -148,23 +148,23 @@ scenes:
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: explanation
+        anchor: explanation
         text: A。自分の物語は、組み立て用の「ステージ」にあるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: caution-0
+        anchor: caution-0
         text: コードが空なら、左の一覧で「ステージ」を開こう。下の方にあるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: caution-1
+        anchor: caution-1
         text: ①はお話を聞くところ。②は自分で作るところだね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: takeaway
+        anchor: takeaway
         text: 昼はヒント、夜は答え。②はそのままで、第2単元ではプラに話してもらおう！
         waitFor: advance
 bubbleStyles:

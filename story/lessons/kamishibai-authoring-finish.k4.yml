@@ -34,17 +34,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: want
+        anchor: want
         text: できた！　友だちにも見せたいな。どのファイルを渡せばいいの？
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: clarify
+        anchor: clarify
         text: いま作った紙芝居に名前を付けて保存しよう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: answer
+        anchor: answer
         text: 最初に開いた組み立て用の台本と、見分けられるようにするんだね。
         waitFor: advance
     - goto: feature
@@ -57,17 +57,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: capability
+        anchor: capability
         text: 自分の紙芝居をSB3ファイルに保存します。開き直して、セリフ、星の色、場面の順を確かめます。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-0
+        anchor: feature-0
         text: SB3って、何が入っているの？
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-1
+        anchor: feature-1
         text:
           - "この作品では、"
           - span: {text: "台本のブロック、昼と夜の背景、プラの絵", style: keyword}
@@ -79,12 +79,12 @@ scenes:
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-2
+        anchor: feature-2
         text: 開き直して、書いたヒントが出るか、星が自分の色かを確かめよう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: how
+        anchor: how
         text: どのタブで保存すればいい？
         waitFor: advance
     - goto: practice
@@ -97,47 +97,47 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: prepare
+        anchor: prepare
         text: 自分で組み立てたタブに戻ろう。ステージのコードに greet と find が縦に並んでいるかな？
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-0
+        anchor: practice-0
         text: 「ファイル」から「プロジェクトを保存」を選ぼう。名前の欄が出たら「ぼくの星」と書いてね。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-1
+        anchor: practice-1
         text: 保存先に「SB3 ファイル」を選んで保存するよ。保存したフォルダーとファイル名も覚えておくね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-2
+        anchor: practice-2
         text: 新しいタブで Plus Editor を開こう。「ファイル」→「SB3ファイルを開く」で、さっき保存した「ぼくの星.sb3」を選んでね。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: opened-tab
+        anchor: opened-tab
         text: 元の画面がそのままでも、別のタブが開いていたら、そっちを見ればいいんだね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: confirm-project
+        anchor: confirm-project
         text: 拡張の確認が出たら、内容と作った人を確かめて、信頼できるときだけ有効にしよう。左上に自分の作品名が出たかな？
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: missing-flag
+        anchor: missing-flag
         text: 「ぼくの星」って出てる！　でも、緑の旗が見つからないよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: open-run-view
+        anchor: open-run-view
         text: 緑の旗が見えないときは、画面の上にある「実行画面を開く」を押そう。別のウィンドウが開いたら、そちらの左上を見てね。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-3
+        anchor: practice-3
         text: 緑の旗を押して「紙芝居を始める」。昼にぼくのヒントが出た！　夜の星の色も、答えも合ってるよ。
         waitFor: advance
     - goto: more
@@ -150,7 +150,7 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: question
+        anchor: question
         text: |-
           友だちに渡す前に、何を開いて試す？
           A　最初の組み立て用の台本
@@ -158,23 +158,23 @@ scenes:
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: explanation
+        anchor: explanation
         text: B。渡すファイルを自分で開いて、最後まで再生してみよう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: caution-0
+        anchor: caution-0
         text: 古いセリフが出たら、開いたファイル名と保存した時刻を確かめよう。編集したタブは確認が終わるまで残してね。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: caution-1
+        anchor: caution-1
         text: 友だちにも「Plus Editor で作品を開いて、旗がなければ『実行画面を開く』を押してね。緑の旗、紙芝居を始めるの順だよ」って伝えるね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: takeaway
+        anchor: takeaway
         text: これで完成！　次は星を月に描き替えて、ヒントと答えも変えてみよう。
         waitFor: advance
 bubbleStyles:

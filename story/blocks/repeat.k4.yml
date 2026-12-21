@@ -30,17 +30,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: motivation-1
+        anchor: motivation-1
         text: "「きらり！」を3回言うには、同じ命令を3組つなぐの？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: motivation-2
+        anchor: motivation-2
         text: "オレンジ色の「回くりかえす」を使おう。1回分の手順を書けば、回数を変えるだけで試せるよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: motivation-3
+        anchor: motivation-3
         text: "1回分は「点を増やす」と「点を言う」の二つだね。"
         waitFor: advance
     - goto: feature
@@ -52,22 +52,22 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: feature-1
+        anchor: feature-1
         text: "②の count を上から読んでいこう。「0 にする」は繰り返しの上にあるね。ここで点を一度だけリセットするよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-2
+        anchor: feature-2
         text: "「3 回くりかえす」の口の中には「1 ずつ変える」と「きらり！」。二つとも毎回動くんだね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-3
+        anchor: feature-3
         text: "そう。「回次の名前」の turn は何回目かを指す名前だよ。ここでは点数の stars を使うから turn の欄はそのままでいいよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-4
+        anchor: feature-4
         text: "「合計」は口の下、でも紫の count の中だ。ここまで来るのは最後の1回だけだね。"
         waitFor: advance
     - goto: practice
@@ -79,27 +79,27 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: practice-1
+        anchor: practice-1
         text: "緑の旗から始めよう。1点、2点、3点のあと、合計が1回だけ出るのを確かめたら止めてね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-2
+        anchor: practice-2
         text: "「進行」の「回くりかえす」が目印だね。②で白い回数の 3 だけを 2 に変えるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-3
+        anchor: practice-3
         text: "もう一度始めよう。きらりが2回で、合計は2点になったかな？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-4
+        anchor: practice-4
         text: "今度は中の「1 ずつ変える」を 2 に変えてみるね。2点、4点、合計4点だ！"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-5
+        anchor: practice-5
         text: "自分で組むときは「進行」から繰り返しを出し、「変える」とセリフを内側に入れよう。合計のセリフは枠の外につないでね。"
         waitFor: advance
     - goto: more
@@ -111,23 +111,23 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: more-1
+        anchor: more-1
         text: "毎回1点のままなら、どの命令が内側に入っていそう？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: more-2
+        anchor: more-2
         text: "「0 にする」かな。毎回0に戻してから1を足すと、ずっと1になるね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: more-3
+        anchor: more-3
         text: "正解。最後に同じ点を何度も言うときは、合計のセリフまで口の中に入っていないか確かめよう。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: more-4
+        anchor: more-4
         text: "繰り返すところと、最初と最後の1回だけのところを分ければいいんだね。"
         waitFor: advance
 bubbleStyles:
