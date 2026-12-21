@@ -83,7 +83,7 @@ ${finale || id === 'ending' ? '<p><strong>題名を書き替えたら</strong>�
 ${samples ? '<p>名前と中身を組にして書く方法を JSON といいます。例えば <code>{"title":"星の丘"}</code> の title は項目名、星の丘はその中身です。例を使うときは、かっこや半角の二重引用符も含めてコピーしましょう。</p>' : ''}
 ${camera ? `<div class="start"><strong>③はカメラを使う人だけ</strong><p>再生開始時にカメラを使います。周りの人が映らない場所で、使用してよいときだけ許可します。使わない場合は②と図で進めましょう。</p>${projectLink(folder, 'pose.sb3', 'view', '③ カメラ版')}${poses}</div>` : ''}
 <ol>${steps.map(step => '<li>' + html(step) + '</li>').join('')}</ol>
-${id === 'signal' ? '<figure><img src="signal-tabs.png" alt="右側上部に実行画面と Moko のタブが並んでいる"><figcaption>コードを見たら、Moko の左隣の「実行画面」を押します。台本を直すときは左下の「ステージ」を選びます。</figcaption></figure>' : ''}
+${id === 'signal' ? '<figure><img src="signal-tabs.png" alt="Moko のコードの右上に、緑の旗がある実行画面が重なっている"><figcaption>Moko のコードを開いても、実行画面は右上に残ります。台本を直すときは左下の「ステージ」を選びます。</figcaption></figure>' : ''}
 ${finale ? `<h3 id="draft">わたしの台本</h3><a href="#try">②の操作手順に戻る</a><p>それぞれ短い一文にしましょう。最初の言葉には「読めたら空を押してね」を残すと、読む人が迷いません。</p>
 <p>ここは下書き用です。入力すると、その下に貼り付ける内容が出ます。上から一つずつコピーし、②の同じ名前の欄に貼って確定してください。ページを閉じると下書きは消えます。②に移して作品を保存しましょう。</p>
 <noscript>入力欄とコピーボタンが使えない場合は、下の例を選択してコピーし、②で日本語の部分だけ書き替えてください。</noscript>` : ''}

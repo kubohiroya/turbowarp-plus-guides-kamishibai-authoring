@@ -293,10 +293,21 @@ test('every tutorial page offers a parent link and a direct route to the three u
     }
 });
 
+test('every editable exercise opens with the stage pinned in the drawer, not in a tab', async () => {
+    const works = new URL('../docs/work/', import.meta.url).pathname;
+    for (const file of [...manifest.practice.map((item: any) => docs + item.id + '.sb3'),
+        works + 'first-story.sb3', works + 'guide-example.sb3']) {
+        const {panels, grid, stageDrawer} = JSON.parse(strFromU8(unzipSync(await readFile(file))['tw-plus/workspace.json'])).slices.workspace;
+        assert.deepEqual(stageDrawer, {open: true, selected: true, pinned: true}, file);
+        assert.ok(!panels['tw-plus-stage-display'], file);
+        assert.doesNotMatch(JSON.stringify(grid), /tw-plus-stage-display/, file);
+    }
+});
+
 test('the numbered instructions cover the click and the return to the stage', async () => {
     const instructions = async (id: string) => (await read(id + '.html')).split('<ol>')[1].split('</ol>')[0];
     assert.match(await instructions('reader'), /5秒間.*空を1回だけクリック.*夜空を見てね/);
-    assert.match(await instructions('signal'), /Moko をダブルクリック.*「実行画面」タブ.*緑の旗/);
+    assert.match(await instructions('signal'), /Moko をダブルクリック.*コードを開いたまま、実行画面の緑の旗/);
     assert.match(await read('language.html'), /次へ.*finale.html/);
 });
 

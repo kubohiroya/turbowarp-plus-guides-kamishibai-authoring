@@ -95,12 +95,12 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: practice-return
-        text: "ぼくのコードが出たら、緑の旗が見えなくなったよ。"
+        text: "ぼくのコードに変わっても、実行画面と緑の旗は見えたままだね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-replay
-        text: "右側の上で Moko の左隣にある「実行画面」タブを押そう。緑の旗が戻ったら、もう一度始めてモコが左に動くか見よう。"
+        text: "コードを開いたまま、実行画面の緑の旗を押そう。もう一度始めて、モコが左に動くか見よう。"
         waitFor: advance
     - goto: more
   more:

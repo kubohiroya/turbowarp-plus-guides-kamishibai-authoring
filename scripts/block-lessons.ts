@@ -18,4 +18,4 @@ export async function readBlockLessons(root: string) {
 
 // Keep the fallback visible beside both launch buttons, including on local previews.
 export const runViewHelp = `<p class="run-help"><strong>①の会話を進める</strong><br>会話をクリックします。始まらないときは①の緑の旗を押しましょう。</p>
-<p class="title-help"><strong>②で作品を始めるとき</strong><br>緑の旗を押します。表紙が出たら、緑色の「紙芝居を始める」を押します。旗が見えないときは「実行画面」タブか、上部の「実行画面を開く」を押します。</p>`;
+<p class="title-help"><strong>②で作品を始めるとき</strong><br>緑の旗を押します。表紙が出たら、緑色の「紙芝居を始める」を押します。旗が見えないときは、上部の「実行画面を開く」を押します。ブロックに重なるときは、実行画面の上の余白をドラッグして動かします。</p>`;
