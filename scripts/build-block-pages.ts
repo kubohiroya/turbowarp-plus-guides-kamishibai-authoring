@@ -17,8 +17,14 @@ ${body}</main><script src="../local-links.js"></script><script src="examples.js"
 `;
 const talkWith = (pictures: ReturnType<typeof speechFigures>) => (steps: any[]) => steps.map(({id, actor, text}) => `<div class="line ${actor}">
 <img width="54" height="50" alt="${actor === 'pura' ? 'プラ' : 'モコ'}" src="../talk-lessons/assets/${actor === 'pura' ? 'pura-explain' : 'moko-think'}.svg"><p>${html(text)}</p></div>${picture(pictures.get(id))}`).join('\n');
-const picture = (item?: {file: string; alt: string}) => item ? `
-<figure class="picture"><img src="${item.file}" width="480" height="360" loading="lazy" alt="${html(item.alt)}"></figure>` : '';
+// Block figures keep the size of the scripts they show; idea pictures are 480 x 360.
+const sizes = new Map<string, [number, number]>();
+const picture = (item?: {file: string; alt: string}) => {
+    if (!item) return '';
+    const [width, height] = sizes.get(item.file) ?? [480, 360];
+    return `
+<figure class="picture${sizes.has(item.file) ? ' blocks' : ''}"><img src="${item.file}" width="${width}" height="${height}" loading="lazy" alt="${html(item.alt)}"></figure>`;
+};
 const poses = `<figure class="poses">
 <div><img alt="片方のひじを曲げて拳を上げ、反対の手を腰に寄せる" src="dance1.png">① dance1</div>
 <div><img alt="片腕を高く、もう片方を横に広げる" src="dance2.png">② dance2</div>
@@ -52,6 +58,15 @@ export async function buildBlockPages(root: string, publicRoot: string,
 ${figures(index)}
 ${chapters.map(([anchor, label, intro], i) => `<h2 id="${anchor}">${label}</h2><p>${intro}</p>
 <div class="cards">${units.slice(i * 6, i * 6 + 6).map(unit => `<article><h3>${link(unit)}</h3><p>${html(unit.manifest.summary)}</p><b>${html(guides[unit.id].path)}</b></article>`).join('\n')}</div>`).join('\n')}`));
+    // The block figures come from npm run figures:blocks and are published beside the pages.
+    await mkdir(path.join(root, 'docs/blocks/figures/blocks'), {recursive: true});
+    for (const {document} of units) for (const {file} of speechFigures(document).values()) {
+        if (!file.startsWith('figures/blocks/')) continue;
+        const svg = await readFile(path.join(root, 'story/blocks', file), 'utf8');
+        const [, width, height] = svg.match(/^<svg[^>]* width="(\d+)" height="(\d+)"/)!;
+        sizes.set(file, [Number(width), Number(height)]);
+        await writeFile(path.join(root, 'docs/blocks', file), svg);
+    }
     for (const [i, {id, manifest, document}] of units.entries()) {
         const talk = talkWith(speechFigures(document));
         const g = guides[id], camera = id === 'pose';

@@ -52,6 +52,10 @@ scenes:
         styles: [pura]
         anchor: feature-1
         text: "Wow は驚いた顔、Happy は喜んだ顔だよ。間に2秒の待ち時間があるね。"
+        figure:
+          asset: blocks_faces_skins
+          alt: "シーン find。モコのコスチュームを Wow にする、2 秒待つ、Happy にする、の三つが赤い枠で囲まれている。"
+          caption: "顔を替える二つと、間の待ち時間（赤い枠）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -85,6 +89,10 @@ scenes:
         styles: [pura]
         anchor: practice-2
         text: "停止し、find の Moko の「重なりを」の front を back に替えよう。再生して、プラが手前に見えるか比べよう。"
+        figure:
+          asset: blocks_faces_layer
+          alt: "シーン find。赤い枠は「登場人物 Moko の重なりを front にする」。"
+          caption: "直す「重なりを」（赤い枠）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -95,6 +103,10 @@ scenes:
         styles: [pura]
         anchor: practice-4
         text: "止めて、上のコスチューム Wow を Happy に、下の Happy を Wow に替えよう。間の「2 秒待つ」は残そう。"
+        figure:
+          asset: blocks_faces_swap
+          alt: "シーン find。赤い枠は Wow にするブロックと Happy にするブロック。間の「2 秒待つ」はそのまま。"
+          caption: "入れ替える二つの顔（赤い枠）"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -140,6 +152,25 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_faces_skins:
+    kind: image
+    file: figures/blocks/faces-skins.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_faces_layer:
+    kind: image
+    file: figures/blocks/faces-layer.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_faces_swap:
+    kind: image
+    file: figures/blocks/faces-swap.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_faces:
     kind: image
     file: figures/faces.svg

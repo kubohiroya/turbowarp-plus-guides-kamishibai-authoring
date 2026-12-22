@@ -42,6 +42,7 @@
 <figure><a href="macro.png" target="_blank" rel="noopener"><img src="macro.png" alt="上の「命令マクロ」が定義、下の二つの「を呼ぶ」が使う場所です。"></a><figcaption>上の「命令マクロ」が定義、下の二つの「を呼ぶ」が使う場所です。　図を押すと拡大できます。</figcaption></figure>
 <div class="line pura">
 <img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>練習作品の上にあるオレンジ色の「命令マクロ call」が部品の作り方。call は今回付けた名前だよ。</p></div>
+<figure class="picture blocks"><img src="figures/blocks/macro-script.svg" width="609" height="661" loading="lazy" alt="台本の上の方に、オレンジ色の「命令マクロ call」があり、白い欄に params と actions の JSON が入っている。その下のシーン greet と find に「命令マクロ call を呼ぶ」が一つずつある。"></figure>
 <div class="line pura">
 <img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>白い欄には、項目の名前と中身を組にした JSON が入っているよ。params は受け取るものの一覧。line は言葉を入れる場所、string は文字を受け取るという意味だよ。</p></div>
 <div class="line moko">
@@ -63,6 +64,7 @@
 <div class="example"><h3 id="sample-0">夜の引数（find の「を呼ぶ」の白い欄）</h3><pre><code>{&quot;line&quot;:&quot;一番星だよ！&quot;}</code></pre></div><div class="example"><h3 id="sample-1">定義例（シーンの外の「命令マクロ call」の白い欄）</h3><pre><code>{&quot;params&quot;:{&quot;line&quot;:&quot;string&quot;},&quot;actions&quot;:[{&quot;Pura.show&quot;:{&quot;skin&quot;:&quot;PuraIdle&quot;,&quot;x&quot;:-100,&quot;y&quot;:-85,&quot;scale&quot;:15}},{&quot;Pura.say&quot;:{&quot;text&quot;:{&quot;param&quot;:&quot;line&quot;},&quot;seconds&quot;:5}}]}</code></pre></div>
 <details><summary>プラとモコの操作手順を読み返す</summary><div class="line pura">
 <img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>練習作品を一度再生して止めよう。今度は find の中の「呼ぶ」にある白い引数欄を開いてね。</p></div>
+<figure class="picture blocks"><img src="figures/blocks/macro-find.svg" width="609" height="228" loading="lazy" alt="シーン find。背景を Night にしたあと、「命令マクロ call を呼ぶ」の引数欄に line が「星が光ったよ！」と入っている。"></figure>
 <div class="line moko">
 <img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p>line の値「星が光ったよ！」だけを「一番星だよ！」にするね。昼の方は変えないよ。</p></div>
 <div class="line pura">

@@ -57,6 +57,10 @@ scenes:
           - "「もし」の後ろに置く約束が"
           - { span: { text: "条件", style: keyword } }
           - "だよ。stars >= 3 は「星の数が3以上」。同じ3も入るよ。"
+        figure:
+          asset: blocks_condition_if
+          alt: "シーン find。赤い枠の「もし」に条件 stars >= 3 があり、上の口に「やった！」、下の口に「もう少し」のセリフが入っている。"
+          caption: "「もし」の枠（赤い枠）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -96,6 +100,10 @@ scenes:
         styles: [pura]
         anchor: practice-3
         text: "赤い停止ボタンを押そう。シーン find の中で、プラを表示したすぐ下の stars の 2 を 3 に変えよう。"
+        figure:
+          asset: blocks_condition_set
+          alt: "シーン find。プラを表示したすぐ下の「台本の変数 stars を 2 にする」が赤い枠で囲まれている。"
+          caption: "直す数（赤い枠）"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -151,6 +159,19 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_condition_if:
+    kind: image
+    file: figures/blocks/condition-if.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_condition_set:
+    kind: image
+    file: figures/blocks/condition-set.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_condition:
     kind: image
     file: figures/condition.svg

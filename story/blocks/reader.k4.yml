@@ -52,6 +52,10 @@ scenes:
           - "一つ目のセリフの text は見せる言葉。"
           - { span: { text: "waitFor", style: keyword } }
           - " は何を待つか、advance は次へ進む合図だよ。"
+        figure:
+          asset: blocks_reader_say
+          alt: "シーン greet。赤い枠の「が言う 指定」に text が「読めたら進もう」、waitFor が advance と入っている。その下に「夜空を見てね」と2秒言うブロックがある。"
+          caption: "読むまで待つセリフ（赤い枠）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -96,6 +100,10 @@ scenes:
         styles: [pura]
         anchor: practice-4
         text: "最初の「が言う 指定」に単元ページの「待って読むセリフ」を入れ、その下の「2 秒言う」を 5 秒にしよう。"
+        figure:
+          asset: blocks_reader_edit
+          alt: "シーン greet。赤い枠は「が言う 指定」と、その下の「夜空を見てね」と2秒言うブロック。"
+          caption: "直す二つのセリフ（赤い枠）"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -141,6 +149,19 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_reader_say:
+    kind: image
+    file: figures/blocks/reader-say.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_reader_edit:
+    kind: image
+    file: figures/blocks/reader-edit.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_reader:
     kind: image
     file: figures/reader.svg

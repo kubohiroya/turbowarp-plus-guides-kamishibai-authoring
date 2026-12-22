@@ -1,0 +1,331 @@
+# 会話に添えるブロック図の定義です。
+# 練習作品（docs/blocks/*.sb3）を Plus Editor で開き、選んだ台本やブロックを
+# 静的な SVG として story/blocks/figures/blocks/ に書き出します。
+#   npm run figures:blocks            全単元
+#   npm run figures:blocks -- choice  一単元だけ
+# 各項目の anchors のセリフに figure が付き、alt と caption もここから台本に写します。
+# parts: 描く範囲。script は台本のまとまり全体（既定は名前が空の「紙芝居 4.0」）、
+#        block はそのブロックだけ（シーンなら内側も含み、下につながる次のブロックは含めない）。
+# highlight: 赤い枠で囲むブロック。opcode・scene（所属シーン）・label（値の一致）・has（値の一部）・nth で選びます。
+output: figures/blocks
+figures:
+  include:
+    - anchors: [feature-1]
+      file: include-scripts.svg
+      project: docs/blocks/include.sb3
+      parts: [{script: {}}, {script: {label: night.k4.yml}}]
+      highlight: [{opcode: includeBlocks}, {opcode: kamishibai, label: night.k4.yml}]
+      caption: 二つの「紙芝居 4.0」
+      alt: 上は名前が空の出発点の台本で、「ブロックを取り込む」に night.k4.yml とある。下は名前が night.k4.yml の台本で、シーン find が入っている。赤い枠は同じ名前の二か所。
+    - anchors: [practice-3]
+      file: include-night.svg
+      project: docs/blocks/include.sb3
+      parts: [{script: {label: night.k4.yml}}]
+      highlight: [{opcode: sayText, scene: find}]
+      caption: 直すセリフ（赤い枠）
+      alt: night.k4.yml の台本のシーン find。赤い枠は「星を見つけた！」と5秒言うブロック。
+  macro:
+    - anchors: [feature-1]
+      file: macro-script.svg
+      project: docs/blocks/macro.sb3
+      parts: [{script: {}}]
+      highlight: [{opcode: macro}]
+      caption: 命令マクロ call の定義（赤い枠）
+      alt: 台本の上の方に、オレンジ色の「命令マクロ call」があり、白い欄に params と actions の JSON が入っている。その下のシーン greet と find に「命令マクロ call を呼ぶ」が一つずつある。
+    - anchors: [practice-1]
+      file: macro-find.svg
+      project: docs/blocks/macro.sb3
+      parts: [{block: {opcode: scene, label: find}}]
+      highlight: [{opcode: includeMacro, scene: find}]
+      caption: find の中の「呼ぶ」（赤い枠）
+      alt: シーン find。背景を Night にしたあと、「命令マクロ call を呼ぶ」の引数欄に line が「星が光ったよ！」と入っている。
+  variable:
+    - anchors: [feature-2]
+      file: variable-set.svg
+      project: docs/blocks/variable.sb3
+      parts: [{block: {opcode: scene, label: count}}]
+      highlight: [{opcode: setVariable}]
+      caption: 最初に 0 にする（赤い枠）
+      alt: シーン count。登場人物を表示したあと「台本の変数 stars を 0 にする」があり、セリフ、「stars を 1 ずつ変える」、セリフと続く。赤い枠は「0 にする」。
+    - anchors: [practice-2]
+      file: variable-change.svg
+      project: docs/blocks/variable.sb3
+      parts: [{block: {opcode: scene, label: count}}]
+      highlight: [{opcode: changeVariable}]
+      caption: 直す「1 ずつ変える」（赤い枠）
+      alt: シーン count。二つのセリフの間にある「台本の変数 stars を 1 ずつ変える」が赤い枠で囲まれている。
+  repeat:
+    - anchors: [feature-1]
+      file: repeat-scene.svg
+      project: docs/blocks/repeat.sb3
+      parts: [{block: {opcode: scene, label: count}}]
+      highlight: [{opcode: setVariable}]
+      caption: 繰り返しの上で一度だけ 0 にする
+      alt: シーン count。赤い枠の「stars を 0 にする」の下に「3 回くりかえす」があり、口の中に「1 ずつ変える」とセリフ、口の下に合計のセリフがある。
+    - anchors: [practice-2]
+      file: repeat-times.svg
+      project: docs/blocks/repeat.sb3
+      parts: [{block: {opcode: scene, label: count}}]
+      highlight: [{opcode: narrativeRepeat}]
+      caption: 回数を直す「回くりかえす」（赤い枠）
+      alt: シーン count。赤い枠は「3 回くりかえす」。回数の白い欄に 3 が入っている。
+    - anchors: [practice-4]
+      file: repeat-change.svg
+      project: docs/blocks/repeat.sb3
+      parts: [{block: {opcode: scene, label: count}}]
+      highlight: [{opcode: changeVariable}]
+      caption: 口の中の「1 ずつ変える」（赤い枠）
+      alt: シーン count。「回くりかえす」の口の中にある「stars を 1 ずつ変える」が赤い枠で囲まれている。
+  click:
+    - anchors: [feature-1, practice-3]
+      file: click-choose.svg
+      project: docs/blocks/click.sb3
+      parts: [{block: {opcode: scene, label: choose}}]
+      highlight: [{opcode: touchInputToChangeScene}]
+      caption: 「登場人物へのタッチで移る」（赤い枠）
+      alt: シーン choose。二人を表示し、案内のセリフのあとに「登場人物へのタッチで移る」がある。白い欄は Pura が find、Moko が hint。
+    - anchors: [feature-4]
+      file: click-hint.svg
+      project: docs/blocks/click.sb3
+      parts: [{block: {opcode: scene, label: hint}}]
+      highlight: [{opcode: goto, scene: hint}]
+      caption: hint の最後は find へ移る
+      alt: シーン hint。モコを表示し「夜空の右上を見てね！」と言ったあと、赤い枠の「シーン find へ移る」がある。
+  pose:
+    - anchors: [feature-1]
+      file: pose-model.svg
+      project: docs/blocks/pose.sb3
+      parts: [{block: {opcode: scene, label: dance}}]
+      highlight: [{opcode: scene, label: dance}]
+      caption: カメラ版のシーン dance
+      alt: カメラ版のシーン dance。属性の白い欄に recognitionModel が Dance と入っている。中には表示、セリフ、「ポーズを順に認識する」、「シーン find へ移る」が並ぶ。
+    - anchors: [feature-4]
+      file: pose-steps.svg
+      project: docs/blocks/pose.sb3
+      parts: [{block: {opcode: scene, label: dance}}]
+      highlight: [{opcode: poseSteps}]
+      caption: 「ポーズを順に認識する」（赤い枠）
+      alt: カメラ版のシーン dance。赤い枠の「ポーズを順に認識する」の中に dance1 と dance2 の手順があり、その下に「シーン find へ移る」がある。
+    - anchors: [practice-1]
+      file: pose-find.svg
+      project: docs/blocks/manual.sb3
+      parts: [{block: {opcode: scene, label: find}}]
+      highlight: [{opcode: sayText, scene: find}]
+      caption: 直すセリフ（赤い枠）
+      alt: 練習作品のシーン find。赤い枠は「夜空に星が光ったよ！」と言うブロック。
+  condition:
+    - anchors: [feature-1]
+      file: condition-if.svg
+      project: docs/blocks/condition.sb3
+      parts: [{block: {opcode: scene, label: find}}]
+      highlight: [{opcode: narrativeIf}]
+      caption: 「もし」の枠（赤い枠）
+      alt: シーン find。赤い枠の「もし」に条件 stars >= 3 があり、上の口に「やった！」、下の口に「もう少し」のセリフが入っている。
+    - anchors: [practice-3]
+      file: condition-set.svg
+      project: docs/blocks/condition.sb3
+      parts: [{block: {opcode: scene, label: find}}]
+      highlight: [{opcode: setVariable}]
+      caption: 直す数（赤い枠）
+      alt: シーン find。プラを表示したすぐ下の「台本の変数 stars を 2 にする」が赤い枠で囲まれている。
+  choice:
+    - anchors: [feature-1, practice-3]
+      file: choice-choose.svg
+      project: docs/blocks/choice.sb3
+      parts: [{block: {opcode: scene, label: choose}}]
+      highlight: [{opcode: choice}]
+      caption: 選択肢のブロック（赤い枠）
+      alt: シーン choose。二人を表示したあと、赤い枠の「選択肢で移る キー・タッチ・ポーズ」があり、白い欄に sky と hill の選択肢が入っている。
+    - anchors: [feature-4]
+      file: choice-finish.svg
+      project: docs/blocks/choice.sb3
+      parts: [{block: {opcode: scene, label: sky}}, {block: {opcode: scene, label: hill}}]
+      highlight: [{opcode: goto, scene: sky}, {opcode: goto, scene: hill}]
+      caption: どちらも finish へ移る
+      alt: シーン sky と hill。どちらも最後に赤い枠の「シーン finish へ移る」がある。
+  memory:
+    - anchors: [feature-3]
+      file: memory-branch.svg
+      project: docs/blocks/memory.sb3
+      parts: [{script: {}}]
+      highlight: [{opcode: property}, {opcode: branch}]
+      caption: 分岐の決まりと、使うところ（赤い枠）
+      alt: 台本の上の方に分岐 dest の決まりがあり、route が sky なら skyEnd、それ以外は hillEnd へ移る。シーン night の最後に「分岐 dest」がある。赤い枠はこの二か所。
+    - anchors: [practice-3]
+      file: memory-sky.svg
+      project: docs/blocks/memory.sb3
+      parts: [{block: {opcode: scene, label: sky}}]
+      highlight: [{opcode: setVariable, scene: sky}]
+      caption: 直す route の値（赤い枠）
+      alt: シーン sky。赤い枠は「台本の変数 route を sky にする」。その下に「シーン night へ移る」がある。
+  list:
+    - anchors: [feature-1, practice-2]
+      file: list-foreach.svg
+      project: docs/blocks/list.sb3
+      parts: [{block: {opcode: scene, label: find}}]
+      highlight: [{opcode: narrativeForEach}]
+      caption: 一覧を順に読む枠（赤い枠）
+      alt: シーン find。赤い枠の茶色の枠に、star と clue の組を並べた一覧と、呼び名 hint がある。口の中に hint.star と hint.clue を言う二つのセリフがある。
+  reader:
+    - anchors: [feature-1]
+      file: reader-say.svg
+      project: docs/blocks/reader.sb3
+      parts: [{block: {opcode: scene, label: greet}}]
+      highlight: [{opcode: say}]
+      caption: 読むまで待つセリフ（赤い枠）
+      alt: シーン greet。赤い枠の「が言う 指定」に text が「読めたら進もう」、waitFor が advance と入っている。その下に「夜空を見てね」と2秒言うブロックがある。
+    - anchors: [practice-4]
+      file: reader-edit.svg
+      project: docs/blocks/reader.sb3
+      parts: [{block: {opcode: scene, label: greet}}]
+      highlight: [{opcode: say}, {opcode: sayText, has: 夜空を見てね}]
+      caption: 直す二つのセリフ（赤い枠）
+      alt: シーン greet。赤い枠は「が言う 指定」と、その下の「夜空を見てね」と2秒言うブロック。
+  move:
+    - anchors: [feature-2, practice-2]
+      file: move-to.svg
+      project: docs/blocks/move.sb3
+      parts: [{block: {opcode: scene, label: walk}}]
+      highlight: [{opcode: moveTo}]
+      caption: 「へ動かす」（赤い枠）
+      alt: シーン walk。赤い枠の「登場人物 Pura を x 60 y -25 へ 3 秒で動かす」のあと、フェードアウト、背景 Night、フェードアップ、プラの表示、セリフが続く。
+    - anchors: [practice-4]
+      file: move-x.svg
+      project: docs/blocks/move.sb3
+      parts: [{block: {opcode: scene, label: walk}}]
+      highlight: [{opcode: moveTo}, {opcode: show, scene: walk, nth: 1}]
+      caption: x をそろえる二つのブロック（赤い枠）
+      alt: シーン walk。赤い枠は「へ動かす」と、背景を Night にしたあとのプラの表示。どちらも x が 60。
+  sound:
+    - anchors: [feature-1]
+      file: sound-bgm.svg
+      project: docs/blocks/sound.sb3
+      parts: [{block: {opcode: scene, label: find}}]
+      highlight: [{opcode: actionOptions}]
+      caption: 曲の追加設定（赤い枠）
+      alt: シーン find。赤い枠の追加設定に loop が true、volume が 35 と入り、内側で曲 Walk を流す。その下にセリフ、Bell の音、セリフ、曲を止めるブロックが続く。
+    - anchors: [practice-3]
+      file: sound-bell.svg
+      project: docs/blocks/sound.sb3
+      parts: [{block: {opcode: scene, label: find}}]
+      highlight: [{opcode: sound}]
+      caption: 動かす Bell（赤い枠）
+      alt: シーン find。「星はどこかな？」と「星を見つけた！」の間にある、音 Bell を鳴らすブロックが赤い枠で囲まれている。
+  sparkle:
+    - anchors: [feature-2, practice-4]
+      file: sparkle-animate.svg
+      project: docs/blocks/sparkle.sb3
+      parts: [{block: {opcode: scene, label: find}}]
+      highlight: [{opcode: animate, nth: 0}, {opcode: animate, nth: 1}]
+      caption: 薄くする命令と戻す命令（赤い枠）
+      alt: シーン find。「3 回くりかえす」の口の中に、Star の透明度を 90 にする指定と 0 に戻す指定が並び、どちらも赤い枠で囲まれている。
+    - anchors: [practice-2]
+      file: sparkle-repeat.svg
+      project: docs/blocks/sparkle.sb3
+      parts: [{block: {opcode: scene, label: find}}]
+      highlight: [{opcode: narrativeRepeat}]
+      caption: 直す回数（赤い枠）
+      alt: シーン find。赤い枠は「3 回くりかえす」。
+  signal:
+    - anchors: [feature-1, practice-2]
+      file: signal-send.svg
+      project: docs/blocks/signal.sb3
+      parts: [{block: {opcode: scene, label: find}}]
+      highlight: [{opcode: broadcastMessageAndWait}]
+      caption: 合図を送って待つ（赤い枠）
+      alt: シーン find。「モコ、お願い！」と言ったあと、赤い枠の「jump を送って待つ」があり、その下に「もどってきたね！」と言うブロックがある。
+    - anchors: [feature-2]
+      file: signal-moko.svg
+      project: docs/blocks/signal.sb3
+      target: Moko
+      parts: [{script: {opcode: event_whenbroadcastreceived, label: jump}}, {script: {opcode: event_whenbroadcastreceived, label: step}}]
+      caption: モコのスプライトのコード
+      alt: モコのコード。jump を受け取ったときは上へ動いて戻り、step を受け取ったときは左へ動いて戻る。
+  faces:
+    - anchors: [feature-1]
+      file: faces-skins.svg
+      project: docs/blocks/faces.sb3
+      parts: [{block: {opcode: scene, label: find}}]
+      highlight: [{opcode: setSkin, nth: 0}, {opcode: wait, nth: 0}, {opcode: setSkin, nth: 1}]
+      caption: 顔を替える二つと、間の待ち時間（赤い枠）
+      alt: シーン find。モコのコスチュームを Wow にする、2 秒待つ、Happy にする、の三つが赤い枠で囲まれている。
+    - anchors: [practice-2]
+      file: faces-layer.svg
+      project: docs/blocks/faces.sb3
+      parts: [{block: {opcode: scene, label: find}}]
+      highlight: [{opcode: setLayer}]
+      caption: 直す「重なりを」（赤い枠）
+      alt: シーン find。赤い枠は「登場人物 Moko の重なりを front にする」。
+    - anchors: [practice-4]
+      file: faces-swap.svg
+      project: docs/blocks/faces.sb3
+      parts: [{block: {opcode: scene, label: find}}]
+      highlight: [{opcode: setSkin, nth: 0}, {opcode: setSkin, nth: 1}]
+      caption: 入れ替える二つの顔（赤い枠）
+      alt: シーン find。赤い枠は Wow にするブロックと Happy にするブロック。間の「2 秒待つ」はそのまま。
+  ending:
+    - anchors: [feature-1]
+      file: ending-config.svg
+      project: docs/blocks/ending.sb3
+      parts: [{script: {opcode: kamishibaiConfig}}]
+      highlight: [{opcode: kamishibaiConfig}]
+      caption: 紙芝居の設定
+      alt: 「紙芝居の設定」のまとまり。素材、表紙、起動画面の作品情報、自然終演の設定が並ぶ。
+    - anchors: [feature-2, practice-2]
+      file: ending-title.svg
+      project: docs/blocks/ending.sb3
+      parts: [{script: {opcode: kamishibaiConfig}}]
+      highlight: [{opcode: titleScreen}]
+      caption: 起動画面の作品情報（赤い枠）
+      alt: 「紙芝居の設定」の中の「起動画面の作品情報」が赤い枠で囲まれている。title と subtitle が入っている。
+    - anchors: [practice-4]
+      file: ending-card.svg
+      project: docs/blocks/ending.sb3
+      parts: [{script: {opcode: kamishibaiConfig}}]
+      highlight: [{opcode: ending}]
+      caption: 自然終演の設定（赤い枠）
+      alt: 「紙芝居の設定」のいちばん下の「自然終演の設定」が赤い枠で囲まれている。card の title、seconds、returnToTitle が入っている。
+  language:
+    - anchors: [feature-1]
+      file: language-choice.svg
+      project: docs/blocks/language.sb3
+      parts: [{block: {opcode: scene, label: language}}]
+      highlight: [{opcode: choice}]
+      caption: 言葉を選ぶボタン（赤い枠）
+      alt: シーン language。赤い枠の選択肢に、日本語と English の二つのボタンが入っている。
+    - anchors: [practice-2]
+      file: language-japanese.svg
+      project: docs/blocks/language.sb3
+      parts: [{block: {opcode: scene, label: japanese}}]
+      highlight: [{opcode: sayText, scene: japanese}]
+      caption: 直す日本語のセリフ（赤い枠）
+      alt: シーン japanese。赤い枠は「星を見つけた！」と4秒言うブロック。
+    - anchors: [practice-4]
+      file: language-english.svg
+      project: docs/blocks/language.sb3
+      parts: [{block: {opcode: scene, label: english}}]
+      highlight: [{opcode: sayText, scene: english}]
+      caption: 直す英語のセリフ（赤い枠）
+      alt: シーン english。赤い枠は「I found a star!」と4秒言うブロック。
+  finale:
+    - anchors: [feature-1]
+      file: finale-choose.svg
+      project: docs/blocks/finale.sb3
+      parts: [{block: {opcode: scene, label: choose}}]
+      highlight: [{opcode: say}]
+      caption: 読むまで待つ最初の一言（赤い枠）
+      alt: シーン choose。赤い枠の「が言う 指定」で最初の一言を読むまで待ち、その下に空と丘の二つのボタンの選択肢がある。
+    - anchors: [practice-5]
+      file: finale-endings.svg
+      project: docs/blocks/finale.sb3
+      parts: [{block: {opcode: scene, label: sky}}, {block: {opcode: scene, label: hill}}]
+      highlight: [{opcode: sayText, scene: sky}, {opcode: sayText, scene: hill}]
+      caption: 書き替える二つの結末（赤い枠）
+      alt: シーン sky のプラのセリフと、シーン hill のモコのセリフが赤い枠で囲まれている。どちらも最後は finish へ移る。
+    - anchors: [practice-6]
+      file: finale-title.svg
+      project: docs/blocks/finale.sb3
+      parts: [{block: {opcode: scene, label: choose}}, {script: {opcode: kamishibaiConfig}}]
+      highlight: [{opcode: say}, {opcode: titleScreen}, {opcode: ending}]
+      caption: 最初の一言、題名、最後のカード（赤い枠）
+      alt: 上はシーン choose で、最初の一言のブロックが赤い枠。下は「紙芝居の設定」で、起動画面の作品情報と自然終演の設定が赤い枠。

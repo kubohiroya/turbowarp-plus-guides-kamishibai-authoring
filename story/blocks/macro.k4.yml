@@ -57,6 +57,10 @@ scenes:
         styles: [pura]
         anchor: feature-1
         text: "練習作品の上にあるオレンジ色の「命令マクロ call」が部品の作り方。call は今回付けた名前だよ。"
+        figure:
+          asset: blocks_macro_script
+          alt: "台本の上の方に、オレンジ色の「命令マクロ call」があり、白い欄に params と actions の JSON が入っている。その下のシーン greet と find に「命令マクロ call を呼ぶ」が一つずつある。"
+          caption: "命令マクロ call の定義（赤い枠）"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -96,6 +100,10 @@ scenes:
         styles: [pura]
         anchor: practice-1
         text: "練習作品を一度再生して止めよう。今度は find の中の「呼ぶ」にある白い引数欄を開いてね。"
+        figure:
+          asset: blocks_macro_find
+          alt: "シーン find。背景を Night にしたあと、「命令マクロ call を呼ぶ」の引数欄に line が「星が光ったよ！」と入っている。"
+          caption: "find の中の「呼ぶ」（赤い枠）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -161,6 +169,19 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_macro_script:
+    kind: image
+    file: figures/blocks/macro-script.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_macro_find:
+    kind: image
+    file: figures/blocks/macro-find.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_macro:
     kind: image
     file: figures/macro.svg

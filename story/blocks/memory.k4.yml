@@ -69,6 +69,10 @@ scenes:
           - "night の"
           - { span: { text: "分岐", style: keyword } }
           - " dest が、台本の上の方にある同じ名前の決まりを使うんだ。route が sky なら skyEnd、それ以外なら hillEnd だよ。"
+        figure:
+          asset: blocks_memory_branch
+          alt: "台本の上の方に分岐 dest の決まりがあり、route が sky なら skyEnd、それ以外は hillEnd へ移る。シーン night の最後に「分岐 dest」がある。赤い枠はこの二か所。"
+          caption: "分岐の決まりと、使うところ（赤い枠）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -96,6 +100,10 @@ scenes:
         styles: [pura]
         anchor: practice-3
         text: "停止して、紫のシーン sky の内側にある route の右の sky だけを小文字の hill に変えよう。シーンの名前は残すよ。"
+        figure:
+          asset: blocks_memory_sky
+          alt: "シーン sky。赤い枠は「台本の変数 route を sky にする」。その下に「シーン night へ移る」がある。"
+          caption: "直す route の値（赤い枠）"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -146,6 +154,19 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_memory_branch:
+    kind: image
+    file: figures/blocks/memory-branch.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_memory_sky:
+    kind: image
+    file: figures/blocks/memory-sky.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_memory:
     kind: image
     file: figures/memory.svg

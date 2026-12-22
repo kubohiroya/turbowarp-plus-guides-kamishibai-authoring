@@ -52,6 +52,10 @@ scenes:
         styles: [pura]
         anchor: feature-1
         text: "一組は { } で囲まれているよ。star が名前、clue がヒント。二つを一緒に入れておくと、取り違えにくいね。"
+        figure:
+          asset: blocks_list_foreach
+          alt: "シーン find。赤い枠の茶色の枠に、star と clue の組を並べた一覧と、呼び名 hint がある。口の中に hint.star と hint.clue を言う二つのセリフがある。"
+          caption: "一覧を順に読む枠（赤い枠）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -90,6 +94,10 @@ scenes:
         styles: [pura]
         anchor: practice-2
         text: "止めて、find の茶色い「一覧」のすぐ右を開こう。単元ページの「三組の一覧」を角かっこごと入れてね。"
+        figure:
+          asset: blocks_list_foreach
+          alt: "シーン find。赤い枠の茶色の枠に、star と clue の組を並べた一覧と、呼び名 hint がある。口の中に hint.star と hint.clue を言う二つのセリフがある。"
+          caption: "一覧を順に読む枠（赤い枠）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -145,6 +153,13 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_list_foreach:
+    kind: image
+    file: figures/blocks/list-foreach.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_list:
     kind: image
     file: figures/list.svg
