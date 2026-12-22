@@ -6,7 +6,8 @@
 # 各項目の anchors のセリフに figure が付き、alt と caption もここから台本に写します。
 # parts: 描く範囲。script は台本のまとまり全体（既定は名前が空の「紙芝居 4.0」）、
 #        block はそのブロックだけ（シーンなら内側も含み、下につながる次のブロックは含めない）。
-# highlight: 赤い枠で囲むブロック。opcode・scene（所属シーン）・label（値の一致）・has（値の一部）・nth で選びます。
+# highlight: 赤い枠で囲むブロック。opcode・scene（所属シーン）・hat（所属する台本の帽子ブロック）・
+#            label（値の一致）・has（値の一部）・nth で選びます。入力欄にはめた丸いブロックも選べます。
 output: figures/blocks
 figures:
   include:
