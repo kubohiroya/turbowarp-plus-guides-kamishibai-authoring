@@ -73,7 +73,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: feature-3
-        text: "そう。「回次の名前」の turn は何回目かを指す名前だよ。ここでは点数の stars を使うから turn の欄はそのままでいいよ。"
+        text: "そう。「何回目かを入れる名前」の turn は何回目かを指す名前だよ。ここでは点数の stars を使うから turn の欄はそのままでいいよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]

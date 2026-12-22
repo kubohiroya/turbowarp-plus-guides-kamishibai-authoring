@@ -2,7 +2,7 @@ kamishibai: '4.0'
 assets: {Day: backdrop, Night: backdrop, PuraIdle: 'costume:Pura'}
 actors: {Pura: PuraIdle}
 cover: {backdrop: Day}
-titleScreen: {title: 練習作品, subtitle: "第8単元　命令マクロで部品を作る"}
+titleScreen: {title: 練習作品, subtitle: "第8単元　命令のまとまりを作る"}
 macros:
   call:
     params: {line: string}

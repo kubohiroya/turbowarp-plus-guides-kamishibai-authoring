@@ -11,10 +11,10 @@ export async function buildFirstStory(root: string) {
     const files = unzipSync(await readFile(path.join(work, 'starter-4.0.sb3')));
     const project = JSON.parse(strFromU8(files['project.json']));
     const blocks = project.targets.find((t: any) => t.isStage).blocks;
-    blocks.titleFlag.x = blocks.titleStageClick.x = 1200;
-    blocks.dsl4SourceHat.y = 0;
+    const top = blocks.dsl4SourceHat.y;
     files['tw-plus/workspace.json'] = strToU8(JSON.stringify(editorWorkspace(project, {
-        'lesson-practice': {kind: 'sprite', name: 'Stage', stage: true, section: 0}
+        'lesson-practice': {kind: 'sprite', name: 'Stage', stage: true, section: 0,
+            pane: {code: {scale: 0.65, x: 0, y: 80}}}
     }, 'drawer')));
     const titleScreen = Object.values(blocks).find((b: any) => b.opcode.endsWith('__titleScreen')) as any;
     const info = JSON.parse(titleScreen.inputs.VALUE[1][1]);
@@ -28,11 +28,11 @@ export async function buildFirstStory(root: string) {
         Object.assign(block, {parent: null, topLevel: true, x: 0, y});
         return block;
     };
-    const show = detach(blocks[greet.inputs.SUBSTACK[1]], 'show', 320);
-    const say = detach(show, 'sayText', 420);
+    const show = detach(blocks[greet.inputs.SUBSTACK[1]], 'show', top + 210);
+    const say = detach(show, 'sayText', top + 285);
     say.inputs.TEXT[1][1] = 'ここにセリフを書く';
-    detach(greet, 'scene', 530);
-    detach(say, 'goto', 890);
+    detach(greet, 'scene', top + 435);
+    detach(say, 'goto', top + 360);
     files['project.json'] = strToU8(JSON.stringify(project));
     await writeFile(path.join(work, 'first-story.sb3'), zipSync(files, {mtime: new Date(1980, 0, 1)}));
 }

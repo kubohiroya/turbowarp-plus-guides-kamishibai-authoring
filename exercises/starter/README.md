@@ -4,11 +4,11 @@
 
 ## 1　昼はヒント、夜は答え
 
-作りかけの作品を保存してから、[講座一覧](https://kubohiroya.github.io/turbowarp-plus-guides-kamishibai-authoring/talk-lessons/index.html#start)で「第1〜6単元をプラとモコと一緒に始める」を押します。①は再生専用の会話、練習作品は編集できる練習作品です。第6単元まで同じ練習作品で作りましょう。
+作りかけの作品を保存してから、[講座一覧](https://kubohiroya.github.io/turbowarp-plus-guides-kamishibai-authoring/talk-lessons/index.html#start)で「第1〜6単元をプラとモコと一緒に始める」を押します。会話は再生専用で、書き替えるのは練習作品です。第6単元まで同じ練習作品で作りましょう。
 
 手動で開く場合は、[練習作品](../../docs/work/first-story.sb3)を保存し、別のタブの [TurboWarp Plus Editor](https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja) で「ファイル」→「SB3ファイルを開く」から選びます。拡張は内容と製作者を確認して信頼できる場合だけ有効にします。
 
-「ステージ」の「コード」に紫の枠が二つあります。昼は `greet`、夜は `find` です。最後に何を見つけてほしいか考え、ヒントと答えを一文ずつ決めます。
+「ステージ」の「コード」の一番上は「紙芝居の設定」です。登場人物や表紙は用意してあるので、ここは変えません。その下に「シーン」と書かれた紫の枠が二つあります。昼は `greet`、夜は `find` です。最後に何を見つけてほしいか考え、ヒントと答えを一文ずつ決めます。
 
 ![組み立て前の台本。昼の背景だけがつながっています](../../docs/images/first-story.png)
 

@@ -2,7 +2,7 @@ kamishibai: '4.0'
 assets: {Day: backdrop, Night: backdrop, PuraIdle: 'costume:Pura'}
 actors: {Pura: PuraIdle}
 cover: {backdrop: Day}
-titleScreen: {title: 練習作品, subtitle: "第7単元　台本を分ける"}
+titleScreen: {title: 練習作品, subtitle: "第7単元　設定と台本を分ける"}
 include: [night.k4.yml]
 scenes:
   greet:

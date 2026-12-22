@@ -20,8 +20,8 @@ const talkWith = (pictures: ReturnType<typeof speechFigures>) => (steps: any[]) 
 const picture = (item?: {file: string; alt: string}) => item ? `
 <figure class="picture"><img src="${item.file}" width="480" height="360" loading="lazy" alt="${html(item.alt)}"></figure>` : '';
 const poses = `<figure class="poses">
-<div><img alt="片方のひじを曲げて拳を上げ、反対の手を腰に寄せる" src="dance1.png">① dance1</div>
-<div><img alt="片腕を高く、もう片方を横に広げる" src="dance2.png">② dance2</div>
+<div><img alt="片方のひじを曲げて拳を上げ、反対の手を腰に寄せる" src="dance1.png">一つ目　dance1</div>
+<div><img alt="片腕を高く、もう片方を横に広げる" src="dance2.png">二つ目　dance2</div>
 <figcaption>腕の形に注目して、無理のない姿勢で試しましょう。絵とモデルは<a href="https://github.com/kubohiroya/turbowarp-kamishibai-samples/tree/main/stories/urashima">浦島太郎の教材</a>から。</figcaption></figure>`;
 
 export async function buildBlockPages(root: string, publicRoot: string,
@@ -85,7 +85,7 @@ ${finale ? '<p>もう一度試すなら <a data-catalog href="reader.html">第17
 ${talk(how.steps)}</section>
 <section id="try"><h2>${html(change.title)}</h2><p class="route">${html(g.path)}</p>
 <p>練習作品を見ましょう。図と違って見えたら「ステージ」の「コード」を選び、何もない所をドラッグして探します。編集前には赤い停止ボタンを押します。</p>
-${finale || id === 'ending' ? '<p><strong>題名を書き替えたら</strong>　緑の旗を押して、表紙の「紙芝居を始める」の上に新しい題名が出るか見ましょう。元の題名のままなら、赤い停止ボタンを押して「紙芝居の設定」の「起動画面の作品情報」を確認します。</p>' : ''}
+${finale || id === 'ending' ? '<p><strong>題名を書き替えたら</strong>　緑の旗を押して、表紙の「紙芝居を始める」の上に新しい題名が出るか見ましょう。元の題名のままなら、赤い停止ボタンを押して「紙芝居の設定」の「表紙に出す題名と作者」を確認します。</p>' : ''}
 <p>白い欄の中身を全部選び、書き替えたら Enter キーで確定します。「テキストを編集」が開いた場合は<a href="../index.html#night-dialog">右下の「保存」</a>を押します。再生は緑の旗から始め直します。</p>
 ${samples ? '<p>名前と中身を組にして書く方法を JSON といいます。例えば <code>{"title":"星の丘"}</code> の title は項目名、星の丘はその中身です。例を使うときは、かっこや半角の二重引用符も含めてコピーしましょう。</p>' : ''}
 ${camera ? `<div class="start"><strong>カメラ版は使いたい人だけ</strong><p>再生開始時にカメラを使います。周りの人が映らない場所で、使用してよいときだけ許可します。使わない場合は練習作品と図で進めましょう。</p>${projectLink(folder, 'pose.sb3', 'view', 'カメラ版')}${poses}</div>` : ''}

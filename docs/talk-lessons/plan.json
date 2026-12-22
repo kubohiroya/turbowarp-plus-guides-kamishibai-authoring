@@ -251,7 +251,7 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "「ステージ」の「コード」を見よう。紫の「シーン greet」の中に青い「背景を Day にする」があれば準備完了！",
+          "text": "「ステージ」の「コード」を見よう。一番上の「紙芝居の設定」は用意してあるよ。その下、紫の「シーン greet」の中に青い「背景を Day にする」があれば準備完了！",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -440,23 +440,23 @@
     {
       "category": "Plus Editorの操作",
       "title": "場面を二つ考える（操作手順）",
-      "description": "①の会話と②の組み立て用を開く → ②でステージの「コード」を見る → greetの中の「背景をDayにする」を探す",
+      "description": "会話と練習作品を一緒に開く → 練習作品でステージの「コード」を見る → greetの中の「背景をDayにする」を探す",
       "src": "assets/diagram-kamishibai-authoring-plan-2.gif",
       "captions": [
-        "①の会話と②の組み立て用を開く",
-        "②でステージの「コード」を見る",
+        "会話と練習作品を一緒に開く",
+        "練習作品でステージの「コード」を見る",
         "greetの中の「背景をDayにする」を探す"
       ]
     },
     {
       "category": "FAQ",
       "title": "どちらの作品で作るの？",
-      "description": "①は会話、②は組み立て用。組み立て用のステージで作ろう。",
+      "description": "会話は聞くだけ、練習作品は書き替えられる。練習作品のステージで作ろう。",
       "src": "assets/diagram-kamishibai-authoring-plan-3.gif",
       "captions": [
         "どちらの作品で作るの？",
-        "①は会話、②は組み立て用",
-        "組み立て用のステージで作ろう"
+        "会話は聞くだけ、練習作品は書き替えられる",
+        "練習作品のステージで作ろう"
       ]
     }
   ]

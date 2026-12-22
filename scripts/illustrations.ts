@@ -49,8 +49,8 @@ type Picture = {title: string; alt: string; draw: (kit: Kit) => string};
 
 export const lessonPictures: Record<string, Picture> = {
     plan: {title: '紙芝居は場面の絵を順番に見せる', alt: '昼の場面でプラが右上を見てねと話し、次の夜の場面で星が見つかる。',
-        draw: ({pura}) => t('① 昼　greet', 118, 96, 20, blue) + stage(18, 110, 200) + pura(28, 198, 58) + say('右上を見てね', 48, 154, 124, 70) +
-            arrow(222, 185, 256, 185) + t('② 夜　find', 362, 96, 20, purple) + stage(262, 110, 200, true) + pura(272, 198, 58, 'celebrate') + say('見つけた！', 296, 152, 100, 314) +
+        draw: ({pura}) => t('昼　greet', 118, 96, 20, blue) + stage(18, 110, 200) + pura(28, 198, 58) + say('右上を見てね', 48, 154, 124, 70) +
+            arrow(222, 185, 256, 185) + t('夜　find', 362, 96, 20, purple) + stage(262, 110, 200, true) + pura(272, 198, 58, 'celebrate') + say('見つけた！', 296, 152, 100, 314) +
             t('ヒントを出す', 118, 298, 20) + t('答えを見せる', 362, 298, 20) + t('一つの場面を「シーン」と呼ぶ', 240, 336, 18, purple)},
     screen: {title: '会話を聞いて、練習作品で作る', alt: 'パソコンの画面の図。広いところがブロックを動かす練習作品、横の細いところがプラとモコの会話。',
         draw: ({pura, moko}) => card(18, 84, 286, 184, blue) + t('練習作品', 161, 112, 22, blue) + block('シーン greet', 32, 126, 130, purple) + block('背景を昼に', 46, 164, 116, blue) +
@@ -84,12 +84,13 @@ export const lessonPictures: Record<string, Picture> = {
 };
 
 export const blockPictures: Record<string, Picture> = {
-    include: {title: '分けた台本を、名前で取り込む', alt: '昼の台本がnight.k4.ymlという名前で、夜の台本を取り込む。',
-        draw: ({moko}) => page(18, 96, 208, 150, '出発点の台本') + block('night.k4.yml', 34, 140, 176, purple) + t('を取り込む', 122, 192, 18) + block('昼のお話', 34, 202, 176, blue) +
-            arrow(262, 157, 218, 157) + page(266, 96, 196, 150, 'night.k4.yml', blue) + block('夜のお話', 282, 156, 164, blue) + moko(24, 262, 82, 'explain') +
-            say('夜だけ直せる！', 106, 262, 134, 122) + t('同じ名前でつながる', 362, 290, 18, purple) + t('どちらも同じ作品の中', 362, 322, 17)},
-    macro: {title: '手順に名前を付けて、何度も使う', alt: '登場と話すを一つの部品callにまとめ、昼と夜で違う言葉を渡して使う。',
-        draw: ({pura}) => card(90, 88, 300, 66, orange, '#fff3dc') + t('部品 call', 240, 110, 18, orange) + block('登場する', 104, 116, 120) + block('［言葉］を話す', 234, 116, 144) +
+    include: {title: '設定は置くだけ、台本は名前で取り込む', alt: '上の「紙芝居の設定」は置くだけで作品全体に効く。下の昼の台本は、night.k4.ymlという名前で夜の台本を取り込む。',
+        draw: ({moko}) => page(18, 78, 208, 118, '紙芝居の設定') + t('登場人物　表紙', 122, 138, 18) + t('終わりのカード', 122, 170, 18) +
+            moko(392, 84, 74, 'explain') + t('置いておくだけで', 310, 130, 17, purple) + t('作品全体に効く', 310, 156, 17, purple) +
+            page(18, 208, 208, 104, '昼の台本') + t('ブロックを取り込む', 122, 262, 16) + block('night.k4.yml', 34, 270, 176, purple) +
+            page(266, 208, 196, 104, 'night.k4.yml', blue) + block('夜のお話', 282, 262, 164, blue) + arrow(262, 279, 216, 279) + t('分けた台本は、同じ名前で取り込む', 240, 342, 18, purple)},
+    macro: {title: '手順に名前を付けて、何度も使う', alt: '登場と話すを一つのまとまりcallにし、昼と夜で違う言葉を渡して使う。',
+        draw: ({pura}) => card(90, 88, 300, 66, orange, '#fff3dc') + t('命令のまとまり call', 240, 110, 18, orange) + block('登場する', 104, 116, 120) + block('［言葉］を話す', 234, 116, 144) +
             arrow(170, 158, 120, 186) + arrow(310, 158, 360, 186) + stage(38, 190, 160) + pura(44, 262, 46) + say('空を見てね！', 58, 224, 116, 76) +
             stage(282, 190, 160, true) + pura(288, 262, 46, 'celebrate') + say('星が光ったよ', 300, 226, 112, 320) + t('渡す言葉だけを変えよう', 240, 342, 19, purple)},
     variable: {title: '変数は、数をしまっておく箱', alt: 'starsの箱の0に1を足すと1になり、プラが1点と話す。',

@@ -139,6 +139,48 @@ test('the practice works draw both characters as SVG at the size their scripts e
     }
 });
 
+test('every practice work opens with one settings hat, actors included, right above the story', async () => {
+    for (const {id} of manifest.practice) {
+        const blocks = (await practice(id)).project.targets[0].blocks;
+        const chain = (key: string) => {
+            const names: string[] = [];
+            for (let next = blocks[key].next; next; next = blocks[next].next) names.push(blocks[next].opcode.split('__').at(-1));
+            return names;
+        };
+        const hats = Object.keys(blocks).filter(key => blocks[key].opcode.endsWith('__kamishibaiConfig'));
+        assert.equal(hats.length, 1, id);
+        const settings = chain(hats[0]);
+        assert.ok(settings.includes('actor') && settings.includes('titleScreen'), id);
+        assert.ok(!chain('dsl4SourceHat').some(name => ['actor', 'asset', 'cover', 'titleScreen', 'ending'].includes(name)), id);
+        const story = blocks.dsl4SourceHat;
+        assert.deepEqual([blocks[hats[0]].x, blocks[hats[0]].y, story.x], [0, 0, 0], id);
+        // A row is under 57 units high. The gap keeps the hats apart without pushing the story off the screen.
+        const gap = story.y - 57 * (settings.length + 1);
+        assert.ok(gap > 40 && gap < 100, id);
+    }
+});
+
+test('settings apply just by being there, but a split script must be included by name', async () => {
+    const {project, by, play} = await practice('include');
+    by('titleScreen')[0].inputs.VALUE[1][1] = guides.include.samples[0].value;
+    by('sayText')[1].inputs.TEXT[1][1] = '金色の一番星だ！';
+    const {lines, story} = await play();
+    assert.equal(story.titleScreen.title, '星をさがしに');
+    assert.deepEqual(lines, ['夜になったら右上を見てね！', '金色の一番星だ！']);
+    // A name on the settings hat does not tie it to the script of the same name.
+    const settings = by('kamishibaiConfig')[0];
+    settings.inputs.LABEL[1][1] = 'night.k4.yml';
+    assert.equal((await play()).story.titleScreen.title, '星をさがしに');
+    const include = by('includeBlocks')[0];
+    include.inputs.LABEL[1][1] = 'sky.k4.yml';
+    await assert.rejects(play(), /includeBlocks label is empty or missing/);
+    const blocks = project.targets[0].blocks;
+    blocks.dsl4SourceHat.next = include.next;
+    blocks[include.next].parent = 'dsl4SourceHat';
+    for (const key of Object.keys(blocks)) if (blocks[key] === include) delete blocks[key];
+    await assert.rejects(play(), /Unknown reference/);
+});
+
 test('an included scene can be edited independently and a macro takes a different argument at each call', async () => {
     const split = await practice('include');
     assert.equal(split.by('includeBlocks')[0].inputs.LABEL[1][1], 'night.k4.yml');

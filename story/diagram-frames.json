@@ -1,22 +1,22 @@
 {
-  "inputs": "0c3963f92425074a42d7ca92e7c517efb9ef10503eea7aefa31c569ce56fdfa6",
+  "inputs": "9d9514e5cde96bcb556a10239cd9d61a1e1979192bfddc5633fdce7bdfced395",
   "renderer": "f17fb199746d98b5b93704f7a9ec1d63d24cbe6ef8ecd0260e90802c5fdf736e",
   "files": {
     "assets/diagram-kamishibai-authoring-plan-0.gif": {
-      "input": "51069e538a9cce0be18d7db43bdf3f0f791e82bde0bb131137a0c420e3c96c02",
-      "sha256": "0ac371efe0a810056ffda6ebd77f73d627ae81db6a88da07581a79dfa1304f14",
+      "input": "77d0652885a47ce7d7dbcd104318fedd995e8ba692f875ca0dff09aadbc84fed",
+      "sha256": "3fb95379558bd31daf0e0f3144b612a69ce25d717c60793f5c86917b62e35a49",
       "frames": [
         [
           800,
-          19537
+          19325
         ],
         [
-          60663,
-          79912
+          60513,
+          79403
         ],
         [
-          120179,
-          138148
+          119747,
+          137395
         ]
       ]
     },
@@ -39,38 +39,38 @@
       ]
     },
     "assets/diagram-kamishibai-authoring-plan-2.gif": {
-      "input": "2996ed9c5eeba40a3c68e913cbc55c05724cdeb7111f05ec57a35497270fb8dc",
-      "sha256": "9044d4332e0f24000983fb996fbba84bbad8affac734bc398fbfd13734cacbb7",
+      "input": "e83b7cacc0bc16b13fcd9e7e292c9923c3e44276fb4089813dc41e6375a1090c",
+      "sha256": "5bb0ac822e5d9de062b2191f2920011ce8f2ee55529cd0afedd2dfacf5cf0519",
       "frames": [
         [
           800,
-          20884
+          18207
         ],
         [
-          32180,
-          51418
+          49292,
+          66276
         ],
         [
-          63367,
-          83989
+          97617,
+          115726
         ]
       ]
     },
     "assets/diagram-kamishibai-authoring-plan-3.gif": {
-      "input": "df00bc10f73464084ac3635b5e16e57246c9b85498eed527ebd35ec7d6d97fdd",
-      "sha256": "6c8cd9ded86a6b51cd308eb6c9075e08dfa81c39e5d9cdc6e5a5720bd6d8cbdf",
+      "input": "fe58dcf6249a722a9c9c6a47fe39482eee6d62bcb67ed55f0b86bac1564f79af",
+      "sha256": "30099d76ca78efdc16d0284234ae4a99cf1c14759ca08afb3c4bcd647c81e8c9",
       "frames": [
         [
           800,
-          16542
+          17109
         ],
         [
-          32618,
-          49986
+          35003,
+          54442
         ],
         [
-          70340,
-          87665
+          75747,
+          93601
         ]
       ]
     },
@@ -435,56 +435,56 @@
       ]
     },
     "assets/diagram-include-0.gif": {
-      "input": "f6f3f219c48098005efca92aa845d0aa979274ba5c8184a8e9fdc6a3965e13f2",
-      "sha256": "b742edb7d981bf0010d44f7f842cc7cac153488a62a7eaa3188725a6202b36a1",
+      "input": "1f14401e48b5827c069e28213677a42330e4d9cb5541ebb583b9d989fcc0c281",
+      "sha256": "2a673073cee56da6ba4f36e9e4c502cf4a4378ac759a23f0d0a4d5c3069d7eb0",
       "frames": [
         [
           800,
-          16171
+          19866
         ],
         [
-          30795,
-          46923
+          58023,
+          76359
         ],
         [
-          61347,
-          77530
+          117721,
+          136712
         ]
       ]
     },
     "assets/diagram-include-1.gif": {
-      "input": "b97ec5aa4259673fbc49119157eb7c545e2f2c710b999088f3bfe2512cca3cf3",
-      "sha256": "288b46d66f87130dfa432ee657ebdf5f7a32abb4a21d9c7e3754c23defb38240",
+      "input": "ef43d0a3fdc0d329de6a00158e21fd0a84bed730b2390168903d477b7d3e4b2f",
+      "sha256": "d419110894c8589789be1c6ceca6ce4325a4e34886d0311598613ebac654648d",
       "frames": [
         [
           800,
-          15355
+          16253
         ],
         [
-          32695,
-          49591
+          30522,
+          47335
         ],
         [
-          68724,
-          87297
+          62582,
+          80369
         ]
       ]
     },
     "assets/diagram-include-2.gif": {
-      "input": "a65dd6d741c59a3b1c0ef994189846cdfd22e1eba5f0edc130e24702232f5d28",
-      "sha256": "1ff4afafd4845acf19bc2f39b8eca3c48bfd48bf1dcbb0b175889c513160593a",
+      "input": "fc94b6e0803a8e79a57f63bde7218c8058cceaf716d48bcd3e555dc007052503",
+      "sha256": "9f4721196d409e1029a5e36bc168ba4d3a8e8e19539f89e764fc62ac850536dc",
       "frames": [
         [
           800,
-          16986
+          18101
         ],
         [
-          44081,
-          59342
+          48750,
+          67120
         ],
         [
-          92347,
-          110481
+          101423,
+          119747
         ]
       ]
     },
@@ -507,74 +507,74 @@
       ]
     },
     "assets/diagram-macro-0.gif": {
-      "input": "58dd55ccc7f6c2546c3f76831554ca17efccfc2a1cc9020e82bb8fa00c1d66b6",
-      "sha256": "cd81ff5fb40f0ba73b2f90ae1c373ecebaa00ebdc0e1da44b61887a5ddfb1652",
+      "input": "9880095c0d9644620a4e570eba1b4c5066bc983e70c36dfa7260dc515caf4fbd",
+      "sha256": "e3a01652650fba299fceba39a7031bb89d34315273e674306fd132f6d3ef36c1",
       "frames": [
         [
           800,
-          14955
+          19031
         ],
         [
-          27357,
-          41337
+          58440,
+          75887
         ],
         [
-          52565,
-          66600
+          115527,
+          133065
         ]
       ]
     },
     "assets/diagram-macro-1.gif": {
-      "input": "91f47a587675ae52176d261b9639a3545e3de8729e5c7648820d309e4e40b963",
-      "sha256": "f03c42de25b468795de0e355f583f8cd84aa680fd97a374979b2b7ef18d90282",
+      "input": "e7f4dd922ecef281fe6b30993db1ed952b28965fbb1b36706e88910d04520b2a",
+      "sha256": "4d9a679e00ca4eff0674fc378a98b905d493e22f50681af7d9586472cf09f750",
       "frames": [
         [
           800,
-          14798
+          14979
         ],
         [
-          29709,
-          45461
+          29138,
+          43811
         ],
         [
-          62403,
-          80501
+          60010,
+          76609
         ]
       ]
     },
     "assets/diagram-macro-2.gif": {
-      "input": "fb02b8c2de0e8fd8c7e34f5a6053ea3c58bf44f55ab46c2fbeab09bf5b8342e0",
-      "sha256": "99c63f82450fa1e2a5db9ce562b37ea677d832b12a9e2a65534b3b5f0a87415e",
+      "input": "43acc5fa8852f2caf343c3503960fa817ffc44aa8dae6621b5553ee17f4b3901",
+      "sha256": "5d93dcc430752b228ec340fb7583f4208bd7e922b0953d75f4889ffb045f4cd0",
       "frames": [
         [
           800,
-          17608
+          17185
         ],
         [
-          48585,
-          65897
+          48287,
+          65293
         ],
         [
-          99729,
-          118282
+          99384,
+          117853
         ]
       ]
     },
     "assets/diagram-macro-3.gif": {
-      "input": "04519b44f4d3f2fc5bab9effdbccabad868aaa16a74c51b37b8806786f74587f",
-      "sha256": "45de1f4ff8b6aa6cdf92202b586ccb3b5f83a3671b549fd328f1d83fc6074aef",
+      "input": "8c6a7c48080916d0d92dc72cfbba432de0e5e9d65ac292c48779111b5156a115",
+      "sha256": "0e3c76d0ee37140f42b5ef3df9624c1c70e585484ef98c1e554733a022a7044e",
       "frames": [
         [
           800,
-          15828
+          15627
         ],
         [
-          33002,
-          50656
+          33653,
+          51359
         ],
         [
-          71660,
-          90033
+          72713,
+          90883
         ]
       ]
     },
@@ -795,74 +795,74 @@
       ]
     },
     "assets/diagram-pose-0.gif": {
-      "input": "2fb1fac21cab1f7346f6d02af6ca9fc9f3ea89f1366b6e2a45875e620ceec73a",
-      "sha256": "8a5a7de4df832c8439c812ff94a73c1de77b2aa4c7d102980c310c9001c618a3",
+      "input": "3caa46b97cd5174f7453d33aedc1d71fc4cf9fda2ffef51622ead747d312a4b8",
+      "sha256": "f798ff31f9406d4f69565ef14966f74fafad59061fcf256fb348c1b65ec1a42c",
       "frames": [
         [
           800,
-          17843
+          20297
         ],
         [
-          38323,
-          55264
+          68629,
+          88230
         ],
         [
-          75267,
-          91539
+          132871,
+          151841
         ]
       ]
     },
     "assets/diagram-pose-1.gif": {
-      "input": "0403029ec30ffa9c076e0f9c70257a313382fdcbc5d1061030a613c9fd6a784a",
-      "sha256": "da217572fcf56dacf9ea4d62cee513bbdc85e770e1c50b11a3409c52ebc5b271",
+      "input": "5d2c11a7b0cfe9b8ae7053fc5aa02e788e3a321016f01947db43f5af9039d75d",
+      "sha256": "2b46efba9834f62b9c4753197af82a0df26b2c0c84966962b4c20c4e9b973c50",
       "frames": [
         [
           800,
-          16007
+          15551
         ],
         [
-          31069,
-          48519
+          30728,
+          47590
         ],
         [
-          65448,
-          84125
+          64866,
+          83358
         ]
       ]
     },
     "assets/diagram-pose-2.gif": {
-      "input": "753e37f404e69d152630d903fdc0078369637876e5877c3f72e60bf4fd7269a4",
-      "sha256": "0e5dbb5dc8d3a72ec0f7bff73adb6c852e0303fcba06066f98462dc553e2cad5",
+      "input": "5f1d0319578be31894ba3f88a317d93acae921c7abd22edcfea57a6bb1fd3263",
+      "sha256": "9dc4711e8e27a7d5c271a6617719cac5677c132029bf7d36b0e0243f80ea5115",
       "frames": [
         [
           800,
-          17904
+          16846
         ],
         [
-          47239,
-          64313
+          46188,
+          62748
         ],
         [
-          95297,
-          113378
+          93730,
+          111448
         ]
       ]
     },
     "assets/diagram-pose-3.gif": {
-      "input": "400ad1c6519f61d1dd3089cb502484c513e9757ad111b7924d15ca709ef2fb69",
-      "sha256": "6663174117a819f7c74138d15d4e62d1eaffd6a6af8ccfcc791d9ef3a3e920e6",
+      "input": "55b0660f0109fae03beda01f67755f6b7e9c2a8eb647bd04d9b2bb9b30b7e054",
+      "sha256": "81533c44dfd954f81591f5c1b3baa8db3a68c84682e9624f3a4861bab381d126",
       "frames": [
         [
           800,
-          17058
+          15611
         ],
         [
-          33562,
-          51085
+          32629,
+          49036
         ],
         [
-          71301,
-          89067
+          69270,
+          85960
         ]
       ]
     },
@@ -1605,56 +1605,56 @@
       ]
     },
     "assets/diagram-ending-1.gif": {
-      "input": "c39301c95f836573146b7237ead9ffb061d1900a743fe44f87665e23a97bab6f",
-      "sha256": "3b1f284e693ac5a49808d1a0c003f28bd3707257ccf29f5afb618652d2c19bbb",
+      "input": "dc3b02d1ee5e98d955fff8161288749183fce8760c972fcebaedb4f96cc591d3",
+      "sha256": "34314473a25a5b47a33d8515625c7b1ae95de31925494675d2565c69f7e5240d",
       "frames": [
         [
           800,
-          16088
+          15263
         ],
         [
-          31425,
-          49333
+          29912,
+          45545
         ],
         [
-          66006,
-          84842
+          61225,
+          78070
         ]
       ]
     },
     "assets/diagram-ending-2.gif": {
-      "input": "f163959d4e1942df0500789087ab499b9b6af44930b388303eac0cea3b59e531",
-      "sha256": "b85baadbdf087c0d3ac70635bc322a8e6f1604226a5d7a991fe0b19a50329235",
+      "input": "525694f400bfd2af9274b1518ad0db9c3f36a8e9a1b2bbf7d3082dc754081214",
+      "sha256": "39bb9e40506dcece3a066b884b7e9bb294bd14a8cb8036dd0195dfbd1c848faa",
       "frames": [
         [
           800,
-          16232
+          16217
         ],
         [
-          44999,
-          62018
+          45569,
+          62442
         ],
         [
-          92417,
-          109614
+          93022,
+          109973
         ]
       ]
     },
     "assets/diagram-ending-3.gif": {
-      "input": "280f2e85ef6549a8af3a2adef0d6f78c0073ec815239933b2b63367a26e2599e",
-      "sha256": "1b1f18e8efc00f4b49ef0b1f04a32f7112d6f0371764c69fc0963222c739a9e2",
+      "input": "6cdb3b84931edb625ba4ca80a62f53cc67ce8500fe2d88c820f42660df29e259",
+      "sha256": "99ce0cfbe20f99c521e3be7c4d09f8c91e880dad7289e36fa17055380519b93c",
       "frames": [
         [
           800,
-          19184
+          19236
         ],
         [
-          35817,
-          54889
+          36608,
+          55962
         ],
         [
-          74614,
-          93424
+          77488,
+          97132
         ]
       ]
     },
@@ -1767,38 +1767,38 @@
       ]
     },
     "assets/diagram-finale-2.gif": {
-      "input": "953505f5e52bb206211f415e6c7efaa51d36d26dfee4d210b929786eee94d024",
-      "sha256": "2139a0b97008a26529f6436e8aa78513edfa50557ab791a75f5bb73f40b42b34",
+      "input": "29202aa4bad0bfc763f888a6b2e5d99880f1d1ead31d53d479754a936843f96f",
+      "sha256": "479a4091f540bc05c4c833ca02eae1ea69c2b525f7ec4eba0a3c2967c89e66f2",
       "frames": [
         [
           800,
-          18015
+          18817
         ],
         [
-          49407,
-          67887
+          50679,
+          68860
         ],
         [
-          99693,
-          118008
+          100781,
+          119069
         ]
       ]
     },
     "assets/diagram-finale-3.gif": {
-      "input": "1dfae468477c64b3e5f8ea068b8007071f232756724e536d1522ccb042e76d9c",
-      "sha256": "99a0412dd16c33519e66b57b55b371fe935c878f275ac4a3a764d1e851cfa8cd",
+      "input": "94f8194cc32506788357fa45638d27ee1588194649c658fa50229eb8e350fca7",
+      "sha256": "d3a220841c3914288b2cb3f14e350144f75eacaa593342fb385d22b03e591afa",
       "frames": [
         [
           800,
-          17161
+          16986
         ],
         [
-          32208,
-          49796
+          32242,
+          49821
         ],
         [
-          70585,
-          89190
+          71033,
+          89812
         ]
       ]
     }

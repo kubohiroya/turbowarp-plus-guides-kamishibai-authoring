@@ -10,6 +10,7 @@ import {strFromU8, strToU8, unzipSync, zipSync} from 'fflate';
 import {projectRoot as root, appBasePath, readAppRelease} from './app-dependency.ts';
 import {editorWorkspace} from './editor-workspace.ts';
 import {storyBase} from './story-base.ts';
+import {settingsFirst} from './settings-layout.ts';
 import {practiceAssets} from './practice-assets.ts';
 
 const app = path.join(root, 'node_modules/@kubohiroya/turbowarp-kamishibai-app');
@@ -53,13 +54,10 @@ export async function buildBlockPractice(units: string[]) {
                 component(project).assets = component(readProject(bundle)).assets;
             }
             const blocks = project.targets[0].blocks;
-            Object.assign(blocks.dsl4SourceHat, {x: 0, y: 0});
-            if (id === 'include') Object.assign(blocks.dsl4SourceHat1, {x: 0, y: 560});
+            const y = settingsFirst(blocks);
+            Object.assign(blocks.dsl4SourceHat, {x: 0, y});
+            if (id === 'include') Object.assign(blocks.dsl4SourceHat1, {x: 0, y: y + 490});
             blocks.titleFlag.x = blocks.titleStageClick.x = 2400;
-            const settings = Object.values(blocks).find((b: any) => b.opcode.endsWith('__kamishibaiConfig'));
-            assert.ok(settings);
-            Object.assign(settings, id === 'ending' ? {x: 0, y: 510} :
-                id === 'finale' ? {x: 0, y: 1490} : {x: 1480, y: 0});
             const official = await readFile(path.join(app, 'dist/extensions/kubohiroyakamishibai4/authored.js'));
             const digest = createHash('sha256').update(official).digest('hex');
             assert.equal(createHash('sha256').update(Buffer.from(project.extensionURLs.kubohiroyakamishibai4.split(',')[1], 'base64')).digest('hex'), digest);
