@@ -89,6 +89,11 @@ export const blockPictures: Record<string, Picture> = {
             moko(392, 84, 74, 'explain') + t('置いておくだけで', 310, 130, 17, purple) + t('作品全体に効く', 310, 156, 17, purple) +
             page(18, 208, 208, 104, '昼の台本') + t('ブロックを取り込む', 122, 262, 16) + block('night.k4.yml', 34, 270, 176, purple) +
             page(266, 208, 196, 104, 'night.k4.yml', blue) + block('夜のお話', 282, 262, 164, blue) + arrow(262, 279, 216, 279) + t('分けた台本は、同じ名前で取り込む', 240, 342, 18, purple)},
+    'include-palette': {title: '「台本の骨組み」から出す', alt: 'ブロックの一覧で「Kamishibai DSL 4.0」「紙芝居」「台本の骨組み」の順に押し、一番上の「紙芝居」を下の空いた所へ運ぶ。',
+        draw: ({moko}) => card(14, 82, 176, 40, blue) + t('Kamishibai DSL 4.0', 102, 108, 17, blue) + arrow(194, 102, 212, 102) + card(218, 82, 84, 40, blue) + t('紙芝居', 260, 108, 17, blue) + arrow(306, 102, 324, 102) + card(330, 82, 136, 40, purple, '#f3eefb') + t('台本の骨組み', 398, 108, 18, purple) +
+            card(246, 134, 220, 128) + block('紙芝居　4.0', 258, 142, 140, purple) + block('紙芝居の設定', 258, 182, 140, purple) + block('シーン', 258, 222, 140, purple) + `<rect x="252" y="138" width="152" height="42" rx="9" fill="none" stroke="#e5243b" stroke-width="4"/>` +
+            moko(150, 146, 78, 'explain') + `<rect x="24" y="254" width="188" height="48" rx="9" fill="none" stroke="${purple}" stroke-width="3" stroke-dasharray="7 6"/>` + block('紙芝居　4.0', 48, 261, 140, purple) + arrow(250, 164, 204, 246, red) +
+            t('夜の台本より下の、何もない所に置こう', 240, 338, 19, purple)},
     macro: {title: '手順に名前を付けて、何度も使う', alt: '登場と話すを一つのまとまりcallにし、昼と夜で違う言葉を渡して使う。',
         draw: ({pura}) => card(90, 88, 300, 66, orange, '#fff3dc') + t('命令のまとまり call', 240, 110, 18, orange) + block('登場する', 104, 116, 120) + block('［言葉］を話す', 234, 116, 144) +
             arrow(170, 158, 120, 186) + arrow(310, 158, 360, 186) + stage(38, 190, 160) + pura(44, 262, 46) + say('空を見てね！', 58, 224, 116, 76) +

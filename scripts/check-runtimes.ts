@@ -71,6 +71,7 @@ async function verifyCourse() {
         ['work/first-story.sb3', authoring],
         ['work/starter-4.0.sb3', authoring],
         ['blocks/manual.sb3', authoring],
+        ['blocks/split.sb3', authoring],
         ['work/' + course.legacyName + '-4.0.sb3', playback]
     ]);
     for (const {id} of course.lessons) expected.set('work/' + id + '-4.0.sb3', playback);

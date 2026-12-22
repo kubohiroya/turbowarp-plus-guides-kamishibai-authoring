@@ -59,7 +59,7 @@ export async function buildDslLessons() {
         document: combined.document, waits: combined.waits, lessons}];
     const blocks = await readBlockLessons(root);
     const blockOutput = path.join(root, 'docs/blocks');
-    const practice = await buildBlockPractice([...blocks.map(unit => unit.id), 'manual']);
+    const practice = await buildBlockPractice([...blocks.map(unit => unit.id), 'manual', 'split']);
     const blockJobs = blocks.map(unit => ({...unit, lessons: [unit], waits: {}}));
     const records = [], talks = [];
     for (const job of [...jobs, ...blockJobs]) {

@@ -31,7 +31,7 @@ test('nineteen block lessons pair a play-only conversation with the matching edi
     const lessons = await readBlockLessons(root);
     assert.equal(lessons.length, 19);
     assert.equal(manifest.talks.length, 19);
-    assert.equal(manifest.practice.length, 20);
+    assert.equal(manifest.practice.length, 21);
     const signatures = new Set<string>();
     for (const [i, lesson] of lessons.entries()) {
         const {id, source} = lesson;
@@ -45,6 +45,7 @@ test('nineteen block lessons pair a play-only conversation with the matching edi
         assert.match(page, /<small>再生専用<\/small>/);
         const expected = [[exercise, 'edit', talk.filename], [talk.filename, 'play'], [exercise, 'edit']];
         if (id === 'pose') expected.push(['pose.sb3', 'view']);
+        if (id === 'include') expected.push(['split.sb3', 'view']);
         assert.equal(links.length, expected.length, id);
         for (const [j, [, project, tutorial, href]] of links.entries()) {
             const [file, mode, paired] = expected[j];
@@ -166,7 +167,7 @@ test('settings apply just by being there, but a split script must be included by
     by('sayText')[1].inputs.TEXT[1][1] = '金色の一番星だ！';
     const {lines, story} = await play();
     assert.equal(story.titleScreen.title, '星をさがしに');
-    assert.deepEqual(lines, ['夜になったら右上を見てね！', '金色の一番星だ！']);
+    assert.deepEqual(lines, ['夜になったら右上を見てね！', '金色の一番星だ！', 'また明日ね！']);
     // A name on the settings hat does not tie it to the script of the same name.
     const settings = by('kamishibaiConfig')[0];
     settings.inputs.LABEL[1][1] = 'night.k4.yml';
@@ -181,11 +182,30 @@ test('settings apply just by being there, but a split script must be included by
     await assert.rejects(play(), /Unknown reference/);
 });
 
+test('splitting off one more script keeps the story, and the names must match', async () => {
+    const whole = await practice('include'), split = await practice('split');
+    const hats = (work: typeof split) => work.by('kamishibai').map(hat => hat.inputs.LABEL[1][1]);
+    assert.deepEqual(hats(whole).sort(), ['', 'night.k4.yml']);
+    assert.deepEqual(hats(split).sort(), ['', 'end.k4.yml', 'night.k4.yml']);
+    assert.deepEqual(split.by('includeBlocks').map(b => b.inputs.LABEL[1][1]).sort(), ['end.k4.yml', 'night.k4.yml']);
+    assert.deepEqual((await split.play()).lines, (await whole.play()).lines);
+    split.by('includeBlocks').find(b => b.inputs.LABEL[1][1] === 'end.k4.yml')!.inputs.LABEL[1][1] = 'ennd.k4.yml';
+    await assert.rejects(split.play());
+    // The lesson quotes the App: its palette order and the message shown when the names differ.
+    const app = await readFile(root + '/node_modules/@kubohiroya/turbowarp-kamishibai-app/dist/dsl4/platform/runtime-error-remedies.js', 'utf8');
+    const {document} = (await readBlockLessons(root)).find(lesson => lesson.id === 'include')!;
+    const quoted = JSON.stringify(document).match(/『([^』]+)』/)![1];
+    assert.ok(app.includes(quoted), quoted);
+    assert.ok(guides.include.tip.includes(quoted));
+    const palette = await readFile(root + '/node_modules/@kubohiroya/turbowarp-kamishibai-app/dist/dsl4/block-palette-i18n.js', 'utf8');
+    for (const label of ['紙芝居 [VERSION] [LABEL]', '紙芝居の設定 [DOCUMENT]', 'ブロックを取り込む [LABEL]', 'シーン [SCENE]']) assert.ok(palette.includes(label), label);
+});
+
 test('an included scene can be edited independently and a macro takes a different argument at each call', async () => {
     const split = await practice('include');
     assert.equal(split.by('includeBlocks')[0].inputs.LABEL[1][1], 'night.k4.yml');
     split.by('sayText')[1].inputs.TEXT[1][1] = '金色の一番星だ！';
-    assert.deepEqual((await split.play()).lines, ['夜になったら右上を見てね！', '金色の一番星だ！']);
+    assert.deepEqual((await split.play()).lines, ['夜になったら右上を見てね！', '金色の一番星だ！', 'また明日ね！']);
     const macro = await practice('macro');
     macro.by('includeMacro')[1].inputs.ARGS[1][1] = guides.macro.samples[0].value;
     macro.by('macro')[0].inputs.VALUE[1][1] = guides.macro.samples[1].value;
@@ -356,7 +376,7 @@ test('every tutorial page offers a parent link and a direct route to the three u
 test('every unit explains its idea with a picture in the conversation and on its page', async () => {
     for (const {id, document} of await readBlockLessons(root)) {
         const pictures = [...speechFigures(document).values()].filter(({file}) => !file.startsWith('figures/blocks/'));
-        assert.equal(pictures.length, id === 'signal' ? 4 : 1, id);
+        assert.equal(pictures.length, ({signal: 4, include: 2} as Record<string, number>)[id] ?? 1, id);
         const page = await read(id + '.html');
         for (const {file, alt} of pictures) {
             assert.ok(alt.length > 15, file);

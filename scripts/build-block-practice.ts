@@ -10,7 +10,7 @@ import {strFromU8, strToU8, unzipSync, zipSync} from 'fflate';
 import {projectRoot as root, appBasePath, readAppRelease} from './app-dependency.ts';
 import {editorWorkspace} from './editor-workspace.ts';
 import {storyBase} from './story-base.ts';
-import {settingsFirst} from './settings-layout.ts';
+import {settingsFirst, splitLastScene} from './settings-layout.ts';
 import {practiceAssets} from './practice-assets.ts';
 
 const app = path.join(root, 'node_modules/@kubohiroya/turbowarp-kamishibai-app');
@@ -33,12 +33,13 @@ export async function buildBlockPractice(units: string[]) {
         await writeFile(solo, await storyBase(base));
         await writeFile(pair, await storyBase(base, true));
         for (const id of units) {
-            let actorBase = ['include', 'macro', 'variable', 'repeat', 'manual'].includes(id) ? solo : pair;
+            let actorBase = ['include', 'macro', 'variable', 'repeat', 'manual', 'split'].includes(id) ? solo : pair;
             if (['sound', 'sparkle', 'signal', 'faces'].includes(id)) {
                 actorBase = path.join(temp, 'extras.sb3');
                 await writeFile(actorBase, await practiceAssets(await readFile(pair), id));
             }
-            const filename = id + '.k4.yml';
+            // The finished sample of unit 7 is its practice work after the learner's own split.
+            const filename = (id === 'split' ? 'include' : id) + '.k4.yml';
             async function build(command: string, ...args: string[]) {
                 const target = path.join(temp, command + '.sb3');
                 execFileSync(process.execPath, [path.join(app, 'bin/turbowarp-kamishibai.mjs'),
@@ -56,7 +57,8 @@ export async function buildBlockPractice(units: string[]) {
             const blocks = project.targets[0].blocks;
             const y = settingsFirst(blocks);
             Object.assign(blocks.dsl4SourceHat, {x: 0, y});
-            if (id === 'include') Object.assign(blocks.dsl4SourceHat1, {x: 0, y: y + 490});
+            if (id === 'include' || id === 'split') Object.assign(blocks.dsl4SourceHat1, {x: 0, y: y + 490});
+            if (id === 'split') splitLastScene(blocks, 'end.k4.yml');
             blocks.titleFlag.x = blocks.titleStageClick.x = 2400;
             const official = await readFile(path.join(app, 'dist/extensions/kubohiroyakamishibai4/authored.js'));
             const digest = createHash('sha256').update(official).digest('hex');
