@@ -57,6 +57,10 @@ scenes:
           - "紫の choose の最後にある「"
           - { span: { text: "登場人物へのタッチで移る", style: keyword } }
           - "」を見よう。これはマウスのクリックにも反応するよ。"
+        figure:
+          asset: blocks_click_choose
+          alt: "シーン choose。二人を表示し、案内のセリフのあとに「登場人物へのタッチで移る」がある。白い欄は Pura が find、Moko が hint。"
+          caption: "「登場人物へのタッチで移る」（赤い枠）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -79,6 +83,10 @@ scenes:
         styles: [moko]
         anchor: feature-4
         text: "hint に行くとモコが話すね。その下の「シーン find へ移る」があるから、こっちも夜になるのか！"
+        figure:
+          asset: blocks_click_hint
+          alt: "シーン hint。モコを表示し「夜空の右上を見てね！」と言ったあと、赤い枠の「シーン find へ移る」がある。"
+          caption: "hint の最後は find へ移る"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -106,6 +114,10 @@ scenes:
         styles: [pura]
         anchor: practice-3
         text: "練習作品を止めて、choose の「登場人物へのタッチで移る」の白い欄を開こう。ページの「入れ替えた例」を欄全体に入れてね。"
+        figure:
+          asset: blocks_click_choose
+          alt: "シーン choose。二人を表示し、案内のセリフのあとに「登場人物へのタッチで移る」がある。白い欄は Pura が find、Moko が hint。"
+          caption: "「登場人物へのタッチで移る」（赤い枠）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -161,6 +173,19 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_click_choose:
+    kind: image
+    file: figures/blocks/click-choose.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_click_hint:
+    kind: image
+    file: figures/blocks/click-hint.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_click:
     kind: image
     file: figures/click.svg

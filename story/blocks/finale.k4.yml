@@ -57,6 +57,10 @@ scenes:
         styles: [pura]
         anchor: feature-1
         text: "第17単元を思い出そう。最初の言葉を読むまで待つところだよ。空を1回押すと、第14単元の二つのボタンが出るよ。"
+        figure:
+          asset: blocks_finale_choose
+          alt: "シーン choose。赤い枠の「が言う 指定」で最初の一言を読むまで待ち、その下に空と丘の二つのボタンの選択肢がある。"
+          caption: "読むまで待つ最初の一言（赤い枠）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -106,11 +110,19 @@ scenes:
         styles: [pura]
         anchor: practice-5
         text: "練習作品の sky と hill のセリフを一つずつ書き替えよう。行き先の名前はそのままだよ。両方を再生してみよう。"
+        figure:
+          asset: blocks_finale_endings
+          alt: "シーン sky のプラのセリフと、シーン hill のモコのセリフが赤い枠で囲まれている。どちらも最後は finish へ移る。"
+          caption: "書き替える二つの結末（赤い枠）"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-6
         text: "次は choose の最初の一言。それから一番上の「紙芝居の設定」で、題名とカードを直すよ。第7単元と第23単元で使ったブロックだね。ページの入力例を使ってね。"
+        figure:
+          asset: blocks_finale_title
+          alt: "上は「紙芝居の設定」で、「表紙に出す題名と作者」と「台本の終わりに到達したときの設定」が赤い枠。下はシーン choose で、最初の一言のブロックが赤い枠。"
+          caption: "題名、最後のカード、最初の一言（赤い枠）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -161,6 +173,25 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_finale_choose:
+    kind: image
+    file: figures/blocks/finale-choose.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_finale_endings:
+    kind: image
+    file: figures/blocks/finale-endings.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_finale_title:
+    kind: image
+    file: figures/blocks/finale-title.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_finale:
     kind: image
     file: figures/finale.svg

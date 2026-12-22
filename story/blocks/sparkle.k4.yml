@@ -56,6 +56,10 @@ scenes:
         styles: [moko]
         anchor: feature-2
         text: "一つ目の命令で 90 まで薄くして、二つ目で 0 に戻すんだね。"
+        figure:
+          asset: blocks_sparkle_animate
+          alt: "シーン find。「3 回くりかえす」の口の中に、Star の透明度を 90 にする指定と 0 に戻す指定が並び、どちらも赤い枠で囲まれている。"
+          caption: "薄くする命令と戻す命令（赤い枠）"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -85,6 +89,10 @@ scenes:
         styles: [pura]
         anchor: practice-2
         text: "止めて、茶色の「3 回くりかえす」を 2 回に直そう。最初から再生して回数だけを確認してね。"
+        figure:
+          asset: blocks_sparkle_repeat
+          alt: "シーン find。赤い枠は「3 回くりかえす」。"
+          caption: "直す回数（赤い枠）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -95,6 +103,10 @@ scenes:
         styles: [pura]
         anchor: practice-4
         text: "止めて、枠の上の Star の指定欄に「薄くする」、下の Star の指定欄に「元に戻す」の例を入れよう。"
+        figure:
+          asset: blocks_sparkle_animate
+          alt: "シーン find。「3 回くりかえす」の口の中に、Star の透明度を 90 にする指定と 0 に戻す指定が並び、どちらも赤い枠で囲まれている。"
+          caption: "薄くする命令と戻す命令（赤い枠）"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -140,6 +152,19 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_sparkle_animate:
+    kind: image
+    file: figures/blocks/sparkle-animate.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_sparkle_repeat:
+    kind: image
+    file: figures/blocks/sparkle-repeat.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_sparkle:
     kind: image
     file: figures/sparkle.svg

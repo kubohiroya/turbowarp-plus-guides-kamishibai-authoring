@@ -12,7 +12,7 @@ h3 { font-size: 1.05rem }
 .moko { flex-direction: row-reverse }
 .moko p { background: #d6f5df; border-radius: 16px 0 16px 16px }
 figure { text-align: center; margin: 1.5em 0 }
-figure img { margin: auto }
+figure img { margin: auto; max-width: 100%; height: auto }
 figcaption { margin-top: .6rem; text-align: left }
 .poses { display: grid; grid-template-columns: 1fr 1fr; gap: .5em }
 .poses img { height: 115px; object-fit: contain }

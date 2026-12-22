@@ -65,11 +65,19 @@ scenes:
         styles: [pura]
         anchor: feature-1
         text: "練習作品の「ステージ」→「コード」を見てね。一番上に「紙芝居の設定」、その下に「紙芝居 4.0」の台本が二つあるよ。二つ目が見えなければ、何もない所を上へドラッグしよう。"
+        figure:
+          asset: blocks_include_parts
+          alt: "ステージのコードの全体。赤い枠は三つのまとまりの先頭で、上から「紙芝居の設定」、名前が空の「紙芝居 4.0」、名前が night.k4.yml の「紙芝居 4.0」。"
+          caption: "紙芝居の設定、昼の台本、夜の台本"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: feature-2
         text: "設定の下には、使う絵、表紙、題名、登場人物の Pura。お話が始まる前に決めることが集まっているね。"
+        figure:
+          asset: blocks_include_config
+          alt: "「紙芝居の設定」の下に、素材が三つ、表紙、表紙に出す題名と作者、登場人物 Pura の順につながっている。"
+          caption: "「紙芝居の設定」の中身"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -83,6 +91,10 @@ scenes:
           - "一番下の夜の台本には "
           - { span: { text: "night.k4.yml", style: keyword } }
           - " と書いてある。昼の台本の「ブロックを取り込む」にも、同じ名前があるね。"
+        figure:
+          asset: blocks_include_scripts
+          alt: "上は昼の台本で、「ブロックを取り込む」に night.k4.yml とある。下は名前が night.k4.yml の夜の台本で、シーン find が入っている。赤い枠は同じ名前の二か所。"
+          caption: "同じ名前の二か所（赤い枠）"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -134,11 +146,19 @@ scenes:
         styles: [pura]
         anchor: practice-3
         text: "「星を見つけた！」の白い欄だけを「金色の一番星だ！」に直そう。編集画面が開いたら「保存」を押すよ。"
+        figure:
+          asset: blocks_include_night
+          alt: "night.k4.yml の台本のシーン find。赤い枠は「星を見つけた！」と5秒言うブロック。"
+          caption: "直すセリフ（赤い枠）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-4
         text: "次は題名。これは始めに決めることだから、一番上の「紙芝居の設定」だね。「表紙に出す題名と作者」があった！"
+        figure:
+          asset: blocks_include_title
+          alt: "「紙芝居の設定」の中の「表紙に出す題名と作者」が赤い枠で囲まれている。白い欄の title に「練習作品」と入っている。"
+          caption: "「表紙に出す題名と作者」（赤い枠）"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -199,6 +219,37 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_include_scripts:
+    kind: image
+    file: figures/blocks/include-scripts.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_include_night:
+    kind: image
+    file: figures/blocks/include-night.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_include_parts:
+    kind: image
+    file: figures/blocks/include-parts.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_include_config:
+    kind: image
+    file: figures/blocks/include-config.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_include_title:
+    kind: image
+    file: figures/blocks/include-title.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_include:
     kind: image
     file: figures/include.svg

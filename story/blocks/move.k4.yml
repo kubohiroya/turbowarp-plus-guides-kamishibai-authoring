@@ -57,6 +57,10 @@ scenes:
         styles: [moko]
         anchor: feature-2
         text: "左の x が -110 の場所から 60 へ。高さも -65 から -25 に上がるんだね。"
+        figure:
+          asset: blocks_move_to
+          alt: "シーン walk。赤い枠の「登場人物 Pura を x 60 y -25 へ 3 秒で動かす」のあと、フェードアウト、背景 Night、フェードアップ、プラの表示、セリフが続く。"
+          caption: "「へ動かす」（赤い枠）"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -86,6 +90,10 @@ scenes:
         styles: [pura]
         anchor: practice-2
         text: "止めて、walk の「へ動かす」の 3 秒を 1 秒にしよう。すぐ下の青いブロックの 1 秒は残してね。"
+        figure:
+          asset: blocks_move_to
+          alt: "シーン walk。赤い枠の「登場人物 Pura を x 60 y -25 へ 3 秒で動かす」のあと、フェードアウト、背景 Night、フェードアップ、プラの表示、セリフが続く。"
+          caption: "「へ動かす」（赤い枠）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -96,6 +104,10 @@ scenes:
         styles: [pura]
         anchor: practice-4
         text: "もう一度止め、移動先の x を 60 から 95 にしよう。下の Night の後にあるプラの表示も x を 95 にそろえよう。"
+        figure:
+          asset: blocks_move_x
+          alt: "シーン walk。赤い枠は「へ動かす」と、背景を Night にしたあとのプラの表示。どちらも x が 60。"
+          caption: "x をそろえる二つのブロック（赤い枠）"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -141,6 +153,19 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_move_to:
+    kind: image
+    file: figures/blocks/move-to.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_move_x:
+    kind: image
+    file: figures/blocks/move-x.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_move:
     kind: image
     file: figures/move.svg

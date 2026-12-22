@@ -62,6 +62,10 @@ scenes:
           - "紫の dance の「追加の設定」にある recognitionModel は、ポーズを見分ける「"
           - { span: { text: "モデル", style: keyword } }
           - "」の名前だよ。"
+        figure:
+          asset: blocks_pose_model
+          alt: "カメラ版のシーン dance。「追加の設定」の白い欄に recognitionModel が Dance と入っている。中には表示、セリフ、「ポーズを順に認識する」、「シーン find へ移る」が並ぶ。"
+          caption: "カメラ版のシーン dance"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -84,6 +88,10 @@ scenes:
         styles: [moko]
         anchor: feature-4
         text: "赤い「ポーズを順に認識する」の中に dance1 と dance2 がある！　二つのポーズがそろうと下の「シーン find へ移る」に進むんだね。"
+        figure:
+          asset: blocks_pose_steps
+          alt: "カメラ版のシーン dance。赤い枠の「ポーズを順に認識する」の中に dance1 と dance2 の手順があり、その下に「シーン find へ移る」がある。"
+          caption: "「ポーズを順に認識する」（赤い枠）"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -101,6 +109,10 @@ scenes:
         styles: [pura]
         anchor: practice-1
         text: "練習作品を止めて、find のセリフを「星がこたえてくれた！」に変えよう。クリックのあとにその文が出れば成功だよ。"
+        figure:
+          asset: blocks_pose_find
+          alt: "練習作品のシーン find。赤い枠は「夜空に星が光ったよ！」と言うブロック。"
+          caption: "直すセリフ（赤い枠）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -166,6 +178,25 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_pose_model:
+    kind: image
+    file: figures/blocks/pose-model.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_pose_steps:
+    kind: image
+    file: figures/blocks/pose-steps.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_pose_find:
+    kind: image
+    file: figures/blocks/pose-find.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_pose:
     kind: image
     file: figures/pose.svg

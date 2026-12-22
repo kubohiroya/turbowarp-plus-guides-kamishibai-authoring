@@ -52,11 +52,19 @@ scenes:
         styles: [pura]
         anchor: feature-1
         text: "プラが「モコ、お願い！」と言った下に、jump を送って待つブロックがあるよ。これは読む人には聞こえない合図だよ。"
+        figure:
+          asset: blocks_signal_send
+          alt: "シーン find。「モコ、お願い！」と言ったあと、赤い枠の「jump を送って待つ」があり、その下に「もどってきたね！」と言うブロックがある。"
+          caption: "合図を送って待つ（赤い枠）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: feature-2
         text: "ぼくのスプライトには jump を受け取ったときに上へ、step なら左へ動くブロックがあるんだ。どちらも元の位置に戻るよ。"
+        figure:
+          asset: blocks_signal_moko
+          alt: "モコのコード。jump を受け取ったときは上へ動いて戻り、step を受け取ったときは左へ動いて戻る。"
+          caption: "モコのスプライトのコード"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -86,6 +94,10 @@ scenes:
         styles: [pura]
         anchor: practice-2
         text: "止めて、ステージの find の中で「を送って待つ」の jump を半角小文字の step に替えよう。"
+        figure:
+          asset: blocks_signal_send
+          alt: "シーン find。「モコ、お願い！」と言ったあと、赤い枠の「jump を送って待つ」があり、その下に「もどってきたね！」と言うブロックがある。"
+          caption: "合図を送って待つ（赤い枠）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -239,6 +251,19 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_signal_send:
+    kind: image
+    file: figures/blocks/signal-send.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_signal_moko:
+    kind: image
+    file: figures/blocks/signal-moko.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_signal:
     kind: image
     file: figures/signal.svg

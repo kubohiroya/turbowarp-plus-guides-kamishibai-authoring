@@ -41,15 +41,18 @@
 <img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>二つ目は「ブロックを取り込む」。長いお話を別の台本に分けて、名前で読み込むんだ。これをインクルードと呼ぶよ。</p></div>
 <div class="line moko">
 <img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p>設定とお話、昼と夜。分けておけば、直す場所がすぐ分かりそう！</p></div>
-<figure><a href="include.png" target="_blank" rel="noopener"><img src="include.png" alt="一番上が「紙芝居の設定」、その下が昼の台本、一番下が夜の台本。昼の「ブロックを取り込む」と夜の「紙芝居 4.0」に、同じ night.k4.yml が入ります。"></a><figcaption>一番上が「紙芝居の設定」、その下が昼の台本、一番下が夜の台本。昼の「ブロックを取り込む」と夜の「紙芝居 4.0」に、同じ night.k4.yml が入ります。　図を押すと拡大できます。</figcaption></figure>
+<figure><a href="figures/blocks/page-include.svg" target="_blank" rel="noopener"><img src="figures/blocks/page-include.svg" width="1000" height="1246" alt="一番上が「紙芝居の設定」、その下が昼の台本、一番下が夜の台本。昼の「ブロックを取り込む」と夜の「紙芝居 4.0」に、同じ night.k4.yml が入ります。"></a><figcaption>一番上が「紙芝居の設定」、その下が昼の台本、一番下が夜の台本。昼の「ブロックを取り込む」と夜の「紙芝居 4.0」に、同じ night.k4.yml が入ります。　図を押すと拡大できます。</figcaption></figure>
 <div class="line pura">
 <img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>練習作品の「ステージ」→「コード」を見てね。一番上に「紙芝居の設定」、その下に「紙芝居 4.0」の台本が二つあるよ。二つ目が見えなければ、何もない所を上へドラッグしよう。</p></div>
+<figure class="picture blocks"><img src="figures/blocks/include-parts.svg" width="1000" height="1246" loading="lazy" alt="ステージのコードの全体。赤い枠は三つのまとまりの先頭で、上から「紙芝居の設定」、名前が空の「紙芝居 4.0」、名前が night.k4.yml の「紙芝居 4.0」。"></figure>
 <div class="line moko">
 <img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p>設定の下には、使う絵、表紙、題名、登場人物の Pura。お話が始まる前に決めることが集まっているね。</p></div>
+<figure class="picture blocks"><img src="figures/blocks/include-config.svg" width="564" height="429" loading="lazy" alt="「紙芝居の設定」の下に、素材が三つ、表紙、表紙に出す題名と作者、登場人物 Pura の順につながっている。"></figure>
 <div class="line pura">
 <img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>そう。昼の台本に並ぶのはシーンとセリフ、つまりお話の進み方だよ。終わりのカードも設定に入れられるよ。第23単元で作ろう。</p></div>
 <div class="line moko">
 <img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p>一番下の夜の台本には night.k4.yml と書いてある。昼の台本の「ブロックを取り込む」にも、同じ名前があるね。</p></div>
+<figure class="picture blocks"><img src="figures/blocks/include-scripts.svg" width="1000" height="813" loading="lazy" alt="上は昼の台本で、「ブロックを取り込む」に night.k4.yml とある。下は名前が night.k4.yml の夜の台本で、シーン find が入っている。赤い枠は同じ名前の二か所。"></figure>
 <div class="line pura">
 <img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>ここが大事な違いだよ。「紙芝居の設定」は、置いておくだけで作品全体に効く。分けた台本は、名前を書いて取り込まないと読み込まれないんだ。</p></div>
 <figure class="picture"><img src="figures/include.svg" width="480" height="360" loading="lazy" alt="上の「紙芝居の設定」は置くだけで作品全体に効く。下の昼の台本は、night.k4.ymlという名前で夜の台本を取り込む。"></figure>
@@ -77,8 +80,10 @@
 <img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p>止めて、まずは夜。一番下の night.k4.yml の中にある find を探すよ。昼の greet は触らずにおくね。</p></div>
 <div class="line pura">
 <img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>「星を見つけた！」の白い欄だけを「金色の一番星だ！」に直そう。編集画面が開いたら「保存」を押すよ。</p></div>
+<figure class="picture blocks"><img src="figures/blocks/include-night.svg" width="1000" height="349" loading="lazy" alt="night.k4.yml の台本のシーン find。赤い枠は「星を見つけた！」と5秒言うブロック。"></figure>
 <div class="line moko">
 <img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p>次は題名。これは始めに決めることだから、一番上の「紙芝居の設定」だね。「表紙に出す題名と作者」があった！</p></div>
+<figure class="picture blocks"><img src="figures/blocks/include-title.svg" width="564" height="429" loading="lazy" alt="「紙芝居の設定」の中の「表紙に出す題名と作者」が赤い枠で囲まれている。白い欄の title に「練習作品」と入っている。"></figure>
 <div class="line pura">
 <img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>白い欄の「練習作品」の四文字だけを「星をさがしに」に直そう。まわりのかっこや記号はそのまま残してね。</p></div>
 <div class="line moko">

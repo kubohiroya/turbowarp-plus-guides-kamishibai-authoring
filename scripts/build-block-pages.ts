@@ -17,8 +17,14 @@ ${body}</main><script src="../local-links.js"></script><script src="examples.js"
 `;
 const talkWith = (pictures: ReturnType<typeof speechFigures>) => (steps: any[]) => steps.map(({id, actor, text}) => `<div class="line ${actor}">
 <img width="54" height="50" alt="${actor === 'pura' ? 'プラ' : 'モコ'}" src="../talk-lessons/assets/${actor === 'pura' ? 'pura-explain' : 'moko-think'}.svg"><p>${html(text)}</p></div>${picture(pictures.get(id))}`).join('\n');
-const picture = (item?: {file: string; alt: string}) => item ? `
-<figure class="picture"><img src="${item.file}" width="480" height="360" loading="lazy" alt="${html(item.alt)}"></figure>` : '';
+// Block figures keep the size of the scripts they show; idea pictures are 480 x 360.
+const sizes = new Map<string, [number, number]>();
+const picture = (item?: {file: string; alt: string}) => {
+    if (!item) return '';
+    const [width, height] = sizes.get(item.file) ?? [480, 360];
+    return `
+<figure class="picture${sizes.has(item.file) ? ' blocks' : ''}"><img src="${item.file}" width="${width}" height="${height}" loading="lazy" alt="${html(item.alt)}"></figure>`;
+};
 const poses = `<figure class="poses">
 <div><img alt="片方のひじを曲げて拳を上げ、反対の手を腰に寄せる" src="dance1.png">一つ目　dance1</div>
 <div><img alt="片腕を高く、もう片方を横に広げる" src="dance2.png">二つ目　dance2</div>
@@ -52,9 +58,24 @@ export async function buildBlockPages(root: string, publicRoot: string,
 ${figures(index)}
 ${chapters.map(([anchor, label, intro], i) => `<h2 id="${anchor}">${label}</h2><p>${intro}</p>
 <div class="cards">${units.slice(i * 6, i * 6 + 6).map(unit => `<article><h3>${link(unit)}</h3><p>${html(unit.manifest.summary)}</p><b>${html(guides[unit.id].path)}</b></article>`).join('\n')}</div>`).join('\n')}`));
+    // The block figures come from npm run figures:blocks and are published beside the pages.
+    await mkdir(path.join(root, 'docs/blocks/figures/blocks'), {recursive: true});
+    for (const {document} of units) for (const {file} of speechFigures(document).values()) {
+        if (!file.startsWith('figures/blocks/')) continue;
+        const svg = await readFile(path.join(root, 'story/blocks', file), 'utf8');
+        const [, width, height] = svg.match(/^<svg[^>]* width="(\d+)" height="(\d+)"/)!;
+        sizes.set(file, [Number(width), Number(height)]);
+        await writeFile(path.join(root, 'docs/blocks', file), svg);
+    }
     for (const [i, {id, manifest, document}] of units.entries()) {
         const talk = talkWith(speechFigures(document));
         const g = guides[id], camera = id === 'pose';
+        // The whole exercise script, drawn as SVG by npm run figures:blocks.
+        const scriptFile = `figures/blocks/page-${id}.svg`;
+        const scriptSvg = await readFile(path.join(root, 'story/blocks', scriptFile), 'utf8');
+        await writeFile(path.join(root, 'docs/blocks', scriptFile), scriptSvg);
+        const [, width, height] = scriptSvg.match(/^<svg[^>]* width="(\d+)" height="(\d+)"/)!;
+        const script = {file: scriptFile, width, height};
         const finale = id === 'finale';
         const [why, how, change, more] = manifest.sections;
         // The comparison has its own section on the page.
@@ -81,7 +102,7 @@ ${runViewHelp}
 ${figures([{...index[i], page: '#try'}])}
 <section><h2>どんな仕組み？</h2><p>${html(g.intro)}</p>
 ${finale ? '<p>もう一度試すなら <a data-catalog href="reader.html">第17単元のクリック待ち</a>、<a data-catalog href="choice.html">第14単元のボタン</a>、<a data-catalog href="ending.html">第23単元の表紙とカード</a>へ。</p>' : ''}${talk(why.steps)}
-<figure><a href="${id}.png" target="_blank" rel="noopener"><img src="${id}.png" alt="${html(g.caption)}"></a><figcaption>${html(g.caption)}　図を押すと拡大できます。</figcaption></figure>
+<figure><a href="${script.file}" target="_blank" rel="noopener"><img src="${script.file}" width="${script.width}" height="${script.height}" alt="${html(g.caption)}"></a><figcaption>${html(g.caption)}　図を押すと拡大できます。</figcaption></figure>
 ${talk(how.steps)}</section>
 <section id="try"><h2>${html(change.title)}</h2><p class="route">${html(g.path)}</p>
 <p>練習作品を見ましょう。図と違って見えたら「ステージ」の「コード」を選び、何もない所をドラッグして探します。編集前には赤い停止ボタンを押します。</p>
