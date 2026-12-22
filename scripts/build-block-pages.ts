@@ -7,6 +7,7 @@ import YAML from 'yaml';
 import {pairedLink, projectLink} from './project-links.ts';
 import {readBlockLessons, runViewHelp} from './block-lessons.ts';
 
+const reopenHelp = '<p>保存したSB3を開き直して緑の旗が見えないときは、画面上部の<a href="../index.html#open-run-view">「実行画面を開く」の右端の「▾」</a>を押し、<strong>「引出しで表示」</strong>を選びます。右側に実行画面が開きます。</p>';
 const html = (s: string) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const page = (title: string, body: string) => `<!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -96,7 +97,7 @@ ${chapters.map(([anchor, label, intro], i) => `<h2 id="${anchor}">${label}</h2><
 ${together}<div class="start-links">${projectLink(folder, talkFile, 'play', 'プラとモコの会話')}${projectLink(folder, exercise, 'edit', camera ? '練習作品（カメラなし）' : '練習作品')}</div>
 ${runViewHelp}
 <p>入力例と手順を見るためにこのページも残しておきましょう。練習作品はこの単元専用です。左下の「ステージ」を選び、「コード」を編集します。緑の旗→「紙芝居を始める」で再生し、赤い停止ボタンで止めます。拡張は内容と製作者を確認し、信頼できる場合だけ有効にしてください。</p>
-<details><summary>SB3ファイルを自分で開くには</summary><p>会話は<a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;mode=play" target="_blank" rel="noopener">再生専用</a>、見本は<a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;mode=view" target="_blank" rel="noopener">閲覧専用</a>で開きます。練習作品は<a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja" target="_blank" rel="noopener">Plus Editor</a> の「ファイル」→「SB3ファイルを開く」から選びます。新しいタブに移り、緑の旗が見えないときは上部の<a href="../index.html#open-run-view">「実行画面を開く」</a>を押します。</p></details></div>
+<details><summary>SB3ファイルを自分で開くには</summary><p>会話は<a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;mode=play" target="_blank" rel="noopener">再生専用</a>、見本は<a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;mode=view" target="_blank" rel="noopener">閲覧専用</a>で開きます。練習作品は<a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja" target="_blank" rel="noopener">Plus Editor</a> の「ファイル」→「SB3ファイルを開く」から選びます。新しいタブが開いたら、そちらに移ります。</p></details></div>
 <a href="#try">練習作品の操作手順へ</a>　${finale ? '<a href="#draft">わたしの台本へ</a>　<a href="#complete">完成チェックへ</a>' : '<a href="#check">答えとヒントへ</a>'}
 </header>
 ${figures([{...index[i], page: '#try'}])}
@@ -126,10 +127,14 @@ ${talk(more.steps.filter(compared))}
 <p>${html(g.compare.good)}</p><p>${html(g.compare.summary)}</p></section>
 ` : ''}<section id="check"><h2>確かめよう</h2><h3>自分で確かめる課題</h3><p>${html(assessments[id])}</p><p>予想と実際の結果を比べ、図解のみ・実行済み・未実施を区別しましょう。</p>${talk(check.steps.slice(0,1))}<details><summary>答えと、うまくいかないときのヒント</summary>${talk(check.steps.slice(1))}</details>
 <p>変更前の練習作品と比べたいときは、今の作品を別名で保存してから、<a href="#top">ページ上部</a>の練習作品をもう一度開きます。</p>
-${finale ? '' : '<p>できたら、練習作品の「ファイル」→「プロジェクトを保存」で「SB3 ファイル」を選び、自分で名前を付けて保存します。<a href="../index.html#finish">開き直して再生</a>し、変えたところを確かめましょう。</p>'}
+${finale ? '' : `<p>できたら、練習作品の「ファイル」→「プロジェクトを保存」で「SB3 ファイル」を選び、自分で名前を付けて保存します。<a href="../index.html#finish">保存した作品を開き直します</a>。</p>
+${reopenHelp}
+<p>緑の旗を押し、表紙の「紙芝居を始める」を押して、変えたところを確かめましょう。</p>`}
 ${finale ? `<div class="checklist" id="complete"><h3>完成チェック</h3>
 <p>練習作品の「ファイル」→「プロジェクトを保存」で「SB3 ファイル」を選び、題名を使って別名で保存します。<a href="../index.html#finish">保存と開き直しの図を見る</a></p>
-<p>保存したファイルを「ファイル」→「SB3ファイルを開く」で選び、新しいタブで緑の旗を押します。次の四つを確かめてください。</p>
+<p>保存したファイルを「ファイル」→「SB3ファイルを開く」で選び、新しいタブが開いたらそちらに移ります。</p>
+${reopenHelp}
+<p>緑の旗を押して、次の四つを確かめてください。</p>
 <label><input type="checkbox">表紙に自分の題名が出る。「紙芝居を始める」を押すと、最初の言葉が空を押すまで残る。</label>
 <label><input type="checkbox">「空を見上げる」でプラが空の結末だけを話す。</label>
 <label><input type="checkbox">表紙からもう一度始め、「丘に登る」でモコが丘の結末だけを話す。</label>

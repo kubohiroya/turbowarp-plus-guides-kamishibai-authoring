@@ -78,7 +78,8 @@ test('nineteen block lessons pair a play-only conversation with the matching edi
         assert.ok(!signatures.has(signature), id + ' shares another lesson’s saved layout');
         signatures.add(signature);
         assert.ok(page.includes(guides[id].intro));
-        assert.match(page.split('<details>')[0], /実行画面を開く/);
+        assert.match(page.split('<details>')[0], /実行画面を開く.*▾.*引出しで表示/);
+        assert.match(page.split('<section id="check">')[1], /保存したSB3を開き直して.*実行画面を開く.*▾.*引出しで表示.*緑の旗を押し/s);
         assert.match(page.split('<details>')[0], /表紙が出たら、緑色の「紙芝居を始める」/);
         assert.doesNotMatch(page, /すぐ下の余白を1回/);
         assert.ok(panels['lesson-practice'].stage);

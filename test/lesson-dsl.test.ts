@@ -58,7 +58,7 @@ test('practice distinguishes saving the line from reopening and running the save
     assert.match(practice('plan'), /練習作品を開く/);
     assert.ok(lessons.every(l => l.manifest.sections.every(s => s.steps.every(step => !/[①②③]/.test(step.text)))), 'call the exercise by name, not by a link number');
     assert.match(practice('navigate'), /星を見つけた！.*テキストを編集.*「保存」.*緑の旗/s);
-    assert.match(practice('finish'), /プロジェクトを保存.*SB3ファイルを開く.*別のタブ.*実行画面を開く.*緑の旗.*紙芝居を始める/s);
+    assert.match(practice('finish'), /プロジェクトを保存.*SB3ファイルを開く.*別のタブ.*実行画面を開く.*▾.*引出しで表示.*緑の旗.*紙芝居を始める/s);
 });
 
 test('both indexes present the same GIFs and captions as the help dialog', async () => {
