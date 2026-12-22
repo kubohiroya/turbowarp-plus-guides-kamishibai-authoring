@@ -16,7 +16,7 @@ presentation:
     Moko: {name: モコ, side: right}
 variables:
   title: 第7単元　設定と台本を分ける
-  summary: 始めに決めることは「紙芝居の設定」に、長いお話は昼と夜の台本に分けます。題名と夜のセリフを、それぞれの場所で書き替えます。
+  summary: 始めに決めることは「紙芝居の設定」に、長いお話は名前を付けた別の台本に分けます。ブロックを出して、自分でも台本を一つ分けてみます。
   motivation_title: やってみたいこと
   feature_title: ブロックの読み方
   practice_title: 練習作品を変えてみよう
@@ -93,7 +93,7 @@ scenes:
           - " と書いてある。昼の台本の「ブロックを取り込む」にも、同じ名前があるね。"
         figure:
           asset: blocks_include_scripts
-          alt: "上は昼の台本で、「ブロックを取り込む」に night.k4.yml とある。下は名前が night.k4.yml の夜の台本で、シーン find が入っている。赤い枠は同じ名前の二か所。"
+          alt: "上は昼の台本で、「ブロックを取り込む」に night.k4.yml とある。下は名前が night.k4.yml の夜の台本で、シーン find と bye が入っている。赤い枠は同じ名前の二か所。"
           caption: "同じ名前の二か所（赤い枠）"
         waitFor: advance
     - Pura.say:
@@ -108,22 +108,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: feature-6
-        text: "じゃあ、夜の台本にだけ効く設定も作れるの？"
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        anchor: feature-7
-        text: "それはできないよ。「紙芝居の設定」は、どこに置いても作品全体の設定なんだ。だから登場人物も、昼と夜で一度決めるだけでいいよ。"
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        anchor: feature-8
-        text: "夜の台本を取り込んだところで、すぐ夜になるの？"
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        anchor: feature-9
-        text: "夜になるのは「シーン find へ移る」に着いたとき。取り込む名前は night.k4.yml、移る先のシーン名は find だよ。"
+        text: "台本の名前は night.k4.yml、シーンの名前は find。別のものなんだね。夜の場面は「シーン find へ移る」で始まるよ。"
         waitFor: advance
     - goto: practice
   practice:
@@ -135,26 +120,21 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-1
-        text: "練習作品で緑の旗を押そう。表紙の題名「練習作品」を見てから「紙芝居を始める」を選ぶよ。昼のヒントのあと、夜に「星を見つけた！」と出るね。"
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        anchor: practice-2
-        text: "止めて、まずは夜。一番下の night.k4.yml の中にある find を探すよ。昼の greet は触らずにおくね。"
+        text: "練習作品で緑の旗を押そう。表紙から始めると、昼のヒント、夜の「星を見つけた！」、最後に「また明日ね！」と続くよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        anchor: practice-3
-        text: "「星を見つけた！」の白い欄だけを「金色の一番星だ！」に直そう。編集画面が開いたら「保存」を押すよ。"
+        anchor: practice-2
+        text: "止めて、夜の台本の find にある「星を見つけた！」を「金色の一番星だ！」に直そう。"
         figure:
           asset: blocks_include_night
-          alt: "night.k4.yml の台本のシーン find。赤い枠は「星を見つけた！」と5秒言うブロック。"
+          alt: "夜の台本のシーン find。赤い枠は「星を見つけた！」と5秒言うブロック。"
           caption: "直すセリフ（赤い枠）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        anchor: practice-4
-        text: "次は題名。これは始めに決めることだから、一番上の「紙芝居の設定」だね。「表紙に出す題名と作者」があった！"
+        anchor: practice-3
+        text: "次は題名。始めに決めることだから「紙芝居の設定」だね。「表紙に出す題名と作者」の「練習作品」だけを「星をさがしに」に直すよ。"
         figure:
           asset: blocks_include_title
           alt: "「紙芝居の設定」の中の「表紙に出す題名と作者」が赤い枠で囲まれている。白い欄の title に「練習作品」と入っている。"
@@ -162,23 +142,69 @@ scenes:
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        anchor: practice-5
-        text: "白い欄の「練習作品」の四文字だけを「星をさがしに」に直そう。まわりのかっこや記号はそのまま残してね。"
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        anchor: practice-6
-        text: "もう一度、緑の旗から。表紙の題名が変わった！　始めると昼のセリフは同じで、夜の言葉も変わったよ。"
+        anchor: practice-4
+        text: "もう一度、緑の旗から。表紙の題名と、夜の言葉が変わったね！"
         waitFor: advance
     - Pura.say:
         styles: [pura]
+        anchor: practice-5
+        text: "ここからは、自分で台本を分けてみよう。夜の台本の下にあるシーン bye を、新しい台本へ引っ越すよ。"
+        figure:
+          asset: blocks_include_bye
+          alt: "夜の台本。シーン find の下にシーン bye がつながり、bye の先頭が赤い枠で囲まれている。"
+          caption: "引っ越すシーン bye（赤い枠）"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        anchor: practice-6
+        text: "先に、ステージをよけておこう。ステージの右上の四角いボタンから「引出しを自動的に隠す」を選んでね。見たいときは右端の「‹」を押すよ。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
         anchor: practice-7
-        text: "自分のお話を作るときも、この練習作品を元にしよう。「紙芝居の設定」と二つの台本がそろっているから、中の絵やセリフを替えていけばいいよ。"
+        text: "「台本の骨組み」を開いて、一番上の「紙芝居」を出したよ。夜の台本より下の、何もない所に置くね。"
+        figure:
+          asset: figure_include_palette
+          alt: "ブロックの一覧で「Kamishibai DSL 4.0」「紙芝居」「台本の骨組み」の順に押し、一番上の「紙芝居」を下の空いた所へ運ぶ。"
+          caption: "「台本の骨組み」から出す"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-8
-        text: "場面を増やすときは「台本の骨組み」から「シーン」を出して、昼か夜の台本の一番下につなぐよ。シーン名は、ほかと同じにならないようにしてね。"
+        text: "空の白い欄に end.k4.yml と書こう。これが新しい台本の名前だよ。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        anchor: practice-9
+        text: "シーン bye の「シーン」の文字をつかんで、その下へ。かちっ、とつながった！"
+        figure:
+          asset: blocks_include_end
+          alt: "名前が end.k4.yml の「紙芝居 4.0」が赤い枠で囲まれ、その下にシーン bye がつながっている。"
+          caption: "新しい台本 end.k4.yml"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        anchor: practice-10
+        text: "次は「ブロックを取り込む」を出して、昼の台本の「ブロックを取り込む」のすぐ下につなごう。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        anchor: practice-11
+        text: "ここにも同じ名前だね。end.k4.yml と書いたよ。"
+        figure:
+          asset: blocks_include_names
+          alt: "上は昼の台本で、二つ目の「ブロックを取り込む」に end.k4.yml とある。下は名前が end.k4.yml の台本で、シーン bye が入っている。赤い枠は同じ名前の二か所。"
+          caption: "同じ名前 end.k4.yml（赤い枠）"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        anchor: practice-12
+        text: "緑の旗で確かめよう。前と同じように「また明日ね！」まで続けば大成功！"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        anchor: practice-13
+        text: "『取り込む「紙芝居 4.0」が見つかりません』と出たら、名前が違う合図だよ。二か所の end.k4.yml を一文字ずつ見比べよう。"
         waitFor: advance
     - goto: more
   more:
@@ -200,7 +226,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: more-3
-        text: "そう！　読み込めないときはまず二つの台本名を、行き先がないときは二つの find を見比べよう。"
+        text: "そう！　「台本の骨組み」には「紙芝居の設定」もあるよ。自分の作品でも、同じように組み立ててみよう。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -247,6 +273,30 @@ assets:
   blocks_include_title:
     kind: image
     file: figures/blocks/include-title.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_include_palette:
+    kind: image
+    file: figures/include-palette.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_include_bye:
+    kind: image
+    file: figures/blocks/include-bye.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_include_end:
+    kind: image
+    file: figures/blocks/include-end.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_include_names:
+    kind: image
+    file: figures/blocks/include-names.svg
     delivery: embedded
     loading: eager
     retention: story

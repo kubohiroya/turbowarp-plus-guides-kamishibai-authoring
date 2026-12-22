@@ -116,7 +116,7 @@ ${finale ? `<h3 id="draft">わたしの台本</h3><a href="#try">練習作品の
 <p>ここは下書き用です。入力すると、その下に貼り付ける内容が出ます。上から一つずつコピーし、練習作品の同じ名前の欄に貼って確定してください。ページを閉じると下書きは消えます。練習作品に移して作品を保存しましょう。</p>
 <noscript>入力欄とコピーボタンが使えない場合は、下の例を選択してコピーし、練習作品で日本語の部分だけ書き替えてください。</noscript>` : ''}
 ${samples}
-<details><summary>プラとモコの操作手順を読み返す</summary>${talk(change.steps)}</details>
+${id === 'include' ? `<p>うまくつながらないときは、分け終わった見本と見比べましょう。${projectLink(folder, 'split.sb3', 'view', '分け終わった見本')}</p>` : ''}<details><summary>プラとモコの操作手順を読み返す</summary>${talk(change.steps)}</details>
 <h3>自分で組むときのヒント</h3><p>${html(g.tip)}</p></section>
 ${g.compare ? `<section id="compare"><h2>${html(g.compare.title)}</h2><p>${html(g.compare.intro)}</p>
 ${talk(more.steps.filter(compared))}

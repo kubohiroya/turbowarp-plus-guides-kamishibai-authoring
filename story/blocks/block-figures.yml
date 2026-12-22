@@ -30,21 +30,42 @@ figures:
       parts: [{script: {}}, {script: {label: night.k4.yml}}]
       highlight: [{opcode: includeBlocks}, {opcode: kamishibai, label: night.k4.yml}]
       caption: 同じ名前の二か所（赤い枠）
-      alt: 上は昼の台本で、「ブロックを取り込む」に night.k4.yml とある。下は名前が night.k4.yml の夜の台本で、シーン find が入っている。赤い枠は同じ名前の二か所。
-    - anchors: [practice-3]
+      alt: 上は昼の台本で、「ブロックを取り込む」に night.k4.yml とある。下は名前が night.k4.yml の夜の台本で、シーン find と bye が入っている。赤い枠は同じ名前の二か所。
+    - anchors: [practice-2]
       file: include-night.svg
       project: docs/blocks/include.sb3
-      parts: [{script: {label: night.k4.yml}}]
+      parts: [{block: {opcode: scene, label: find}}]
       highlight: [{opcode: sayText, scene: find}]
       caption: 直すセリフ（赤い枠）
-      alt: night.k4.yml の台本のシーン find。赤い枠は「星を見つけた！」と5秒言うブロック。
-    - anchors: [practice-4]
+      alt: 夜の台本のシーン find。赤い枠は「星を見つけた！」と5秒言うブロック。
+    - anchors: [practice-3]
       file: include-title.svg
       project: docs/blocks/include.sb3
       parts: [{script: {opcode: kamishibaiConfig}}]
       highlight: [{opcode: titleScreen}]
       caption: 「表紙に出す題名と作者」（赤い枠）
       alt: 「紙芝居の設定」の中の「表紙に出す題名と作者」が赤い枠で囲まれている。白い欄の title に「練習作品」と入っている。
+    - anchors: [practice-5]
+      file: include-bye.svg
+      project: docs/blocks/include.sb3
+      parts: [{script: {label: night.k4.yml}}]
+      highlight: [{opcode: scene, label: bye}]
+      caption: 引っ越すシーン bye（赤い枠）
+      alt: 夜の台本。シーン find の下にシーン bye がつながり、bye の先頭が赤い枠で囲まれている。
+    - anchors: [practice-9]
+      file: include-end.svg
+      project: docs/blocks/split.sb3
+      parts: [{script: {label: end.k4.yml}}]
+      highlight: [{opcode: kamishibai, label: end.k4.yml}]
+      caption: 新しい台本 end.k4.yml
+      alt: 名前が end.k4.yml の「紙芝居 4.0」が赤い枠で囲まれ、その下にシーン bye がつながっている。
+    - anchors: [practice-11]
+      file: include-names.svg
+      project: docs/blocks/split.sb3
+      parts: [{script: {}}, {script: {label: end.k4.yml}}]
+      highlight: [{opcode: includeBlocks, label: end.k4.yml}, {opcode: kamishibai, label: end.k4.yml}]
+      caption: 同じ名前 end.k4.yml（赤い枠）
+      alt: 上は昼の台本で、二つ目の「ブロックを取り込む」に end.k4.yml とある。下は名前が end.k4.yml の台本で、シーン bye が入っている。赤い枠は同じ名前の二か所。
   macro:
     - anchors: [feature-1]
       file: macro-script.svg
