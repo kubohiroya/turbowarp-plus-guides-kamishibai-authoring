@@ -1,7 +1,12 @@
 // SPDX-License-Identifier: MPL-2.0
+// Shared source: turbowarp-plus-guides-kamishibai-authoring/scripts/render-block-figures.mjs
 // Draw block scripts for conversation figures as static SVG, from the real Plus Editor.
 //
-//   npm run figures:blocks [-- unit ...]
+//   npm run figures:blocks [-- unit ...] [-- --pages]
+//
+// The definitions are story/blocks/block-figures.yml or story/lessons/block-figures.yml
+// (or BLOCK_FIGURE_SPEC). Playwright comes from this course's dependencies; a course without
+// it can run `npm i --no-save playwright` first.
 //
 // The editor renders blocks as SVG. This copies the chosen scripts or blocks with their
 // computed colours and fonts, turns block icons into nested SVG, and drops everything the
@@ -14,11 +19,18 @@ import {execFileSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {existsSync} from 'node:fs';
+import {createRequire} from 'node:module';
 import YAML from 'yaml';
-import {chromium} from 'playwright';
 
+const {chromium} = await import('playwright').catch(() => {
+    // A course without Playwright can still use one found through NODE_PATH.
+    try { return createRequire(import.meta.url)('playwright'); }
+    catch { throw new Error('Playwright is needed: run `npm i --no-save playwright` in this course first.'); }
+});
 const root = fileURLToPath(new URL('../', import.meta.url));
-const specFile = process.env.BLOCK_FIGURE_SPEC || 'story/blocks/block-figures.yml';
+const specFile = process.env.BLOCK_FIGURE_SPEC ||
+    ['story/blocks/block-figures.yml', 'story/lessons/block-figures.yml'].find(file => existsSync(path.join(root, file)));
 const spec = YAML.parse(await readFile(path.join(root, specFile), 'utf8'));
 const outputRoot = path.join(root, path.dirname(specFile), spec.output);
 const editor = spec.editor || 'https://kubohiroya.github.io/turbowarp-plus-editor/editor.html';
@@ -101,22 +113,27 @@ async function render(figure) {
     const tops = Object.values(blocks).filter(b => b.topLevel && !b.shadow)
         .sort((a, b) => (a.y ?? 0) - (b.y ?? 0) || (a.x ?? 0) - (b.x ?? 0));
     const ordered = [];
-    const walk = (id, scene) => {
+    // Stack blocks, the blocks inside C-shaped ones and the round or pointed blocks placed in
+    // inputs, in reading order, each with its kamishibai scene and the hat of its script.
+    const walk = (id, scene, hat = blocks[id]) => {
         for (; id; id = blocks[id].next) {
             const block = blocks[id];
             const own = short(block.opcode) === 'scene' ? values(block)[0] : scene;
-            ordered.push({block, scene: own});
-            for (const [name, input] of Object.entries(block.inputs ?? {}))
-                if (name.startsWith('SUBSTACK') && input.block) walk(input.block, own);
+            ordered.push({block, scene: own, hat});
+            for (const input of Object.values(block.inputs ?? {}))
+                if (input.block && input.block !== input.shadow) walk(input.block, own, hat);
         }
     };
-    for (const top of tops) walk(top.id, undefined);
+    for (const top of tops) walk(top.id);
+    // An opcode can be named in full (event_whenkeypressed), without its category (whenkeypressed)
+    // or, for extension blocks, by the name after "__".
+    const matches = (block, selector) => (!selector.opcode || [block.opcode, short(block.opcode), block.opcode.replace(/^[^_]+_/, '')].includes(selector.opcode)) &&
+        (selector.label === undefined || values(block).includes(selector.label)) &&
+        (selector.has === undefined || values(block).some(v => v.includes(selector.has)));
     function find(selector, what) {
-        const matches = ordered.filter(({block, scene}) => (!selector.opcode || short(block.opcode) === selector.opcode || block.opcode === selector.opcode) &&
+        const found = ordered.filter(({block, scene, hat}) => matches(block, selector) &&
             (selector.scene === undefined || scene === selector.scene) &&
-            (selector.label === undefined || values(block).includes(selector.label)) &&
-            (selector.has === undefined || values(block).some(v => v.includes(selector.has))));
-        const found = matches[selector.nth ?? 0];
+            (selector.hat === undefined || matches(hat, selector.hat)))[selector.nth ?? 0];
         if (!found) throw new Error(`No ${what}: ${JSON.stringify(selector)}`);
         return found.block;
     }
