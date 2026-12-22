@@ -11,6 +11,7 @@ import {appBasePath, readAppRelease} from './app-dependency.ts';
 import {editorWorkspace} from './editor-workspace.ts';
 import {readBlockLessons} from './block-lessons.ts';
 import {buildBlockPractice} from './build-block-practice.ts';
+import {drawingSize} from './cast-art.ts';
 import {readCourse, combineCourse} from './lesson-dsl.ts';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -75,18 +76,16 @@ export async function buildDslLessons() {
         stage.currentCostume = stage.costumes.length - 1;
         // A player has no editor controls. The search exercise runs in a separate project.
         assert.deepEqual(job.waits, {}, 'A tutorial cannot wait for controls in another project');
-        // Plus Editor's chat takes the speakers' faces and the closing stamp from these costumes, and reads
-        // only PNG ones (Workbench 0.77.2, portrait()). With SVG costumes the characters vanish from the chat.
-        for (const [actor, costume, filename] of [['Pura', 'PuraExplain', 'pura-explain.png'], ['Moko', 'MokoThink', 'moko-think.png']]) {
+        // Plus Editor's chat takes the speakers' faces and the closing stamp from these costumes.
+        const drawing = async (name: string, file: string) => {
+            const svg = await readFile(path.join(storyRoot, 'assets', file));
+            return addAsset(name, svg, 'svg', drawingSize(svg).map(n => n / 2));
+        };
+        for (const [actor, costume, filename] of [['Pura', 'PuraExplain', 'pura-explain.svg'], ['Moko', 'MokoThink', 'moko-think.svg']]) {
             const archive = unzipSync(await readFile(path.join(root, 'docs/talk-lessons/assets', actor.toLowerCase() + '.sprite3')));
             const sprite = JSON.parse(strFromU8(archive['sprite.json']));
-            const image = await readFile(path.join(storyRoot, 'assets', filename));
-            sprite.name = actor; sprite.visible = false; sprite.size = 18000 / image.readUInt32BE(16);
-            sprite.costumes = [addAsset(costume, image, 'png', [image.readUInt32BE(16) / 2, image.readUInt32BE(20) / 2])];
-            if (actor === 'Moko') {
-                const image = await readFile(path.join(storyRoot, 'assets/moko-celebrate.png'));
-                sprite.costumes.push(addAsset('MokoCelebrate', image, 'png', [image.readUInt32BE(16) / 2, image.readUInt32BE(20) / 2]));
-            }
+            Object.assign(sprite, {name: actor, visible: false, size: 100, costumes: [await drawing(costume, filename)]});
+            if (actor === 'Moko') sprite.costumes.push(await drawing('MokoCelebrate', 'moko-celebrate.svg'));
             project.targets.push(sprite);
         }
         // Plus Editor keys saved layouts by each target's first costume. Keep lessons

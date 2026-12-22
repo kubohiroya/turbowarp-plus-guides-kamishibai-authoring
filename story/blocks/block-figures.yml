@@ -11,12 +11,25 @@ output: figures/blocks
 figures:
   include:
     - anchors: [feature-1]
+      file: include-parts.svg
+      project: docs/blocks/include.sb3
+      parts: [{script: {opcode: kamishibaiConfig}}, {script: {}}, {script: {label: night.k4.yml}}]
+      highlight: [{opcode: kamishibaiConfig}, {opcode: kamishibai, label: ''}, {opcode: kamishibai, label: night.k4.yml}]
+      caption: 紙芝居の設定、昼の台本、夜の台本
+      alt: ステージのコードの全体。赤い枠は三つのまとまりの先頭で、上から「紙芝居の設定」、名前が空の「紙芝居 4.0」、名前が night.k4.yml の「紙芝居 4.0」。
+    - anchors: [feature-2]
+      file: include-config.svg
+      project: docs/blocks/include.sb3
+      parts: [{script: {opcode: kamishibaiConfig}}]
+      caption: 「紙芝居の設定」の中身
+      alt: 「紙芝居の設定」の下に、素材が三つ、表紙、表紙に出す題名と作者、登場人物 Pura の順につながっている。
+    - anchors: [feature-4]
       file: include-scripts.svg
       project: docs/blocks/include.sb3
       parts: [{script: {}}, {script: {label: night.k4.yml}}]
       highlight: [{opcode: includeBlocks}, {opcode: kamishibai, label: night.k4.yml}]
-      caption: 二つの「紙芝居 4.0」
-      alt: 上は名前が空の出発点の台本で、「ブロックを取り込む」に night.k4.yml とある。下は名前が night.k4.yml の台本で、シーン find が入っている。赤い枠は同じ名前の二か所。
+      caption: 同じ名前の二か所（赤い枠）
+      alt: 上は昼の台本で、「ブロックを取り込む」に night.k4.yml とある。下は名前が night.k4.yml の夜の台本で、シーン find が入っている。赤い枠は同じ名前の二か所。
     - anchors: [practice-3]
       file: include-night.svg
       project: docs/blocks/include.sb3
@@ -24,21 +37,28 @@ figures:
       highlight: [{opcode: sayText, scene: find}]
       caption: 直すセリフ（赤い枠）
       alt: night.k4.yml の台本のシーン find。赤い枠は「星を見つけた！」と5秒言うブロック。
+    - anchors: [practice-4]
+      file: include-title.svg
+      project: docs/blocks/include.sb3
+      parts: [{script: {opcode: kamishibaiConfig}}]
+      highlight: [{opcode: titleScreen}]
+      caption: 「表紙に出す題名と作者」（赤い枠）
+      alt: 「紙芝居の設定」の中の「表紙に出す題名と作者」が赤い枠で囲まれている。白い欄の title に「練習作品」と入っている。
   macro:
     - anchors: [feature-1]
       file: macro-script.svg
       project: docs/blocks/macro.sb3
       parts: [{script: {}}]
       highlight: [{opcode: macro}]
-      caption: 命令マクロ call の定義（赤い枠）
-      alt: 台本の上の方に、オレンジ色の「命令マクロ call」があり、白い欄に params と actions の JSON が入っている。その下のシーン greet と find に「命令マクロ call を呼ぶ」が一つずつある。
+      caption: 命令のまとまり call の定義（赤い枠）
+      alt: 台本の上の方に、オレンジ色の「命令のまとまり call」があり、白い欄に params と actions の JSON が入っている。その下のシーン greet と find に「命令のまとまり call を使う」が一つずつある。
     - anchors: [practice-1]
       file: macro-find.svg
       project: docs/blocks/macro.sb3
       parts: [{block: {opcode: scene, label: find}}]
       highlight: [{opcode: includeMacro, scene: find}]
-      caption: find の中の「呼ぶ」（赤い枠）
-      alt: シーン find。背景を Night にしたあと、「命令マクロ call を呼ぶ」の引数欄に line が「星が光ったよ！」と入っている。
+      caption: find の中の「使う」（赤い枠）
+      alt: シーン find。背景を Night にしたあと、「命令のまとまり call を使う」の引数欄に line が「星が光ったよ！」と入っている。
   variable:
     - anchors: [feature-2]
       file: variable-set.svg
@@ -98,7 +118,7 @@ figures:
       parts: [{block: {opcode: scene, label: dance}}]
       highlight: [{opcode: scene, label: dance}]
       caption: カメラ版のシーン dance
-      alt: カメラ版のシーン dance。属性の白い欄に recognitionModel が Dance と入っている。中には表示、セリフ、「ポーズを順に認識する」、「シーン find へ移る」が並ぶ。
+      alt: カメラ版のシーン dance。「追加の設定」の白い欄に recognitionModel が Dance と入っている。中には表示、セリフ、「ポーズを順に認識する」、「シーン find へ移る」が並ぶ。
     - anchors: [feature-4]
       file: pose-steps.svg
       project: docs/blocks/pose.sb3
@@ -270,21 +290,21 @@ figures:
       parts: [{script: {opcode: kamishibaiConfig}}]
       highlight: [{opcode: kamishibaiConfig}]
       caption: 紙芝居の設定
-      alt: 「紙芝居の設定」のまとまり。素材、表紙、起動画面の作品情報、自然終演の設定が並ぶ。
+      alt: 「紙芝居の設定」のまとまり。素材、「表紙」、「表紙に出す題名と作者」、「台本の終わりに到達したときの設定」、登場人物の順に並ぶ。
     - anchors: [feature-2, practice-2]
       file: ending-title.svg
       project: docs/blocks/ending.sb3
       parts: [{script: {opcode: kamishibaiConfig}}]
       highlight: [{opcode: titleScreen}]
-      caption: 起動画面の作品情報（赤い枠）
-      alt: 「紙芝居の設定」の中の「起動画面の作品情報」が赤い枠で囲まれている。title と subtitle が入っている。
+      caption: 「表紙に出す題名と作者」（赤い枠）
+      alt: 「紙芝居の設定」の中の「表紙に出す題名と作者」が赤い枠で囲まれている。title と subtitle が入っている。
     - anchors: [practice-4]
       file: ending-card.svg
       project: docs/blocks/ending.sb3
       parts: [{script: {opcode: kamishibaiConfig}}]
       highlight: [{opcode: ending}]
-      caption: 自然終演の設定（赤い枠）
-      alt: 「紙芝居の設定」のいちばん下の「自然終演の設定」が赤い枠で囲まれている。card の title、seconds、returnToTitle が入っている。
+      caption: 「台本の終わりに到達したときの設定」（赤い枠）
+      alt: 「紙芝居の設定」の中の「台本の終わりに到達したときの設定」が赤い枠で囲まれている。card の title、seconds、returnToTitle が入っている。
   language:
     - anchors: [feature-1]
       file: language-choice.svg
@@ -325,28 +345,28 @@ figures:
     - anchors: [practice-6]
       file: finale-title.svg
       project: docs/blocks/finale.sb3
-      parts: [{block: {opcode: scene, label: choose}}, {script: {opcode: kamishibaiConfig}}]
-      highlight: [{opcode: say}, {opcode: titleScreen}, {opcode: ending}]
-      caption: 最初の一言、題名、最後のカード（赤い枠）
-      alt: 上はシーン choose で、最初の一言のブロックが赤い枠。下は「紙芝居の設定」で、起動画面の作品情報と自然終演の設定が赤い枠。
+      parts: [{script: {opcode: kamishibaiConfig}}, {block: {opcode: scene, label: choose}}]
+      highlight: [{opcode: titleScreen}, {opcode: ending}, {opcode: say}]
+      caption: 題名、最後のカード、最初の一言（赤い枠）
+      alt: 上は「紙芝居の設定」で、「表紙に出す題名と作者」と「台本の終わりに到達したときの設定」が赤い枠。下はシーン choose で、最初の一言のブロックが赤い枠。
 # 単元ページの「どんな仕組み？」に載せる、練習作品の台本全体の図（page-<単元>.svg）。
 pages:
-  include: {project: docs/blocks/include.sb3, parts: [{script: {}}, {script: {label: night.k4.yml}}]}
-  macro: {project: docs/blocks/macro.sb3, parts: [{script: {}}]}
-  variable: {project: docs/blocks/variable.sb3, parts: [{script: {}}]}
-  repeat: {project: docs/blocks/repeat.sb3, parts: [{script: {}}]}
-  click: {project: docs/blocks/click.sb3, parts: [{script: {}}]}
-  pose: {project: docs/blocks/pose.sb3, parts: [{script: {}}]}
-  condition: {project: docs/blocks/condition.sb3, parts: [{script: {}}]}
-  choice: {project: docs/blocks/choice.sb3, parts: [{script: {}}]}
-  memory: {project: docs/blocks/memory.sb3, parts: [{script: {}}]}
-  list: {project: docs/blocks/list.sb3, parts: [{script: {}}]}
-  reader: {project: docs/blocks/reader.sb3, parts: [{script: {}}]}
-  move: {project: docs/blocks/move.sb3, parts: [{script: {}}]}
-  sound: {project: docs/blocks/sound.sb3, parts: [{script: {}}]}
-  sparkle: {project: docs/blocks/sparkle.sb3, parts: [{script: {}}]}
-  signal: {project: docs/blocks/signal.sb3, parts: [{script: {}}]}
-  faces: {project: docs/blocks/faces.sb3, parts: [{script: {}}]}
-  ending: {project: docs/blocks/ending.sb3, parts: [{script: {}}, {script: {opcode: kamishibaiConfig}}]}
-  language: {project: docs/blocks/language.sb3, parts: [{script: {}}]}
-  finale: {project: docs/blocks/finale.sb3, parts: [{script: {}}, {script: {opcode: kamishibaiConfig}}]}
+  include: {project: docs/blocks/include.sb3, parts: [{script: {opcode: kamishibaiConfig}}, {script: {}}, {script: {label: night.k4.yml}}]}
+  macro: {project: docs/blocks/macro.sb3, parts: [{script: {opcode: kamishibaiConfig}}, {script: {}}]}
+  variable: {project: docs/blocks/variable.sb3, parts: [{script: {opcode: kamishibaiConfig}}, {script: {}}]}
+  repeat: {project: docs/blocks/repeat.sb3, parts: [{script: {opcode: kamishibaiConfig}}, {script: {}}]}
+  click: {project: docs/blocks/click.sb3, parts: [{script: {opcode: kamishibaiConfig}}, {script: {}}]}
+  pose: {project: docs/blocks/pose.sb3, parts: [{script: {opcode: kamishibaiConfig}}, {script: {}}]}
+  condition: {project: docs/blocks/condition.sb3, parts: [{script: {opcode: kamishibaiConfig}}, {script: {}}]}
+  choice: {project: docs/blocks/choice.sb3, parts: [{script: {opcode: kamishibaiConfig}}, {script: {}}]}
+  memory: {project: docs/blocks/memory.sb3, parts: [{script: {opcode: kamishibaiConfig}}, {script: {}}]}
+  list: {project: docs/blocks/list.sb3, parts: [{script: {opcode: kamishibaiConfig}}, {script: {}}]}
+  reader: {project: docs/blocks/reader.sb3, parts: [{script: {opcode: kamishibaiConfig}}, {script: {}}]}
+  move: {project: docs/blocks/move.sb3, parts: [{script: {opcode: kamishibaiConfig}}, {script: {}}]}
+  sound: {project: docs/blocks/sound.sb3, parts: [{script: {opcode: kamishibaiConfig}}, {script: {}}]}
+  sparkle: {project: docs/blocks/sparkle.sb3, parts: [{script: {opcode: kamishibaiConfig}}, {script: {}}]}
+  signal: {project: docs/blocks/signal.sb3, parts: [{script: {opcode: kamishibaiConfig}}, {script: {}}]}
+  faces: {project: docs/blocks/faces.sb3, parts: [{script: {opcode: kamishibaiConfig}}, {script: {}}]}
+  ending: {project: docs/blocks/ending.sb3, parts: [{script: {opcode: kamishibaiConfig}}, {script: {}}]}
+  language: {project: docs/blocks/language.sb3, parts: [{script: {opcode: kamishibaiConfig}}, {script: {}}]}
+  finale: {project: docs/blocks/finale.sb3, parts: [{script: {opcode: kamishibaiConfig}}, {script: {}}]}

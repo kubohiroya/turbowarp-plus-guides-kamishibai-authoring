@@ -16,7 +16,7 @@ presentation:
     Moko: {name: モコ, side: right}
 variables:
   title: 第12単元　ポーズで物語を進める
-  summary: ひじを曲げる、腕を広げる。二つのポーズを順に認識すると、昼から星の夜に進みます。
+  summary: ひじを曲げる、腕を広げる。カメラが二つのポーズを順に見分けると、昼から星の夜に進みます。
   motivation_title: やってみたいこと
   feature_title: ブロックの読み方
   practice_title: 練習作品を変えてみよう
@@ -59,12 +59,12 @@ scenes:
         styles: [pura]
         anchor: feature-1
         text:
-          - "紫の dance の属性にある recognitionModel は、使う"
-          - { span: { text: "認識モデル", style: keyword } }
-          - "の名前を指定するよ。"
+          - "紫の dance の「追加の設定」にある recognitionModel は、ポーズを見分ける「"
+          - { span: { text: "モデル", style: keyword } }
+          - "」の名前だよ。"
         figure:
           asset: blocks_pose_model
-          alt: "カメラ版のシーン dance。属性の白い欄に recognitionModel が Dance と入っている。中には表示、セリフ、「ポーズを順に認識する」、「シーン find へ移る」が並ぶ。"
+          alt: "カメラ版のシーン dance。「追加の設定」の白い欄に recognitionModel が Dance と入っている。中には表示、セリフ、「ポーズを順に認識する」、「シーン find へ移る」が並ぶ。"
           caption: "カメラ版のシーン dance"
         waitFor: advance
     - Moko.say:
@@ -87,7 +87,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: feature-4
-        text: "赤い「ポーズを順に認識する」の中に dance1 と dance2 がある！　認識が終わると下の「シーン find へ移る」に進むんだね。"
+        text: "赤い「ポーズを順に認識する」の中に dance1 と dance2 がある！　二つのポーズがそろうと下の「シーン find へ移る」に進むんだね。"
         figure:
           asset: blocks_pose_steps
           alt: "カメラ版のシーン dance。赤い枠の「ポーズを順に認識する」の中に dance1 と dance2 の手順があり、その下に「シーン find へ移る」がある。"
@@ -132,12 +132,12 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: practice-5
-        text: "それぞれ少しずつ姿勢を保つよ。二つ目まで認識すると、今度はプラを押さなくても夜になるんだね。"
+        text: "それぞれ少しずつ姿勢を保つよ。二つ目まで見分けると、今度はプラを押さなくても夜になるんだね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-6
-        text: "自分で組むときはカメラ版の「コピーを作って編集」を押そう。dance の属性を残し、「ポーズ」から赤い枠と手順を出し、二つのラベルを順に入れるよ。"
+        text: "自分で組むときはカメラ版の「コピーを作って編集」を押そう。dance の「追加の設定」を残し、「ポーズ」から赤い枠と手順を出し、二つのラベルを順に入れるよ。"
         waitFor: advance
     - goto: more
   more:

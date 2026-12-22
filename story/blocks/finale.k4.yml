@@ -118,11 +118,11 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-6
-        text: "次は choose の最初の一言と、下にある「紙芝居の設定」の題名とカードを直すよ。ページの入力例を使ってね。"
+        text: "次は choose の最初の一言。それから一番上の「紙芝居の設定」で、題名とカードを直すよ。第7単元と第23単元で使ったブロックだね。ページの入力例を使ってね。"
         figure:
           asset: blocks_finale_title
-          alt: "上はシーン choose で、最初の一言のブロックが赤い枠。下は「紙芝居の設定」で、起動画面の作品情報と自然終演の設定が赤い枠。"
-          caption: "最初の一言、題名、最後のカード（赤い枠）"
+          alt: "上は「紙芝居の設定」で、「表紙に出す題名と作者」と「台本の終わりに到達したときの設定」が赤い枠。下はシーン choose で、最初の一言のブロックが赤い枠。"
+          caption: "題名、最後のカード、最初の一言（赤い枠）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -154,7 +154,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: more-3
-        text: "道を選ぶボタンが出ないときは、最初の一言が出たところで空を1回押そう。表紙の題名が前のままなら「起動画面の作品情報」の白い欄を確認しよう。"
+        text: "道を選ぶボタンが出ないときは、最初の一言が出たところで空を1回押そう。表紙の題名が前のままなら「表紙に出す題名と作者」の白い欄を確認しよう。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:

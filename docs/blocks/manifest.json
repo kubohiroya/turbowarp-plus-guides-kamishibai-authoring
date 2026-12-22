@@ -1,106 +1,106 @@
 {
   "version": 1,
-  "app": "4.0.115",
+  "app": "4.0.119",
   "practice": [
     {
       "id": "include",
-      "sha256": "4ffd79ebbfdd4d6578ecc9e696db4e75a90467423a80bf69dce99548fc18efe4",
-      "bytes": 28505
+      "sha256": "669ed034f50996b97f8d26866beca50216b556442c12be52e2dd560a32d21c98",
+      "bytes": 28526
     },
     {
       "id": "macro",
-      "sha256": "5de5f7e14d0bddf034c9a3878fc1fed0fa9f7e80cceb4aec64fb703b56a73e6b",
-      "bytes": 28468
+      "sha256": "10d27834b1b11a7ccb65b2e85e56b14b9fb6b7d631df2c1d541a59bb910208d3",
+      "bytes": 28469
     },
     {
       "id": "variable",
-      "sha256": "48345c22b6e1dbc3bd4264bf54d23768f563fcc3aa3c28d74e8073891e9bd3bd",
-      "bytes": 28652
+      "sha256": "73340ef3956fdf0a8962c08a087213a0b85cdb75951f63d85927ef4fd8530afe",
+      "bytes": 28658
     },
     {
       "id": "repeat",
-      "sha256": "ed1dd4a6418999125a89ec327b4990ccad81016ce24083a84426093d3f53ddcb",
-      "bytes": 28670
+      "sha256": "dcf108be39f2b8cf7f86b5fa0dfdd0dfec7cade9fa6b8ce3d43063468ee74a9b",
+      "bytes": 28674
     },
     {
       "id": "click",
-      "sha256": "b7c6188e4e0dde46b81d93da92347481177ea82a48d270ff75a4c03377fddc8c",
-      "bytes": 51450
+      "sha256": "8da2e852afb5d4c7d7f8f56509204ce14672210e3202e3803b4f5cb7f6cb41c5",
+      "bytes": 51453
     },
     {
       "id": "pose",
-      "sha256": "e04eb16398f36a5ae8ed49c97154f76c1eb147d5dee5f190fe2038b8ea409492",
-      "bytes": 6041026
+      "sha256": "eee453e42742a3844944ace6146d0f648f8be3c887ef384507cfd3d0a646830c",
+      "bytes": 6041034
     },
     {
       "id": "condition",
-      "sha256": "89477175b4665b7c984407ea7e30b6a08c5ea0197b1ad376d2e0e1a7d581e28e",
-      "bytes": 51442
+      "sha256": "ede3a259cf514126ddfca4f8901972a1084cf5d6de2cd09d3840a3943b59858e",
+      "bytes": 51448
     },
     {
       "id": "choice",
-      "sha256": "f02ec1248d32dfc24fc95c4b5102b5d12158290358d86b8108bb99dec8802adc",
-      "bytes": 51477
+      "sha256": "b3909078f56847de14be5e42b16f0aad1fe84b3d1629cb821de775e26a19873e",
+      "bytes": 51481
     },
     {
       "id": "memory",
-      "sha256": "941afbf077b5e7d4be4b230725dd54c0c8fe6afefe51e55e89a4e6e071268910",
-      "bytes": 51921
+      "sha256": "47f3df0bf8e0a5cb07c3e7ebe33706b6244edbec9f8623e253b135c61f9d0512",
+      "bytes": 51924
     },
     {
       "id": "list",
-      "sha256": "0f9cbe407d5c820aa6efbe50312911aa3a8a452bdf852e5e73b1c9d4737e2082",
-      "bytes": 51243
+      "sha256": "04bbd8bd0563e5cda1d33ce8d9bf20022ec67dac4830c1fd5ce621861a8bcebd",
+      "bytes": 51250
     },
     {
       "id": "reader",
-      "sha256": "bfee79dc06e75410443d20023b547b8c705e0c3e26a0ac4a20fca03d3dd8497c",
-      "bytes": 51271
+      "sha256": "ea34db3889045d122c9564c921f6cd0379b7c5182680e53a176d62f61f4079cc",
+      "bytes": 51278
     },
     {
       "id": "move",
-      "sha256": "1dacbc51358080b6951b49269737a46c3d8b2346aeda77f22bfdb01edfed60b5",
-      "bytes": 51385
+      "sha256": "da2d001d01d89026eccd1e6030beaf1826786ce804b87795791e328a095bae89",
+      "bytes": 51389
     },
     {
       "id": "sound",
-      "sha256": "10bdf64749b13cdb1c16264c4ee5718b23c240bdc180cf76c71154aa63ddce5f",
-      "bytes": 204882
+      "sha256": "951ceb876a3d931537a356f9caf48a8b1220053c6d15ae717075f2c47a0fb214",
+      "bytes": 204887
     },
     {
       "id": "sparkle",
-      "sha256": "2b74080920bd0d85e13336e670a2c397625e6bf0682b79ff4f1b31352180ff29",
-      "bytes": 51697
+      "sha256": "ca0b9d89bacdb55b72788dc24005b743d91955b57ce75888536c7ad0c4c9c63d",
+      "bytes": 51705
     },
     {
       "id": "signal",
-      "sha256": "3ff1c9db775666a551baed07603c4f7502d55da8f87502e74aae77765512572f",
-      "bytes": 51425
+      "sha256": "37a0478ef9e2f0421493a38ab067f1d91499aa6847d5f2fe2748dfb6d8fd797c",
+      "bytes": 51432
     },
     {
       "id": "faces",
-      "sha256": "2bbe8cc8cb411aadb7d5c5c5e1458d1a7244fbc695de6e5ff7f86c65525a6ee9",
-      "bytes": 100821
+      "sha256": "1b5c21b17fa246166cadfb646b80b8924dc612d32f0e8a7f7264addeb344a26b",
+      "bytes": 100826
     },
     {
       "id": "ending",
-      "sha256": "603e01a2f743bf30bb65dfe1277835eeaac33ea3d954ed4cf54b9786fe640203",
-      "bytes": 51166
+      "sha256": "9d8e28df45fc0105864c0b5d7d12178a7d92ae763407466dc8877a9aab6685ff",
+      "bytes": 51169
     },
     {
       "id": "language",
-      "sha256": "452d34c4f4914f649496932671432ac953f44b8d5f4637a90ed1d3ad846e3edc",
-      "bytes": 51386
+      "sha256": "68debb6d8c7ea9df0b898de6c62ce586723f60f6486ec9ead6a44a82d427b5b4",
+      "bytes": 51394
     },
     {
       "id": "finale",
-      "sha256": "43da12d11deb0ad840a7fe44b509d5c2038e84a2e50051ce1442941224a221ac",
-      "bytes": 51686
+      "sha256": "e07e1279a41f8b6cddb4460b799cf1484872417517de7faef5a7b4ab5feb355c",
+      "bytes": 51692
     },
     {
       "id": "manual",
-      "sha256": "88f9c185587a2bfd4cafa69f79898887fd53aea6da942ba4e44c6608eec532ad",
-      "bytes": 28489
+      "sha256": "594fd950cbfd774a5062317a73415b0feb12f5e3928846f1b48e703a73727b7a",
+      "bytes": 28494
     }
   ],
   "talks": [
@@ -108,134 +108,134 @@
       "id": "include",
       "filename": "include-talk-4.0.sb3",
       "source": "blocks/include.k4.yml",
-      "sourceSha256": "9c1b8e9adb3d47ae8a902508d3f873626518e1e5ae516f422a165f1d123e331d",
-      "sha256": "7d4f8545b3decac85ef4b7785a002d26a9731fca0f2af82510e8fc2ea7c47bda"
+      "sourceSha256": "f03c67ad1ec96a2be038e09560b544959410830c334ddfc4959a907299542ccc",
+      "sha256": "412301c74289aa07680cc38ca30eda37bc069f28ed7fb0a37ad8fcf698ae3ec1"
     },
     {
       "id": "macro",
       "filename": "macro-talk-4.0.sb3",
       "source": "blocks/macro.k4.yml",
-      "sourceSha256": "b847d965caf0bafb0fd6e7a5c94bde2e7cfd39649cf8ae055e2eb9c9a0436f89",
-      "sha256": "f2adb9a5425655c843b2bf5e074c7a535485a51cb8bfe97307cbc061a551f77a"
+      "sourceSha256": "1b26c9351040191b07f867de78c692a92e7439fa58c3a5fa00be12aa51e28706",
+      "sha256": "8f04f1b7809cc749c06b22573d78e019e1578daf52659a85f14f76e831831802"
     },
     {
       "id": "variable",
       "filename": "variable-talk-4.0.sb3",
       "source": "blocks/variable.k4.yml",
       "sourceSha256": "b3b35493b630dc367646beb130f307c4d7574db24310298c289f4c0118b710e5",
-      "sha256": "d379914b5785855ea4d2ac4670982e524b7b7887ba9463642ebf04eee5f7ee2d"
+      "sha256": "4df68766e75c9f3206f0a465f52a26bb52868e62e58e7606365d8925366077ec"
     },
     {
       "id": "repeat",
       "filename": "repeat-talk-4.0.sb3",
       "source": "blocks/repeat.k4.yml",
-      "sourceSha256": "56ea5634170cc7145cb5797f5e3756bd457b0b8d815d56dc16d0da4a4087b7dc",
-      "sha256": "060b7dd13850d53e605b9df01fa4588b7e9583c43e0b6270f017887c083f0458"
+      "sourceSha256": "ea5da77b14e93a892a5bc25a4e2469ae1a76a515ff72606938182d0819eebb6e",
+      "sha256": "be99ecce6f489129b1cbe18401d4375ef45150eed339a3e0d5fb83d6f9e5e8c5"
     },
     {
       "id": "click",
       "filename": "click-talk-4.0.sb3",
       "source": "blocks/click.k4.yml",
       "sourceSha256": "da911bd6b106bcd07a40b722949c30b4ad0a45996ec2c91ea40ee163d01dca35",
-      "sha256": "9761e763a1fa00239224274cf0d69e7bab0a906d05f24b88594fb7499f11f550"
+      "sha256": "52d3ade93cb4860ebe2b2a30c0ad4049a1c18a6fc4e3c55c1775cbcccb20d394"
     },
     {
       "id": "pose",
       "filename": "pose-talk-4.0.sb3",
       "source": "blocks/pose.k4.yml",
-      "sourceSha256": "ede555f660d4d38945213b6e46e08d81bde30497881feaaffe78e578c4385ef4",
-      "sha256": "1002a2f8517b087fb87d5f06aa3609337196ff7a96ebb7ce00792a7f823a3ba3"
+      "sourceSha256": "56d300aa5603c75f206c1364b28416d745b8073bde57521e533c4e5deae3366b",
+      "sha256": "327210876c06a13c7df0dabd4aacbda3e93fb60ccc8066c43f7699ad85590d45"
     },
     {
       "id": "condition",
       "filename": "condition-talk-4.0.sb3",
       "source": "blocks/condition.k4.yml",
       "sourceSha256": "055da4be7f0081c1929c8fbc5cb4e85d71ced5f3cb978f76719dc8e293bccfe0",
-      "sha256": "6b333ab2c94cf7cc5e816fdacef6ed795f41ac7b904476f28526f4a844094eb3"
+      "sha256": "64e8aaa61b36d8a20e86d252a3d664ba48f684326439181a62722a141bbf1302"
     },
     {
       "id": "choice",
       "filename": "choice-talk-4.0.sb3",
       "source": "blocks/choice.k4.yml",
       "sourceSha256": "aeba62bb5da8c8ce9c070669ec3fd0355f648b71ef857df17d03565c0b00f79b",
-      "sha256": "729e170caa712f6e0a2c94c82b2cb67a8ac5ee11a4ec89485faac8e44a09840f"
+      "sha256": "98041f422ad97dcd2f8539a7b4e121ec8fc4edf8f83b1750255d1d4fe015671c"
     },
     {
       "id": "memory",
       "filename": "memory-talk-4.0.sb3",
       "source": "blocks/memory.k4.yml",
       "sourceSha256": "bbc468c0c19c2dbb8c3823ed6778339f6932d88494dab20e3d70e4459d5b4747",
-      "sha256": "d01464f9a8ea3e19018f782908710bda45ae888459d1829515af046fc2decc95"
+      "sha256": "b112a1f422cb4f83ec811592a8f5f26f0e93c471097cc3fb45a8bc0127c740db"
     },
     {
       "id": "list",
       "filename": "list-talk-4.0.sb3",
       "source": "blocks/list.k4.yml",
       "sourceSha256": "12a17e637d314b772f306847f917c0cadebdf0c31f161eb87db5dfafde6af7d6",
-      "sha256": "4ce65f04f4956e7ec28889ac4417354092748fc148c070a3784248240e1f6ee4"
+      "sha256": "4b39e1b4c8676338535d6da43d19ede13aea422d937cf8f5f7dfe277408e6929"
     },
     {
       "id": "reader",
       "filename": "reader-talk-4.0.sb3",
       "source": "blocks/reader.k4.yml",
       "sourceSha256": "c8bb0caf7bf49bc8535fb4031e38a5cb2935706f656414853f1f595ad3489464",
-      "sha256": "fa978f594ddd06e0ba23f835ce0250fa94e7518a0c17c408d9e642a240d9facc"
+      "sha256": "978b4ece6280455641d5da763ac408af1007238985f8db71e51c8a96041c2305"
     },
     {
       "id": "move",
       "filename": "move-talk-4.0.sb3",
       "source": "blocks/move.k4.yml",
       "sourceSha256": "fb9c51d0cae07e2025e05eb8e794a18ccaad78b68e4a786da3a3de2fb1bfad6a",
-      "sha256": "e0defaee0bf004c6fd39321d6c44d0b540d43c05df31e5547f605821b8ea7196"
+      "sha256": "3ffc3829f26a180806313ba7605ead7bc98fe6a416982913eafb1cd360409a28"
     },
     {
       "id": "sound",
       "filename": "sound-talk-4.0.sb3",
       "source": "blocks/sound.k4.yml",
       "sourceSha256": "38e2b2b09a0c8c073cd42aecce34c1b2b80f55b5a18512c0c117578bdbc2243d",
-      "sha256": "592774156d36d8fc0f6a69adfa0fb414846e6e78aaf20e7d0b33044032284abc"
+      "sha256": "51f24bec198f39b66b5d41d3acf816768200667c5e1ff422b47ba928df2f4417"
     },
     {
       "id": "sparkle",
       "filename": "sparkle-talk-4.0.sb3",
       "source": "blocks/sparkle.k4.yml",
       "sourceSha256": "a4f0f9cc4c5b0c02c3615088a40fd5b35d28dbe2af9ea7fce2092122e7728979",
-      "sha256": "6f322fea508630789f0f4230e65468c4678b93427eab8a251b450c28b29c6677"
+      "sha256": "8bac6cd9f8fe39e4dbc5e691c63f86eb170ae33f6fb2b1e8a33ddb18d914ea5d"
     },
     {
       "id": "signal",
       "filename": "signal-talk-4.0.sb3",
       "source": "blocks/signal.k4.yml",
       "sourceSha256": "ed7efcd4db71e417140035aa7eccced36f0469f8cd52978190d46bab5b5af373",
-      "sha256": "d012938f45aa14b94a47dddd59662163d904753c7140a1014ceb8d20815fb614"
+      "sha256": "5bc89fa5524192e7384100d5c83c782903ada4735900d7869515af95f9b4c6ae"
     },
     {
       "id": "faces",
       "filename": "faces-talk-4.0.sb3",
       "source": "blocks/faces.k4.yml",
       "sourceSha256": "52939125e1ecd09d335612bcaabe1ebdebbf0469617c7e592457f1f07d2df3b7",
-      "sha256": "22517f94ff07e5149600dd0ad081f378117809ff39eeaea846f0d679606132ba"
+      "sha256": "a301b343be4db30d86c71f5145601831e9bc4993c424d38466572642bb4b2d7d"
     },
     {
       "id": "ending",
       "filename": "ending-talk-4.0.sb3",
       "source": "blocks/ending.k4.yml",
-      "sourceSha256": "3a709f092380b8d0d8fc06f4f114876ab68e27bd665bfd4d6f0c24d887c4e4bb",
-      "sha256": "58a9c31426dfe66eef9b8e9661bd56e633e740cd21220c0541feeb2e15a4897c"
+      "sourceSha256": "7958865036086bfdef8aa02a701b82aa9c0556770c35434f4c6cf58d8bf311e6",
+      "sha256": "88e51cb45dae1e7d25103a5df76c1c8223754d5dd78f03bc74982b2828c5a191"
     },
     {
       "id": "language",
       "filename": "language-talk-4.0.sb3",
       "source": "blocks/language.k4.yml",
       "sourceSha256": "df938aec4be3a1516f0d90e3d1b93dfc555ad84e65cec16faea2189ee49931ae",
-      "sha256": "96f0e8db85b737c7873ab3519d2139bcb700972a4b9ea06f82354b37bc6bf7b9"
+      "sha256": "2ee02355103e8d27fc2d6bea411e1d67924850a242712be26925fea7c0bf3e08"
     },
     {
       "id": "finale",
       "filename": "finale-talk-4.0.sb3",
       "source": "blocks/finale.k4.yml",
-      "sourceSha256": "5e43907764b4e19e6dcfb8ad85dd9a86de2db1e7c96c1bfd944dfffef43cec4a",
-      "sha256": "d622bfe54b36407681e91cf260206d62d5fd157c2bb920f0c557b2145afdd6cd"
+      "sourceSha256": "3ea11005f5950bf3361e5480dd4d636a94471a1d3625d3468b510a8cecb51d06",
+      "sha256": "1ab6300347686c11e3f9b68795e1e903babd22d9572e213ba878c8e52b0d5402"
     }
   ]
 }

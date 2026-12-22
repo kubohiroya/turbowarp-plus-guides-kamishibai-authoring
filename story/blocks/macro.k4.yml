@@ -15,8 +15,8 @@ presentation:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
 variables:
-  title: 第8単元　命令マクロで部品を作る
-  summary: プラの登場とセリフを一つの部品にし、昼と夜で違う言葉を渡します。
+  title: 第8単元　命令のまとまりを作る
+  summary: プラの登場とセリフを一つのまとまりにして、昼と夜で違う言葉を渡します。
   motivation_title: やってみたいこと
   feature_title: ブロックの読み方
   practice_title: 練習作品を変えてみよう
@@ -37,8 +37,8 @@ scenes:
         styles: [pura]
         anchor: motivation-2
         text:
-          - "同じ手順に名前を付けて、必要なところから呼べるよ。この部品が「"
-          - { span: { text: "命令マクロ", style: keyword } }
+          - "同じ手順に名前を付けておくと、必要なところで何度でも使えるよ。これが「"
+          - { span: { text: "命令のまとまり", style: keyword } }
           - "」だよ。"
         waitFor: advance
     - Moko.say:
@@ -56,11 +56,11 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: feature-1
-        text: "練習作品の上にあるオレンジ色の「命令マクロ call」が部品の作り方。call は今回付けた名前だよ。"
+        text: "練習作品の上にあるオレンジ色の「命令のまとまり call」で中身を決めているよ。call は今回付けた名前だよ。"
         figure:
           asset: blocks_macro_script
-          alt: "台本の上の方に、オレンジ色の「命令マクロ call」があり、白い欄に params と actions の JSON が入っている。その下のシーン greet と find に「命令マクロ call を呼ぶ」が一つずつある。"
-          caption: "命令マクロ call の定義（赤い枠）"
+          alt: "台本の上の方に、オレンジ色の「命令のまとまり call」があり、白い欄に params と actions の JSON が入っている。その下のシーン greet と find に「命令のまとまり call を使う」が一つずつある。"
+          caption: "命令のまとまり call の定義（赤い枠）"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -78,15 +78,15 @@ scenes:
         text:
           - "渡す言葉が「"
           - { span: { text: "引数", style: keyword } }
-          - "」だよ。セリフの中の param が line を指しているね。呼ぶときに渡した言葉が、ここに入るよ。"
+          - "」だよ。セリフの中の param が line を指しているね。使うときに渡した言葉が、ここに入るよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: feature-5
-        text: "渡すものを「引数」と言うんだね。greet と find に「命令マクロ call を呼ぶ」が一つずつある！"
+        text: "渡すものを「引数」と言うんだね。greet と find に「命令のまとまり call を使う」が一つずつある！"
         figure:
           asset: figure_macro
-          alt: "登場と話すを一つの部品callにまとめ、昼と夜で違う言葉を渡して使う。"
+          alt: "登場と話すを一つのまとまりcallにし、昼と夜で違う言葉を渡して使う。"
           caption: "手順に名前を付けて、何度も使う"
         waitFor: advance
     - goto: practice
@@ -99,11 +99,11 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-1
-        text: "練習作品を一度再生して止めよう。今度は find の中の「呼ぶ」にある白い引数欄を開いてね。"
+        text: "練習作品を一度再生して止めよう。今度は find の中の「命令のまとまり call を使う」にある白い引数欄を開いてね。"
         figure:
           asset: blocks_macro_find
-          alt: "シーン find。背景を Night にしたあと、「命令マクロ call を呼ぶ」の引数欄に line が「星が光ったよ！」と入っている。"
-          caption: "find の中の「呼ぶ」（赤い枠）"
+          alt: "シーン find。背景を Night にしたあと、「命令のまとまり call を使う」の引数欄に line が「星が光ったよ！」と入っている。"
+          caption: "find の中の「使う」（赤い枠）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -113,22 +113,22 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-3
-        text: "再生して比べよう。夜だけ変わったかな？　今度は上の定義の actions で Pura.say の seconds を 3 から 5 にしよう。"
+        text: "再生して比べよう。夜だけ変わったかな？　今度は上の「命令のまとまり call」の actions で Pura.say の seconds を 3 から 5 にしよう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-4
-        text: "昼も夜も5秒になった！　同じ部品を呼んでいるから、両方に効くんだね。"
+        text: "昼も夜も5秒になった！　同じまとまりを使っているから、両方に効くんだね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-5
-        text: "作るときは「進行」の「命令マクロ」をシーンの外に置き、名前と中身を決めるよ。ページの定義例を使ってね。"
+        text: "作るときは「進行」の「命令のまとまり」をシーンの外に置き、名前と中身を決めるよ。ページの「中身の例」を使ってね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-6
-        text: "シーンの内側に「命令マクロを呼ぶ」を入れ、名前をそろえて引数を渡そう。昼は「移る」より前だよ。"
+        text: "シーンの内側に「命令のまとまり … を使う」を入れ、名前をそろえて引数を渡そう。昼は「移る」より前だよ。"
         waitFor: advance
     - goto: more
   more:
@@ -140,23 +140,23 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: more-1
-        text: "夕方だけ「夕焼けだ！」にしたい。定義と呼び出し、どちらに言葉を入れる？"
+        text: "夕方だけ「夕焼けだ！」にしたい。中身を決めるブロックと使うブロック、どちらに言葉を入れる？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: more-2
-        text: "夕方のシーンで call を呼ぶときの引数だよ。定義はほかの場面と共有するよ。"
+        text: "夕方のシーンで call を使うブロックの引数だよ。中身はほかの場面と同じものを使うよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: more-3
-        text: "呼べないときは call のつづりと、params・param・引数の三か所にある line が同じか確かめよう。"
+        text: "うまく動かないときは call のつづりと、params・param・引数の三か所にある line が同じか確かめよう。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: more-4
-        text: "同じ動きは部品にまとめて、違うところだけ渡すんだね。"
+        text: "同じ動きは一つにまとめて、違うところだけ渡すんだね。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
