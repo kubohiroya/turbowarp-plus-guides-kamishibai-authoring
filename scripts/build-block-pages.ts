@@ -79,9 +79,22 @@ ${chapters.map(([anchor, label, intro], i) => `<h2 id="${anchor}">${label}</h2><
         const script = {file: scriptFile, width, height};
         const finale = id === 'finale';
         const [why, how, change, more] = manifest.sections;
-        // The comparison has its own section on the page.
-        const compared = (step: any) => g.compare && step.id.startsWith('why-');
-        const check = {steps: more.steps.filter(step => !compared(step))};
+        // A comparison without dialogue precedes the quiz. Otherwise keep it at its script position.
+        const isComparison = (step: typeof more.steps[number]) => step.id.startsWith('why-');
+        const firstComparison = g.compare ? more.steps.findIndex(isComparison) : -1;
+        const inlineComparison = firstComparison >= 0;
+        const afterComparison = inlineComparison ? more.steps.findLastIndex(isComparison) + 1 : 0;
+        const checkSteps = inlineComparison ? more.steps.slice(0, firstComparison) : more.steps;
+        const comparisonSteps = inlineComparison ? more.steps.slice(firstComparison, afterComparison) : [];
+        const titleTag = inlineComparison ? 'h3' : 'h2';
+        const tableTag = inlineComparison ? 'h4' : 'h3';
+        const comparison = g.compare ? `<section id="compare"><${titleTag}>${html(g.compare.title)}</${titleTag}><p>${html(g.compare.intro)}</p>
+${talk(comparisonSteps)}
+<${tableTag}>くらべてみよう</${tableTag}>
+<div class="compare"><table><thead><tr>${g.compare.columns.map(c => c ? `<th scope="col">${html(c)}</th>` : '<td></td>').join('')}</tr></thead>
+<tbody>${g.compare.rows.map(([head, ...cells]) => `<tr><th scope="row">${html(head)}</th>${cells.map(c => `<td>${html(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+<p>${html(g.compare.good)}</p><p>${html(g.compare.summary)}</p></section>
+` : '';
         const talkFile = id + '-talk-4.0.sb3';
         const exercise = (camera ? 'manual' : id) + '.sb3';
         const together = pairedLink(folder, exercise, talkFile, 'プラとモコと一緒に練習を始める');
@@ -119,13 +132,7 @@ ${finale ? `<h3 id="draft">わたしの台本</h3><a href="#try">練習作品の
 ${samples}
 ${id === 'include' ? `<p>うまくつながらないときは、分け終わった見本と見比べましょう。${projectLink(folder, 'split.sb3', 'view', '分け終わった見本')}</p>` : ''}<details><summary>プラとモコの操作手順を読み返す</summary>${talk(change.steps)}</details>
 <h3>自分で組むときのヒント</h3><p>${html(g.tip)}</p></section>
-${g.compare ? `<section id="compare"><h2>${html(g.compare.title)}</h2><p>${html(g.compare.intro)}</p>
-${talk(more.steps.filter(compared))}
-<h3>くらべてみよう</h3>
-<div class="compare"><table><thead><tr>${g.compare.columns.map(c => c ? `<th scope="col">${html(c)}</th>` : '<td></td>').join('')}</tr></thead>
-<tbody>${g.compare.rows.map(([head, ...cells]) => `<tr><th scope="row">${html(head)}</th>${cells.map(c => `<td>${html(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-<p>${html(g.compare.good)}</p><p>${html(g.compare.summary)}</p></section>
-` : ''}<section id="check"><h2>確かめよう</h2><h3>自分で確かめる課題</h3><p>${html(assessments[id])}</p><p>予想と実際の結果を比べ、図解のみ・実行済み・未実施を区別しましょう。</p>${talk(check.steps.slice(0,1))}<details><summary>答えと、うまくいかないときのヒント</summary>${talk(check.steps.slice(1))}</details>
+${inlineComparison ? '' : comparison}<section id="check"><h2>確かめよう</h2><h3>自分で確かめる課題</h3><p>${html(assessments[id])}</p><p>予想と実際の結果を比べ、図解のみ・実行済み・未実施を区別しましょう。</p>${talk(checkSteps.slice(0, 1))}<details><summary>答えと、うまくいかないときのヒント</summary>${talk(checkSteps.slice(1))}</details>${inlineComparison ? comparison + talk(more.steps.slice(afterComparison)) : ''}
 <p>変更前の練習作品と比べたいときは、今の作品を別名で保存してから、<a href="#top">ページ上部</a>の練習作品をもう一度開きます。</p>
 ${finale ? '' : `<p>できたら、練習作品の「ファイル」→「プロジェクトを保存」で「SB3 ファイル」を選び、自分で名前を付けて保存します。<a href="../index.html#finish">保存した作品を開き直します</a>。</p>
 ${reopenHelp}

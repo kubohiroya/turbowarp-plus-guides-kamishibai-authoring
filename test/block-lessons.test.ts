@@ -84,9 +84,13 @@ test('nineteen block lessons pair a play-only conversation with the matching edi
         assert.doesNotMatch(page, /すぐ下の余白を1回/);
         assert.ok(panels['lesson-practice'].stage);
         assert.ok(panels['tw-plus-stage-display']);
-        for (const section of lesson.manifest.sections) {
-            for (const step of section.steps) assert.ok(page.includes(step.text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')), id + '/' + step.id);
-        }
+        const dialogue = Array.from(page.matchAll(/<div class="line (\w+)">\s*<img [^>]*><p>(.*?)<\/p><\/div>/gs),
+            ([, actor, text]) => ({actor, text}));
+        const expectedDialogue = lesson.manifest.sections.flatMap(section => section.steps.map(({actor, text}) => ({
+            actor,
+            text: text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
+        })));
+        assert.deepEqual(dialogue, expectedDialogue, id + ': dialogue must follow the playback script');
     }
 });
 
