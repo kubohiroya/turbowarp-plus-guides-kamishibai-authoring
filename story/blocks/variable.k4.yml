@@ -69,6 +69,10 @@ scenes:
           - "count の最初に「台本の変数 stars を 0 にする」があるよ。入れるものの種類を「型」と呼ぶんだね。点を足すから「"
           - { span: { text: "数値", style: keyword } }
           - "」だ！"
+        figure:
+          asset: blocks_variable_set
+          alt: "シーン count。登場人物を表示したあと「台本の変数 stars を 0 にする」があり、セリフ、「stars を 1 ずつ変える」、セリフと続く。赤い枠は「0 にする」。"
+          caption: "最初に 0 にする（赤い枠）"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -101,6 +105,10 @@ scenes:
         styles: [moko]
         anchor: practice-2
         text: "二つのセリフの間に「1 ずつ変える」があったよ。白い数字の 1 を 2 に変えるね。"
+        figure:
+          asset: blocks_variable_change
+          alt: "シーン count。二つのセリフの間にある「台本の変数 stars を 1 ずつ変える」が赤い枠で囲まれている。"
+          caption: "直す「1 ずつ変える」（赤い枠）"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -156,6 +164,19 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_variable_set:
+    kind: image
+    file: figures/blocks/variable-set.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_variable_change:
+    kind: image
+    file: figures/blocks/variable-change.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_variable:
     kind: image
     file: figures/variable.svg

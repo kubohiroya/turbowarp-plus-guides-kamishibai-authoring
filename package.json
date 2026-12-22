@@ -16,6 +16,7 @@
     "check:launch": "node scripts/check-launch.ts",
     "test:runtimes": "node --test test/check-runtimes.test.ts",
     "build:dsl": "node scripts/build-dsl-lessons.ts",
+    "figures:blocks": "node scripts/render-block-figures.mjs",
     "check:dsl": "node --test test/lesson-dsl.test.ts test/block-lessons.test.ts"
   },
   "dependencies": {

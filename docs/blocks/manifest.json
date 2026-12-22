@@ -108,134 +108,134 @@
       "id": "include",
       "filename": "include-talk-4.0.sb3",
       "source": "blocks/include.k4.yml",
-      "sourceSha256": "e5ce7fb265ee044bec02cd26c0ce50f71d68c58d0c0b6b9204baff33e4192f3f",
-      "sha256": "0f1c88246df8c2f42d022b8970bc4a42c879feba286c64bede3da0703e413d67"
+      "sourceSha256": "9c1b8e9adb3d47ae8a902508d3f873626518e1e5ae516f422a165f1d123e331d",
+      "sha256": "7d4f8545b3decac85ef4b7785a002d26a9731fca0f2af82510e8fc2ea7c47bda"
     },
     {
       "id": "macro",
       "filename": "macro-talk-4.0.sb3",
       "source": "blocks/macro.k4.yml",
-      "sourceSha256": "6cbc88ee5ef7763ef816c7618dae08a0e91006b9bbd641418f804b4249f3cb0c",
-      "sha256": "6210a28c7cc7cd8bd7e02bd35bc16380c9b2264fd2da1e277be5e8102bd68a27"
+      "sourceSha256": "b847d965caf0bafb0fd6e7a5c94bde2e7cfd39649cf8ae055e2eb9c9a0436f89",
+      "sha256": "f2adb9a5425655c843b2bf5e074c7a535485a51cb8bfe97307cbc061a551f77a"
     },
     {
       "id": "variable",
       "filename": "variable-talk-4.0.sb3",
       "source": "blocks/variable.k4.yml",
-      "sourceSha256": "23eeaba0f7db95d9a78480074fea1b8c0ab45907bb51d513a3f7e9fe8cd86784",
-      "sha256": "63fa3b71022b1521050eefc73a5dd004b03fae4c9002359b29aae36ff7c35ac0"
+      "sourceSha256": "b3b35493b630dc367646beb130f307c4d7574db24310298c289f4c0118b710e5",
+      "sha256": "d379914b5785855ea4d2ac4670982e524b7b7887ba9463642ebf04eee5f7ee2d"
     },
     {
       "id": "repeat",
       "filename": "repeat-talk-4.0.sb3",
       "source": "blocks/repeat.k4.yml",
-      "sourceSha256": "8beb041a144641efbccba46c2fbf2cf0ff7713c22e69b3be1ba336e597228acc",
-      "sha256": "e061eff04503eb245ea8ccefd6199d1f4d80157ecb8d74eac6bf624b15adedd1"
+      "sourceSha256": "56ea5634170cc7145cb5797f5e3756bd457b0b8d815d56dc16d0da4a4087b7dc",
+      "sha256": "060b7dd13850d53e605b9df01fa4588b7e9583c43e0b6270f017887c083f0458"
     },
     {
       "id": "click",
       "filename": "click-talk-4.0.sb3",
       "source": "blocks/click.k4.yml",
-      "sourceSha256": "ab43ee6ed00aa881f9ce3974e401f360c4e8e19d4ba2267f3b59139746d75b60",
-      "sha256": "7fa09072ca12ac22c8235bb84ac182e161ebf63659c209b0991770b4964ac978"
+      "sourceSha256": "da911bd6b106bcd07a40b722949c30b4ad0a45996ec2c91ea40ee163d01dca35",
+      "sha256": "9761e763a1fa00239224274cf0d69e7bab0a906d05f24b88594fb7499f11f550"
     },
     {
       "id": "pose",
       "filename": "pose-talk-4.0.sb3",
       "source": "blocks/pose.k4.yml",
-      "sourceSha256": "d9e4fb674ffceb05a3568171028c6705a58375ae332273dc97eaa761594ce3a4",
-      "sha256": "c35b3ad3c51090a661285a0e94b9d43a6fca3133ef1c7b51f5bbe38fbe123f1e"
+      "sourceSha256": "ede555f660d4d38945213b6e46e08d81bde30497881feaaffe78e578c4385ef4",
+      "sha256": "1002a2f8517b087fb87d5f06aa3609337196ff7a96ebb7ce00792a7f823a3ba3"
     },
     {
       "id": "condition",
       "filename": "condition-talk-4.0.sb3",
       "source": "blocks/condition.k4.yml",
-      "sourceSha256": "c2a2657152c1d8047f79e695bf1a9ebf433e95faf4e6c3864bf7ba50c24ab0a0",
-      "sha256": "8c302edb775956095e07c4a372f8e31f0b8d2e9062a9bb59b2fb96265b4df66f"
+      "sourceSha256": "055da4be7f0081c1929c8fbc5cb4e85d71ced5f3cb978f76719dc8e293bccfe0",
+      "sha256": "6b333ab2c94cf7cc5e816fdacef6ed795f41ac7b904476f28526f4a844094eb3"
     },
     {
       "id": "choice",
       "filename": "choice-talk-4.0.sb3",
       "source": "blocks/choice.k4.yml",
-      "sourceSha256": "a4139693ea8cf226d14f80d886414332b601ceefd08e5627f677beda0b4ae739",
-      "sha256": "5670d03b51d4b2ea69b17dce992f23ea0b0551f050696ffd4a473b50a97c2a13"
+      "sourceSha256": "aeba62bb5da8c8ce9c070669ec3fd0355f648b71ef857df17d03565c0b00f79b",
+      "sha256": "729e170caa712f6e0a2c94c82b2cb67a8ac5ee11a4ec89485faac8e44a09840f"
     },
     {
       "id": "memory",
       "filename": "memory-talk-4.0.sb3",
       "source": "blocks/memory.k4.yml",
-      "sourceSha256": "3c1b8c2a034984892343b3411acdb8f532a15097eda6e84f0b4ae4487ac475d8",
-      "sha256": "fea4ff2f6bec59181be8df48a30182b70c956e3ce4c611888231fca691155185"
+      "sourceSha256": "bbc468c0c19c2dbb8c3823ed6778339f6932d88494dab20e3d70e4459d5b4747",
+      "sha256": "d01464f9a8ea3e19018f782908710bda45ae888459d1829515af046fc2decc95"
     },
     {
       "id": "list",
       "filename": "list-talk-4.0.sb3",
       "source": "blocks/list.k4.yml",
-      "sourceSha256": "a755f46eb21618957859acb46b38efe769c308bf412bbab61df4424c2f236797",
-      "sha256": "0ca935ee1cc18a24b525d1c333b05c8e6fc83725a038651bf6be194b1a5304e0"
+      "sourceSha256": "12a17e637d314b772f306847f917c0cadebdf0c31f161eb87db5dfafde6af7d6",
+      "sha256": "4ce65f04f4956e7ec28889ac4417354092748fc148c070a3784248240e1f6ee4"
     },
     {
       "id": "reader",
       "filename": "reader-talk-4.0.sb3",
       "source": "blocks/reader.k4.yml",
-      "sourceSha256": "0a8069f58b8b77e108ab96cd270a8e0e3997646d2c54d3a4fad8c5a3de3fb9b4",
-      "sha256": "d2daba4f04fd003a7dea7b6e2b89861e1c8e554a86833998e75bf99862c2de01"
+      "sourceSha256": "c8bb0caf7bf49bc8535fb4031e38a5cb2935706f656414853f1f595ad3489464",
+      "sha256": "fa978f594ddd06e0ba23f835ce0250fa94e7518a0c17c408d9e642a240d9facc"
     },
     {
       "id": "move",
       "filename": "move-talk-4.0.sb3",
       "source": "blocks/move.k4.yml",
-      "sourceSha256": "0c96ac18615c4e1ce109c9b532eda1c59e2a36df86a09d064e004432e2aec0b1",
-      "sha256": "cc2d627f36196d5da2dfc35b1526014091b26a133271f783129963b83e4ca025"
+      "sourceSha256": "fb9c51d0cae07e2025e05eb8e794a18ccaad78b68e4a786da3a3de2fb1bfad6a",
+      "sha256": "e0defaee0bf004c6fd39321d6c44d0b540d43c05df31e5547f605821b8ea7196"
     },
     {
       "id": "sound",
       "filename": "sound-talk-4.0.sb3",
       "source": "blocks/sound.k4.yml",
-      "sourceSha256": "c25f8473d40cc554f9190bd44d88f8d0ca9f572ae4cc9b383e87df2bc21d9cc9",
-      "sha256": "205f52ee19d8bf33af878313eb91e0e5f7ad39e88c6443772bfebe51c201a5fe"
+      "sourceSha256": "38e2b2b09a0c8c073cd42aecce34c1b2b80f55b5a18512c0c117578bdbc2243d",
+      "sha256": "592774156d36d8fc0f6a69adfa0fb414846e6e78aaf20e7d0b33044032284abc"
     },
     {
       "id": "sparkle",
       "filename": "sparkle-talk-4.0.sb3",
       "source": "blocks/sparkle.k4.yml",
-      "sourceSha256": "d70a541f9f36ce3c5b47919f6a7f03bd6e898dc55e01f4bb2be4ac59eb72c272",
-      "sha256": "9eabdb6248707069a1f57f3c28d277d8f61e2bbca2d87ef9e4101adf0bef7272"
+      "sourceSha256": "a4f0f9cc4c5b0c02c3615088a40fd5b35d28dbe2af9ea7fce2092122e7728979",
+      "sha256": "6f322fea508630789f0f4230e65468c4678b93427eab8a251b450c28b29c6677"
     },
     {
       "id": "signal",
       "filename": "signal-talk-4.0.sb3",
       "source": "blocks/signal.k4.yml",
-      "sourceSha256": "8a5405330bfe344d3dc1f85faeb2602bc4c4461932516a41191a74f507d910ac",
-      "sha256": "cb6352e2b1e8eaa4fe85855f27ebcafbff7b3511fb6a01d4384e56fdb8fbc8c4"
+      "sourceSha256": "ed7efcd4db71e417140035aa7eccced36f0469f8cd52978190d46bab5b5af373",
+      "sha256": "d012938f45aa14b94a47dddd59662163d904753c7140a1014ceb8d20815fb614"
     },
     {
       "id": "faces",
       "filename": "faces-talk-4.0.sb3",
       "source": "blocks/faces.k4.yml",
-      "sourceSha256": "6bb905d7ea02b9d287891b2865b9c7a4bf20dd75484d63145423213a959e542e",
-      "sha256": "b603545acac4bd14793816eba4085d38afb2c08a4c787b42e5179d8b7a98b3c5"
+      "sourceSha256": "52939125e1ecd09d335612bcaabe1ebdebbf0469617c7e592457f1f07d2df3b7",
+      "sha256": "22517f94ff07e5149600dd0ad081f378117809ff39eeaea846f0d679606132ba"
     },
     {
       "id": "ending",
       "filename": "ending-talk-4.0.sb3",
       "source": "blocks/ending.k4.yml",
-      "sourceSha256": "ecc4daf9d0010dd293d91c63a0dab437622b65c5aec5b2177960907b86c625d5",
-      "sha256": "390142c436d0c0791a60825bfaf70705619db10c998325f5a4b0dde81edda2f5"
+      "sourceSha256": "3a709f092380b8d0d8fc06f4f114876ab68e27bd665bfd4d6f0c24d887c4e4bb",
+      "sha256": "58a9c31426dfe66eef9b8e9661bd56e633e740cd21220c0541feeb2e15a4897c"
     },
     {
       "id": "language",
       "filename": "language-talk-4.0.sb3",
       "source": "blocks/language.k4.yml",
-      "sourceSha256": "a1ed708b4d17126829e0b26144f7eb0c9ac5c0d3466b5169f05e49b9cb42f1d0",
-      "sha256": "413f91f0e8b3b8fceb02dea917a24b05118ee3d57254a0bc737e94a43dabd7f3"
+      "sourceSha256": "df938aec4be3a1516f0d90e3d1b93dfc555ad84e65cec16faea2189ee49931ae",
+      "sha256": "96f0e8db85b737c7873ab3519d2139bcb700972a4b9ea06f82354b37bc6bf7b9"
     },
     {
       "id": "finale",
       "filename": "finale-talk-4.0.sb3",
       "source": "blocks/finale.k4.yml",
-      "sourceSha256": "b7b692d944cee276d8eadcaf318cf6db4080f50ba93b1a0ca2b284bfc0231ae0",
-      "sha256": "19d91da7bd7e7d8de8c0230795112be1c42799c582fb9de72f814137b7be95a7"
+      "sourceSha256": "5e43907764b4e19e6dcfb8ad85dd9a86de2db1e7c96c1bfd944dfffef43cec4a",
+      "sha256": "d622bfe54b36407681e91cf260206d62d5fd157c2bb920f0c557b2145afdd6cd"
     }
   ]
 }

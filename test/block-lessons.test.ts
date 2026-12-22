@@ -313,7 +313,7 @@ test('every tutorial page offers a parent link and a direct route to the three u
 
 test('every unit explains its idea with a picture in the conversation and on its page', async () => {
     for (const {id, document} of await readBlockLessons(root)) {
-        const pictures = [...speechFigures(document).values()];
+        const pictures = [...speechFigures(document).values()].filter(({file}) => !file.startsWith('figures/blocks/'));
         assert.equal(pictures.length, id === 'signal' ? 4 : 1, id);
         const page = await read(id + '.html');
         for (const {file, alt} of pictures) {
@@ -323,6 +323,48 @@ test('every unit explains its idea with a picture in the conversation and on its
             // The chat view shows only the alt text when a picture has an image or another reference.
             assert.doesNotMatch(await read(file), /<image|<style|href=|url\(/, file);
         }
+    }
+});
+
+test('block figures show the exercise scripts as static SVG beside the lines that read or edit them', async () => {
+    const spec = YAML.parse(await readFile(root + '/story/blocks/block-figures.yml', 'utf8'));
+    const lessons = await readBlockLessons(root);
+    assert.deepEqual(Object.keys(spec.figures).sort(), lessons.map(lesson => lesson.id).sort());
+    const files = new Set<string>();
+    for (const {id, document} of lessons) {
+        const pictures = speechFigures(document);
+        const listed = new Set<string>();
+        for (const figure of spec.figures[id]) {
+            const file = spec.output + '/' + figure.file;
+            files.add(file);
+            for (const anchor of figure.anchors) {
+                listed.add(anchor);
+                assert.deepEqual(pictures.get(anchor), {file, alt: figure.alt, caption: figure.caption}, `${id}: ${anchor}`);
+            }
+            assert.match(figure.project, /^docs\/blocks\/[a-z]+\.sb3$/);
+            assert.ok(figure.alt.length > 15 && figure.caption, `${id}: ${figure.file}`);
+            const svg = await readFile(root + '/story/blocks/' + file, 'utf8');
+            assert.equal(await read(file), svg, 'published copy of ' + file);
+            assert.ok(Buffer.byteLength(svg) <= 1024 * 1024, file);
+            assert.match(svg, /^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" width="\d+" height="\d+" viewBox=/);
+            // The figure viewer refuses scripts, styles, external or raster images and url() references.
+            assert.doesNotMatch(svg, /<!DOCTYPE|<!ENTITY|<\?xml-stylesheet|<(script|foreignObject|iframe|object|embed|link|style|image|animate|set)\b/i, file);
+            assert.doesNotMatch(svg, /\son[a-z]+=|\ssrc=|href="(?!#)|url\(\s*['"]?(?!#)|@import/i, file);
+            if (figure.highlight?.length) assert.equal(svg.match(/stroke="#e5243b"/g)?.length, figure.highlight.length, file);
+        }
+        for (const [anchor, {file}] of pictures) if (file.startsWith(spec.output + '/')) assert.ok(listed.has(anchor), `${id}: ${anchor} is not in block-figures.yml`);
+    }
+    assert.ok(files.size >= 40);
+    // Each unit page shows its whole exercise script as SVG, not as a screenshot.
+    assert.deepEqual(Object.keys(spec.pages).sort(), lessons.map(lesson => lesson.id).sort());
+    for (const {id} of lessons) {
+        const file = `${spec.output}/page-${id}.svg`;
+        const svg = await readFile(root + '/story/blocks/' + file, 'utf8');
+        assert.equal(await read(file), svg);
+        assert.doesNotMatch(svg, /<(script|style|image|foreignObject)\b|href="(?!#)|url\(\s*['"]?(?!#)/i, file);
+        const page = await read(id + '.html');
+        assert.ok(page.includes(`<img src="${file}"`), id);
+        assert.doesNotMatch(page, new RegExp(`src="${id}\\.png"`), id);
     }
 });
 

@@ -52,6 +52,10 @@ scenes:
         styles: [pura]
         anchor: feature-1
         text: "Walk は繰り返し流れる曲だよ。その上にある追加設定の loop が繰り返し、volume が曲の音量だよ。"
+        figure:
+          asset: blocks_sound_bgm
+          alt: "シーン find。赤い枠の追加設定に loop が true、volume が 35 と入り、内側で曲 Walk を流す。その下にセリフ、Bell の音、セリフ、曲を止めるブロックが続く。"
+          caption: "曲の追加設定（赤い枠）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -91,6 +95,10 @@ scenes:
         styles: [pura]
         anchor: practice-3
         text: "止めて、まず「星を見つけた！」から下をまとめて横に外そう。残った青い Bell を横に外すと、一つだけ動かせるよ。"
+        figure:
+          asset: blocks_sound_bell
+          alt: "シーン find。「星はどこかな？」と「星を見つけた！」の間にある、音 Bell を鳴らすブロックが赤い枠で囲まれている。"
+          caption: "動かす Bell（赤い枠）"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -141,6 +149,19 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_sound_bgm:
+    kind: image
+    file: figures/blocks/sound-bgm.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_sound_bell:
+    kind: image
+    file: figures/blocks/sound-bell.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_sound:
     kind: image
     file: figures/sound.svg

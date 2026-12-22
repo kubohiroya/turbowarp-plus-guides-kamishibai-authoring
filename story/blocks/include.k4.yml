@@ -60,6 +60,10 @@ scenes:
           - "練習作品の「ステージ」→「コード」を見てね。紫の「紙芝居 4.0」が縦に二つあるよ。上の名前が空の方が"
           - { span: { text: "出発点", style: keyword } }
           - "だよ。"
+        figure:
+          asset: blocks_include_scripts
+          alt: "上は名前が空の出発点の台本で、「ブロックを取り込む」に night.k4.yml とある。下は名前が night.k4.yml の台本で、シーン find が入っている。赤い枠は同じ名前の二か所。"
+          caption: "二つの「紙芝居 4.0」"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -109,6 +113,10 @@ scenes:
         styles: [pura]
         anchor: practice-3
         text: "「星を見つけた！」の白い欄だけを「金色の一番星だ！」に直そう。編集画面が開いたら「保存」を押すよ。"
+        figure:
+          asset: blocks_include_night
+          alt: "night.k4.yml の台本のシーン find。赤い枠は「星を見つけた！」と5秒言うブロック。"
+          caption: "直すセリフ（赤い枠）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -164,6 +172,19 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_include_scripts:
+    kind: image
+    file: figures/blocks/include-scripts.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_include_night:
+    kind: image
+    file: figures/blocks/include-night.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_include:
     kind: image
     file: figures/include.svg

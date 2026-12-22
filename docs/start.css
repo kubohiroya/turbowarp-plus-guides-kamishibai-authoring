@@ -51,3 +51,5 @@ a[data-project] small {
 .start .examples a[data-project] small { color: #285967 }
 .picture { max-width: 480px; margin: 1rem auto }
 .picture img { width: 100%; height: auto; border-radius: 12px }
+.picture.blocks { max-width: 720px }
+.picture.blocks img { border: 1px solid #d6dbe4; border-radius: 8px }

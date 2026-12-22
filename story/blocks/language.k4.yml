@@ -52,6 +52,10 @@ scenes:
           - "最初のシーン "
           - { span: { text: "language", style: keyword } }
           - " には「日本語」と「English」のボタンがあるよ。選んだ方の場面へ進むよ。"
+        figure:
+          asset: blocks_language_choice
+          alt: "シーン language。赤い枠の選択肢に、日本語と English の二つのボタンが入っている。"
+          caption: "言葉を選ぶボタン（赤い枠）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -86,6 +90,10 @@ scenes:
         styles: [pura]
         anchor: practice-2
         text: "止めて、japanese のプラのセリフを「一番星だ！」に替えよう。かぎかっこは入れないよ。"
+        figure:
+          asset: blocks_language_japanese
+          alt: "シーン japanese。赤い枠は「星を見つけた！」と4秒言うブロック。"
+          caption: "直す日本語のセリフ（赤い枠）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -96,6 +104,10 @@ scenes:
         styles: [pura]
         anchor: practice-4
         text: "english の I found a star! を The first star! に替えよう。4秒で短ければ、英語の横の 4 を 6 にしよう。"
+        figure:
+          asset: blocks_language_english
+          alt: "シーン english。赤い枠は「I found a star!」と4秒言うブロック。"
+          caption: "直す英語のセリフ（赤い枠）"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -141,6 +153,25 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_language_choice:
+    kind: image
+    file: figures/blocks/language-choice.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_language_japanese:
+    kind: image
+    file: figures/blocks/language-japanese.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_language_english:
+    kind: image
+    file: figures/blocks/language-english.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_language:
     kind: image
     file: figures/language.svg

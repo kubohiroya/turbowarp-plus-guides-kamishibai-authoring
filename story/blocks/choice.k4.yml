@@ -51,6 +51,10 @@ scenes:
         styles: [pura]
         anchor: feature-1
         text: "choose は選ぶ場面。選択肢の白い欄を開くと、空の分が sky、丘の分が hill にまとまっているよ。"
+        figure:
+          asset: blocks_choice_choose
+          alt: "シーン choose。二人を表示したあと、赤い枠の「選択肢で移る キー・タッチ・ポーズ」があり、白い欄に sky と hill の選択肢が入っている。"
+          caption: "選択肢のブロック（赤い枠）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -75,6 +79,10 @@ scenes:
         styles: [moko]
         anchor: feature-4
         text: "どちらの道にも finish へ移るブロックがあるから、最後は一緒だね。"
+        figure:
+          asset: blocks_choice_finish
+          alt: "シーン sky と hill。どちらも最後に赤い枠の「シーン finish へ移る」がある。"
+          caption: "どちらも finish へ移る"
         waitFor: advance
     - goto: practice
   practice:
@@ -97,6 +105,10 @@ scenes:
         styles: [pura]
         anchor: practice-3
         text: "停止し、choose の最後の選択肢の白い欄を開こう。単元ページの「ボタンの言葉を替えた例」を全部コピーして、欄全体を置き換えよう。"
+        figure:
+          asset: blocks_choice_choose
+          alt: "シーン choose。二人を表示したあと、赤い枠の「選択肢で移る キー・タッチ・ポーズ」があり、白い欄に sky と hill の選択肢が入っている。"
+          caption: "選択肢のブロック（赤い枠）"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -147,6 +159,19 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_choice_choose:
+    kind: image
+    file: figures/blocks/choice-choose.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_choice_finish:
+    kind: image
+    file: figures/blocks/choice-finish.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_choice:
     kind: image
     file: figures/choice.svg

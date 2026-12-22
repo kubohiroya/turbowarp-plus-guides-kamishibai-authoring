@@ -60,6 +60,10 @@ scenes:
           - "練習作品の count を上から読んでいこう。「0 にする」は繰り返しの上にあるね。ここで点を"
           - { span: { text: "一度だけリセット", style: keyword } }
           - "するよ。"
+        figure:
+          asset: blocks_repeat_scene
+          alt: "シーン count。赤い枠の「stars を 0 にする」の下に「3 回くりかえす」があり、口の中に「1 ずつ変える」とセリフ、口の下に合計のセリフがある。"
+          caption: "繰り返しの上で一度だけ 0 にする"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -96,6 +100,10 @@ scenes:
         styles: [moko]
         anchor: practice-2
         text: "「進行」の「回くりかえす」が目印だね。練習作品で白い回数の 3 だけを 2 に変えるよ。"
+        figure:
+          asset: blocks_repeat_times
+          alt: "シーン count。赤い枠は「3 回くりかえす」。回数の白い欄に 3 が入っている。"
+          caption: "回数を直す「回くりかえす」（赤い枠）"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -106,6 +114,10 @@ scenes:
         styles: [moko]
         anchor: practice-4
         text: "今度は中の「1 ずつ変える」を 2 に変えてみるね。2点、4点、合計4点だ！"
+        figure:
+          asset: blocks_repeat_change
+          alt: "シーン count。「回くりかえす」の口の中にある「stars を 1 ずつ変える」が赤い枠で囲まれている。"
+          caption: "口の中の「1 ずつ変える」（赤い枠）"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -151,6 +163,25 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_repeat_scene:
+    kind: image
+    file: figures/blocks/repeat-scene.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_repeat_times:
+    kind: image
+    file: figures/blocks/repeat-times.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_repeat_change:
+    kind: image
+    file: figures/blocks/repeat-change.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_repeat:
     kind: image
     file: figures/repeat.svg

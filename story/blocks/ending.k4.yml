@@ -52,11 +52,19 @@ scenes:
         styles: [pura]
         anchor: feature-1
         text: "練習作品のステージには紫のまとまりが二つあるよ。下にある「紙芝居の設定」を見よう。"
+        figure:
+          asset: blocks_ending_config
+          alt: "「紙芝居の設定」のまとまり。素材、表紙、起動画面の作品情報、自然終演の設定が並ぶ。"
+          caption: "紙芝居の設定"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: feature-2
         text: "「起動画面の作品情報」の title が題名、subtitle がその下の小さな文字だね。「自然終演」って何？"
+        figure:
+          asset: blocks_ending_title
+          alt: "「紙芝居の設定」の中の「起動画面の作品情報」が赤い枠で囲まれている。title と subtitle が入っている。"
+          caption: "起動画面の作品情報（赤い枠）"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -86,6 +94,10 @@ scenes:
         styles: [pura]
         anchor: practice-2
         text: "止めて、コードの下の方にある「紙芝居の設定」を見つけよう。「起動画面の作品情報」に単元ページの「新しい題名」を入れて、「練習作品」を自分の題名に変えよう。"
+        figure:
+          asset: blocks_ending_title
+          alt: "「紙芝居の設定」の中の「起動画面の作品情報」が赤い枠で囲まれている。title と subtitle が入っている。"
+          caption: "起動画面の作品情報（赤い枠）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -96,6 +108,10 @@ scenes:
         styles: [pura]
         anchor: practice-4
         text: "その下の「自然終演の設定」に「最後のカード」の例を入れよう。題名の白い欄に新しい題名が入ったら、緑の旗から始めよう。"
+        figure:
+          asset: blocks_ending_card
+          alt: "「紙芝居の設定」のいちばん下の「自然終演の設定」が赤い枠で囲まれている。card の title、seconds、returnToTitle が入っている。"
+          caption: "自然終演の設定（赤い枠）"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -141,6 +157,25 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_ending_config:
+    kind: image
+    file: figures/blocks/ending-config.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_ending_title:
+    kind: image
+    file: figures/blocks/ending-title.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_ending_card:
+    kind: image
+    file: figures/blocks/ending-card.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_ending:
     kind: image
     file: figures/ending.svg
