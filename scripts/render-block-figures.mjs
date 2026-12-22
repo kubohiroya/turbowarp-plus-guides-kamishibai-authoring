@@ -6,7 +6,8 @@
 // The editor renders blocks as SVG. This copies the chosen scripts or blocks with their
 // computed colours and fonts, turns block icons into nested SVG, and drops everything the
 // Kamishibai figure viewer refuses (styles, scripts, external or raster images, url() refs).
-// The definitions live in story/blocks/block-figures.yml; the outputs are committed.
+// The definitions live in story/blocks/block-figures.yml (figures: conversation, pages: the
+// whole exercise script for each unit page); the outputs are committed.
 // Set BLOCK_FIGURE_CHROMIUM to use a Chromium other than Playwright's own.
 import {readFile, writeFile, mkdir} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
@@ -21,7 +22,8 @@ const specFile = process.env.BLOCK_FIGURE_SPEC || 'story/blocks/block-figures.ym
 const spec = YAML.parse(await readFile(path.join(root, specFile), 'utf8'));
 const outputRoot = path.join(root, path.dirname(specFile), spec.output);
 const editor = spec.editor || 'https://kubohiroya.github.io/turbowarp-plus-editor/editor.html';
-const only = new Set(process.argv.slice(2));
+const pagesOnly = process.argv.includes('--pages');
+const only = new Set(process.argv.slice(2).filter(a => a !== '--pages'));
 
 /** Extensions come from jsDelivr. Where it is unreachable, read the same npm package. */
 const packages = path.join(tmpdir(), 'block-figure-npm');
@@ -37,8 +39,11 @@ async function npmFile(name, file) {
 const browser = await chromium.launch(process.env.BLOCK_FIGURE_CHROMIUM ? {executablePath: process.env.BLOCK_FIGURE_CHROMIUM} : {});
 let written = 0;
 try {
-    for (const [unit, figures] of Object.entries(spec.figures)) {
+    const units = new Set([...Object.keys(spec.figures ?? {}), ...Object.keys(spec.pages ?? {})]);
+    for (const unit of units) {
         if (only.size && !only.has(unit)) continue;
+        const whole = spec.pages?.[unit];
+        const figures = [...pagesOnly ? [] : spec.figures?.[unit] ?? [], ...whole ? [{...whole, file: `page-${unit}.svg`}] : []];
         const byProject = new Map();
         for (const figure of figures) byProject.set(figure.project, [...byProject.get(figure.project) ?? [], figure]);
         for (const [project, list] of byProject) {

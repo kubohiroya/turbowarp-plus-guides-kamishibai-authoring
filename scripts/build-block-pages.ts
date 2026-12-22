@@ -70,6 +70,12 @@ ${chapters.map(([anchor, label, intro], i) => `<h2 id="${anchor}">${label}</h2><
     for (const [i, {id, manifest, document}] of units.entries()) {
         const talk = talkWith(speechFigures(document));
         const g = guides[id], camera = id === 'pose';
+        // The whole exercise script, drawn as SVG by npm run figures:blocks.
+        const scriptFile = `figures/blocks/page-${id}.svg`;
+        const scriptSvg = await readFile(path.join(root, 'story/blocks', scriptFile), 'utf8');
+        await writeFile(path.join(root, 'docs/blocks', scriptFile), scriptSvg);
+        const [, width, height] = scriptSvg.match(/^<svg[^>]* width="(\d+)" height="(\d+)"/)!;
+        const script = {file: scriptFile, width, height};
         const finale = id === 'finale';
         const [why, how, change, more] = manifest.sections;
         // The comparison has its own section on the page.
@@ -96,7 +102,7 @@ ${runViewHelp}
 ${figures([{...index[i], page: '#try'}])}
 <section><h2>どんな仕組み？</h2><p>${html(g.intro)}</p>
 ${finale ? '<p>もう一度試すなら <a data-catalog href="reader.html">第17単元のクリック待ち</a>、<a data-catalog href="choice.html">第14単元のボタン</a>、<a data-catalog href="ending.html">第23単元の表紙とカード</a>へ。</p>' : ''}${talk(why.steps)}
-<figure><a href="${id}.png" target="_blank" rel="noopener"><img src="${id}.png" alt="${html(g.caption)}"></a><figcaption>${html(g.caption)}　図を押すと拡大できます。</figcaption></figure>
+<figure><a href="${script.file}" target="_blank" rel="noopener"><img src="${script.file}" width="${script.width}" height="${script.height}" alt="${html(g.caption)}"></a><figcaption>${html(g.caption)}　図を押すと拡大できます。</figcaption></figure>
 ${talk(how.steps)}</section>
 <section id="try"><h2>${html(change.title)}</h2><p class="route">${html(g.path)}</p>
 <p>練習作品を見ましょう。図と違って見えたら「ステージ」の「コード」を選び、何もない所をドラッグして探します。編集前には赤い停止ボタンを押します。</p>

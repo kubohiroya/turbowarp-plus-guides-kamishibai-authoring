@@ -329,3 +329,24 @@ figures:
       highlight: [{opcode: say}, {opcode: titleScreen}, {opcode: ending}]
       caption: 最初の一言、題名、最後のカード（赤い枠）
       alt: 上はシーン choose で、最初の一言のブロックが赤い枠。下は「紙芝居の設定」で、起動画面の作品情報と自然終演の設定が赤い枠。
+# 単元ページの「どんな仕組み？」に載せる、練習作品の台本全体の図（page-<単元>.svg）。
+pages:
+  include: {project: docs/blocks/include.sb3, parts: [{script: {}}, {script: {label: night.k4.yml}}]}
+  macro: {project: docs/blocks/macro.sb3, parts: [{script: {}}]}
+  variable: {project: docs/blocks/variable.sb3, parts: [{script: {}}]}
+  repeat: {project: docs/blocks/repeat.sb3, parts: [{script: {}}]}
+  click: {project: docs/blocks/click.sb3, parts: [{script: {}}]}
+  pose: {project: docs/blocks/pose.sb3, parts: [{script: {}}]}
+  condition: {project: docs/blocks/condition.sb3, parts: [{script: {}}]}
+  choice: {project: docs/blocks/choice.sb3, parts: [{script: {}}]}
+  memory: {project: docs/blocks/memory.sb3, parts: [{script: {}}]}
+  list: {project: docs/blocks/list.sb3, parts: [{script: {}}]}
+  reader: {project: docs/blocks/reader.sb3, parts: [{script: {}}]}
+  move: {project: docs/blocks/move.sb3, parts: [{script: {}}]}
+  sound: {project: docs/blocks/sound.sb3, parts: [{script: {}}]}
+  sparkle: {project: docs/blocks/sparkle.sb3, parts: [{script: {}}]}
+  signal: {project: docs/blocks/signal.sb3, parts: [{script: {}}]}
+  faces: {project: docs/blocks/faces.sb3, parts: [{script: {}}]}
+  ending: {project: docs/blocks/ending.sb3, parts: [{script: {}}, {script: {opcode: kamishibaiConfig}}]}
+  language: {project: docs/blocks/language.sb3, parts: [{script: {}}]}
+  finale: {project: docs/blocks/finale.sb3, parts: [{script: {}}, {script: {opcode: kamishibaiConfig}}]}

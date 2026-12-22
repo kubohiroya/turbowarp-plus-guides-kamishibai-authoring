@@ -355,6 +355,17 @@ test('block figures show the exercise scripts as static SVG beside the lines tha
         for (const [anchor, {file}] of pictures) if (file.startsWith(spec.output + '/')) assert.ok(listed.has(anchor), `${id}: ${anchor} is not in block-figures.yml`);
     }
     assert.ok(files.size >= 40);
+    // Each unit page shows its whole exercise script as SVG, not as a screenshot.
+    assert.deepEqual(Object.keys(spec.pages).sort(), lessons.map(lesson => lesson.id).sort());
+    for (const {id} of lessons) {
+        const file = `${spec.output}/page-${id}.svg`;
+        const svg = await readFile(root + '/story/blocks/' + file, 'utf8');
+        assert.equal(await read(file), svg);
+        assert.doesNotMatch(svg, /<(script|style|image|foreignObject)\b|href="(?!#)|url\(\s*['"]?(?!#)/i, file);
+        const page = await read(id + '.html');
+        assert.ok(page.includes(`<img src="${file}"`), id);
+        assert.doesNotMatch(page, new RegExp(`src="${id}\\.png"`), id);
+    }
 });
 
 test('every editable exercise opens with the stage pinned in the drawer, not in a tab', async () => {
