@@ -94,7 +94,8 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-1
-        text: "緑の旗から始めよう。1点、2点、3点のあと、合計が1回だけ出るのを確かめたら止めてね。"
+        point: panel.variables
+        text: "練習作品で変数を探す場所はここだよ。緑の旗から始めよう。1点、2点、3点のあと、合計が1回だけ出るのを確かめたら止めてね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]

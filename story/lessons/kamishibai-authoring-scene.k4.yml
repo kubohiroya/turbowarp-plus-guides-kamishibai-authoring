@@ -103,7 +103,8 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: prepare
-        text: 第1単元で開いた練習作品に戻ろう。「ステージ」の「コード」で greet を探してね。
+        point: panel.code
+        text: "「コード」の場所を確認しよう。操作するのは練習作品のほうだよ。第1単元で開いた練習作品に戻ろう。「ステージ」の「コード」で greet を探してね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

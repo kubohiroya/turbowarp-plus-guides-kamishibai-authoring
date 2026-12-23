@@ -88,7 +88,8 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-1
-        text: "練習作品を再生し、右のモコが上に動いて戻ってから、次の言葉が出るか見よう。"
+        point: editor.stage
+        text: "練習作品では、ステージのここに注目してね。練習作品を再生し、右のモコが上に動いて戻ってから、次の言葉が出るか見よう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

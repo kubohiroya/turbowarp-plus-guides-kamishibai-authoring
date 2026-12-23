@@ -89,7 +89,8 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-1
-        text: "練習作品の緑の旗を押そう。表紙に「練習作品」と出たら、その下の「紙芝居を始める」を押そう。最初の言葉で空を1回押して「空を見上げる」を選ぼう。"
+        point: editor.stage
+        text: "練習作品では、ステージのここに注目してね。練習作品の緑の旗を押そう。表紙に「練習作品」と出たら、その下の「紙芝居を始める」を押そう。最初の言葉で空を1回押して「空を見上げる」を選ぼう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]

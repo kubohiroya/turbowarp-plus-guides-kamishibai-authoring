@@ -99,97 +99,98 @@
 <div class="action" id="prepare"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-guide--prepare">会話で読む</a><span class="ln" id="L99">99</span>    - Pura.say:
 <span class="ln" id="L100">100</span>        styles: [pura]
 <span class="ln" id="L101">101</span>        anchor: prepare
-<span class="ln" id="L102">102</span>        text: 星の紙芝居を作っている練習作品は閉じずに、講座のページから「検索の見本」を開こう。読むだけでいいよ。
-<span class="ln" id="L103">103</span>        waitFor: advance
-</div><div class="action" id="practice-0"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-guide--practice-0">会話で読む</a><span class="ln" id="L104">104</span>    - Pura.say:
-<span class="ln" id="L105">105</span>        styles: [pura]
-<span class="ln" id="L106">106</span>        anchor: practice-0
-<span class="ln" id="L107">107</span>        text: 星のスプライトで「a キーが押されたとき」を探そう。案内先と、待っている操作は何かな？
-<span class="ln" id="L108">108</span>        waitFor: advance
-</div><div class="action" id="practice-1"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-guide--practice-1">会話で読む</a><span class="ln" id="L109">109</span>    - Moko.say:
-<span class="ln" id="L110">110</span>        styles: [moko]
-<span class="ln" id="L111">111</span>        anchor: practice-1
-<span class="ln" id="L112">112</span>        text: project.search は検索欄、click はクリックだね。操作の結果が変数「案内結果」に入るよ。
-<span class="ln" id="L113">113</span>        waitFor: advance
-</div><div class="action" id="practice-2"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-guide--practice-2">会話で読む</a><span class="ln" id="L114">114</span>    - Pura.say:
-<span class="ln" id="L115">115</span>        styles: [pura]
-<span class="ln" id="L116">116</span>        anchor: practice-2
-<span class="ln" id="L117">117</span>        text: 実際に試すなら、見本の「コピーを作って編集」を押そう。コピーで a のかたまりをクリックすると、検索欄に案内が出るよ。
-<span class="ln" id="L118">118</span>        waitFor: advance
-</div><div class="action" id="practice-3"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-guide--practice-3">会話で読む</a><span class="ln" id="L119">119</span>    - Moko.say:
-<span class="ln" id="L120">120</span>        styles: [moko]
-<span class="ln" id="L121">121</span>        anchor: practice-3
-<span class="ln" id="L122">122</span>        text: 検索欄を押すと案内が閉じるんだね。コピーを作らずに、見本を読んだだけでも次へ進めるよ。
-<span class="ln" id="L123">123</span>        waitFor: advance
-</div><span class="ln" id="L124">124</span>    - goto: more
-<span class="ln" id="L125">125</span><span id="scene-more"></span>  more:
-<span class="ln" id="L126">126</span>    # 4 補足
-<span class="ln" id="L127">127</span>    - stage: board
-<span class="ln" id="L128">128</span>    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
-<span class="ln" id="L129">129</span>    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
-<span class="ln" id="L130">130</span>    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
-<span class="ln" id="L131">131</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n4 &quot;, { variable: more_title }] }] } } }
-<div class="action" id="question"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-guide--question">会話で読む</a><span class="ln" id="L132">132</span>    - Pura.say:
-<span class="ln" id="L133">133</span>        styles: [pura]
-<span class="ln" id="L134">134</span>        anchor: question
-<span class="ln" id="L135">135</span>        text: |-
-<span class="ln" id="L136">136</span>          案内が待っているのはどっち？
-<span class="ln" id="L137">137</span>          A　検索欄のクリック
-<span class="ln" id="L138">138</span>          B　正しい検索結果
-<span class="ln" id="L139">139</span>        waitFor: advance
-</div><div class="action" id="explanation"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-guide--explanation">会話で読む</a><span class="ln" id="L140">140</span>    - Pura.say:
-<span class="ln" id="L141">141</span>        styles: [pura]
-<span class="ln" id="L142">142</span>        anchor: explanation
-<span class="ln" id="L143">143</span>        text: A。検索欄をクリックしたら案内が閉じるよ。
-<span class="ln" id="L144">144</span>        waitFor: advance
-</div><div class="action" id="caution-0"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-guide--caution-0">会話で読む</a><span class="ln" id="L145">145</span>    - Pura.say:
-<span class="ln" id="L146">146</span>        styles: [pura]
-<span class="ln" id="L147">147</span>        anchor: caution-0
-<span class="ln" id="L148">148</span>        text: 検索欄はコピーを開いた編集画面の上にあるよ。会話や閲覧専用の画面には出ないよ。
-<span class="ln" id="L149">149</span>        waitFor: advance
-</div><div class="action" id="caution-1"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-guide--caution-1">会話で読む</a><span class="ln" id="L150">150</span>    - Moko.say:
-<span class="ln" id="L151">151</span>        styles: [moko]
-<span class="ln" id="L152">152</span>        anchor: caution-1
-<span class="ln" id="L153">153</span>        text: クリックできても、探しているブロックが見つかったかは自分で確かめるんだね。
-<span class="ln" id="L154">154</span>        waitFor: advance
-</div><div class="action" id="caution-2"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-guide--caution-2">会話で読む</a><span class="ln" id="L155">155</span>    - Pura.say:
-<span class="ln" id="L156">156</span>        styles: [pura]
-<span class="ln" id="L157">157</span>        anchor: caution-2
-<span class="ln" id="L158">158</span>        text: Guideを組み込む作品を配る場合は、対応するPlus Editorと案内先が使えることを確認する。
-<span class="ln" id="L159">159</span>        waitFor: advance
-</div><span class="ln" id="L160">160</span>    - Moko.setSkin: MokoCelebrate
-<div class="action" id="takeaway"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-guide--takeaway">会話で読む</a><span class="ln" id="L161">161</span>    - Moko.say:
-<span class="ln" id="L162">162</span>        styles: [moko]
-<span class="ln" id="L163">163</span>        anchor: takeaway
-<span class="ln" id="L164">164</span>        text: 星の紙芝居を作ったタブに戻って、作品を保存しよう！
-<span class="ln" id="L165">165</span>        waitFor: advance
-</div><span class="ln" id="L166">166</span>bubbleStyles:
-<span class="ln" id="L167">167</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
-<span class="ln" id="L168">168</span>  pura: { fillColor: '#cfe2ff' }
-<span class="ln" id="L169">169</span>  moko: { fillColor: '#d3f1c8' }
-<span class="ln" id="L170">170</span>textStyles:
-<span class="ln" id="L171">171</span>  # 上部の見出し。単元名と場面名は variables から表示します。
-<span class="ln" id="L172">172</span>  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
-<span class="ln" id="L173">173</span>assets:
-<span class="ln" id="L174">174</span>  figure_kamishibai_authoring_guide:
-<span class="ln" id="L175">175</span>    kind: image
-<span class="ln" id="L176">176</span>    file: figures/guide.svg
-<span class="ln" id="L177">177</span>    delivery: embedded
-<span class="ln" id="L178">178</span>    loading: eager
-<span class="ln" id="L179">179</span>    retention: story
-<span class="ln" id="L180">180</span>  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
-<span class="ln" id="L181">181</span>  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
-<span class="ln" id="L182">182</span>  MokoThink: { kind: costume, target: Moko, name: MokoThink }
-<span class="ln" id="L183">183</span>  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
-<span class="ln" id="L184">184</span>  board: { kind: backdrop, name: board }
-<span class="ln" id="L185">185</span>  Heading: { kind: costume, target: Heading, name: Heading }
-<span class="ln" id="L186">186</span>actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
-<span class="ln" id="L187">187</span>cover: { backdrop: board }
-<span class="ln" id="L188">188</span>controls:
-<span class="ln" id="L189">189</span>  keymaps:
-<span class="ln" id="L190">190</span>    tutorial:
-<span class="ln" id="L191">191</span>      ArrowLeft: history.previousAction
-<span class="ln" id="L192">192</span>      ArrowRight: navigation.nextAction
-<span class="ln" id="L193">193</span>      ArrowUp: history.previousScene
-<span class="ln" id="L194">194</span>      ArrowDown: navigation.nextScene
+<span class="ln" id="L102">102</span>        point: tutorial.references
+<span class="ln" id="L103">103</span>        text: &quot;講座の資料はここから確認できるよ。星の紙芝居を作っている練習作品は閉じずに、講座のページから「検索の見本」を開こう。読むだけでいいよ。&quot;
+<span class="ln" id="L104">104</span>        waitFor: advance
+</div><div class="action" id="practice-0"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-guide--practice-0">会話で読む</a><span class="ln" id="L105">105</span>    - Pura.say:
+<span class="ln" id="L106">106</span>        styles: [pura]
+<span class="ln" id="L107">107</span>        anchor: practice-0
+<span class="ln" id="L108">108</span>        text: 星のスプライトで「a キーが押されたとき」を探そう。案内先と、待っている操作は何かな？
+<span class="ln" id="L109">109</span>        waitFor: advance
+</div><div class="action" id="practice-1"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-guide--practice-1">会話で読む</a><span class="ln" id="L110">110</span>    - Moko.say:
+<span class="ln" id="L111">111</span>        styles: [moko]
+<span class="ln" id="L112">112</span>        anchor: practice-1
+<span class="ln" id="L113">113</span>        text: project.search は検索欄、click はクリックだね。操作の結果が変数「案内結果」に入るよ。
+<span class="ln" id="L114">114</span>        waitFor: advance
+</div><div class="action" id="practice-2"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-guide--practice-2">会話で読む</a><span class="ln" id="L115">115</span>    - Pura.say:
+<span class="ln" id="L116">116</span>        styles: [pura]
+<span class="ln" id="L117">117</span>        anchor: practice-2
+<span class="ln" id="L118">118</span>        text: 実際に試すなら、見本の「コピーを作って編集」を押そう。コピーで a のかたまりをクリックすると、検索欄に案内が出るよ。
+<span class="ln" id="L119">119</span>        waitFor: advance
+</div><div class="action" id="practice-3"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-guide--practice-3">会話で読む</a><span class="ln" id="L120">120</span>    - Moko.say:
+<span class="ln" id="L121">121</span>        styles: [moko]
+<span class="ln" id="L122">122</span>        anchor: practice-3
+<span class="ln" id="L123">123</span>        text: 検索欄を押すと案内が閉じるんだね。コピーを作らずに、見本を読んだだけでも次へ進めるよ。
+<span class="ln" id="L124">124</span>        waitFor: advance
+</div><span class="ln" id="L125">125</span>    - goto: more
+<span class="ln" id="L126">126</span><span id="scene-more"></span>  more:
+<span class="ln" id="L127">127</span>    # 4 補足
+<span class="ln" id="L128">128</span>    - stage: board
+<span class="ln" id="L129">129</span>    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+<span class="ln" id="L130">130</span>    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+<span class="ln" id="L131">131</span>    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+<span class="ln" id="L132">132</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n4 &quot;, { variable: more_title }] }] } } }
+<div class="action" id="question"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-guide--question">会話で読む</a><span class="ln" id="L133">133</span>    - Pura.say:
+<span class="ln" id="L134">134</span>        styles: [pura]
+<span class="ln" id="L135">135</span>        anchor: question
+<span class="ln" id="L136">136</span>        text: |-
+<span class="ln" id="L137">137</span>          案内が待っているのはどっち？
+<span class="ln" id="L138">138</span>          A　検索欄のクリック
+<span class="ln" id="L139">139</span>          B　正しい検索結果
+<span class="ln" id="L140">140</span>        waitFor: advance
+</div><div class="action" id="explanation"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-guide--explanation">会話で読む</a><span class="ln" id="L141">141</span>    - Pura.say:
+<span class="ln" id="L142">142</span>        styles: [pura]
+<span class="ln" id="L143">143</span>        anchor: explanation
+<span class="ln" id="L144">144</span>        text: A。検索欄をクリックしたら案内が閉じるよ。
+<span class="ln" id="L145">145</span>        waitFor: advance
+</div><div class="action" id="caution-0"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-guide--caution-0">会話で読む</a><span class="ln" id="L146">146</span>    - Pura.say:
+<span class="ln" id="L147">147</span>        styles: [pura]
+<span class="ln" id="L148">148</span>        anchor: caution-0
+<span class="ln" id="L149">149</span>        text: 検索欄はコピーを開いた編集画面の上にあるよ。会話や閲覧専用の画面には出ないよ。
+<span class="ln" id="L150">150</span>        waitFor: advance
+</div><div class="action" id="caution-1"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-guide--caution-1">会話で読む</a><span class="ln" id="L151">151</span>    - Moko.say:
+<span class="ln" id="L152">152</span>        styles: [moko]
+<span class="ln" id="L153">153</span>        anchor: caution-1
+<span class="ln" id="L154">154</span>        text: クリックできても、探しているブロックが見つかったかは自分で確かめるんだね。
+<span class="ln" id="L155">155</span>        waitFor: advance
+</div><div class="action" id="caution-2"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-guide--caution-2">会話で読む</a><span class="ln" id="L156">156</span>    - Pura.say:
+<span class="ln" id="L157">157</span>        styles: [pura]
+<span class="ln" id="L158">158</span>        anchor: caution-2
+<span class="ln" id="L159">159</span>        text: Guideを組み込む作品を配る場合は、対応するPlus Editorと案内先が使えることを確認する。
+<span class="ln" id="L160">160</span>        waitFor: advance
+</div><span class="ln" id="L161">161</span>    - Moko.setSkin: MokoCelebrate
+<div class="action" id="takeaway"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-guide--takeaway">会話で読む</a><span class="ln" id="L162">162</span>    - Moko.say:
+<span class="ln" id="L163">163</span>        styles: [moko]
+<span class="ln" id="L164">164</span>        anchor: takeaway
+<span class="ln" id="L165">165</span>        text: 星の紙芝居を作ったタブに戻って、作品を保存しよう！
+<span class="ln" id="L166">166</span>        waitFor: advance
+</div><span class="ln" id="L167">167</span>bubbleStyles:
+<span class="ln" id="L168">168</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
+<span class="ln" id="L169">169</span>  pura: { fillColor: '#cfe2ff' }
+<span class="ln" id="L170">170</span>  moko: { fillColor: '#d3f1c8' }
+<span class="ln" id="L171">171</span>textStyles:
+<span class="ln" id="L172">172</span>  # 上部の見出し。単元名と場面名は variables から表示します。
+<span class="ln" id="L173">173</span>  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
+<span class="ln" id="L174">174</span>assets:
+<span class="ln" id="L175">175</span>  figure_kamishibai_authoring_guide:
+<span class="ln" id="L176">176</span>    kind: image
+<span class="ln" id="L177">177</span>    file: figures/guide.svg
+<span class="ln" id="L178">178</span>    delivery: embedded
+<span class="ln" id="L179">179</span>    loading: eager
+<span class="ln" id="L180">180</span>    retention: story
+<span class="ln" id="L181">181</span>  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+<span class="ln" id="L182">182</span>  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+<span class="ln" id="L183">183</span>  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+<span class="ln" id="L184">184</span>  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+<span class="ln" id="L185">185</span>  board: { kind: backdrop, name: board }
+<span class="ln" id="L186">186</span>  Heading: { kind: costume, target: Heading, name: Heading }
+<span class="ln" id="L187">187</span>actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
+<span class="ln" id="L188">188</span>cover: { backdrop: board }
+<span class="ln" id="L189">189</span>controls:
+<span class="ln" id="L190">190</span>  keymaps:
+<span class="ln" id="L191">191</span>    tutorial:
+<span class="ln" id="L192">192</span>      ArrowLeft: history.previousAction
+<span class="ln" id="L193">193</span>      ArrowRight: navigation.nextAction
+<span class="ln" id="L194">194</span>      ArrowUp: history.previousScene
+<span class="ln" id="L195">195</span>      ArrowDown: navigation.nextScene
 </pre><script>const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView({block:"center"});</script></main></html>

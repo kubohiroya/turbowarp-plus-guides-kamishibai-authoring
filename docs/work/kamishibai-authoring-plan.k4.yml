@@ -102,7 +102,8 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: prepare
-        text: この会話の画面は残しておこう。別の作品を開く前に、作りかけのものは保存してね。
+        point: panel.code
+        text: "ここが「コード」の場所だよ。この会話の画面は残しておこう。別の作品を開く前に、作りかけのものは保存してね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

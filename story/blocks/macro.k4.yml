@@ -99,7 +99,8 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-1
-        text: "練習作品を一度再生して止めよう。今度は find の中の「命令のまとまり call を使う」にある白い引数欄を開いてね。"
+        point: panel.code
+        text: "「コード」の場所を確認しよう。操作するのは練習作品のほうだよ。練習作品を一度再生して止めよう。今度は find の中の「命令のまとまり call を使う」にある白い引数欄を開いてね。"
         figure:
           asset: blocks_macro_find
           alt: "シーン find。背景を Night にしたあと、「命令のまとまり call を使う」の引数欄に line が「星が光ったよ！」と入っている。"

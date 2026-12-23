@@ -88,7 +88,8 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-1
-        text: "練習作品を再生し、「一番星」→「右上を見てね」→「二番星」→「丘の上だよ」と出るのを見よう。"
+        point: editor.stage
+        text: "練習作品では、ステージのここに注目してね。練習作品を再生し、「一番星」→「右上を見てね」→「二番星」→「丘の上だよ」と出るのを見よう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

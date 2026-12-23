@@ -94,7 +94,8 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-1
-        text: "練習作品で「空を探す」を押そう。プラの「空の星だ！」を読んだら、緑の旗から始め直して「丘を探す」も押そう。"
+        point: editor.stage
+        text: "練習作品では、ステージのここに注目してね。練習作品で「空を探す」を押そう。プラの「空の星だ！」を読んだら、緑の旗から始め直して「丘を探す」も押そう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]

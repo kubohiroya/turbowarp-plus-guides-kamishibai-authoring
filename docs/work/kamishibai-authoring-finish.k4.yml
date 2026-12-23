@@ -98,7 +98,8 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: prepare
-        text: 自分で組み立てたタブに戻ろう。ステージのコードに greet と find が縦に並んでいるかな？
+        point: panel.code
+        text: "「コード」の場所を確認しよう。操作するのは練習作品のほうだよ。自分で組み立てたタブに戻ろう。ステージのコードに greet と find が縦に並んでいるかな？"
         waitFor: advance
     - Pura.say:
         styles: [pura]

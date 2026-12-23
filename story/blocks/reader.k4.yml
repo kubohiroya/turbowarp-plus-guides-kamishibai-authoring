@@ -84,7 +84,8 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-1
-        text: "練習作品を始め、「読めたら進もう」が出ても5秒間は何も押さずに待とう。"
+        point: editor.stage
+        text: "練習作品では、ステージのここに注目してね。練習作品を始め、「読めたら進もう」が出ても5秒間は何も押さずに待とう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
