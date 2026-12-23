@@ -85,7 +85,14 @@ test('nineteen block lessons pair a play-only conversation with the matching edi
         assert.ok(panels['lesson-practice'].stage);
         assert.ok(panels['tw-plus-stage-display']);
         const dialogue = Array.from(page.matchAll(/<div class="line (\w+)">\s*<img [^>]*><p>(.*?)<\/p><\/div>/gs),
-            ([, actor, text]) => ({actor, text}));
+            ([, actor, html]) => {
+                // Compare the actual speech, excluding only the separately rendered glossary notes.
+                const line = /^<span class="term-line" id="([^"]+)">(.*?)<\/span>((?:<small class="term-note"><b>[^<]+<\/b>[^<]+<\/small>)*)$/s.exec(html);
+                assert.ok(line, id + ': missing speech anchor or invalid annotation');
+                assert.ok(line[1].startsWith('block-' + id + '--'));
+                const text = line[2].replaceAll(/<dfn data-glossary id="[^"]+">|<\/dfn>|<a class="term" data-glossary [^>]+>|<\/a>/g, '').replaceAll('<br>', '\n');
+                return {actor, text};
+            });
         const expectedDialogue = lesson.manifest.sections.flatMap(section => section.steps.map(({actor, text}) => ({
             actor,
             text: text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')

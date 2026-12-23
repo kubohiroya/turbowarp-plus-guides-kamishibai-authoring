@@ -91,10 +91,12 @@ ${item.unit === 'plan' ? '<a href="#start">練習作品の入口へ</a>' : item.
 }
 
 export async function recordTalkBuild(root: string, course: any, lessons: any[]) {
+    await import('./sync-glossary.mjs');
+    const {glossaryFiles} = await import('./load-specialist.mjs');
     await addGuideNavigation(root, course.id);
     const output = path.join(root, 'docs/talk-lessons');
     const sha = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
-    const sources = ['story/assessment-checks.json', 'story/blocks/assessment-checks.json', 'scripts/project-links.ts', 'scripts/editor-workspace.ts', 'scripts/guide-navigation.mjs', 'scripts/build-block-pages.ts', 'scripts/block-lessons.ts', 'scripts/illustrations.ts', 'story/blocks/practice.yml',
+    const sources = ['glossary.lock.json', 'story/terms.tsv', 'scripts/glossary.ts', 'scripts/load-specialist.mjs', 'scripts/specialist-glossary.mjs', 'scripts/sync-glossary.mjs', 'story/assessment-checks.json', 'story/blocks/assessment-checks.json', 'scripts/project-links.ts', 'scripts/editor-workspace.ts', 'scripts/guide-navigation.mjs', 'scripts/build-block-pages.ts', 'scripts/block-lessons.ts', 'scripts/illustrations.ts', 'story/blocks/practice.yml',
         ...(await readdir(path.join(root, 'story/blocks'))).filter(f => f.endsWith('.k4.yml')).sort().map(f => 'story/blocks/' + f),
         'story/diagrams.tsv', 'story/diagram-frames.json', 'scripts/diagram-index.mjs', 'scripts/diagram-index-view.mjs',
         'story/course.json', ...lessons.flatMap(({entry}: any) => ['story/' + entry.source, 'story/' + entry.presentation]),
@@ -102,7 +104,7 @@ export async function recordTalkBuild(root: string, course: any, lessons: any[])
         ...['pura-explain.svg', 'moko-think.svg', 'moko-celebrate.svg'].map(s => 'story/assets/' + s),
         ...(course.id === 'intro' ? ['story/specialist-courses.json', 'exercises/talk/functions-practice.sprite3', 'exercises/talk/keyword-search.sprite3'] :
             ['scripts/talk-sprite-builder.ts', 'scripts/talk-star-practice.ts', 'exercises/talk/practice.ts', ...course.extraSources])];
-    const files = [
+    const files = [...glossaryFiles,
         ...(await readdir(path.join(root, 'docs/blocks'))).filter(f => /\.(png|html|css|js)$/.test(f)).sort().map(f => '../blocks/' + f),
         'diagram-index.js', 'diagram-index.css', 'index.json', 'index.html', '../local-links.js', '../start.css',
         '../images/first-story.png', '../images/night-dialog.png', '../images/open-run-view.png', '../work/first-story.sb3', '../work/guide-example.sb3', '../work/' + course.legacyName + '-index.html',

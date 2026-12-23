@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../guide.css"><link rel="stylesheet" href="../start.css"><link rel="stylesheet" href="blocks.css"></head>
 <body id="top"><main><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/">TurboWarp Plus プロジェクト</a><span aria-hidden="true" style="opacity:.6">›</span><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/talk-lessons/specialists.html">専門講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="../index.html">講座トップ</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="index.html">ブロック台本編の目次</a></div><div class="trail"><a href="../talk-lessons/index.html" data-catalog>第1〜6単元の会話を読む</a></div>
 <header>
-<h1><span>第10単元</span> 回数を決めて繰り返す</h1><p>星が光るたびに1点ずつ増やし、最後に一度だけ合計を表示します。</p>
+<h1><span>第10単元</span> 回数を決めて繰り返す</h1><nav class="term-index"><a href="../glossary.html">用語索引（60語）</a></nav><p>星が光るたびに1点ずつ増やし、最後に一度だけ合計を表示します。</p>
 <div class="start"><p>作りかけの作品は先に保存しましょう。<span data-opening>初めての人は会話と練習作品を一緒に開きましょう。</span> </p>
 <div class="start-links" data-paired><a data-project="repeat.sb3" data-tutorial="repeat-talk-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;mode=edit&amp;screen=editor&amp;tutorial_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-kamishibai-authoring%2Fblocks%2Frepeat-talk-4.0.sb3&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-kamishibai-authoring%2Fblocks%2Frepeat.sb3" target="_blank" rel="noopener">プラとモコと一緒に練習を始める</a></div>
     <p data-paired>会話を聞きながら練習作品を編集できます。練習作品を止めても会話は続きます。「講座を終了」で練習作品の実行も止まり、編集した内容は残ります。閉じる前に保存しましょう。</p>
@@ -34,22 +34,22 @@
     <script defer src="../talk-lessons/diagram-index.js"></script>
 <section><h2>どんな仕組み？</h2><p>第9単元の加点を何回も使います。枠の内側にある命令だけが、決めた回数だけ動きます。枠の下にある合計は何回出るでしょう？</p>
 <div class="line moko">
-<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p>「きらり！」を3回言うには、同じ命令を3組つなぐの？</p></div>
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-repeat--motivation-1">「きらり！」を3回言うには、同じ命令を3組つなぐの？</span></p></div>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>オレンジ色の「回くりかえす」を使おう。1回分の手順を書けば、回数を変えるだけで試せるよ。</p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-repeat--motivation-2">オレンジ色の「<dfn data-glossary id="dfn-block-repeat--loop-count"><a class="term" data-glossary href="../glossary.html#term-loop-count" title="索引：回くりかえす">回くりかえす</a></dfn>」を使おう。1回分の手順を書けば、回数を変えるだけで試せるよ。</span><small class="term-note"><b>回くりかえす</b>　内側につないだ命令を、指定した回数だけ順番に実行するブロック。</small></p></div>
 <div class="line moko">
-<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p>1回分は「点を増やす」と「点を言う」の二つだね。</p></div>
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-repeat--motivation-3">1回分は「点を増やす」と「点を言う」の二つだね。</span></p></div>
 <figure><a href="figures/blocks/page-repeat.svg" target="_blank" rel="noopener"><img src="figures/blocks/page-repeat.svg" width="1000" height="1125" alt="「変える」と「きらり！」はオレンジの枠の内側。「合計」は枠のすぐ下です。"></a><figcaption>「変える」と「きらり！」はオレンジの枠の内側。「合計」は枠のすぐ下です。　図を押すと拡大できます。</figcaption></figure>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>練習作品の count を上から読んでいこう。「0 にする」は繰り返しの上にあるね。ここで点を一度だけリセットするよ。</p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-repeat--feature-1">練習作品の count を上から読んでいこう。「0 にする」は繰り返しの上にあるね。ここで点を一度だけ<dfn data-glossary id="dfn-block-repeat--reset"><a class="term" data-glossary href="../glossary.html#term-reset" title="索引：リセット">リセット</a></dfn>するよ。</span><small class="term-note"><b>リセット</b>　点数などを、決めておいた最初の状態に戻すこと。</small></p></div>
 <figure class="picture blocks"><img src="figures/blocks/repeat-scene.svg" width="1000" height="572" loading="lazy" alt="シーン count。赤い枠の「stars を 0 にする」の下に「3 回くりかえす」があり、口の中に「1 ずつ変える」とセリフ、口の下に合計のセリフがある。"></figure>
 <div class="line moko">
-<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p>「3 回くりかえす」の口の中には「1 ずつ変える」と「きらり！」。二つとも毎回動くんだね。</p></div>
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-repeat--feature-2">「3 <a class="term" data-glossary href="../glossary.html#term-loop-count" title="索引：回くりかえす">回くりかえす</a>」の口の中には「1 ずつ変える」と「きらり！」。二つとも毎回動くんだね。</span></p></div>
 <figure class="picture"><img src="figures/repeat.svg" width="480" height="360" loading="lazy" alt="0にしてから枠の中を三回くり返し、枠の外で合計を一回話す。"></figure>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>そう。「何回目かを入れる名前」の turn は何回目かを指す名前だよ。ここでは点数の stars を使うから turn の欄はそのままでいいよ。</p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-repeat--feature-3">そう。「何回目かを入れる名前」の turn は何回目かを指す名前だよ。ここでは点数の <a class="term" data-glossary href="../glossary.html#term-stars" title="索引：stars">stars</a> を使うから turn の欄はそのままでいいよ。</span></p></div>
 <div class="line moko">
-<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p>「合計」は口の下、でも紫の count の中だ。ここまで来るのは最後の1回だけだね。</p></div></section>
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-repeat--feature-4">「合計」は口の下、でも紫の count の中だ。ここまで来るのは最後の1回だけだね。</span></p></div></section>
 <section id="try"><h2>練習作品を変えてみよう</h2><p class="route">0 にする → 3 回加点 → 合計</p>
 <p>練習作品を見ましょう。図と違って見えたら「ステージ」の「コード」を選び、何もない所をドラッグして探します。編集前には赤い停止ボタンを押します。</p>
 
@@ -61,28 +61,28 @@
 
 
 <details><summary>プラとモコの操作手順を読み返す</summary><div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>緑の旗から始めよう。1点、2点、3点のあと、合計が1回だけ出るのを確かめたら止めてね。</p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-repeat--practice-1">緑の旗から始めよう。1点、2点、3点のあと、合計が1回だけ出るのを確かめたら止めてね。</span></p></div>
 <div class="line moko">
-<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p>「進行」の「回くりかえす」が目印だね。練習作品で白い回数の 3 だけを 2 に変えるよ。</p></div>
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-repeat--practice-2">「進行」の「<a class="term" data-glossary href="../glossary.html#term-loop-count" title="索引：回くりかえす">回くりかえす</a>」が目印だね。練習作品で白い回数の 3 だけを 2 に変えるよ。</span></p></div>
 <figure class="picture blocks"><img src="figures/blocks/repeat-times.svg" width="1000" height="572" loading="lazy" alt="シーン count。赤い枠は「3 回くりかえす」。回数の白い欄に 3 が入っている。"></figure>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>もう一度始めよう。きらりが2回で、合計は2点になったかな？</p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-repeat--practice-3">もう一度始めよう。きらりが2回で、合計は2点になったかな？</span></p></div>
 <div class="line moko">
-<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p>今度は中の「1 ずつ変える」を 2 に変えてみるね。2点、4点、合計4点だ！</p></div>
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-repeat--practice-4">今度は中の「1 ずつ変える」を 2 に変えてみるね。2点、4点、合計4点だ！</span></p></div>
 <figure class="picture blocks"><img src="figures/blocks/repeat-change.svg" width="1000" height="572" loading="lazy" alt="シーン count。「回くりかえす」の口の中にある「stars を 1 ずつ変える」が赤い枠で囲まれている。"></figure>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>自分で組むときは「進行」から繰り返しを出し、「変える」とセリフを内側に入れよう。合計のセリフは枠の外につないでね。</p></div></details>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-repeat--practice-5">自分で組むときは「進行」から繰り返しを出し、「変える」と<a class="term" data-glossary href="../glossary.html#term-speech" title="索引：セリフ">セリフ</a>を内側に入れよう。合計のセリフは枠の外につないでね。</span></p></div></details>
 <h3>自分で組むときのヒント</h3><p>「進行」の「回くりかえす」は内側の命令を上から順に実行します。「何回目かを入れる名前」の turn には、今が何回目かが入ります。2点ずつ増える例の2回目は、turn が2、点数が4です。回数と点数を区別しましょう。</p></section>
 <section id="check"><h2>確かめよう</h2><h3>自分で確かめる課題</h3><p>繰り返す回数と最後の合計が一致し、合計表示が一回か確かめる。</p><p>予想と実際の結果を比べ、図解のみ・実行済み・未実施を区別しましょう。</p><div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>毎回1点のままなら、どの命令が内側に入っていそう？</p></div><details><summary>答えと、うまくいかないときのヒント</summary><div class="line moko">
-<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p>「0 にする」かな。毎回0に戻してから1を足すと、ずっと1になるね。</p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-repeat--more-1">毎回1点のままなら、どの命令が内側に入っていそう？</span></p></div><details><summary>答えと、うまくいかないときのヒント</summary><div class="line moko">
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-repeat--more-2">「0 にする」かな。毎回0に戻してから1を足すと、ずっと1になるね。</span></p></div>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>正解。最後に同じ点を何度も言うときは、合計のセリフまで口の中に入っていないか確かめよう。</p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-repeat--more-3">正解。最後に同じ点を何度も言うときは、合計の<a class="term" data-glossary href="../glossary.html#term-speech" title="索引：セリフ">セリフ</a>まで口の中に入っていないか確かめよう。</span></p></div>
 <div class="line moko">
-<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p>繰り返すところと、最初と最後の1回だけのところを分ければいいんだね。</p></div></details>
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-repeat--more-4">繰り返すところと、最初と最後の1回だけのところを分ければいいんだね。</span></p></div></details>
 <p>変更前の練習作品と比べたいときは、今の作品を別名で保存してから、<a href="#top">ページ上部</a>の練習作品をもう一度開きます。</p>
 <p>できたら、練習作品の「ファイル」→「プロジェクトを保存」で「SB3 ファイル」を選び、自分で名前を付けて保存します。<a href="../index.html#finish">保存した作品を開き直します</a>。</p>
 <p>保存したSB3を開き直して緑の旗が見えないときは、画面上部の<a href="../index.html#open-run-view">「実行画面を開く」の右端の「▾」</a>を押し、<strong>「引出しで表示」</strong>を選びます。右側に実行画面が開きます。</p>
 <p>緑の旗を押し、表紙の「紙芝居を始める」を押して、変えたところを確かめましょう。</p>
 </section>
-<footer><a data-catalog href="variable.html">第9単元　台本の変数で点を覚える</a><span>次へ　<a data-catalog href="click.html">第11単元　クリックで道を選ぶ</a></span></footer></main><script src="../local-links.js"></script><script src="examples.js"></script></body></html>
+<footer><a data-catalog href="variable.html">第9単元　台本の変数で点を覚える</a><span>次へ　<a data-catalog href="click.html">第11単元　クリックで道を選ぶ</a></span></footer><style>li:target,div.action:target{background:var(--hit,#fff3c4);outline:3px solid #f0c24b;border-radius:6px}a.term{color:inherit;text-decoration:underline dotted var(--link,#7051b5) 2px;text-underline-offset:3px}dfn{font-style:normal;font-weight:bold}.term-note{display:block;padding:.4em .7em;margin:.4em 0;border-inline-start:3px solid #9186db;font-size:.92em;line-height:1.65}.term-line:target{outline:2px solid #d8a62c;scroll-margin:5rem}</style><script>function twOpenTarget(){const id=decodeURIComponent(location.hash.slice(1));const t=id&&document.getElementById(id);if(!t)return;for(let e=t.parentElement;e;e=e.parentElement)if(e.tagName==="DETAILS")e.open=true;t.scrollIntoView({block:"center"});}addEventListener("hashchange",twOpenTarget);twOpenTarget();</script></main><script src="../local-links.js"></script><script src="examples.js"></script></body></html>

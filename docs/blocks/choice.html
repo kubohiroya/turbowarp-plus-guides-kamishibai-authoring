@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../guide.css"><link rel="stylesheet" href="../start.css"><link rel="stylesheet" href="blocks.css"></head>
 <body id="top"><main><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/">TurboWarp Plus プロジェクト</a><span aria-hidden="true" style="opacity:.6">›</span><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/talk-lessons/specialists.html">専門講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="../index.html">講座トップ</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="index.html">ブロック台本編の目次</a></div><div class="trail"><a href="../talk-lessons/index.html" data-catalog>第1〜6単元の会話を読む</a></div>
 <header>
-<h1><span>第14単元</span> ボタンで行き先を選ぶ</h1><p>「空を探す」「丘を探す」の二つのボタンを出し、読む人が選んだ場面へ進めます。</p>
+<h1><span>第14単元</span> ボタンで行き先を選ぶ</h1><nav class="term-index"><a href="../glossary.html">用語索引（60語）</a></nav><p>「空を探す」「丘を探す」の二つのボタンを出し、読む人が選んだ場面へ進めます。</p>
 <div class="start"><p>作りかけの作品は先に保存しましょう。<span data-opening>初めての人は会話と練習作品を一緒に開きましょう。</span> </p>
 <div class="start-links" data-paired><a data-project="choice.sb3" data-tutorial="choice-talk-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;mode=edit&amp;screen=editor&amp;tutorial_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-kamishibai-authoring%2Fblocks%2Fchoice-talk-4.0.sb3&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-kamishibai-authoring%2Fblocks%2Fchoice.sb3" target="_blank" rel="noopener">プラとモコと一緒に練習を始める</a></div>
     <p data-paired>会話を聞きながら練習作品を編集できます。練習作品を止めても会話は続きます。「講座を終了」で練習作品の実行も止まり、編集した内容は残ります。閉じる前に保存しましょう。</p>
@@ -34,20 +34,20 @@
     <script defer src="../talk-lessons/diagram-index.js"></script>
 <section><h2>どんな仕組み？</h2><p>第11単元は絵を押しました。今度は行き先を書いたボタンから選びます。ボタンに見える言葉と台本の中で使う場面名を見比べましょう。</p>
 <div class="line moko">
-<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p>第11単元では、どの絵を押すかでお話が変わったね。行き先を文字で教えられる？</p></div>
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-choice--motivation-1">第11単元では、どの絵を押すかでお話が変わったね。行き先を文字で教えられる？</span></p></div>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>選択肢のボタンを使おう。読む人は「空を探す」と「丘を探す」を見てから選べるよ。</p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-choice--motivation-2"><dfn data-glossary id="dfn-block-choice--choice"><a class="term" data-glossary href="../glossary.html#term-choice" title="索引：選択肢">選択肢</a></dfn>のボタンを使おう。読む人は「空を探す」と「丘を探す」を見てから選べるよ。</span><small class="term-note"><b>選択肢</b>　読む人が次の展開を決めるために選べる候補。</small></p></div>
 <figure><a href="figures/blocks/page-choice.svg" target="_blank" rel="noopener"><img src="figures/blocks/page-choice.svg" width="1005" height="1829" alt="choose のオレンジ色の選択肢と、その下の sky、hill、finish の三つのシーンをたどります。"></a><figcaption>choose のオレンジ色の選択肢と、その下の sky、hill、finish の三つのシーンをたどります。　図を押すと拡大できます。</figcaption></figure>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>choose は選ぶ場面。選択肢の白い欄を開くと、空の分が sky、丘の分が hill にまとまっているよ。</p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-choice--feature-1">choose は選ぶ場面。<a class="term" data-glossary href="../glossary.html#term-choice" title="索引：選択肢">選択肢</a>の白い欄を開くと、空の分が sky、丘の分が hill にまとまっているよ。</span></p></div>
 <figure class="picture blocks"><img src="figures/blocks/choice-choose.svg" width="1005" height="340" loading="lazy" alt="シーン choose。二人を表示したあと、赤い枠の「選択肢で移る キー・タッチ・ポーズ」があり、白い欄に sky と hill の選択肢が入っている。"></figure>
 <div class="line moko">
-<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p>空の方に scene と button があるよ。どこがボタンに出るの？</p></div>
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-choice--feature-2">空の方に scene と <dfn data-glossary id="dfn-block-choice--button"><a class="term" data-glossary href="../glossary.html#term-button" title="索引：button">button</a></dfn> があるよ。どこがボタンに出るの？</span><small class="term-note"><b>button</b>　選択肢に出すボタンの内容を指定する項目。</small></p></div>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>button の中の text が見せる言葉。scene は飛んでいく場面の名前だよ。今回は言葉だけを変えよう。</p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-choice--feature-3">button の中の <dfn data-glossary id="dfn-block-choice--text"><a class="term" data-glossary href="../glossary.html#term-text" title="索引：text">text</a></dfn> が見せる言葉。scene は飛んでいく場面の名前だよ。今回は言葉だけを変えよう。</span><small class="term-note"><b>text</b>　セリフやボタンに表示する言葉を指定する項目。</small></p></div>
 <figure class="picture"><img src="figures/choice.svg" width="480" height="360" loading="lazy" alt="空を探すボタンはskyへ、丘を探すボタンはhillへ進み、最後は同じ場面に集まる。"></figure>
 <div class="line moko">
-<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p>どちらの道にも finish へ移るブロックがあるから、最後は一緒だね。</p></div>
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-choice--feature-4">どちらの道にも <dfn data-glossary id="dfn-block-choice--finish"><a class="term" data-glossary href="../glossary.html#term-finish" title="索引：finish">finish</a></dfn> へ移る<a class="term" data-glossary href="../glossary.html#term-block" title="索引：ブロック">ブロック</a>があるから、最後は一緒だね。</span><small class="term-note"><b>finish</b>　練習作品で、別々の道を読んだ後に合流してお話を終える場面の名前。</small></p></div>
 <figure class="picture blocks"><img src="figures/blocks/choice-finish.svg" width="1005" height="684" loading="lazy" alt="シーン sky と hill。どちらも最後に赤い枠の「シーン finish へ移る」がある。"></figure></section>
 <section id="try"><h2>練習作品を変えてみよう</h2><p class="route">choose → sky または hill → finish</p>
 <p>練習作品を見ましょう。図と違って見えたら「ステージ」の「コード」を選び、何もない所をドラッグして探します。編集前には赤い停止ボタンを押します。</p>
@@ -60,27 +60,27 @@
 
 <div class="example"><h3 id="sample-0">ボタンの言葉を替えた例</h3><pre><code>{&quot;sky&quot;:{&quot;scene&quot;:&quot;sky&quot;,&quot;button&quot;:{&quot;text&quot;:&quot;空を見上げる&quot;}},&quot;hill&quot;:{&quot;scene&quot;:&quot;hill&quot;,&quot;button&quot;:{&quot;text&quot;:&quot;丘を探す&quot;}}}</code></pre></div>
 <details><summary>プラとモコの操作手順を読み返す</summary><div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>練習作品で「空を探す」を押そう。プラの「空の星だ！」を読んだら、緑の旗から始め直して「丘を探す」も押そう。</p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-choice--practice-1">練習作品で「空を探す」を押そう。プラの「空の星だ！」を読んだら、緑の旗から始め直して「丘を探す」も押そう。</span></p></div>
 <div class="line moko">
-<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p>今度はモコが「丘の星だ！」と言ったよ。</p></div>
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-choice--practice-2">今度はモコが「丘の星だ！」と言ったよ。</span></p></div>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>停止し、choose の最後の選択肢の白い欄を開こう。単元ページの「ボタンの言葉を替えた例」を全部コピーして、欄全体を置き換えよう。</p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-choice--practice-3">停止し、choose の最後の<a class="term" data-glossary href="../glossary.html#term-choice" title="索引：選択肢">選択肢</a>の白い欄を開こう。単元ページの「ボタンの言葉を替えた例」を全部コピーして、欄全体を置き換えよう。</span></p></div>
 <figure class="picture blocks"><img src="figures/blocks/choice-choose.svg" width="1005" height="340" loading="lazy" alt="シーン choose。二人を表示したあと、赤い枠の「選択肢で移る キー・タッチ・ポーズ」があり、白い欄に sky と hill の選択肢が入っている。"></figure>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>確定して再生し、「空を見上げる」を押してみよう。プラが同じ「空の星だ！」と言えば成功だよ。</p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-choice--practice-4">確定して再生し、「空を見上げる」を押してみよう。プラが同じ「空の星だ！」と言えば成功だよ。</span></p></div>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>もう一度始め、「丘を探す」でモコが話すことも確かめよう。</p></div></details>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-choice--practice-5">もう一度始め、「丘を探す」でモコが話すことも確かめよう。</span></p></div></details>
 <h3>自分で組むときのヒント</h3><p>選択肢を増やすときは先に行き先のシーンを作りましょう。選択肢ごとに異なる名前を付け、scene に行き先、button の text に短い動作を書きます。</p></section>
 <section id="check"><h2>確かめよう</h2><h3>自分で確かめる課題</h3><p>二つのボタンを別々に選び、表示名と行き先が対応するか確認する。</p><p>予想と実際の結果を比べ、図解のみ・実行済み・未実施を区別しましょう。</p><div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>ボタンの文字を変えたのに、行き先が見つからないときは？</p></div><details><summary>答えと、うまくいかないときのヒント</summary><div class="line moko">
-<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p>scene の右を日本語にしていないか見るよ。行き先は sky のままだよね。</p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-choice--more-1">ボタンの文字を変えたのに、行き先が見つからないときは？</span></p></div><details><summary>答えと、うまくいかないときのヒント</summary><div class="line moko">
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-choice--more-2">scene の右を日本語にしていないか見るよ。行き先は sky のままだよね。</span></p></div>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>欄が途中までしか見えなくても、開くと続きがあるよ。例の最初の { から最後の } までを入れ直してみよう。</p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-choice--more-3">欄が途中までしか見えなくても、開くと続きがあるよ。例の最初の { から最後の } までを入れ直してみよう。</span></p></div>
 <div class="line moko">
-<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p>読む人に見える言葉と、台本で使う名前を別々にできたよ！</p></div></details>
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-choice--more-4">読む人に見える言葉と、<a class="term" data-glossary href="../glossary.html#term-script" title="索引：台本">台本</a>で使う名前を別々にできたよ！</span></p></div></details>
 <p>変更前の練習作品と比べたいときは、今の作品を別名で保存してから、<a href="#top">ページ上部</a>の練習作品をもう一度開きます。</p>
 <p>できたら、練習作品の「ファイル」→「プロジェクトを保存」で「SB3 ファイル」を選び、自分で名前を付けて保存します。<a href="../index.html#finish">保存した作品を開き直します</a>。</p>
 <p>保存したSB3を開き直して緑の旗が見えないときは、画面上部の<a href="../index.html#open-run-view">「実行画面を開く」の右端の「▾」</a>を押し、<strong>「引出しで表示」</strong>を選びます。右側に実行画面が開きます。</p>
 <p>緑の旗を押し、表紙の「紙芝居を始める」を押して、変えたところを確かめましょう。</p>
 </section>
-<footer><a data-catalog href="condition.html">第13単元　星の数でセリフを変える</a><span>次へ　<a data-catalog href="memory.html">第15単元　選んだ道を覚えておく</a></span></footer></main><script src="../local-links.js"></script><script src="examples.js"></script></body></html>
+<footer><a data-catalog href="condition.html">第13単元　星の数でセリフを変える</a><span>次へ　<a data-catalog href="memory.html">第15単元　選んだ道を覚えておく</a></span></footer><style>li:target,div.action:target{background:var(--hit,#fff3c4);outline:3px solid #f0c24b;border-radius:6px}a.term{color:inherit;text-decoration:underline dotted var(--link,#7051b5) 2px;text-underline-offset:3px}dfn{font-style:normal;font-weight:bold}.term-note{display:block;padding:.4em .7em;margin:.4em 0;border-inline-start:3px solid #9186db;font-size:.92em;line-height:1.65}.term-line:target{outline:2px solid #d8a62c;scroll-margin:5rem}</style><script>function twOpenTarget(){const id=decodeURIComponent(location.hash.slice(1));const t=id&&document.getElementById(id);if(!t)return;for(let e=t.parentElement;e;e=e.parentElement)if(e.tagName==="DETAILS")e.open=true;t.scrollIntoView({block:"center"});}addEventListener("hashchange",twOpenTarget);twOpenTarget();</script></main><script src="../local-links.js"></script><script src="examples.js"></script></body></html>

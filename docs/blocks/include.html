@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../guide.css"><link rel="stylesheet" href="../start.css"><link rel="stylesheet" href="blocks.css"></head>
 <body id="top"><main><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/">TurboWarp Plus プロジェクト</a><span aria-hidden="true" style="opacity:.6">›</span><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/talk-lessons/specialists.html">専門講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="../index.html">講座トップ</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="index.html">ブロック台本編の目次</a></div><div class="trail"><a href="../talk-lessons/index.html" data-catalog>第1〜6単元の会話を読む</a></div>
 <header>
-<h1><span>第7単元</span> 設定と台本を分ける</h1><p>始めに決めることは「紙芝居の設定」に、長いお話は名前を付けた別の台本に分けます。ブロックを出して、自分でも台本を一つ分けてみます。</p>
+<h1><span>第7単元</span> 設定と台本を分ける</h1><nav class="term-index"><a href="../glossary.html">用語索引（60語）</a></nav><p>始めに決めることは「紙芝居の設定」に、長いお話は名前を付けた別の台本に分けます。ブロックを出して、自分でも台本を一つ分けてみます。</p>
 <div class="start"><p>作りかけの作品は先に保存しましょう。<span data-opening>初めての人は会話と練習作品を一緒に開きましょう。</span> </p>
 <div class="start-links" data-paired><a data-project="include.sb3" data-tutorial="include-talk-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;mode=edit&amp;screen=editor&amp;tutorial_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-kamishibai-authoring%2Fblocks%2Finclude-talk-4.0.sb3&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-kamishibai-authoring%2Fblocks%2Finclude.sb3" target="_blank" rel="noopener">プラとモコと一緒に練習を始める</a></div>
     <p data-paired>会話を聞きながら練習作品を編集できます。練習作品を止めても会話は続きます。「講座を終了」で練習作品の実行も止まり、編集した内容は残ります。閉じる前に保存しましょう。</p>
@@ -34,30 +34,30 @@
     <script defer src="../talk-lessons/diagram-index.js"></script>
 <section><h2>どんな仕組み？</h2><p>台本が長くなると、直したい場所を探すのに時間がかかります。始めに決めることは「紙芝居の設定」に集め、長いお話は昼と夜の二つの台本に分けましょう。</p>
 <div class="line moko">
-<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p>ブロックが長くなってきたよ。一つ直したいだけなのに、どこにあるのか探しちゃう。</p></div>
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-include--motivation-1"><a class="term" data-glossary href="../glossary.html#term-block" title="索引：ブロック">ブロック</a>が長くなってきたよ。一つ直したいだけなのに、どこにあるのか探しちゃう。</span></p></div>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>置き場所を分けると見つけやすいよ。方法は二つ。一つ目は「紙芝居の設定」。登場人物や表紙のように、始めに決めておくことを集めるブロックだよ。</p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-include--motivation-2">置き場所を分けると見つけやすいよ。方法は二つ。一つ目は「<a class="term" data-glossary href="../glossary.html#term-settings" title="索引：紙芝居の設定">紙芝居の設定</a>」。登場人物や<dfn data-glossary id="dfn-block-include--cover"><a class="term" data-glossary href="../glossary.html#term-cover" title="索引：表紙">表紙</a></dfn>のように、始めに決めておくことを集めるブロックだよ。</span><small class="term-note"><b>表紙</b>　お話の入り口となる画面。作品の題名などを見せます。</small></p></div>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>二つ目は「ブロックを取り込む」。長いお話を別の台本に分けて、名前で読み込むんだ。これをインクルードと呼ぶよ。</p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-include--motivation-3">二つ目は「ブロックを取り込む」。長いお話を別の<a class="term" data-glossary href="../glossary.html#term-script" title="索引：台本">台本</a>に分けて、名前で読み込むんだ。これを<dfn data-glossary id="dfn-block-include--include"><a class="term" data-glossary href="../glossary.html#term-include" title="索引：インクルード">インクルード</a></dfn>と呼ぶよ。</span><small class="term-note"><b>インクルード</b>　別の台本に分けておいたブロックを、名前で指定して取り込むこと。</small></p></div>
 <div class="line moko">
-<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p>設定とお話、昼と夜。分けておけば、直す場所がすぐ分かりそう！</p></div>
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-include--motivation-4">設定とお話、昼と夜。分けておけば、直す場所がすぐ分かりそう！</span></p></div>
 <figure><a href="figures/blocks/page-include.svg" target="_blank" rel="noopener"><img src="figures/blocks/page-include.svg" width="1000" height="1558" alt="一番上が「紙芝居の設定」、その下が昼の台本、一番下が夜の台本。昼の「ブロックを取り込む」と夜の「紙芝居 4.0」に、同じ night.k4.yml が入ります。"></a><figcaption>一番上が「紙芝居の設定」、その下が昼の台本、一番下が夜の台本。昼の「ブロックを取り込む」と夜の「紙芝居 4.0」に、同じ night.k4.yml が入ります。　図を押すと拡大できます。</figcaption></figure>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>練習作品の「ステージ」→「コード」を見てね。一番上に「紙芝居の設定」、その下に「紙芝居 4.0」の台本が二つあるよ。二つ目が見えなければ、何もない所を上へドラッグしよう。</p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-include--feature-1">練習作品の「<a class="term" data-glossary href="../glossary.html#term-stage" title="索引：ステージ">ステージ</a>」→「コード」を見てね。一番上に「<a class="term" data-glossary href="../glossary.html#term-settings" title="索引：紙芝居の設定">紙芝居の設定</a>」、その下に「<a class="term" data-glossary href="../glossary.html#term-story" title="索引：紙芝居">紙芝居</a> 4.0」の<a class="term" data-glossary href="../glossary.html#term-script" title="索引：台本">台本</a>が二つあるよ。二つ目が見えなければ、何もない所を上へドラッグしよう。</span></p></div>
 <figure class="picture blocks"><img src="figures/blocks/include-parts.svg" width="1000" height="1558" loading="lazy" alt="ステージのコードの全体。赤い枠は三つのまとまりの先頭で、上から「紙芝居の設定」、名前が空の「紙芝居 4.0」、名前が night.k4.yml の「紙芝居 4.0」。"></figure>
 <div class="line moko">
-<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p>設定の下には、使う絵、表紙、題名、登場人物の Pura。お話が始まる前に決めることが集まっているね。</p></div>
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-include--feature-2">設定の下には、使う絵、<a class="term" data-glossary href="../glossary.html#term-cover" title="索引：表紙">表紙</a>、題名、登場人物の Pura。お話が始まる前に決めることが集まっているね。</span></p></div>
 <figure class="picture blocks"><img src="figures/blocks/include-config.svg" width="564" height="429" loading="lazy" alt="「紙芝居の設定」の下に、素材が三つ、表紙、表紙に出す題名と作者、登場人物 Pura の順につながっている。"></figure>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>そう。昼の台本に並ぶのはシーンとセリフ、つまりお話の進み方だよ。終わりのカードも設定に入れられるよ。第23単元で作ろう。</p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-include--feature-3">そう。昼の台本に並ぶのは<a class="term" data-glossary href="../glossary.html#term-scene" title="索引：シーン">シーン</a>と<a class="term" data-glossary href="../glossary.html#term-speech" title="索引：セリフ">セリフ</a>、つまりお話の進み方だよ。<dfn data-glossary id="dfn-block-include--card"><a class="term" data-glossary href="../glossary.html#term-card" title="索引：終わりのカード">終わりのカード</a></dfn>も設定に入れられるよ。第23単元で作ろう。</span><small class="term-note"><b>終わりのカード</b>　台本を最後まで読み終えたときに、締めくくりの言葉などを見せる画面。</small></p></div>
 <div class="line moko">
-<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p>一番下の夜の台本には night.k4.yml と書いてある。昼の台本の「ブロックを取り込む」にも、同じ名前があるね。</p></div>
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-include--feature-4">一番下の夜の台本には night.k4.yml と書いてある。昼の台本の「<a class="term" data-glossary href="../glossary.html#term-block" title="索引：ブロック">ブロック</a>を取り込む」にも、同じ名前があるね。</span></p></div>
 <figure class="picture blocks"><img src="figures/blocks/include-scripts.svg" width="1000" height="1125" loading="lazy" alt="上は昼の台本で、「ブロックを取り込む」に night.k4.yml とある。下は名前が night.k4.yml の夜の台本で、シーン find と bye が入っている。赤い枠は同じ名前の二か所。"></figure>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>ここが大事な違いだよ。「紙芝居の設定」は、置いておくだけで作品全体に効く。分けた台本は、名前を書いて取り込まないと読み込まれないんだ。</p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-include--feature-5">ここが大事な違いだよ。「紙芝居の設定」は、置いておくだけで作品全体に効く。分けた台本は、名前を書いて取り込まないと読み込まれないんだ。</span></p></div>
 <figure class="picture"><img src="figures/include.svg" width="480" height="360" loading="lazy" alt="上の「紙芝居の設定」は置くだけで作品全体に効く。下の昼の台本は、night.k4.ymlという名前で夜の台本を取り込む。"></figure>
 <div class="line moko">
-<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p>台本の名前は night.k4.yml、シーンの名前は find。別のものなんだね。夜の場面は「シーン find へ移る」で始まるよ。</p></div></section>
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-include--feature-6">台本の名前は night.k4.yml、シーンの名前は <a class="term" data-glossary href="../glossary.html#term-find" title="索引：find">find</a>。別のものなんだね。夜の場面は「<a class="term" data-glossary href="../glossary.html#term-transition" title="索引：シーン find へ移る">シーン find へ移る</a>」で始まるよ。</span></p></div></section>
 <section id="try"><h2>練習作品を変えてみよう</h2><p class="route">紙芝居の設定（作品全体）　／　昼の台本 → 名前で取り込む → 夜の台本・自分で分けた台本</p>
 <p>練習作品を見ましょう。図と違って見えたら「ステージ」の「コード」を選び、何もない所をドラッグして探します。編集前には赤い停止ボタンを押します。</p>
 
@@ -69,37 +69,37 @@
 
 <div class="example"><h3 id="sample-0">新しい題名（「紙芝居の設定」の「表紙に出す題名と作者」）</h3><pre><code>{&quot;title&quot;:&quot;星をさがしに&quot;,&quot;subtitle&quot;:&quot;第7単元　設定と台本を分ける&quot;}</code></pre></div>
 <p>うまくつながらないときは、分け終わった見本と見比べましょう。<a data-project="split.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;mode=view&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-kamishibai-authoring%2Fblocks%2Fsplit.sb3" target="_blank" rel="noopener">分け終わった見本<small>閲覧専用</small></a></p><details><summary>プラとモコの操作手順を読み返す</summary><div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>練習作品で緑の旗を押そう。表紙から始めると、昼のヒント、夜の「星を見つけた！」、最後に「また明日ね！」と続くよ。</p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-include--practice-1">練習作品で緑の旗を押そう。<a class="term" data-glossary href="../glossary.html#term-cover" title="索引：表紙">表紙</a>から始めると、昼のヒント、夜の「星を見つけた！」、最後に「また明日ね！」と続くよ。</span></p></div>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>止めて、夜の台本の find にある「星を見つけた！」を「金色の一番星だ！」に直そう。</p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-include--practice-2">止めて、夜の<a class="term" data-glossary href="../glossary.html#term-script" title="索引：台本">台本</a>の <a class="term" data-glossary href="../glossary.html#term-find" title="索引：find">find</a> にある「星を見つけた！」を「金色の一番星だ！」に直そう。</span></p></div>
 <figure class="picture blocks"><img src="figures/blocks/include-night.svg" width="1000" height="340" loading="lazy" alt="夜の台本のシーン find。赤い枠は「星を見つけた！」と5秒言うブロック。"></figure>
 <div class="line moko">
-<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p>次は題名。始めに決めることだから「紙芝居の設定」だね。「表紙に出す題名と作者」の「練習作品」だけを「星をさがしに」に直すよ。</p></div>
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-include--practice-3">次は題名。始めに決めることだから「<a class="term" data-glossary href="../glossary.html#term-settings" title="索引：紙芝居の設定">紙芝居の設定</a>」だね。「表紙に出す題名と作者」の「練習作品」だけを「星をさがしに」に直すよ。</span></p></div>
 <figure class="picture blocks"><img src="figures/blocks/include-title.svg" width="564" height="429" loading="lazy" alt="「紙芝居の設定」の中の「表紙に出す題名と作者」が赤い枠で囲まれている。白い欄の title に「練習作品」と入っている。"></figure>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>もう一度、緑の旗から。表紙の題名と、夜の言葉が変わったね！</p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-include--practice-4">もう一度、緑の旗から。表紙の題名と、夜の言葉が変わったね！</span></p></div>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>ここからは、自分で台本を分けてみよう。夜の台本の下にあるシーン bye を、新しい台本へ引っ越すよ。</p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-include--practice-5">ここからは、自分で台本を分けてみよう。夜の台本の下にある<a class="term" data-glossary href="../glossary.html#term-scene" title="索引：シーン">シーン</a> bye を、新しい台本へ引っ越すよ。</span></p></div>
 <figure class="picture blocks"><img src="figures/blocks/include-bye.svg" width="1000" height="661" loading="lazy" alt="夜の台本。シーン find の下にシーン bye がつながり、bye の先頭が赤い枠で囲まれている。"></figure>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>先に、ステージをよけておこう。ステージの右上の四角いボタンから「引出しを自動的に隠す」を選んでね。見たいときは右端の「‹」を押すよ。</p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-include--practice-6">先に、<a class="term" data-glossary href="../glossary.html#term-stage" title="索引：ステージ">ステージ</a>をよけておこう。ステージの右上の四角いボタンから「引出しを自動的に隠す」を選んでね。見たいときは右端の「‹」を押すよ。</span></p></div>
 <div class="line moko">
-<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p>「台本の骨組み」を開いて、一番上の「紙芝居」を出したよ。夜の台本より下の、何もない所に置くね。</p></div>
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-include--practice-7">「台本の骨組み」を開いて、一番上の「<a class="term" data-glossary href="../glossary.html#term-story" title="索引：紙芝居">紙芝居</a>」を出したよ。夜の台本より下の、何もない所に置くね。</span></p></div>
 <figure class="picture"><img src="figures/include-palette.svg" width="480" height="360" loading="lazy" alt="ブロックの一覧で「Kamishibai DSL 4.0」「紙芝居」「台本の骨組み」の順に押し、一番上の「紙芝居」を下の空いた所へ運ぶ。"></figure>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>空の白い欄に end.k4.yml と書こう。これが新しい台本の名前だよ。</p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-include--practice-8">空の白い欄に end.k4.yml と書こう。これが新しい台本の名前だよ。</span></p></div>
 <div class="line moko">
-<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p>シーン bye の「シーン」の文字をつかんで、その下へ。かちっ、とつながった！</p></div>
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-include--practice-9">シーン bye の「シーン」の文字をつかんで、その下へ。かちっ、とつながった！</span></p></div>
 <figure class="picture blocks"><img src="figures/blocks/include-end.svg" width="1000" height="349" loading="lazy" alt="名前が end.k4.yml の「紙芝居 4.0」が赤い枠で囲まれ、その下にシーン bye がつながっている。"></figure>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>次は「ブロックを取り込む」を出して、昼の台本の「ブロックを取り込む」のすぐ下につなごう。</p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-include--practice-10">次は「<a class="term" data-glossary href="../glossary.html#term-block" title="索引：ブロック">ブロック</a>を取り込む」を出して、昼の台本の「ブロックを取り込む」のすぐ下につなごう。</span></p></div>
 <div class="line moko">
-<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p>ここにも同じ名前だね。end.k4.yml と書いたよ。</p></div>
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-include--practice-11">ここにも同じ名前だね。end.k4.yml と書いたよ。</span></p></div>
 <figure class="picture blocks"><img src="figures/blocks/include-names.svg" width="1000" height="869" loading="lazy" alt="上は昼の台本で、二つ目の「ブロックを取り込む」に end.k4.yml とある。下は名前が end.k4.yml の台本で、シーン bye が入っている。赤い枠は同じ名前の二か所。"></figure>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>緑の旗で確かめよう。前と同じように「また明日ね！」まで続けば大成功！</p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-include--practice-12">緑の旗で確かめよう。前と同じように「また明日ね！」まで続けば大成功！</span></p></div>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>『取り込む「紙芝居 4.0」が見つかりません』と出たら、名前が違う合図だよ。二か所の end.k4.yml を一文字ずつ見比べよう。</p></div></details>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-include--practice-13">『取り込む「紙芝居 4.0」が見つかりません』と出たら、名前が違う合図だよ。二か所の end.k4.yml を一文字ずつ見比べよう。</span></p></div></details>
 <h3>自分で組むときのヒント</h3><p>『取り込む「紙芝居 4.0」が見つかりません』と出たら、「ブロックを取り込む」と「紙芝居 4.0」の二つの名前を見比べます。名前が空のままのときや、同じ名前が二つあるときも、直し方が画面に出ます。自分のお話を新しく作るときは、「台本の骨組み」から「紙芝居の設定」と「紙芝居」を一つずつ出します。「紙芝居の設定」の欄は「最初の台本」のままで使えます。始まりの「紙芝居 4.0」は名前の欄を空のままにし、二つ目からは違う名前を付けます。登場人物や表紙は「素材と設定」から出して「紙芝居の設定」の下に、「シーン」は「紙芝居 4.0」の下につなぎます。</p></section>
 <section id="compare"><h2>「紙芝居の設定」と分けた台本の違い</h2><p>どちらもブロックを短く分ける方法ですが、入れるものと使い方が違います。</p>
 
@@ -108,15 +108,15 @@
 <tbody><tr><th scope="row">入れるもの</th><td>素材、登場人物、表紙、終わりのカード</td><td>シーンとセリフ</td></tr><tr><th scope="row">使い方</th><td>置いておくだけ</td><td>「紙芝居 4.0」に名前を付けて「ブロックを取り込む」で読み込む</td></tr><tr><th scope="row">効く範囲</th><td>作品全体</td><td>その台本の中のシーン</td></tr><tr><th scope="row">直すとき</th><td>題名や登場人物を変えたいとき</td><td>その場面のお話を変えたいとき</td></tr></tbody></table></div>
 <p>「紙芝居の設定」にはシーンやセリフを置けません。夜の台本にだけ効く設定も作れません。どこに置いても作品全体の設定になります。</p><p>迷ったら「お話が始まる前に決めること？」と考えましょう。「はい」なら設定、「いいえ」なら台本です。</p></section>
 <section id="check"><h2>確かめよう</h2><h3>自分で確かめる課題</h3><p>シーン bye を end.k4.yml の台本に分け、昼の台本に取り込む。分ける前と同じ順に、昼、夜、「また明日ね！」まで続くことを確認する。</p><p>予想と実際の結果を比べ、図解のみ・実行済み・未実施を区別しましょう。</p><div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>モコも登場人物に加えたい。「紙芝居の設定」と夜の台本、どちらに置く？　それから、夜の台本名を sky.k4.yml に変えたら、ほかのどこを直す？</p></div><details><summary>答えと、うまくいかないときのヒント</summary><div class="line moko">
-<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p>登場人物は始めに決めるから「紙芝居の設定」。名前を変えたら、昼の台本の「ブロックを取り込む」も sky.k4.yml にするよ。シーン名は find のままだね。</p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-include--more-1">モコも登場人物に加えたい。「<a class="term" data-glossary href="../glossary.html#term-settings" title="索引：紙芝居の設定">紙芝居の設定</a>」と夜の<a class="term" data-glossary href="../glossary.html#term-script" title="索引：台本">台本</a>、どちらに置く？　それから、夜の台本名を sky.k4.yml に変えたら、ほかのどこを直す？</span></p></div><details><summary>答えと、うまくいかないときのヒント</summary><div class="line moko">
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-include--more-2">登場人物は始めに決めるから「紙芝居の設定」。名前を変えたら、昼の台本の「<a class="term" data-glossary href="../glossary.html#term-block" title="索引：ブロック">ブロック</a>を取り込む」も sky.k4.yml にするよ。<dfn data-glossary id="dfn-block-include--scene-id"><a class="term" data-glossary href="../glossary.html#term-scene-id" title="索引：シーン名">シーン名</a></dfn>は <a class="term" data-glossary href="../glossary.html#term-find" title="索引：find">find</a> のままだね。</span><small class="term-note"><b>シーン名</b>　台本の中で一つの場面を見分け、行き先に指定するための名前。</small></p></div>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>そう！　「台本の骨組み」には「紙芝居の設定」もあるよ。自分の作品でも、同じように組み立ててみよう。</p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-include--more-3">そう！　「台本の骨組み」には「紙芝居の設定」もあるよ。自分の作品でも、同じように組み立ててみよう。</span></p></div>
 <div class="line moko">
-<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p>設定も分けた台本も一緒に「プロジェクトを保存」で一つのSB3に残すよ。</p></div></details>
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-include--more-4">設定も分けた台本も一緒に「プロジェクトを<a class="term" data-glossary href="../glossary.html#term-save" title="索引：保存">保存</a>」で一つの<a class="term" data-glossary href="../glossary.html#term-sb3" title="索引：SB3">SB3</a>に残すよ。</span></p></div></details>
 <p>変更前の練習作品と比べたいときは、今の作品を別名で保存してから、<a href="#top">ページ上部</a>の練習作品をもう一度開きます。</p>
 <p>できたら、練習作品の「ファイル」→「プロジェクトを保存」で「SB3 ファイル」を選び、自分で名前を付けて保存します。<a href="../index.html#finish">保存した作品を開き直します</a>。</p>
 <p>保存したSB3を開き直して緑の旗が見えないときは、画面上部の<a href="../index.html#open-run-view">「実行画面を開く」の右端の「▾」</a>を押し、<strong>「引出しで表示」</strong>を選びます。右側に実行画面が開きます。</p>
 <p>緑の旗を押し、表紙の「紙芝居を始める」を押して、変えたところを確かめましょう。</p>
 </section>
-<footer><a href="../index.html#finish">第6単元へ</a><span>次へ　<a data-catalog href="macro.html">第8単元　命令のまとまりを作る</a></span></footer></main><script src="../local-links.js"></script><script src="examples.js"></script></body></html>
+<footer><a href="../index.html#finish">第6単元へ</a><span>次へ　<a data-catalog href="macro.html">第8単元　命令のまとまりを作る</a></span></footer><style>li:target,div.action:target{background:var(--hit,#fff3c4);outline:3px solid #f0c24b;border-radius:6px}a.term{color:inherit;text-decoration:underline dotted var(--link,#7051b5) 2px;text-underline-offset:3px}dfn{font-style:normal;font-weight:bold}.term-note{display:block;padding:.4em .7em;margin:.4em 0;border-inline-start:3px solid #9186db;font-size:.92em;line-height:1.65}.term-line:target{outline:2px solid #d8a62c;scroll-margin:5rem}</style><script>function twOpenTarget(){const id=decodeURIComponent(location.hash.slice(1));const t=id&&document.getElementById(id);if(!t)return;for(let e=t.parentElement;e;e=e.parentElement)if(e.tagName==="DETAILS")e.open=true;t.scrollIntoView({block:"center"});}addEventListener("hashchange",twOpenTarget);twOpenTarget();</script></main><script src="../local-links.js"></script><script src="examples.js"></script></body></html>
