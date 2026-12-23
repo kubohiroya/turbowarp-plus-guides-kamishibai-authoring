@@ -120,7 +120,8 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-1
-        text: "練習作品で緑の旗を押そう。表紙から始めると、昼のヒント、夜の「星を見つけた！」、最後に「また明日ね！」と続くよ。"
+        point: panel.code
+        text: "「コード」の場所を確認しよう。操作するのは練習作品のほうだよ。練習作品で緑の旗を押そう。表紙から始めると、昼のヒント、夜の「星を見つけた！」、最後に「また明日ね！」と続くよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

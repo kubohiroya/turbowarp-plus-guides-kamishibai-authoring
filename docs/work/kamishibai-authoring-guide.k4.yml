@@ -99,7 +99,8 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: prepare
-        text: 星の紙芝居を作っている練習作品は閉じずに、講座のページから「検索の見本」を開こう。読むだけでいいよ。
+        point: tutorial.references
+        text: "講座の資料はここから確認できるよ。星の紙芝居を作っている練習作品は閉じずに、講座のページから「検索の見本」を開こう。読むだけでいいよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

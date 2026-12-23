@@ -103,7 +103,8 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-1
-        text: "最初から再生し直して、今度は案内が消えてから右のモコをクリックしてね。"
+        point: editor.stage
+        text: "練習作品では、ステージのここに注目してね。最初から再生し直して、今度は案内が消えてから右のモコをクリックしてね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]

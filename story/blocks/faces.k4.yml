@@ -83,7 +83,8 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-1
-        text: "練習作品でモコの顔と、二人が重なるところを見よう。最初は驚いたモコが手前で、2秒後に笑うよ。"
+        point: editor.stage
+        text: "練習作品では、ステージのここに注目してね。練習作品でモコの顔と、二人が重なるところを見よう。最初は驚いたモコが手前で、2秒後に笑うよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

@@ -108,7 +108,8 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-1
-        text: "練習作品を止めて、find のセリフを「星がこたえてくれた！」に変えよう。クリックのあとにその文が出れば成功だよ。"
+        point: panel.code
+        text: "「コード」の場所を確認しよう。操作するのは練習作品のほうだよ。練習作品を止めて、find のセリフを「星がこたえてくれた！」に変えよう。クリックのあとにその文が出れば成功だよ。"
         figure:
           asset: blocks_pose_find
           alt: "練習作品のシーン find。赤い枠は「夜空に星が光ったよ！」と言うブロック。"

@@ -98,7 +98,8 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: prepare
-        text: 練習作品の「ステージ」の「コード」を開こう。下へスクロールして、紫の「シーン find」を探してね。
+        point: panel.code
+        text: "「コード」の場所を確認しよう。操作するのは練習作品のほうだよ。練習作品の「ステージ」の「コード」を開こう。下へスクロールして、紫の「シーン find」を探してね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

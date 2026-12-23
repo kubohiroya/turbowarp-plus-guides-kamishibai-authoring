@@ -89,7 +89,8 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-1
-        text: "練習作品で緑の旗から始めよう。「星の数は 2」の後の言葉を覚えてね。"
+        point: panel.variables
+        text: "練習作品で変数を探す場所はここだよ。練習作品で緑の旗から始めよう。「星の数は 2」の後の言葉を覚えてね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]

@@ -84,7 +84,8 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-1
-        text: "練習作品は音が出るよ。小さめの音量で始めよう。曲の途中で、短い高い音がどの言葉の前に鳴るか聞いてね。"
+        point: editor.stage
+        text: "練習作品では、ステージのここに注目してね。練習作品は音が出るよ。小さめの音量で始めよう。曲の途中で、短い高い音がどの言葉の前に鳴るか聞いてね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]

@@ -89,7 +89,8 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-1
-        text: "練習作品で空と丘を一度ずつ選ぼう。毎回、緑の旗から始めて「夜になったよ」の次の言葉を比べよう。"
+        point: editor.stage
+        text: "練習作品では、ステージのここに注目してね。練習作品で空と丘を一度ずつ選ぼう。毎回、緑の旗から始めて「夜になったよ」の次の言葉を比べよう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]

@@ -84,7 +84,8 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-1
-        text: "練習作品で「日本語」を選び、次は緑の旗から始め直して「English」を選ぼう。どちらも星を一つ見つけるお話だよ。"
+        point: editor.stage
+        text: "練習作品では、ステージのここに注目してね。練習作品で「日本語」を選び、次は緑の旗から始め直して「English」を選ぼう。どちらも星を一つ見つけるお話だよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

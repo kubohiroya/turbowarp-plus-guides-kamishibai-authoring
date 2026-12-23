@@ -99,7 +99,8 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-1
-        text: "練習作品を止めて「ステージ」の count を開こう。最初の「0 にする」はそのままにしてね。"
+        point: panel.variables
+        text: "練習作品で変数を探す場所はここだよ。練習作品を止めて「ステージ」の count を開こう。最初の「0 にする」はそのままにしてね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]

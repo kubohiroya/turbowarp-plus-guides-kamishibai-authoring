@@ -274,7 +274,8 @@ test('the six lessons and combined player keep the source without editor control
         const options = JSON.parse(config.slice(0, -marker.length));
         assert.deepEqual(options.plusStage, {backdrop: 'original', ...author.stage});
         // Units whose lines carry `point` also name the practice sprite for the popout guide.
-        const {guidePractices, ...presentation} = options.plusPresentation;
+        assert.equal(options.plusPresentation.guideAutoPopout, true);
+        const {guideAutoPopout, guidePractices, ...presentation} = options.plusPresentation;
         assert.equal(!!guidePractices, /^\s+point:/m.test(source), artifact.filename + ': guidePractices follows point');
         for (const binding of Object.values(guidePractices ?? {}) as any[]) assert.ok(project.targets.some((t: any) => t.name === binding.name));
         assert.deepEqual(presentation, {layout: 'chat', history: true, chatTitle: 'プラとモコ',

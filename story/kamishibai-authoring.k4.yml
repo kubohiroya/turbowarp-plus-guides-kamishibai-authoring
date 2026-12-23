@@ -181,7 +181,8 @@ scenes:
         styles:
           - pura
         anchor: kamishibai-authoring-plan__prepare
-        text: この会話の画面は残しておこう。別の作品を開く前に、作りかけのものは保存してね。
+        point: panel.code
+        text: ここが「コード」の場所だよ。この会話の画面は残しておこう。別の作品を開く前に、作りかけのものは保存してね。
         waitFor: advance
     - Pura.say:
         styles:
@@ -423,7 +424,8 @@ scenes:
         styles:
           - pura
         anchor: kamishibai-authoring-scene__prepare
-        text: 第1単元で開いた練習作品に戻ろう。「ステージ」の「コード」で greet を探してね。
+        point: panel.code
+        text: 「コード」の場所を確認しよう。操作するのは練習作品のほうだよ。第1単元で開いた練習作品に戻ろう。「ステージ」の「コード」で greet を探してね。
         waitFor: advance
     - Pura.say:
         styles:
@@ -646,7 +648,8 @@ scenes:
         styles:
           - pura
         anchor: kamishibai-authoring-assets__prepare
-        text: 昼のセリフを書いたタブで、赤い停止ボタンを押そう。「ステージ」で左の絵のアイコン「背景画像」を開こう。
+        point: editor.stage
+        text: 練習作品では、ステージのここに注目してね。昼のセリフを書いたタブで、赤い停止ボタンを押そう。「ステージ」で左の絵のアイコン「背景画像」を開こう。
         waitFor: advance
     - Pura.say:
         styles:
@@ -859,7 +862,8 @@ scenes:
         styles:
           - pura
         anchor: kamishibai-authoring-navigate__prepare
-        text: 練習作品の「ステージ」の「コード」を開こう。下へスクロールして、紫の「シーン find」を探してね。
+        point: panel.code
+        text: 「コード」の場所を確認しよう。操作するのは練習作品のほうだよ。練習作品の「ステージ」の「コード」を開こう。下へスクロールして、紫の「シーン find」を探してね。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1099,7 +1103,8 @@ scenes:
         styles:
           - pura
         anchor: kamishibai-authoring-guide__prepare
-        text: 星の紙芝居を作っている練習作品は閉じずに、講座のページから「検索の見本」を開こう。読むだけでいいよ。
+        point: tutorial.references
+        text: 講座の資料はここから確認できるよ。星の紙芝居を作っている練習作品は閉じずに、講座のページから「検索の見本」を開こう。読むだけでいいよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1318,7 +1323,8 @@ scenes:
         styles:
           - pura
         anchor: kamishibai-authoring-finish__prepare
-        text: 自分で組み立てたタブに戻ろう。ステージのコードに greet と find が縦に並んでいるかな？
+        point: panel.code
+        text: 「コード」の場所を確認しよう。操作するのは練習作品のほうだよ。自分で組み立てたタブに戻ろう。ステージのコードに greet と find が縦に並んでいるかな？
         waitFor: advance
     - Pura.say:
         styles:

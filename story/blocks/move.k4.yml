@@ -84,7 +84,8 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-1
-        text: "練習作品を再生しよう。プラが右へ動く間にゆっくり3まで数えて、その後に背景が切り替わるところを見よう。"
+        point: editor.stage
+        text: "練習作品では、ステージのここに注目してね。練習作品を再生しよう。プラが右へ動く間にゆっくり3まで数えて、その後に背景が切り替わるところを見よう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

@@ -83,7 +83,8 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-1
-        text: "練習作品を再生し、左の星が薄くなって戻るたびに一回と数えよう。右の星は変わらないよ。"
+        point: editor.stage
+        text: "練習作品では、ステージのここに注目してね。練習作品を再生し、左の星が薄くなって戻るたびに一回と数えよう。右の星は変わらないよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
