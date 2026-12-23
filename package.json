@@ -6,12 +6,13 @@
     "node": ">=24"
   },
   "scripts": {
+    "check:glossary": "node scripts/sync-glossary.mjs && node scripts/load-specialist.mjs --check",
     "prepare:app": "node scripts/prepare.ts",
     "build": "node scripts/build.ts",
     "preview": "node scripts/preview.mjs",
     "build:starter": "node scripts/build-starter.ts",
     "build:talk": "node scripts/build-talk-lessons.ts",
-    "check:talk": "node scripts/check-talk-lessons.ts",
+    "check:talk": "npm run check:glossary && node scripts/check-talk-lessons.ts",
     "check:runtimes": "node scripts/check-runtimes.ts",
     "check:launch": "node scripts/check-launch.ts",
     "test:runtimes": "node --test test/check-runtimes.test.ts",

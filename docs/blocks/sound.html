@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../guide.css"><link rel="stylesheet" href="../start.css"><link rel="stylesheet" href="blocks.css"></head>
 <body id="top"><main><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/">TurboWarp Plus プロジェクト</a><span aria-hidden="true" style="opacity:.6">›</span><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/talk-lessons/specialists.html">専門講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="../index.html">講座トップ</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="index.html">ブロック台本編の目次</a></div><div class="trail"><a href="../talk-lessons/index.html" data-catalog>第1〜6単元の会話を読む</a></div>
 <header>
-<h1><span>第19単元</span> 音で星の発見を知らせる</h1><p>背景で流れる曲と、一度だけ鳴る効果音を聞き分けます。効果音を鳴らすタイミングを自分で決めます。</p>
+<h1><span>第19単元</span> 音で星の発見を知らせる</h1><nav class="term-index"><a href="../glossary.html">用語索引（60語）</a></nav><p>背景で流れる曲と、一度だけ鳴る効果音を聞き分けます。効果音を鳴らすタイミングを自分で決めます。</p>
 <div class="start"><p>作りかけの作品は先に保存しましょう。<span data-opening>初めての人は会話と練習作品を一緒に開きましょう。</span> 練習作品は音が出ます。小さな音量で始めましょう。</p>
 <div class="start-links" data-paired><a data-project="sound.sb3" data-tutorial="sound-talk-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;mode=edit&amp;screen=editor&amp;tutorial_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-kamishibai-authoring%2Fblocks%2Fsound-talk-4.0.sb3&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-kamishibai-authoring%2Fblocks%2Fsound.sb3" target="_blank" rel="noopener">プラとモコと一緒に練習を始める</a></div>
     <p data-paired>会話を聞きながら練習作品を編集できます。練習作品を止めても会話は続きます。「講座を終了」で練習作品の実行も止まり、編集した内容は残ります。閉じる前に保存しましょう。</p>
@@ -34,17 +34,17 @@
     <script defer src="../talk-lessons/diagram-index.js"></script>
 <section><h2>どんな仕組み？</h2><p>セリフの前と後では、同じ音でも聞こえ方が変わります。曲を流したまま短い音を重ね、どの言葉を目立たせたいか考えましょう。</p>
 <div class="line moko">
-<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p>目を閉じても、星を見つけた瞬間が分かるといいね。</p></div>
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-sound--motivation-1">目を閉じても、星を見つけた瞬間が分かるといいね。</span></p></div>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>お話の後ろで流れる音楽を BGM、発見を知らせる短い音を効果音にしよう。二つの音はもう練習作品に入っているよ。</p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-sound--motivation-2">お話の後ろで流れる音楽を <dfn data-glossary id="dfn-block-sound--bgm"><a class="term" data-glossary href="../glossary.html#term-bgm" title="索引：BGM">BGM</a></dfn>、発見を知らせる短い音を<dfn data-glossary id="dfn-block-sound--effect"><a class="term" data-glossary href="../glossary.html#term-effect" title="索引：効果音">効果音</a></dfn>にしよう。二つの音はもう練習作品に入っているよ。</span><small class="term-note"><b>BGM</b>　お話の背景に流して、場面の雰囲気を作る音楽。</small><small class="term-note"><b>効果音</b>　星を見つけた瞬間など、出来事を音で伝えるために鳴らす音。</small></p></div>
 <figure><a href="figures/blocks/page-sound.svg" target="_blank" rel="noopener"><img src="figures/blocks/page-sound.svg" width="997" height="1317" alt="紫の追加設定の中に BGM の Walk、二つのセリフの間に「終わるまで音 Bell を鳴らす」があります。"></a><figcaption>紫の追加設定の中に BGM の Walk、二つのセリフの間に「終わるまで音 Bell を鳴らす」があります。　図を押すと拡大できます。</figcaption></figure>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>Walk は繰り返し流れる曲だよ。その上にある追加設定の loop が繰り返し、volume が曲の音量だよ。</p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-sound--feature-1">Walk は繰り返し流れる曲だよ。その上にある追加設定の <dfn data-glossary id="dfn-block-sound--loop"><a class="term" data-glossary href="../glossary.html#term-loop" title="索引：loop">loop</a></dfn> が繰り返し、<dfn data-glossary id="dfn-block-sound--volume"><a class="term" data-glossary href="../glossary.html#term-volume" title="索引：volume">volume</a></dfn> が曲の音量だよ。</span><small class="term-note"><b>loop</b>　曲が終わったら最初から繰り返して再生するかを決める設定。</small><small class="term-note"><b>volume</b>　音楽などをどれくらいの大きさで鳴らすかを決める設定。</small></p></div>
 <figure class="picture blocks"><img src="figures/blocks/sound-bgm.svg" width="997" height="596" loading="lazy" alt="シーン find。赤い枠の追加設定に loop が true、volume が 35 と入り、内側で曲 Walk を流す。その下にセリフ、Bell の音、セリフ、曲を止めるブロックが続く。"></figure>
 <div class="line moko">
-<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p>プラが話している間も、曲は続くんだね。Bell はいつ鳴るの？</p></div>
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-sound--feature-2">プラが話している間も、曲は続くんだね。Bell はいつ鳴るの？</span></p></div>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>「星はどこかな？」の後だよ。「終わるまで音」とあるから、ベルが鳴り終わってから次のセリフが始まるんだ。</p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-sound--feature-3">「星はどこかな？」の後だよ。「終わるまで音」とあるから、ベルが鳴り終わってから次の<a class="term" data-glossary href="../glossary.html#term-speech" title="索引：セリフ">セリフ</a>が始まるんだ。</span></p></div>
 <figure class="picture"><img src="figures/sound.svg" width="480" height="360" loading="lazy" alt="下の段でBGMが流れ続け、上の段ではセリフ、ベル、次のセリフの順に進む。"></figure></section>
 <section id="try"><h2>練習作品を変えてみよう</h2><p class="route">BGM の Walk → 最初のセリフ → Bell → 発見のセリフ → BGM を止める</p>
 <p>練習作品を見ましょう。図と違って見えたら「ステージ」の「コード」を選び、何もない所をドラッグして探します。編集前には赤い停止ボタンを押します。</p>
@@ -57,27 +57,27 @@
 
 
 <details><summary>プラとモコの操作手順を読み返す</summary><div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>練習作品は音が出るよ。小さめの音量で始めよう。曲の途中で、短い高い音がどの言葉の前に鳴るか聞いてね。</p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-sound--practice-1">練習作品は音が出るよ。小さめの音量で始めよう。曲の途中で、短い高い音がどの言葉の前に鳴るか聞いてね。</span></p></div>
 <div class="line moko">
-<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p>「星を見つけた！」の直前だね。次は最初のセリフの前に鳴らしたいな。</p></div>
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-sound--practice-2">「星を見つけた！」の直前だね。次は最初の<a class="term" data-glossary href="../glossary.html#term-speech" title="索引：セリフ">セリフ</a>の前に鳴らしたいな。</span></p></div>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>止めて、まず「星を見つけた！」から下をまとめて横に外そう。残った青い Bell を横に外すと、一つだけ動かせるよ。</p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-sound--practice-3">止めて、まず「星を見つけた！」から下をまとめて横に外そう。残った青い Bell を横に外すと、一つだけ動かせるよ。</span></p></div>
 <figure class="picture blocks"><img src="figures/blocks/sound-bell.svg" width="997" height="596" loading="lazy" alt="シーン find。「星はどこかな？」と「星を見つけた！」の間にある、音 Bell を鳴らすブロックが赤い枠で囲まれている。"></figure>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>「星を見つけた！」から下を「星はどこかな？」の下につなぎ直そう。Bell を紫の枠のすぐ下と最初のセリフの間へ差し込もう。</p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-sound--practice-4">「星を見つけた！」から下を「星はどこかな？」の下につなぎ直そう。Bell を紫の枠のすぐ下と最初のセリフの間へ差し込もう。</span></p></div>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>再生し、最初にベル、その後に質問と発見の順になれば成功だよ。最後は曲も止まるか聞いてみよう。</p></div></details>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-sound--practice-5">再生し、最初にベル、その後に質問と発見の順になれば成功だよ。最後は曲も止まるか聞いてみよう。</span></p></div></details>
 <h3>自分で組むときのヒント</h3><p>つなぐ場所に線が出たところで手を離します。紫の枠の内側には Walk だけを残します。音を出せないときは上から指でたどり、どこでベルを待つか言ってみましょう。</p></section>
 <section id="check"><h2>確かめよう</h2><h3>自分で確かめる課題</h3><p>曲と効果音の役割を区別し、効果音が選んだ時点で一度鳴るか確認する。</p><p>予想と実際の結果を比べ、図解のみ・実行済み・未実施を区別しましょう。</p><div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>ベルの後にセリフが出なくなったら、何を確かめる？</p></div><details><summary>答えと、うまくいかないときのヒント</summary><div class="line moko">
-<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p>外したセリフが find の枠の中につながったか見るよ。末尾の「BGM を止める」も一緒にね。</p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-sound--more-1">ベルの後に<a class="term" data-glossary href="../glossary.html#term-speech" title="索引：セリフ">セリフ</a>が出なくなったら、何を確かめる？</span></p></div><details><summary>答えと、うまくいかないときのヒント</summary><div class="line moko">
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-sound--more-2">外したセリフが <a class="term" data-glossary href="../glossary.html#term-find" title="索引：find">find</a> の枠の中につながったか見るよ。末尾の「<a class="term" data-glossary href="../glossary.html#term-bgm" title="索引：BGM">BGM</a> を止める」も一緒にね。</span></p></div>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p>音だけ聞こえないときは、タブや実行画面の消音表示と Walk、Bell の名前を確認しよう。</p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-sound--more-3">音だけ聞こえないときは、タブや実行画面の消音表示と Walk、Bell の名前を確認しよう。</span></p></div>
 <div class="line moko">
-<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p>同じ音でも置く場所を変えると、発見の合図が始まりの合図になったよ！</p></div></details>
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-sound--more-4">同じ音でも置く場所を変えると、発見の合図が始まりの合図になったよ！</span></p></div></details>
 <p>変更前の練習作品と比べたいときは、今の作品を別名で保存してから、<a href="#top">ページ上部</a>の練習作品をもう一度開きます。</p>
 <p>できたら、練習作品の「ファイル」→「プロジェクトを保存」で「SB3 ファイル」を選び、自分で名前を付けて保存します。<a href="../index.html#finish">保存した作品を開き直します</a>。</p>
 <p>保存したSB3を開き直して緑の旗が見えないときは、画面上部の<a href="../index.html#open-run-view">「実行画面を開く」の右端の「▾」</a>を押し、<strong>「引出しで表示」</strong>を選びます。右側に実行画面が開きます。</p>
 <p>緑の旗を押し、表紙の「紙芝居を始める」を押して、変えたところを確かめましょう。</p>
 </section>
-<footer><a data-catalog href="move.html">第18単元　丘を登って夜にする</a><span>次へ　<a data-catalog href="sparkle.html">第20単元　星をゆっくり点滅させる</a></span></footer></main><script src="../local-links.js"></script><script src="examples.js"></script></body></html>
+<footer><a data-catalog href="move.html">第18単元　丘を登って夜にする</a><span>次へ　<a data-catalog href="sparkle.html">第20単元　星をゆっくり点滅させる</a></span></footer><style>li:target,div.action:target{background:var(--hit,#fff3c4);outline:3px solid #f0c24b;border-radius:6px}a.term{color:inherit;text-decoration:underline dotted var(--link,#7051b5) 2px;text-underline-offset:3px}dfn{font-style:normal;font-weight:bold}.term-note{display:block;padding:.4em .7em;margin:.4em 0;border-inline-start:3px solid #9186db;font-size:.92em;line-height:1.65}.term-line:target{outline:2px solid #d8a62c;scroll-margin:5rem}</style><script>function twOpenTarget(){const id=decodeURIComponent(location.hash.slice(1));const t=id&&document.getElementById(id);if(!t)return;for(let e=t.parentElement;e;e=e.parentElement)if(e.tagName==="DETAILS")e.open=true;t.scrollIntoView({block:"center"});}addEventListener("hashchange",twOpenTarget);twOpenTarget();</script></main><script src="../local-links.js"></script><script src="examples.js"></script></body></html>
