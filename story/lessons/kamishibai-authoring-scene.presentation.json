@@ -62,11 +62,11 @@
         },
         {
           "label": "機能ガイド：Editor Guide",
-          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/editor-guide/"
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/editor-guide/"
         },
         {
           "label": "機能ガイド：保存",
-          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/save/"
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/save/"
         }
       ]
     },
@@ -101,11 +101,11 @@
         },
         {
           "label": "機能ガイド：Editor Guide",
-          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/editor-guide/"
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/editor-guide/"
         },
         {
           "label": "機能ガイド：保存",
-          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/save/"
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/save/"
         }
       ]
     }
