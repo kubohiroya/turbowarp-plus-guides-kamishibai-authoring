@@ -110,7 +110,7 @@ export async function recordTalkBuild(root: string, course: any, lessons: any[])
         '../images/first-story.png', '../images/night-dialog.png', '../images/open-run-view.png', '../work/first-story.sb3', '../work/guide-example.sb3', '../work/' + course.legacyName + '-index.html',
         ...(course.id === 'intro' ? ['specialists.html'] : ['../index.html', 'practice-checks.json']),
         ...lessons.map(({entry}: any) => entry.file), ...(await readdir(path.join(output, 'assets'))).map(file => 'assets/' + file)];
-    await writeFile(path.join(output, 'build-manifest.json'), JSON.stringify({version: 1, issue: 'kubohiroya/turbowarp-plus-guides-intro#5',
+    await writeFile(path.join(output, 'build-manifest.json'), JSON.stringify({version: 1, issue: 'kubohiroya/turbowarp-plus-guides-editor#5',
         course: course.id, lessons: lessons.length,
         sources: Object.fromEntries(await Promise.all(sources.map(async file => [file, sha(await readFile(path.join(root, file)))]))),
         files: Object.fromEntries(await Promise.all(files.map(async file => [file, sha(await readFile(path.join(output, file)))])))}, null, 2) + '\n');

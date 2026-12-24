@@ -115,7 +115,7 @@ Pages の公開元はリポジトリの Settings → Pages → Source で **GitH
 
 切り戻しは台本、生成処理、案内ページ、生成物をまとめて変更前の版に戻します。保存済みの学習者の作品は変更しません。
 
-作品の役割と起動方法の整理は [#23](https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/issues/23) に記録しています。作業範囲は [Intro #5](https://github.com/kubohiroya/turbowarp-plus-guides-intro/issues/5) の講座整備に対応します。[素材とライセンス](NOTICE.md)も参照してください。
+作品の役割と起動方法の整理は [#23](https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/issues/23) に記録しています。作業範囲は [Plus Editor 案内 #5](https://github.com/kubohiroya/turbowarp-plus-guides-editor/issues/5) の講座整備に対応します。[素材とライセンス](NOTICE.md)も参照してください。
 
 [DSL移行の検証記録](verification/dsl-20261213.json)と[画面構成に合わせた文言変更](verification/dsl-wording-changes-20261213.json)を参照できます。
 

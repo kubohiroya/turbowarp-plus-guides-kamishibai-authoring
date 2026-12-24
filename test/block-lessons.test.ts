@@ -361,7 +361,7 @@ test('the costumes swap behind Pura and the ending card returns to the edited ti
 });
 
 test('every tutorial page offers a parent link and a direct route to the upper indexes', async () => {
-    const catalog = 'https://kubohiroya.github.io/turbowarp-plus-guides-intro/talk-lessons/specialists.html';
+    const catalog = 'https://kubohiroya.github.io/turbowarp-plus-packages/courses.html';
     const project = 'https://kubohiroya.github.io/turbowarp-plus-packages/';
     const pages = new Map([
         ['../index.html', catalog],
@@ -376,10 +376,8 @@ test('every tutorial page offers a parent link and a direct route to the upper i
         assert.equal(navs.length, 1, file);
         const links = [...navs[0][1].matchAll(/href="([^"]+)">([^<]+)<\/a>/g)].map(m => [m[1], m[2]]);
         // A breadcrumb: from the list of courses down to the page's own parent.
-        assert.deepEqual(links.slice(0, 2), [
-            [project + 'courses.html', '全講座一覧'],
-            [catalog, '専門講座一覧']
-        ], file);
+        assert.deepEqual(links[0], [catalog, '全講座一覧'], file);
+        assert.ok(!links.some(([url]) => url.endsWith('specialists.html')), file);
         assert.equal(links.at(-1)![0], parent, file);
         // The family header leads to the whole project.
         assert.ok(page.includes(`<turbowarp-plus-header family-only data-guide-family><a href="${project}"`), file);
