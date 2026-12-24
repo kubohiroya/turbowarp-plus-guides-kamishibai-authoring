@@ -205,12 +205,20 @@ scenes:
           - pura
         anchor: kamishibai-authoring-plan__trust
         text: 拡張の確認が出たら、名前と作った人を確かめてね。信頼できるときだけ有効にしよう。
+        figure:
+          asset: result_plan_trust
+          alt: "「確認: この作品は機能拡張を使います」の画面。拡張の名前と製作者が赤い枠で囲まれ、下に「実行しない」「機能拡張を個別に確認」「すべて有効にして実行」のボタンがある。"
+          caption: 拡張の確認：名前・製作者を見てから決める
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: kamishibai-authoring-plan__practice-2
         text: 「ステージ」の「コード」を見よう。一番上の「紙芝居の設定」は用意してあるよ。その下、紫の「シーン greet」の中に青い「背景を Day にする」があれば準備完了！
+        figure:
+          asset: result_plan_practice_2
+          alt: 上に「紙芝居の設定」のかたまり、下に紫の「シーン greet」。その中の青い「背景を Day にする」が赤い枠で囲まれている。
+          caption: 準備ができた画面：「シーン greet」の中に「背景を Day にする」
         waitFor: advance
     - Moko.say:
         styles:
@@ -431,31 +439,51 @@ scenes:
         styles:
           - pura
         anchor: kamishibai-authoring-scene__practice-0
-        text: 長い「登場人物 Pura を…」の緑の部分をつかんで、紫の枠の内側、青い Day のすぐ下に重ねて離そう。
+        text: 長い「登場人物 Pura を…」の文字の所をつかんで（左の絵の所ではつかめないよ）、紫の枠の内側、青い Day のすぐ下に重ねて離そう。
+        figure:
+          asset: result_scene_practice_0
+          alt: 紫の「シーン greet」の枠の内側で、「背景を Day にする」のすぐ下に「登場人物 Pura を…」がつながり、赤い枠で囲まれている。
+          caption: Day のすぐ下につないだ後：紫の枠が広がる
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: kamishibai-authoring-scene__practice-1
         text: 次は「ここにセリフを書く」を含むブロックを、今つないだ登場ブロックの下にはめるよ。
+        figure:
+          asset: result_scene_practice_1
+          alt: 紫の枠の中に、背景、登場、セリフの三つのブロックが縦につながっている。セリフのブロックが赤い枠で囲まれている。
+          caption: セリフもつないだ後：背景 → 登場 → セリフの順
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: kamishibai-authoring-scene__practice-2
         text: 白い文の欄をクリックして、例えば「夜になったら、空の右上を見てね！」と書いてみよう。
+        figure:
+          asset: result_scene_practice_2
+          alt: セリフのブロックの白い欄が「夜になったら、空の右上を見て…」に変わり、赤い枠で囲まれている。
+          caption: 書き替えた後：長い文は、ブロックの中では途中まで見える
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: kamishibai-authoring-scene__play
         text: 緑の旗を押して、タイトルの「紙芝居を始める」を押そう。まず昼の場面だけを試すよ。
+        figure:
+          asset: result_scene_play
+          alt: 実行画面。左上の緑の旗と、題名の下の「紙芝居を始める」が赤い枠で囲まれている。
+          caption: 緑の旗を押し、次に「紙芝居を始める」を押す
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: kamishibai-authoring-scene__practice-3
         text: 昼の空にプラが出て、書いたヒントを言ったよ。短すぎたら、5秒を7秒にしてみよう。
+        figure:
+          asset: result_scene_practice_3
+          alt: 昼の背景にプラが立ち、「夜になったら、空の右上を見てね！」と言っている。
+          caption: 再生した結果：昼の空でプラがヒントを言う
         waitFor: advance
     - goto: kamishibai-authoring-scene__more
   kamishibai-authoring-scene__more:
@@ -656,18 +684,30 @@ scenes:
           - pura
         anchor: kamishibai-authoring-assets__practice-0
         text: 背景の一覧で Night を選ぼう。右上に黄色い星があるかな？
+        figure:
+          asset: result_assets_practice_0
+          alt: 背景の一覧で Night が選ばれ、赤い枠で囲まれている。右の絵は夜空で、右上に黄色い星がある。
+          caption: 「背景画像」で Night を選んだ画面：右上に黄色い星
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: kamishibai-authoring-assets__practice-1
         text: あった！　「選択」の矢印で星をクリックして、「塗りつぶし」で好きな色を選ぶね。
+        figure:
+          asset: result_assets_practice_1
+          alt: 「塗りつぶし」の色がピンクになり、赤い枠で囲まれている。右の絵の星もピンクに変わっている。
+          caption: 星をクリックし、「塗りつぶし」で色を変えた後
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: kamishibai-authoring-assets__practice-2
         text: 名前は Night のままにしよう。Day と Night を交互に選んで、夜だけ星が見えるか確かめてね。
+        figure:
+          asset: result_assets_practice_2
+          alt: 上は Day を選んだ画面で、昼の空に太陽がある。下は Night を選んだ画面で、夜空にピンクの星がある。
+          caption: Day と Night を選び比べる：星があるのは夜だけ
         waitFor: advance
     - Moko.say:
         styles:
@@ -868,20 +908,28 @@ scenes:
     - Pura.say:
         styles:
           - pura
+        anchor: kamishibai-authoring-navigate__practice-2
+        text: 先にオレンジの「シーン find へ移る」を、greet の枠の中、昼のセリフのすぐ下にはめよう。つかむのは文字の所だよ。
+        figure:
+          asset: result_navigate_practice_2
+          alt: 「シーン greet」の枠の中で、セリフのブロックのすぐ下にオレンジの「シーン find へ移る」がつながり、赤い枠で囲まれている。
+          caption: 「シーン find へ移る」は、greet の枠の中のいちばん下
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
         anchor: kamishibai-authoring-navigate__practice-0
-        text: 紫の上の部分をつかんで、夜の場面を丸ごと動かそう。greet の枠の外側、底のすぐ下につなぐよ。
+        text: 次は「シーン find」の文字の所をつかんで、夜の場面を丸ごと動かそう。greet の枠の外側、底のすぐ下につなぐよ。
+        figure:
+          asset: result_navigate_practice_0
+          alt: 紫の「シーン greet」の枠の下に、「シーン find」の枠が縦につながり、左端がそろっている。find の枠が赤い枠で囲まれている。
+          caption: つないだ後：二つの紫の枠の左端がそろう
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: kamishibai-authoring-navigate__practice-1
         text: 紫の枠が縦に二つ並んだ！　find の中は Night、プラの登場、セリフの順だね。
-        waitFor: advance
-    - Pura.say:
-        styles:
-          - pura
-        anchor: kamishibai-authoring-navigate__practice-2
-        text: オレンジの「シーン find へ移る」を、greet の枠の中、昼のセリフのすぐ下にはめよう。
         waitFor: advance
     - Pura.say:
         styles:
@@ -894,12 +942,20 @@ scenes:
           - moko
         anchor: kamishibai-authoring-navigate__night-line
         text: 「テキストを編集」が開いたよ。元の文を消して「右上にピンクの星、見つけた！」と書くね。色は自分の星に合わせるよ。
+        figure:
+          asset: result_navigate_night_line
+          alt: 「テキストを編集」の画面。文の欄に「右上にピンクの星、見つけた！」と書かれている。右下の「保存」が赤い枠で囲まれている。
+          caption: 「テキストを編集」の画面で、文を書き直したところ
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: kamishibai-authoring-navigate__save-night-line
         text: 右下の「保存」を押そう。画面が閉じて、白い欄に新しい言葉が見えたかな？　ここで決まるのはセリフだけ。作品全体は第6単元で保存するよ。
+        figure:
+          asset: result_navigate_save_night_line
+          alt: 「シーン find」の中のセリフの欄が「右上にピンクの星、見つけ…」に変わり、赤い枠で囲まれている。
+          caption: 保存した後：白い欄に新しい言葉が見える
         waitFor: advance
     - Pura.say:
         styles:
@@ -912,6 +968,10 @@ scenes:
           - moko
         anchor: kamishibai-authoring-navigate__practice-3
         text: 昼のヒントのあとで夜になった！　ぼくが選んだ色の星と、答えのセリフが出たよ。
+        figure:
+          asset: result_navigate_practice_3
+          alt: 上は昼の場面で、プラがヒントを言う。下は夜の場面で、右上にピンクの星があり、プラが「右上にピンクの星、見つけた！」と言う。
+          caption: 昼のヒントのあと、自分で塗った星の夜になる
         waitFor: advance
     - goto: kamishibai-authoring-navigate__more
   kamishibai-authoring-navigate__more:
@@ -1123,6 +1183,10 @@ scenes:
           - pura
         anchor: kamishibai-authoring-guide__practice-2
         text: 実際に試すなら、見本の「コピーを作って編集」を押そう。コピーで a のかたまりをクリックすると、検索欄に案内が出るよ。
+        figure:
+          asset: result_guide_practice_2
+          alt: 画面の上の検索欄が枠で囲まれ、すぐ下に「エディタ上部の作品全体からのキーワード検索欄をクリックしてください。」という案内が出ている。
+          caption: a のかたまりをクリックした結果：検索欄を指す案内が出る
         waitFor: advance
     - Moko.say:
         styles:
@@ -1331,6 +1395,10 @@ scenes:
           - pura
         anchor: kamishibai-authoring-finish__practice-0
         text: 「ファイル」から「プロジェクトを保存」を選ぼう。名前の欄が出たら「ぼくの星」と書いてね。
+        figure:
+          asset: result_finish_practice_0
+          alt: 「プロジェクトを保存」の画面。名前の欄に「ぼくの星」と入り、赤い枠で囲まれている。保存先は「SB3 ファイル」が選ばれている。
+          caption: 保存の画面：名前に「ぼくの星」、保存先は「SB3 ファイル」
         waitFor: advance
     - Moko.say:
         styles:
@@ -1367,6 +1435,10 @@ scenes:
           - pura
         anchor: kamishibai-authoring-finish__open-run-view
         text: 画面の上にある「実行画面を開く」の右端の「▾」を押して、「引出しで表示」を選ぼう。右側に実行画面が開くよ。別のウィンドウが開いたら、そちらの左上に緑の旗があるよ。
+        figure:
+          asset: result_finish_open_run_view
+          alt: 「実行画面を開く」の右端の「▾」と、メニューの「引出しで表示」が赤い枠で囲まれている。
+          caption: 「▾」を押して出るメニュー：「引出しで表示」を選ぶ
         waitFor: advance
     - Moko.say:
         styles:
@@ -1462,6 +1534,14 @@ assets:
     kind: costume
     target: Heading
     name: Heading
+  result_plan_practice_2:
+    kind: image
+    file: lessons/figures/results/plan-practice-2.svg
+    delivery: embedded
+  result_plan_trust:
+    kind: image
+    file: lessons/figures/results/plan-trust.svg
+    delivery: embedded
   figure_kamishibai_authoring_plan:
     kind: image
     file: lessons/figures/plan.svg
@@ -1474,30 +1554,94 @@ assets:
     delivery: embedded
     loading: eager
     retention: story
+  result_scene_practice_3:
+    kind: image
+    file: lessons/figures/results/scene-practice-3.svg
+    delivery: embedded
+  result_scene_play:
+    kind: image
+    file: lessons/figures/results/scene-play.svg
+    delivery: embedded
+  result_scene_practice_2:
+    kind: image
+    file: lessons/figures/results/scene-practice-2.svg
+    delivery: embedded
+  result_scene_practice_1:
+    kind: image
+    file: lessons/figures/results/scene-practice-1.svg
+    delivery: embedded
+  result_scene_practice_0:
+    kind: image
+    file: lessons/figures/results/scene-practice-0.svg
+    delivery: embedded
   figure_kamishibai_authoring_scene:
     kind: image
     file: lessons/figures/scene.svg
     delivery: embedded
     loading: eager
     retention: story
+  result_assets_practice_2:
+    kind: image
+    file: lessons/figures/results/assets-practice-2.svg
+    delivery: embedded
+  result_assets_practice_1:
+    kind: image
+    file: lessons/figures/results/assets-practice-1.svg
+    delivery: embedded
+  result_assets_practice_0:
+    kind: image
+    file: lessons/figures/results/assets-practice-0.svg
+    delivery: embedded
   figure_kamishibai_authoring_assets:
     kind: image
     file: lessons/figures/assets.svg
     delivery: embedded
     loading: eager
     retention: story
+  result_navigate_practice_3:
+    kind: image
+    file: lessons/figures/results/navigate-practice-3.svg
+    delivery: embedded
+  result_navigate_save_night_line:
+    kind: image
+    file: lessons/figures/results/navigate-save-night-line.svg
+    delivery: embedded
+  result_navigate_night_line:
+    kind: image
+    file: lessons/figures/results/navigate-night-line.svg
+    delivery: embedded
+  result_navigate_practice_2:
+    kind: image
+    file: lessons/figures/results/navigate-practice-2.svg
+    delivery: embedded
+  result_navigate_practice_0:
+    kind: image
+    file: lessons/figures/results/navigate-practice-0.svg
+    delivery: embedded
   figure_kamishibai_authoring_navigate:
     kind: image
     file: lessons/figures/navigate.svg
     delivery: embedded
     loading: eager
     retention: story
+  result_guide_practice_2:
+    kind: image
+    file: lessons/figures/results/guide-practice-2.svg
+    delivery: embedded
   figure_kamishibai_authoring_guide:
     kind: image
     file: lessons/figures/guide.svg
     delivery: embedded
     loading: eager
     retention: story
+  result_finish_open_run_view:
+    kind: image
+    file: lessons/figures/results/finish-open-run-view.svg
+    delivery: embedded
+  result_finish_practice_0:
+    kind: image
+    file: lessons/figures/results/finish-practice-0.svg
+    delivery: embedded
   figure_kamishibai_authoring_finish:
     kind: image
     file: lessons/figures/finish.svg

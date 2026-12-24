@@ -107,86 +107,110 @@
 <span class="ln" id="L107">107</span>        styles: [pura]
 <span class="ln" id="L108">108</span>        anchor: practice-0
 <span class="ln" id="L109">109</span>        text: 背景の一覧で Night を選ぼう。右上に黄色い星があるかな？
-<span class="ln" id="L110">110</span>        waitFor: advance
-</div><div class="action" id="practice-1"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-assets--practice-1">会話で読む</a><span class="ln" id="L111">111</span>    - Moko.say:
-<span class="ln" id="L112">112</span>        styles: [moko]
-<span class="ln" id="L113">113</span>        anchor: practice-1
-<span class="ln" id="L114">114</span>        text: あった！　「選択」の矢印で星をクリックして、「塗りつぶし」で好きな色を選ぶね。
-<span class="ln" id="L115">115</span>        waitFor: advance
-</div><div class="action" id="practice-2"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-assets--practice-2">会話で読む</a><span class="ln" id="L116">116</span>    - Pura.say:
-<span class="ln" id="L117">117</span>        styles: [pura]
-<span class="ln" id="L118">118</span>        anchor: practice-2
-<span class="ln" id="L119">119</span>        text: 名前は Night のままにしよう。Day と Night を交互に選んで、夜だけ星が見えるか確かめてね。
-<span class="ln" id="L120">120</span>        waitFor: advance
-</div><div class="action" id="practice-3"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-assets--practice-3">会話で読む</a><span class="ln" id="L121">121</span>    - Moko.say:
-<span class="ln" id="L122">122</span>        styles: [moko]
-<span class="ln" id="L123">123</span>        anchor: practice-3
-<span class="ln" id="L124">124</span>        text: できた！　「コード」に戻ると、まだ find は離れているね。次は夜まで再生したいな。
-<span class="ln" id="L125">125</span>        waitFor: advance
-</div><span class="ln" id="L126">126</span>    - goto: more
-<span class="ln" id="L127">127</span><span id="scene-more"></span>  more:
-<span class="ln" id="L128">128</span>    # 4 補足
-<span class="ln" id="L129">129</span>    - stage: board
-<span class="ln" id="L130">130</span>    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
-<span class="ln" id="L131">131</span>    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
-<span class="ln" id="L132">132</span>    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
-<span class="ln" id="L133">133</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n4 &quot;, { variable: more_title }] }] } } }
-<div class="action" id="question"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-assets--question">会話で読む</a><span class="ln" id="L134">134</span>    - Pura.say:
-<span class="ln" id="L135">135</span>        styles: [pura]
-<span class="ln" id="L136">136</span>        anchor: question
-<span class="ln" id="L137">137</span>        text: |-
-<span class="ln" id="L138">138</span>          星の色を変えるのはどこ？
-<span class="ln" id="L139">139</span>          A　ステージの背景 Night
-<span class="ln" id="L140">140</span>          B　プラのコスチューム PuraIdle
-<span class="ln" id="L141">141</span>        waitFor: advance
-</div><div class="action" id="explanation"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-assets--explanation">会話で読む</a><span class="ln" id="L142">142</span>    - Pura.say:
-<span class="ln" id="L143">143</span>        styles: [pura]
-<span class="ln" id="L144">144</span>        anchor: explanation
-<span class="ln" id="L145">145</span>        text: A。星は夜空と同じ絵に入っているよ。
-<span class="ln" id="L146">146</span>        waitFor: advance
-</div><div class="action" id="caution-0"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-assets--caution-0">会話で読む</a><span class="ln" id="L147">147</span>    - Pura.say:
-<span class="ln" id="L148">148</span>        styles: [pura]
-<span class="ln" id="L149">149</span>        anchor: caution-0
-<span class="ln" id="L150">150</span>        text: 絵全体を選んだら、一度余白をクリックして、星の真ん中を選び直そう。
-<span class="ln" id="L151">151</span>        waitFor: advance
-</div><div class="action" id="caution-1"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-assets--caution-1">会話で読む</a><span class="ln" id="L152">152</span>    - Moko.say:
-<span class="ln" id="L153">153</span>        styles: [moko]
-<span class="ln" id="L154">154</span>        anchor: caution-1
-<span class="ln" id="L155">155</span>        text: 色を変えすぎたら「元に戻す」でやり直せるね。
-<span class="ln" id="L156">156</span>        waitFor: advance
-</div><span class="ln" id="L157">157</span>    - Moko.setSkin: MokoCelebrate
-<div class="action" id="takeaway"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-assets--takeaway">会話で読む</a><span class="ln" id="L158">158</span>    - Moko.say:
-<span class="ln" id="L159">159</span>        styles: [moko]
-<span class="ln" id="L160">160</span>        anchor: takeaway
-<span class="ln" id="L161">161</span>        text: 背景はステージ、立ち姿は登場人物。それぞれに名前があるんだ。
-<span class="ln" id="L162">162</span>        waitFor: advance
-</div><span class="ln" id="L163">163</span>bubbleStyles:
-<span class="ln" id="L164">164</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
-<span class="ln" id="L165">165</span>  pura: { fillColor: '#cfe2ff' }
-<span class="ln" id="L166">166</span>  moko: { fillColor: '#d3f1c8' }
-<span class="ln" id="L167">167</span>textStyles:
-<span class="ln" id="L168">168</span>  # 上部の見出し。単元名と場面名は variables から表示します。
-<span class="ln" id="L169">169</span>  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
-<span class="ln" id="L170">170</span>assets:
-<span class="ln" id="L171">171</span>  figure_kamishibai_authoring_assets:
-<span class="ln" id="L172">172</span>    kind: image
-<span class="ln" id="L173">173</span>    file: figures/assets.svg
-<span class="ln" id="L174">174</span>    delivery: embedded
-<span class="ln" id="L175">175</span>    loading: eager
-<span class="ln" id="L176">176</span>    retention: story
-<span class="ln" id="L177">177</span>  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
-<span class="ln" id="L178">178</span>  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
-<span class="ln" id="L179">179</span>  MokoThink: { kind: costume, target: Moko, name: MokoThink }
-<span class="ln" id="L180">180</span>  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
-<span class="ln" id="L181">181</span>  board: { kind: backdrop, name: board }
-<span class="ln" id="L182">182</span>  Heading: { kind: costume, target: Heading, name: Heading }
-<span class="ln" id="L183">183</span>actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
-<span class="ln" id="L184">184</span>cover: { backdrop: board }
-<span class="ln" id="L185">185</span>controls:
-<span class="ln" id="L186">186</span>  keymaps:
-<span class="ln" id="L187">187</span>    tutorial:
-<span class="ln" id="L188">188</span>      ArrowLeft: history.previousAction
-<span class="ln" id="L189">189</span>      ArrowRight: navigation.nextAction
-<span class="ln" id="L190">190</span>      ArrowUp: history.previousScene
-<span class="ln" id="L191">191</span>      ArrowDown: navigation.nextScene
+<span class="ln" id="L110">110</span>        figure:
+<span class="ln" id="L111">111</span>          asset: result_assets_practice_0
+<span class="ln" id="L112">112</span>          alt: &quot;背景の一覧で Night が選ばれ、赤い枠で囲まれている。右の絵は夜空で、右上に黄色い星がある。&quot;
+<span class="ln" id="L113">113</span>          caption: &quot;「背景画像」で Night を選んだ画面：右上に黄色い星&quot;
+<span class="ln" id="L114">114</span>        waitFor: advance
+</div><div class="action" id="practice-1"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-assets--practice-1">会話で読む</a><span class="ln" id="L115">115</span>    - Moko.say:
+<span class="ln" id="L116">116</span>        styles: [moko]
+<span class="ln" id="L117">117</span>        anchor: practice-1
+<span class="ln" id="L118">118</span>        text: あった！　「選択」の矢印で星をクリックして、「塗りつぶし」で好きな色を選ぶね。
+<span class="ln" id="L119">119</span>        figure:
+<span class="ln" id="L120">120</span>          asset: result_assets_practice_1
+<span class="ln" id="L121">121</span>          alt: &quot;「塗りつぶし」の色がピンクになり、赤い枠で囲まれている。右の絵の星もピンクに変わっている。&quot;
+<span class="ln" id="L122">122</span>          caption: &quot;星をクリックし、「塗りつぶし」で色を変えた後&quot;
+<span class="ln" id="L123">123</span>        waitFor: advance
+</div><div class="action" id="practice-2"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-assets--practice-2">会話で読む</a><span class="ln" id="L124">124</span>    - Pura.say:
+<span class="ln" id="L125">125</span>        styles: [pura]
+<span class="ln" id="L126">126</span>        anchor: practice-2
+<span class="ln" id="L127">127</span>        text: 名前は Night のままにしよう。Day と Night を交互に選んで、夜だけ星が見えるか確かめてね。
+<span class="ln" id="L128">128</span>        figure:
+<span class="ln" id="L129">129</span>          asset: result_assets_practice_2
+<span class="ln" id="L130">130</span>          alt: &quot;上は Day を選んだ画面で、昼の空に太陽がある。下は Night を選んだ画面で、夜空にピンクの星がある。&quot;
+<span class="ln" id="L131">131</span>          caption: &quot;Day と Night を選び比べる：星があるのは夜だけ&quot;
+<span class="ln" id="L132">132</span>        waitFor: advance
+</div><div class="action" id="practice-3"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-assets--practice-3">会話で読む</a><span class="ln" id="L133">133</span>    - Moko.say:
+<span class="ln" id="L134">134</span>        styles: [moko]
+<span class="ln" id="L135">135</span>        anchor: practice-3
+<span class="ln" id="L136">136</span>        text: できた！　「コード」に戻ると、まだ find は離れているね。次は夜まで再生したいな。
+<span class="ln" id="L137">137</span>        waitFor: advance
+</div><span class="ln" id="L138">138</span>    - goto: more
+<span class="ln" id="L139">139</span><span id="scene-more"></span>  more:
+<span class="ln" id="L140">140</span>    # 4 補足
+<span class="ln" id="L141">141</span>    - stage: board
+<span class="ln" id="L142">142</span>    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+<span class="ln" id="L143">143</span>    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+<span class="ln" id="L144">144</span>    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+<span class="ln" id="L145">145</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n4 &quot;, { variable: more_title }] }] } } }
+<div class="action" id="question"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-assets--question">会話で読む</a><span class="ln" id="L146">146</span>    - Pura.say:
+<span class="ln" id="L147">147</span>        styles: [pura]
+<span class="ln" id="L148">148</span>        anchor: question
+<span class="ln" id="L149">149</span>        text: |-
+<span class="ln" id="L150">150</span>          星の色を変えるのはどこ？
+<span class="ln" id="L151">151</span>          A　ステージの背景 Night
+<span class="ln" id="L152">152</span>          B　プラのコスチューム PuraIdle
+<span class="ln" id="L153">153</span>        waitFor: advance
+</div><div class="action" id="explanation"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-assets--explanation">会話で読む</a><span class="ln" id="L154">154</span>    - Pura.say:
+<span class="ln" id="L155">155</span>        styles: [pura]
+<span class="ln" id="L156">156</span>        anchor: explanation
+<span class="ln" id="L157">157</span>        text: A。星は夜空と同じ絵に入っているよ。
+<span class="ln" id="L158">158</span>        waitFor: advance
+</div><div class="action" id="caution-0"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-assets--caution-0">会話で読む</a><span class="ln" id="L159">159</span>    - Pura.say:
+<span class="ln" id="L160">160</span>        styles: [pura]
+<span class="ln" id="L161">161</span>        anchor: caution-0
+<span class="ln" id="L162">162</span>        text: 絵全体を選んだら、一度余白をクリックして、星の真ん中を選び直そう。
+<span class="ln" id="L163">163</span>        waitFor: advance
+</div><div class="action" id="caution-1"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-assets--caution-1">会話で読む</a><span class="ln" id="L164">164</span>    - Moko.say:
+<span class="ln" id="L165">165</span>        styles: [moko]
+<span class="ln" id="L166">166</span>        anchor: caution-1
+<span class="ln" id="L167">167</span>        text: 色を変えすぎたら「元に戻す」でやり直せるね。
+<span class="ln" id="L168">168</span>        waitFor: advance
+</div><span class="ln" id="L169">169</span>    - Moko.setSkin: MokoCelebrate
+<div class="action" id="takeaway"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-assets--takeaway">会話で読む</a><span class="ln" id="L170">170</span>    - Moko.say:
+<span class="ln" id="L171">171</span>        styles: [moko]
+<span class="ln" id="L172">172</span>        anchor: takeaway
+<span class="ln" id="L173">173</span>        text: 背景はステージ、立ち姿は登場人物。それぞれに名前があるんだ。
+<span class="ln" id="L174">174</span>        waitFor: advance
+</div><span class="ln" id="L175">175</span>bubbleStyles:
+<span class="ln" id="L176">176</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
+<span class="ln" id="L177">177</span>  pura: { fillColor: '#cfe2ff' }
+<span class="ln" id="L178">178</span>  moko: { fillColor: '#d3f1c8' }
+<span class="ln" id="L179">179</span>textStyles:
+<span class="ln" id="L180">180</span>  # 上部の見出し。単元名と場面名は variables から表示します。
+<span class="ln" id="L181">181</span>  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
+<span class="ln" id="L182">182</span>assets:
+<span class="ln" id="L183">183</span>  result_assets_practice_2:
+<span class="ln" id="L184">184</span>    kind: image
+<span class="ln" id="L185">185</span>    file: figures/results/assets-practice-2.svg
+<span class="ln" id="L186">186</span>    delivery: embedded
+<span class="ln" id="L187">187</span>  result_assets_practice_1:
+<span class="ln" id="L188">188</span>    kind: image
+<span class="ln" id="L189">189</span>    file: figures/results/assets-practice-1.svg
+<span class="ln" id="L190">190</span>    delivery: embedded
+<span class="ln" id="L191">191</span>  result_assets_practice_0:
+<span class="ln" id="L192">192</span>    kind: image
+<span class="ln" id="L193">193</span>    file: figures/results/assets-practice-0.svg
+<span class="ln" id="L194">194</span>    delivery: embedded
+<span class="ln" id="L195">195</span>  figure_kamishibai_authoring_assets:
+<span class="ln" id="L196">196</span>    kind: image
+<span class="ln" id="L197">197</span>    file: figures/assets.svg
+<span class="ln" id="L198">198</span>    delivery: embedded
+<span class="ln" id="L199">199</span>    loading: eager
+<span class="ln" id="L200">200</span>    retention: story
+<span class="ln" id="L201">201</span>  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+<span class="ln" id="L202">202</span>  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+<span class="ln" id="L203">203</span>  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+<span class="ln" id="L204">204</span>  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+<span class="ln" id="L205">205</span>  board: { kind: backdrop, name: board }
+<span class="ln" id="L206">206</span>  Heading: { kind: costume, target: Heading, name: Heading }
+<span class="ln" id="L207">207</span>actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
+<span class="ln" id="L208">208</span>cover: { backdrop: board }
+<span class="ln" id="L209">209</span>controls:
+<span class="ln" id="L210">210</span>  keymaps:
+<span class="ln" id="L211">211</span>    tutorial:
+<span class="ln" id="L212">212</span>      ArrowLeft: history.previousAction
+<span class="ln" id="L213">213</span>      ArrowRight: navigation.nextAction
+<span class="ln" id="L214">214</span>      ArrowUp: history.previousScene
+<span class="ln" id="L215">215</span>      ArrowDown: navigation.nextScene
 </pre><script>const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView({block:"center"});</script></main></html>

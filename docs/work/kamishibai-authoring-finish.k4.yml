@@ -105,6 +105,10 @@ scenes:
         styles: [pura]
         anchor: practice-0
         text: 「ファイル」から「プロジェクトを保存」を選ぼう。名前の欄が出たら「ぼくの星」と書いてね。
+        figure:
+          asset: result_finish_practice_0
+          alt: "「プロジェクトを保存」の画面。名前の欄に「ぼくの星」と入り、赤い枠で囲まれている。保存先は「SB3 ファイル」が選ばれている。"
+          caption: "保存の画面：名前に「ぼくの星」、保存先は「SB3 ファイル」"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -135,6 +139,10 @@ scenes:
         styles: [pura]
         anchor: open-run-view
         text: 画面の上にある「実行画面を開く」の右端の「▾」を押して、「引出しで表示」を選ぼう。右側に実行画面が開くよ。別のウィンドウが開いたら、そちらの左上に緑の旗があるよ。
+        figure:
+          asset: result_finish_open_run_view
+          alt: "「実行画面を開く」の右端の「▾」と、メニューの「引出しで表示」が赤い枠で囲まれている。"
+          caption: "「▾」を押して出るメニュー：「引出しで表示」を選ぶ"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -186,6 +194,14 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_finish_open_run_view:
+    kind: image
+    file: figures/results/finish-open-run-view.svg
+    delivery: embedded
+  result_finish_practice_0:
+    kind: image
+    file: figures/results/finish-practice-0.svg
+    delivery: embedded
   figure_kamishibai_authoring_finish:
     kind: image
     file: figures/finish.svg

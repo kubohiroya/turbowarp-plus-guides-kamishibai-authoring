@@ -103,18 +103,26 @@ scenes:
         waitFor: advance
     - Pura.say:
         styles: [pura]
+        anchor: practice-2
+        text: 先にオレンジの「シーン find へ移る」を、greet の枠の中、昼のセリフのすぐ下にはめよう。つかむのは文字の所だよ。
+        figure:
+          asset: result_navigate_practice_2
+          alt: "「シーン greet」の枠の中で、セリフのブロックのすぐ下にオレンジの「シーン find へ移る」がつながり、赤い枠で囲まれている。"
+          caption: "「シーン find へ移る」は、greet の枠の中のいちばん下"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
         anchor: practice-0
-        text: 紫の上の部分をつかんで、夜の場面を丸ごと動かそう。greet の枠の外側、底のすぐ下につなぐよ。
+        text: 次は「シーン find」の文字の所をつかんで、夜の場面を丸ごと動かそう。greet の枠の外側、底のすぐ下につなぐよ。
+        figure:
+          asset: result_navigate_practice_0
+          alt: "紫の「シーン greet」の枠の下に、「シーン find」の枠が縦につながり、左端がそろっている。find の枠が赤い枠で囲まれている。"
+          caption: "つないだ後：二つの紫の枠の左端がそろう"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-1
         text: 紫の枠が縦に二つ並んだ！　find の中は Night、プラの登場、セリフの順だね。
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        anchor: practice-2
-        text: オレンジの「シーン find へ移る」を、greet の枠の中、昼のセリフのすぐ下にはめよう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -125,11 +133,19 @@ scenes:
         styles: [moko]
         anchor: night-line
         text: 「テキストを編集」が開いたよ。元の文を消して「右上にピンクの星、見つけた！」と書くね。色は自分の星に合わせるよ。
+        figure:
+          asset: result_navigate_night_line
+          alt: "「テキストを編集」の画面。文の欄に「右上にピンクの星、見つけた！」と書かれている。右下の「保存」が赤い枠で囲まれている。"
+          caption: "「テキストを編集」の画面で、文を書き直したところ"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: save-night-line
         text: 右下の「保存」を押そう。画面が閉じて、白い欄に新しい言葉が見えたかな？　ここで決まるのはセリフだけ。作品全体は第6単元で保存するよ。
+        figure:
+          asset: result_navigate_save_night_line
+          alt: "「シーン find」の中のセリフの欄が「右上にピンクの星、見つけ…」に変わり、赤い枠で囲まれている。"
+          caption: "保存した後：白い欄に新しい言葉が見える"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -140,6 +156,10 @@ scenes:
         styles: [moko]
         anchor: practice-3
         text: 昼のヒントのあとで夜になった！　ぼくが選んだ色の星と、答えのセリフが出たよ。
+        figure:
+          asset: result_navigate_practice_3
+          alt: "上は昼の場面で、プラがヒントを言う。下は夜の場面で、右上にピンクの星があり、プラが「右上にピンクの星、見つけた！」と言う。"
+          caption: "昼のヒントのあと、自分で塗った星の夜になる"
         waitFor: advance
     - goto: more
   more:
@@ -186,6 +206,26 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_navigate_practice_3:
+    kind: image
+    file: figures/results/navigate-practice-3.svg
+    delivery: embedded
+  result_navigate_save_night_line:
+    kind: image
+    file: figures/results/navigate-save-night-line.svg
+    delivery: embedded
+  result_navigate_night_line:
+    kind: image
+    file: figures/results/navigate-night-line.svg
+    delivery: embedded
+  result_navigate_practice_2:
+    kind: image
+    file: figures/results/navigate-practice-2.svg
+    delivery: embedded
+  result_navigate_practice_0:
+    kind: image
+    file: figures/results/navigate-practice-0.svg
+    delivery: embedded
   figure_kamishibai_authoring_navigate:
     kind: image
     file: figures/navigate.svg

@@ -107,16 +107,28 @@ scenes:
         styles: [pura]
         anchor: practice-0
         text: 背景の一覧で Night を選ぼう。右上に黄色い星があるかな？
+        figure:
+          asset: result_assets_practice_0
+          alt: "背景の一覧で Night が選ばれ、赤い枠で囲まれている。右の絵は夜空で、右上に黄色い星がある。"
+          caption: "「背景画像」で Night を選んだ画面：右上に黄色い星"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-1
         text: あった！　「選択」の矢印で星をクリックして、「塗りつぶし」で好きな色を選ぶね。
+        figure:
+          asset: result_assets_practice_1
+          alt: "「塗りつぶし」の色がピンクになり、赤い枠で囲まれている。右の絵の星もピンクに変わっている。"
+          caption: "星をクリックし、「塗りつぶし」で色を変えた後"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-2
         text: 名前は Night のままにしよう。Day と Night を交互に選んで、夜だけ星が見えるか確かめてね。
+        figure:
+          asset: result_assets_practice_2
+          alt: "上は Day を選んだ画面で、昼の空に太陽がある。下は Night を選んだ画面で、夜空にピンクの星がある。"
+          caption: "Day と Night を選び比べる：星があるのは夜だけ"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -168,6 +180,18 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_assets_practice_2:
+    kind: image
+    file: figures/results/assets-practice-2.svg
+    delivery: embedded
+  result_assets_practice_1:
+    kind: image
+    file: figures/results/assets-practice-1.svg
+    delivery: embedded
+  result_assets_practice_0:
+    kind: image
+    file: figures/results/assets-practice-0.svg
+    delivery: embedded
   figure_kamishibai_authoring_assets:
     kind: image
     file: figures/assets.svg

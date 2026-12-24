@@ -123,98 +123,114 @@
 <span class="ln" id="L123">123</span>        styles: [pura]
 <span class="ln" id="L124">124</span>        anchor: trust
 <span class="ln" id="L125">125</span>        text: 拡張の確認が出たら、名前と作った人を確かめてね。信頼できるときだけ有効にしよう。
-<span class="ln" id="L126">126</span>        waitFor: advance
-</div><div class="action" id="practice-2"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-plan--practice-2">会話で読む</a><span class="ln" id="L127">127</span>    - Pura.say:
-<span class="ln" id="L128">128</span>        styles: [pura]
-<span class="ln" id="L129">129</span>        anchor: practice-2
-<span class="ln" id="L130">130</span>        text: 「ステージ」の「コード」を見よう。一番上の「紙芝居の設定」は用意してあるよ。その下、紫の「シーン greet」の中に青い「背景を Day にする」があれば準備完了！
-<span class="ln" id="L131">131</span>        waitFor: advance
-</div><div class="action" id="practice-3"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-plan--practice-3">会話で読む</a><span class="ln" id="L132">132</span>    - Moko.say:
-<span class="ln" id="L133">133</span>        styles: [moko]
-<span class="ln" id="L134">134</span>        anchor: practice-3
-<span class="ln" id="L135">135</span>        text: 下に離れたブロックもあるよ。次はこれをつないで、昼のプラに話してもらおう。
-<span class="ln" id="L136">136</span>        waitFor: advance
-</div><span class="ln" id="L137">137</span>    - goto: more
-<span class="ln" id="L138">138</span><span id="scene-more"></span>  more:
-<span class="ln" id="L139">139</span>    # 4 補足
-<span class="ln" id="L140">140</span>    - stage: board
-<span class="ln" id="L141">141</span>    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
-<span class="ln" id="L142">142</span>    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
-<span class="ln" id="L143">143</span>    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
-<span class="ln" id="L144">144</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n4 &quot;, { variable: more_title }] }] } } }
-<div class="action" id="question"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-plan--question">会話で読む</a><span class="ln" id="L145">145</span>    - Pura.say:
-<span class="ln" id="L146">146</span>        styles: [pura]
-<span class="ln" id="L147">147</span>        anchor: question
-<span class="ln" id="L148">148</span>        text: |-
-<span class="ln" id="L149">149</span>          最初にどこを編集する？
-<span class="ln" id="L150">150</span>          A　練習作品のステージ
-<span class="ln" id="L151">151</span>          B　講座のモコのコード
-<span class="ln" id="L152">152</span>          答えを考えてから次へ進もう。
-<span class="ln" id="L153">153</span>        waitFor: advance
-</div><div class="action" id="explanation"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-plan--explanation">会話で読む</a><span class="ln" id="L154">154</span>    - Pura.say:
-<span class="ln" id="L155">155</span>        styles: [pura]
-<span class="ln" id="L156">156</span>        anchor: explanation
-<span class="ln" id="L157">157</span>        text: A。自分の物語は、練習作品の「ステージ」にあるよ。
-<span class="ln" id="L158">158</span>        waitFor: advance
-</div><div class="action" id="caution-0"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-plan--caution-0">会話で読む</a><span class="ln" id="L159">159</span>    - Pura.say:
-<span class="ln" id="L160">160</span>        styles: [pura]
-<span class="ln" id="L161">161</span>        anchor: caution-0
-<span class="ln" id="L162">162</span>        text: コードが空なら、左の一覧で「ステージ」を開こう。下の方にあるよ。
-<span class="ln" id="L163">163</span>        waitFor: advance
-</div><div class="action" id="caution-1"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-plan--caution-1">会話で読む</a><span class="ln" id="L164">164</span>    - Moko.say:
-<span class="ln" id="L165">165</span>        styles: [moko]
-<span class="ln" id="L166">166</span>        anchor: caution-1
-<span class="ln" id="L167">167</span>        text: 会話はお話を聞くところ。練習作品は自分で作るところだね。
-<span class="ln" id="L168">168</span>        waitFor: advance
-</div><div class="action" id="why-script"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-plan--why-script">会話で読む</a><span class="ln" id="L169">169</span>    - Moko.say:
-<span class="ln" id="L170">170</span>        styles: [moko]
-<span class="ln" id="L171">171</span>        anchor: why-script
-<span class="ln" id="L172">172</span>        text: &quot;プラの動きは、プラのところに書くと思ってた。どうして台本にまとめるの？&quot;
-<span class="ln" id="L173">173</span>        waitFor: advance
-</div><div class="action" id="why-script-answer"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-plan--why-script-answer">会話で読む</a><span class="ln" id="L174">174</span>    - Pura.say:
-<span class="ln" id="L175">175</span>        styles: [pura]
-<span class="ln" id="L176">176</span>        anchor: why-script-answer
-<span class="ln" id="L177">177</span>        text: &quot;お話の順番を、一か所で上から読めるからだよ。セリフを足したいときも、入れたい所にはさむだけなんだ。&quot;
-<span class="ln" id="L178">178</span>        waitFor: advance
-</div><span class="ln" id="L179">179</span>    - Moko.setSkin: MokoCelebrate
-<div class="action" id="takeaway"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-plan--takeaway">会話で読む</a><span class="ln" id="L180">180</span>    - Moko.say:
-<span class="ln" id="L181">181</span>        styles: [moko]
-<span class="ln" id="L182">182</span>        anchor: takeaway
-<span class="ln" id="L183">183</span>        text: 昼はヒント、夜は答え。練習作品は開いたままで、第2単元ではプラに話してもらおう！
-<span class="ln" id="L184">184</span>        waitFor: advance
-</div><span class="ln" id="L185">185</span>bubbleStyles:
-<span class="ln" id="L186">186</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
-<span class="ln" id="L187">187</span>  pura: { fillColor: '#cfe2ff' }
-<span class="ln" id="L188">188</span>  moko: { fillColor: '#d3f1c8' }
-<span class="ln" id="L189">189</span>textStyles:
-<span class="ln" id="L190">190</span>  # 上部の見出し。単元名と場面名は variables から表示します。
-<span class="ln" id="L191">191</span>  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
-<span class="ln" id="L192">192</span>assets:
-<span class="ln" id="L193">193</span>  figure_kamishibai_authoring_plan:
-<span class="ln" id="L194">194</span>    kind: image
-<span class="ln" id="L195">195</span>    file: figures/plan.svg
-<span class="ln" id="L196">196</span>    delivery: embedded
-<span class="ln" id="L197">197</span>    loading: eager
-<span class="ln" id="L198">198</span>    retention: story
-<span class="ln" id="L199">199</span>  figure_kamishibai_authoring_screen:
-<span class="ln" id="L200">200</span>    kind: image
-<span class="ln" id="L201">201</span>    file: figures/screen.svg
-<span class="ln" id="L202">202</span>    delivery: embedded
-<span class="ln" id="L203">203</span>    loading: eager
-<span class="ln" id="L204">204</span>    retention: story
-<span class="ln" id="L205">205</span>  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
-<span class="ln" id="L206">206</span>  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
-<span class="ln" id="L207">207</span>  MokoThink: { kind: costume, target: Moko, name: MokoThink }
-<span class="ln" id="L208">208</span>  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
-<span class="ln" id="L209">209</span>  board: { kind: backdrop, name: board }
-<span class="ln" id="L210">210</span>  Heading: { kind: costume, target: Heading, name: Heading }
-<span class="ln" id="L211">211</span>actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
-<span class="ln" id="L212">212</span>cover: { backdrop: board }
-<span class="ln" id="L213">213</span>controls:
-<span class="ln" id="L214">214</span>  keymaps:
-<span class="ln" id="L215">215</span>    tutorial:
-<span class="ln" id="L216">216</span>      ArrowLeft: history.previousAction
-<span class="ln" id="L217">217</span>      ArrowRight: navigation.nextAction
-<span class="ln" id="L218">218</span>      ArrowUp: history.previousScene
-<span class="ln" id="L219">219</span>      ArrowDown: navigation.nextScene
+<span class="ln" id="L126">126</span>        figure:
+<span class="ln" id="L127">127</span>          asset: result_plan_trust
+<span class="ln" id="L128">128</span>          alt: &quot;「確認: この作品は機能拡張を使います」の画面。拡張の名前と製作者が赤い枠で囲まれ、下に「実行しない」「機能拡張を個別に確認」「すべて有効にして実行」のボタンがある。&quot;
+<span class="ln" id="L129">129</span>          caption: &quot;拡張の確認：名前・製作者を見てから決める&quot;
+<span class="ln" id="L130">130</span>        waitFor: advance
+</div><div class="action" id="practice-2"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-plan--practice-2">会話で読む</a><span class="ln" id="L131">131</span>    - Pura.say:
+<span class="ln" id="L132">132</span>        styles: [pura]
+<span class="ln" id="L133">133</span>        anchor: practice-2
+<span class="ln" id="L134">134</span>        text: 「ステージ」の「コード」を見よう。一番上の「紙芝居の設定」は用意してあるよ。その下、紫の「シーン greet」の中に青い「背景を Day にする」があれば準備完了！
+<span class="ln" id="L135">135</span>        figure:
+<span class="ln" id="L136">136</span>          asset: result_plan_practice_2
+<span class="ln" id="L137">137</span>          alt: &quot;上に「紙芝居の設定」のかたまり、下に紫の「シーン greet」。その中の青い「背景を Day にする」が赤い枠で囲まれている。&quot;
+<span class="ln" id="L138">138</span>          caption: &quot;準備ができた画面：「シーン greet」の中に「背景を Day にする」&quot;
+<span class="ln" id="L139">139</span>        waitFor: advance
+</div><div class="action" id="practice-3"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-plan--practice-3">会話で読む</a><span class="ln" id="L140">140</span>    - Moko.say:
+<span class="ln" id="L141">141</span>        styles: [moko]
+<span class="ln" id="L142">142</span>        anchor: practice-3
+<span class="ln" id="L143">143</span>        text: 下に離れたブロックもあるよ。次はこれをつないで、昼のプラに話してもらおう。
+<span class="ln" id="L144">144</span>        waitFor: advance
+</div><span class="ln" id="L145">145</span>    - goto: more
+<span class="ln" id="L146">146</span><span id="scene-more"></span>  more:
+<span class="ln" id="L147">147</span>    # 4 補足
+<span class="ln" id="L148">148</span>    - stage: board
+<span class="ln" id="L149">149</span>    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+<span class="ln" id="L150">150</span>    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+<span class="ln" id="L151">151</span>    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+<span class="ln" id="L152">152</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n4 &quot;, { variable: more_title }] }] } } }
+<div class="action" id="question"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-plan--question">会話で読む</a><span class="ln" id="L153">153</span>    - Pura.say:
+<span class="ln" id="L154">154</span>        styles: [pura]
+<span class="ln" id="L155">155</span>        anchor: question
+<span class="ln" id="L156">156</span>        text: |-
+<span class="ln" id="L157">157</span>          最初にどこを編集する？
+<span class="ln" id="L158">158</span>          A　練習作品のステージ
+<span class="ln" id="L159">159</span>          B　講座のモコのコード
+<span class="ln" id="L160">160</span>          答えを考えてから次へ進もう。
+<span class="ln" id="L161">161</span>        waitFor: advance
+</div><div class="action" id="explanation"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-plan--explanation">会話で読む</a><span class="ln" id="L162">162</span>    - Pura.say:
+<span class="ln" id="L163">163</span>        styles: [pura]
+<span class="ln" id="L164">164</span>        anchor: explanation
+<span class="ln" id="L165">165</span>        text: A。自分の物語は、練習作品の「ステージ」にあるよ。
+<span class="ln" id="L166">166</span>        waitFor: advance
+</div><div class="action" id="caution-0"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-plan--caution-0">会話で読む</a><span class="ln" id="L167">167</span>    - Pura.say:
+<span class="ln" id="L168">168</span>        styles: [pura]
+<span class="ln" id="L169">169</span>        anchor: caution-0
+<span class="ln" id="L170">170</span>        text: コードが空なら、左の一覧で「ステージ」を開こう。下の方にあるよ。
+<span class="ln" id="L171">171</span>        waitFor: advance
+</div><div class="action" id="caution-1"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-plan--caution-1">会話で読む</a><span class="ln" id="L172">172</span>    - Moko.say:
+<span class="ln" id="L173">173</span>        styles: [moko]
+<span class="ln" id="L174">174</span>        anchor: caution-1
+<span class="ln" id="L175">175</span>        text: 会話はお話を聞くところ。練習作品は自分で作るところだね。
+<span class="ln" id="L176">176</span>        waitFor: advance
+</div><div class="action" id="why-script"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-plan--why-script">会話で読む</a><span class="ln" id="L177">177</span>    - Moko.say:
+<span class="ln" id="L178">178</span>        styles: [moko]
+<span class="ln" id="L179">179</span>        anchor: why-script
+<span class="ln" id="L180">180</span>        text: &quot;プラの動きは、プラのところに書くと思ってた。どうして台本にまとめるの？&quot;
+<span class="ln" id="L181">181</span>        waitFor: advance
+</div><div class="action" id="why-script-answer"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-plan--why-script-answer">会話で読む</a><span class="ln" id="L182">182</span>    - Pura.say:
+<span class="ln" id="L183">183</span>        styles: [pura]
+<span class="ln" id="L184">184</span>        anchor: why-script-answer
+<span class="ln" id="L185">185</span>        text: &quot;お話の順番を、一か所で上から読めるからだよ。セリフを足したいときも、入れたい所にはさむだけなんだ。&quot;
+<span class="ln" id="L186">186</span>        waitFor: advance
+</div><span class="ln" id="L187">187</span>    - Moko.setSkin: MokoCelebrate
+<div class="action" id="takeaway"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-plan--takeaway">会話で読む</a><span class="ln" id="L188">188</span>    - Moko.say:
+<span class="ln" id="L189">189</span>        styles: [moko]
+<span class="ln" id="L190">190</span>        anchor: takeaway
+<span class="ln" id="L191">191</span>        text: 昼はヒント、夜は答え。練習作品は開いたままで、第2単元ではプラに話してもらおう！
+<span class="ln" id="L192">192</span>        waitFor: advance
+</div><span class="ln" id="L193">193</span>bubbleStyles:
+<span class="ln" id="L194">194</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
+<span class="ln" id="L195">195</span>  pura: { fillColor: '#cfe2ff' }
+<span class="ln" id="L196">196</span>  moko: { fillColor: '#d3f1c8' }
+<span class="ln" id="L197">197</span>textStyles:
+<span class="ln" id="L198">198</span>  # 上部の見出し。単元名と場面名は variables から表示します。
+<span class="ln" id="L199">199</span>  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
+<span class="ln" id="L200">200</span>assets:
+<span class="ln" id="L201">201</span>  result_plan_practice_2:
+<span class="ln" id="L202">202</span>    kind: image
+<span class="ln" id="L203">203</span>    file: figures/results/plan-practice-2.svg
+<span class="ln" id="L204">204</span>    delivery: embedded
+<span class="ln" id="L205">205</span>  result_plan_trust:
+<span class="ln" id="L206">206</span>    kind: image
+<span class="ln" id="L207">207</span>    file: figures/results/plan-trust.svg
+<span class="ln" id="L208">208</span>    delivery: embedded
+<span class="ln" id="L209">209</span>  figure_kamishibai_authoring_plan:
+<span class="ln" id="L210">210</span>    kind: image
+<span class="ln" id="L211">211</span>    file: figures/plan.svg
+<span class="ln" id="L212">212</span>    delivery: embedded
+<span class="ln" id="L213">213</span>    loading: eager
+<span class="ln" id="L214">214</span>    retention: story
+<span class="ln" id="L215">215</span>  figure_kamishibai_authoring_screen:
+<span class="ln" id="L216">216</span>    kind: image
+<span class="ln" id="L217">217</span>    file: figures/screen.svg
+<span class="ln" id="L218">218</span>    delivery: embedded
+<span class="ln" id="L219">219</span>    loading: eager
+<span class="ln" id="L220">220</span>    retention: story
+<span class="ln" id="L221">221</span>  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+<span class="ln" id="L222">222</span>  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+<span class="ln" id="L223">223</span>  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+<span class="ln" id="L224">224</span>  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+<span class="ln" id="L225">225</span>  board: { kind: backdrop, name: board }
+<span class="ln" id="L226">226</span>  Heading: { kind: costume, target: Heading, name: Heading }
+<span class="ln" id="L227">227</span>actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
+<span class="ln" id="L228">228</span>cover: { backdrop: board }
+<span class="ln" id="L229">229</span>controls:
+<span class="ln" id="L230">230</span>  keymaps:
+<span class="ln" id="L231">231</span>    tutorial:
+<span class="ln" id="L232">232</span>      ArrowLeft: history.previousAction
+<span class="ln" id="L233">233</span>      ArrowRight: navigation.nextAction
+<span class="ln" id="L234">234</span>      ArrowUp: history.previousScene
+<span class="ln" id="L235">235</span>      ArrowDown: navigation.nextScene
 </pre><script>const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView({block:"center"});</script></main></html>

@@ -123,11 +123,19 @@ scenes:
         styles: [pura]
         anchor: trust
         text: 拡張の確認が出たら、名前と作った人を確かめてね。信頼できるときだけ有効にしよう。
+        figure:
+          asset: result_plan_trust
+          alt: "「確認: この作品は機能拡張を使います」の画面。拡張の名前と製作者が赤い枠で囲まれ、下に「実行しない」「機能拡張を個別に確認」「すべて有効にして実行」のボタンがある。"
+          caption: "拡張の確認：名前・製作者を見てから決める"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-2
         text: 「ステージ」の「コード」を見よう。一番上の「紙芝居の設定」は用意してあるよ。その下、紫の「シーン greet」の中に青い「背景を Day にする」があれば準備完了！
+        figure:
+          asset: result_plan_practice_2
+          alt: "上に「紙芝居の設定」のかたまり、下に紫の「シーン greet」。その中の青い「背景を Day にする」が赤い枠で囲まれている。"
+          caption: "準備ができた画面：「シーン greet」の中に「背景を Day にする」"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -190,6 +198,14 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_plan_practice_2:
+    kind: image
+    file: figures/results/plan-practice-2.svg
+    delivery: embedded
+  result_plan_trust:
+    kind: image
+    file: figures/results/plan-trust.svg
+    delivery: embedded
   figure_kamishibai_authoring_plan:
     kind: image
     file: figures/plan.svg

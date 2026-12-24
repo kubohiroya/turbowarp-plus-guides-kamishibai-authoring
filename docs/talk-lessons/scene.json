@@ -210,7 +210,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "長い「登場人物 Pura を…」の緑の部分をつかんで、紫の枠の内側、青い Day のすぐ下に重ねて離そう。",
+          "text": "長い「登場人物 Pura を…」の文字の所をつかんで（左の絵の所ではつかめないよ）、紫の枠の内側、青い Day のすぐ下に重ねて離そう。",
           "placement": {
             "pura": {
               "target": "code.workspace",

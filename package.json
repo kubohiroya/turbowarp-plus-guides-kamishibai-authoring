@@ -6,6 +6,7 @@
     "node": ">=24"
   },
   "scripts": {
+    "figures:screens": "node scripts/render-screen-figures.mjs",
     "check:glossary": "node scripts/sync-glossary.mjs && node scripts/load-specialist.mjs --check",
     "prepare:app": "node scripts/prepare.ts",
     "build": "node scripts/build.ts",
