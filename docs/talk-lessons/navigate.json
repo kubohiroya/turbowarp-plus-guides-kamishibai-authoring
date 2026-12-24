@@ -193,9 +193,24 @@
           ]
         },
         {
+          "id": "practice-2",
+          "actor": "pura",
+          "text": "先にオレンジの「シーン find へ移る」を、greet の枠の中、昼のセリフのすぐ下にはめよう。つかむのは文字の所だよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
           "id": "practice-0",
           "actor": "pura",
-          "text": "紫の上の部分をつかんで、夜の場面を丸ごと動かそう。greet の枠の外側、底のすぐ下につなぐよ。",
+          "text": "次は「シーン find」の文字の所をつかんで、夜の場面を丸ごと動かそう。greet の枠の外側、底のすぐ下につなぐよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -217,21 +232,6 @@
           "id": "practice-1",
           "actor": "moko",
           "text": "紫の枠が縦に二つ並んだ！　find の中は Night、プラの登場、セリフの順だね。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "practice-2",
-          "actor": "pura",
-          "text": "オレンジの「シーン find へ移る」を、greet の枠の中、昼のセリフのすぐ下にはめよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",

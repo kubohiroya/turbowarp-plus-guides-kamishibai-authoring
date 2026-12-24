@@ -109,27 +109,47 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-0
-        text: 長い「登場人物 Pura を…」の緑の部分をつかんで、紫の枠の内側、青い Day のすぐ下に重ねて離そう。
+        text: 長い「登場人物 Pura を…」の文字の所をつかんで（左の絵の所ではつかめないよ）、紫の枠の内側、青い Day のすぐ下に重ねて離そう。
+        figure:
+          asset: result_scene_practice_0
+          alt: "紫の「シーン greet」の枠の内側で、「背景を Day にする」のすぐ下に「登場人物 Pura を…」がつながり、赤い枠で囲まれている。"
+          caption: "Day のすぐ下につないだ後：紫の枠が広がる"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-1
         text: 次は「ここにセリフを書く」を含むブロックを、今つないだ登場ブロックの下にはめるよ。
+        figure:
+          asset: result_scene_practice_1
+          alt: "紫の枠の中に、背景、登場、セリフの三つのブロックが縦につながっている。セリフのブロックが赤い枠で囲まれている。"
+          caption: "セリフもつないだ後：背景 → 登場 → セリフの順"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-2
         text: 白い文の欄をクリックして、例えば「夜になったら、空の右上を見てね！」と書いてみよう。
+        figure:
+          asset: result_scene_practice_2
+          alt: "セリフのブロックの白い欄が「夜になったら、空の右上を見て…」に変わり、赤い枠で囲まれている。"
+          caption: "書き替えた後：長い文は、ブロックの中では途中まで見える"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: play
         text: 緑の旗を押して、タイトルの「紙芝居を始める」を押そう。まず昼の場面だけを試すよ。
+        figure:
+          asset: result_scene_play
+          alt: "実行画面。左上の緑の旗と、題名の下の「紙芝居を始める」が赤い枠で囲まれている。"
+          caption: "緑の旗を押し、次に「紙芝居を始める」を押す"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-3
         text: 昼の空にプラが出て、書いたヒントを言ったよ。短すぎたら、5秒を7秒にしてみよう。
+        figure:
+          asset: result_scene_practice_3
+          alt: "昼の背景にプラが立ち、「夜になったら、空の右上を見てね！」と言っている。"
+          caption: "再生した結果：昼の空でプラがヒントを言う"
         waitFor: advance
     - goto: more
   more:
@@ -176,6 +196,26 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_scene_practice_3:
+    kind: image
+    file: figures/results/scene-practice-3.svg
+    delivery: embedded
+  result_scene_play:
+    kind: image
+    file: figures/results/scene-play.svg
+    delivery: embedded
+  result_scene_practice_2:
+    kind: image
+    file: figures/results/scene-practice-2.svg
+    delivery: embedded
+  result_scene_practice_1:
+    kind: image
+    file: figures/results/scene-practice-1.svg
+    delivery: embedded
+  result_scene_practice_0:
+    kind: image
+    file: figures/results/scene-practice-0.svg
+    delivery: embedded
   figure_kamishibai_authoring_scene:
     kind: image
     file: figures/scene.svg

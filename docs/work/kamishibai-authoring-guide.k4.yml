@@ -116,6 +116,10 @@ scenes:
         styles: [pura]
         anchor: practice-2
         text: 実際に試すなら、見本の「コピーを作って編集」を押そう。コピーで a のかたまりをクリックすると、検索欄に案内が出るよ。
+        figure:
+          asset: result_guide_practice_2
+          alt: "画面の上の検索欄が枠で囲まれ、すぐ下に「エディタ上部の作品全体からのキーワード検索欄をクリックしてください。」という案内が出ている。"
+          caption: "a のかたまりをクリックした結果：検索欄を指す案内が出る"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -172,6 +176,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_guide_practice_2:
+    kind: image
+    file: figures/results/guide-practice-2.svg
+    delivery: embedded
   figure_kamishibai_authoring_guide:
     kind: image
     file: figures/guide.svg

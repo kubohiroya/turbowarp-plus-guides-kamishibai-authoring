@@ -36,20 +36,20 @@
     "scripts/cast-art.ts": "e62851cb59a1f8a56f44b00d2f5ce16848764dd4cfd3bf314ed6a6488f99ed6d",
     "scripts/block-lessons.ts": "362af95016d41d60d9d2baad014f3013d754e7bff8104d929f4700d34fff814d",
     "story/course.json": "3af84a9fd6785ee9371d6211623a7bb2bf951c858a15072acb814bbaa9b3a8aa",
-    "story/lessons/kamishibai-authoring-plan.k4.yml": "19385cacfa17d0b3a72001a65618e6c345702f0b4b1339d19c9b31b77fca2c57",
-    "story/lessons/kamishibai-authoring-scene.k4.yml": "f52ba8bbc3204e7560afe55bfa93703422f72dedd8dd9ec7cec2ceb00ff4cb90",
-    "story/lessons/kamishibai-authoring-assets.k4.yml": "caba84f4df4d0251a57f584d54ea06d4414836971597e1efb030bc15837673c6",
-    "story/lessons/kamishibai-authoring-navigate.k4.yml": "b4877f109ae978867b5eeda4072690d7ef29efeeab671d84ee0e50afcb9029b8",
-    "story/lessons/kamishibai-authoring-guide.k4.yml": "38a9c2922d4764c86930c76603c8fce8b1eb0964ebe55f84cfeb55a1f2ee385e",
-    "story/lessons/kamishibai-authoring-finish.k4.yml": "9410ffa6a3faf89e8bcd5608dfb1ce72a3d2424c5911c1df27f1b600bb5e788a",
-    "story/kamishibai-authoring.k4.yml": "5485105072ff50e490ea2a5775f48bea0f4b4d7090ca9986e562839a2806451c"
+    "story/lessons/kamishibai-authoring-plan.k4.yml": "c4d0ad87493aa1bb99ff26721ea0e03ebb777f5675f855c93b510fdb26e732d3",
+    "story/lessons/kamishibai-authoring-scene.k4.yml": "456fae00e55e5822a974fc5a2a12bcba39c3672d084e431c516e444e71e93fbb",
+    "story/lessons/kamishibai-authoring-assets.k4.yml": "1f91c86594acda0dc31b8291db2c4c26e488543135632934a58a3d60589c93f5",
+    "story/lessons/kamishibai-authoring-navigate.k4.yml": "1e80cfa9821ba1a64be7a1a0bff97794436a42951b2c4abd6e3d5ff40b9a540f",
+    "story/lessons/kamishibai-authoring-guide.k4.yml": "6695abca00c41785841652b03abae06e5f0934f9d4df809dc350679b48b1f325",
+    "story/lessons/kamishibai-authoring-finish.k4.yml": "102ede442442f2f9f9e53b0df68f124bf1ffdf906814e75dc5f1efa71858bd3f",
+    "story/kamishibai-authoring.k4.yml": "ce280d16a451739e6467c94d1d54b683108daa1b4199ed9fd2dda6118635b448"
   },
   "artifact": {
     "filename": "kamishibai-authoring-4.0.sb3",
-    "bytes": 240543,
-    "sha256": "89fdde8187f59a7f97644b336a64a7963787083b42967fe36ef2ef10ef3a3b17",
+    "bytes": 520542,
+    "sha256": "4e5d531b954a98d7bc7eac67d8aa0a81571961d14a2e4cbc6ac0333dc67ddb9f",
     "source": "story/kamishibai-authoring.k4.yml",
-    "sourceSha256": "5485105072ff50e490ea2a5775f48bea0f4b4d7090ca9986e562839a2806451c",
+    "sourceSha256": "ce280d16a451739e6467c94d1d54b683108daa1b4199ed9fd2dda6118635b448",
     "sections": 24,
     "speeches": 122,
     "targets": [
@@ -63,10 +63,10 @@
   "artifacts": [
     {
       "filename": "kamishibai-authoring-plan-4.0.sb3",
-      "bytes": 135788,
-      "sha256": "6c9482e712bccd52ab4ba2e66bfafb70967a5d230bad3fab3106a1e41830f8b4",
+      "bytes": 152916,
+      "sha256": "8a09d5fa77793523c14315afd296051c30628f571ca4761c7f94b3fc903d6082",
       "source": "story/lessons/kamishibai-authoring-plan.k4.yml",
-      "sourceSha256": "19385cacfa17d0b3a72001a65618e6c345702f0b4b1339d19c9b31b77fca2c57",
+      "sourceSha256": "c4d0ad87493aa1bb99ff26721ea0e03ebb777f5675f855c93b510fdb26e732d3",
       "sections": 4,
       "speeches": 21,
       "targets": [
@@ -79,10 +79,10 @@
     },
     {
       "filename": "kamishibai-authoring-scene-4.0.sb3",
-      "bytes": 97464,
-      "sha256": "6fb8381bf95062f54903aa9fec8c3ad480d2fd2edbc680f807ea663ed688d920",
+      "bytes": 182529,
+      "sha256": "30cbe2fc3a6419c272c597ef8872eaad00f941b1778dcf5f79ce65fb5e605db5",
       "source": "story/lessons/kamishibai-authoring-scene.k4.yml",
-      "sourceSha256": "f52ba8bbc3204e7560afe55bfa93703422f72dedd8dd9ec7cec2ceb00ff4cb90",
+      "sourceSha256": "456fae00e55e5822a974fc5a2a12bcba39c3672d084e431c516e444e71e93fbb",
       "sections": 4,
       "speeches": 20,
       "targets": [
@@ -95,10 +95,10 @@
     },
     {
       "filename": "kamishibai-authoring-assets-4.0.sb3",
-      "bytes": 92829,
-      "sha256": "59f3afbada1b08ce0f871b3dfe99f852188e9ce9dc021ada54be86ab9a99611c",
+      "bytes": 131226,
+      "sha256": "b6530073feda72030d95c4fa0395604e23f99ef4975bca4138160e5f83f2ea21",
       "source": "story/lessons/kamishibai-authoring-assets.k4.yml",
-      "sourceSha256": "caba84f4df4d0251a57f584d54ea06d4414836971597e1efb030bc15837673c6",
+      "sourceSha256": "1f91c86594acda0dc31b8291db2c4c26e488543135632934a58a3d60589c93f5",
       "sections": 4,
       "speeches": 18,
       "targets": [
@@ -111,10 +111,10 @@
     },
     {
       "filename": "kamishibai-authoring-navigate-4.0.sb3",
-      "bytes": 108353,
-      "sha256": "0839e957bd6b185229833d6b75f81b2d4a3de7d98fcbeaea47d527d6c9319428",
+      "bytes": 230898,
+      "sha256": "c671fe30ad93f048149c7614f575f12e0bd962f4af1333c68e0172a2e890c5eb",
       "source": "story/lessons/kamishibai-authoring-navigate.k4.yml",
-      "sourceSha256": "b4877f109ae978867b5eeda4072690d7ef29efeeab671d84ee0e50afcb9029b8",
+      "sourceSha256": "1e80cfa9821ba1a64be7a1a0bff97794436a42951b2c4abd6e3d5ff40b9a540f",
       "sections": 4,
       "speeches": 22,
       "targets": [
@@ -127,10 +127,10 @@
     },
     {
       "filename": "kamishibai-authoring-guide-4.0.sb3",
-      "bytes": 103793,
-      "sha256": "e4b523724e6204912c683f72317f1cac353f83f524c66721e3cdb1413d76db71",
+      "bytes": 119454,
+      "sha256": "e9b9f18ef584b1f20835334296e8b40365ff4957128b5d5e52ea2543c90bd574",
       "source": "story/lessons/kamishibai-authoring-guide.k4.yml",
-      "sourceSha256": "38a9c2922d4764c86930c76603c8fce8b1eb0964ebe55f84cfeb55a1f2ee385e",
+      "sourceSha256": "6695abca00c41785841652b03abae06e5f0934f9d4df809dc350679b48b1f325",
       "sections": 4,
       "speeches": 19,
       "targets": [
@@ -143,10 +143,10 @@
     },
     {
       "filename": "kamishibai-authoring-finish-4.0.sb3",
-      "bytes": 98606,
-      "sha256": "7dee725099499ffb4d6bf231f922b47ff891d67694970740103693d968efe30a",
+      "bytes": 105114,
+      "sha256": "7b4de77d3b9546f9915c0bd1fe2043053cb91176ea9bd0e8bde6397824ce830e",
       "source": "story/lessons/kamishibai-authoring-finish.k4.yml",
-      "sourceSha256": "9410ffa6a3faf89e8bcd5608dfb1ce72a3d2424c5911c1df27f1b600bb5e788a",
+      "sourceSha256": "102ede442442f2f9f9e53b0df68f124bf1ffdf906814e75dc5f1efa71858bd3f",
       "sections": 4,
       "speeches": 22,
       "targets": [
@@ -159,10 +159,10 @@
     },
     {
       "filename": "kamishibai-authoring-4.0.sb3",
-      "bytes": 240543,
-      "sha256": "89fdde8187f59a7f97644b336a64a7963787083b42967fe36ef2ef10ef3a3b17",
+      "bytes": 520542,
+      "sha256": "4e5d531b954a98d7bc7eac67d8aa0a81571961d14a2e4cbc6ac0333dc67ddb9f",
       "source": "story/kamishibai-authoring.k4.yml",
-      "sourceSha256": "5485105072ff50e490ea2a5775f48bea0f4b4d7090ca9986e562839a2806451c",
+      "sourceSha256": "ce280d16a451739e6467c94d1d54b683108daa1b4199ed9fd2dda6118635b448",
       "sections": 24,
       "speeches": 122,
       "targets": [
