@@ -96,11 +96,19 @@ scenes:
         anchor: practice-1
         point: editor.stage
         text: "練習作品では、ステージのここに注目してね。練習作品で「空を探す」を押そう。プラの「空の星だ！」を読んだら、緑の旗から始め直して「丘を探す」も押そう。"
+        figure:
+          asset: result_choice_practice_1
+          alt: "昼の背景の下のほうに、「空を探す」と「丘を探す」のボタンが縦に並んでいる。"
+          caption: "最初の画面：二つのボタンから選ぶ"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-2
         text: "今度はモコが「丘の星だ！」と言ったよ。"
+        figure:
+          asset: result_choice_practice_2
+          alt: "夜の背景でモコが「丘の星だ！」と言っている。"
+          caption: "「丘を探す」を押した結果"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -115,6 +123,10 @@ scenes:
         styles: [pura]
         anchor: practice-4
         text: "確定して再生し、「空を見上げる」を押してみよう。プラが同じ「空の星だ！」と言えば成功だよ。"
+        figure:
+          asset: result_choice_practice_4
+          alt: "上はボタンが「空を見上げる」に変わった画面、下はそれを押した後で、プラが「空の星だ！」と言っている。"
+          caption: "言葉だけを替えた結果：ボタンは変わり、行き先は同じ"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -160,6 +172,21 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_choice_practice_4:
+    kind: image
+    file: figures/results/choice-practice-4.svg
+    delivery: embedded
+    loading: eager
+  result_choice_practice_2:
+    kind: image
+    file: figures/results/choice-practice-2.svg
+    delivery: embedded
+    loading: eager
+  result_choice_practice_1:
+    kind: image
+    file: figures/results/choice-practice-1.svg
+    delivery: embedded
+    loading: eager
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_choice_choose:
     kind: image

@@ -90,6 +90,10 @@ scenes:
         anchor: practice-1
         point: editor.stage
         text: "練習作品では、ステージのここに注目してね。練習作品を再生し、「一番星」→「右上を見てね」→「二番星」→「丘の上だよ」と出るのを見よう。"
+        figure:
+          asset: result_list_practice_1
+          alt: "上でプラが「一番星」、下で「右上を見てね」と言っている。"
+          caption: "最初の一組：名前の次にヒント"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -109,6 +113,10 @@ scenes:
         styles: [pura]
         anchor: practice-4
         text: "確定して最初から再生しよう。三番星のヒントまで、名前とヒントが交互に合計6回出たら成功だよ。"
+        figure:
+          asset: result_list_practice_4
+          alt: "上でプラが「三番星」、下で「左を見てね」と言っている。"
+          caption: "三組にした結果：三番星のヒントまで読む"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -154,6 +162,16 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_list_practice_4:
+    kind: image
+    file: figures/results/list-practice-4.svg
+    delivery: embedded
+    loading: eager
+  result_list_practice_1:
+    kind: image
+    file: figures/results/list-practice-1.svg
+    delivery: embedded
+    loading: eager
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_list_foreach:
     kind: image

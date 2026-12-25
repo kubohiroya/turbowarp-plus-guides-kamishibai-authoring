@@ -60,9 +60,10 @@ ${figures(index)}
 ${chapters.map(([anchor, label, intro], i) => `<h2 id="${anchor}">${label}</h2><p>${intro}</p>
 <div class="cards">${units.slice(i * 6, i * 6 + 6).map(unit => `<article><h3>${link(unit)}</h3><p>${html(unit.manifest.summary)}</p><b>${html(guides[unit.id].path)}</b></article>`).join('\n')}</div>`).join('\n')}`));
     // The block figures come from npm run figures:blocks and are published beside the pages.
-    await mkdir(path.join(root, 'docs/blocks/figures/blocks'), {recursive: true});
+    // The pictures of the screen after each step come from npm run figures:screens.
+    for (const kind of ['blocks', 'results']) await mkdir(path.join(root, 'docs/blocks/figures', kind), {recursive: true});
     for (const {document} of units) for (const {file} of speechFigures(document).values()) {
-        if (!file.startsWith('figures/blocks/')) continue;
+        if (!/^figures\/(blocks|results)\//.test(file)) continue;
         const svg = await readFile(path.join(root, 'story/blocks', file), 'utf8');
         const [, width, height] = svg.match(/^<svg[^>]* width="(\d+)" height="(\d+)"/)!;
         sizes.set(file, [Number(width), Number(height)]);

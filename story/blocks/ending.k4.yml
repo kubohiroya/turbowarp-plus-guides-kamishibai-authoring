@@ -90,6 +90,10 @@ scenes:
         anchor: practice-1
         point: editor.stage
         text: "練習作品では、ステージのここに注目してね。練習作品の緑の旗を押そう。表紙に「練習作品」と出たら、その下の「紙芝居を始める」を押そう。「星を見つけた！」の後は何も押さず、「おしまい」から表紙に戻るのを待とう。"
+        figure:
+          asset: result_ending_practice_1
+          alt: "上は題名「練習作品」の表紙、下は「おしまい」のカードが出た画面。"
+          caption: "表紙と、終わりのカード"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -104,6 +108,10 @@ scenes:
         styles: [moko]
         anchor: practice-3
         text: "背景の Day が入った「表紙」はそのままにするんだね。"
+        figure:
+          asset: result_ending_practice_3
+          alt: "「表紙に出す題名と作者」の欄が {\"title\":\"プラと星の丘\"} になり、赤い枠で囲まれている。すぐ上の「表紙」は Day のまま。"
+          caption: "題名を替えた後：背景の Day はそのまま"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -118,6 +126,10 @@ scenes:
         styles: [pura]
         anchor: practice-5
         text: "最後の一言が約5秒見えて最初の画面に戻ったら、同じ方法でもう一度始めよう。最初のセリフを読めたら完成だよ。"
+        figure:
+          asset: result_ending_practice_5
+          alt: "上は題名「プラと星の丘」の表紙、下は「また会おうね」のカードが出た画面。"
+          caption: "両方を替えた結果"
         waitFor: advance
     - goto: more
   more:
@@ -158,6 +170,21 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_ending_practice_5:
+    kind: image
+    file: figures/results/ending-practice-5.svg
+    delivery: embedded
+    loading: eager
+  result_ending_practice_3:
+    kind: image
+    file: figures/results/ending-practice-3.svg
+    delivery: embedded
+    loading: eager
+  result_ending_practice_1:
+    kind: image
+    file: figures/results/ending-practice-1.svg
+    delivery: embedded
+    loading: eager
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_ending_config:
     kind: image

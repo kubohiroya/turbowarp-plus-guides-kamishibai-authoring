@@ -74,12 +74,13 @@
 
 ### 操作した後の画面の図
 
-第1〜6単元の会話では、操作の結果を、実際の画面を写したSVGの図で見せます。
+会話では、操作の結果を、実際の画面を写したSVGの図で見せます。
 
-- 定義は `scripts/screen-figures.mjs` です。練習作品を会話の順に操作し、写す範囲と、図の中に出ているはずの文字を書きます。
-- `npm run figures:screens -- 単元ID` が、実際の Plus Editor を操作して `story/lessons/figures/results/` に描きます。書いた文字が画面になければ止まります。先に `npm i --no-save playwright` が要ります。
+- 定義は、第1〜6単元が `scripts/screen-figures.mjs`、第7〜25単元が `scripts/block-screen-figures.mjs` です。練習作品を会話の順に操作し、写す範囲と、図の中に出ているはずの文字を書きます。
+- `npm run figures:screens -- 単元ID` が、実際の Plus Editor を操作して `story/lessons/figures/results/`（第7〜25単元は `story/blocks/figures/results/`）に描きます。第7〜25単元の単元IDは `include` や `ending` のように書きます。書いた文字が画面になければ止まります。先に `npm i --no-save playwright` が要ります。
 - 初回は台本に `figure` と `assets` も書き込みます。その後に `npm run build` をします。
 - ブロックは文字の所をつかみます。左の絵の所ではつかめません。オレンジの移動ブロックは、`find` の枠より先につなぎます（後にすると枠の後ろに隠れます）。
+- 表紙の下のほうには作者名と連絡先が出ます。表紙の図は、題名とボタンのある上のほうだけを写します。
 
 ## 生成物と依存
 

@@ -90,218 +90,245 @@
 <span class="ln" id="L90">90</span>        anchor: practice-1
 <span class="ln" id="L91">91</span>        point: editor.stage
 <span class="ln" id="L92">92</span>        text: &quot;練習作品では、ステージのここに注目してね。練習作品を再生し、右のモコが上に動いて戻ってから、次の言葉が出るか見よう。&quot;
-<span class="ln" id="L93">93</span>        waitFor: advance
-</div><div class="action" id="practice-2"><a class="say" href="../../blocks/signal.html#block-signal--practice-2">会話で読む</a><span class="ln" id="L94">94</span>    - Pura.say:
-<span class="ln" id="L95">95</span>        styles: [pura]
-<span class="ln" id="L96">96</span>        anchor: practice-2
-<span class="ln" id="L97">97</span>        text: &quot;止めて、ステージの find の中で「を送って待つ」の jump を半角小文字の step に替えよう。&quot;
-<span class="ln" id="L98">98</span>        figure:
-<span class="ln" id="L99">99</span>          asset: blocks_signal_send
-<span class="ln" id="L100">100</span>          alt: &quot;シーン find。「モコ、お願い！」と言ったあと、赤い枠の「jump を送って待つ」があり、その下に「もどってきたね！」と言うブロックがある。&quot;
-<span class="ln" id="L101">101</span>          caption: &quot;合図を送って待つ（赤い枠）&quot;
-<span class="ln" id="L102">102</span>        waitFor: advance
-</div><div class="action" id="practice-3"><a class="say" href="../../blocks/signal.html#block-signal--practice-3">会話で読む</a><span class="ln" id="L103">103</span>    - Moko.say:
-<span class="ln" id="L104">104</span>        styles: [moko]
-<span class="ln" id="L105">105</span>        anchor: practice-3
-<span class="ln" id="L106">106</span>        text: &quot;セリフの「モコ、お願い！」は変えなくていいんだね。&quot;
-<span class="ln" id="L107">107</span>        waitFor: advance
-</div><div class="action" id="practice-4"><a class="say" href="../../blocks/signal.html#block-signal--practice-4">会話で読む</a><span class="ln" id="L108">108</span>    - Pura.say:
-<span class="ln" id="L109">109</span>        styles: [pura]
-<span class="ln" id="L110">110</span>        anchor: practice-4
-<span class="ln" id="L111">111</span>        text: &quot;再生し、モコが左に寄って元の位置に戻れば成功だよ。最後のセリフが出る時も見てね。&quot;
-<span class="ln" id="L112">112</span>        waitFor: advance
-</div><div class="action" id="practice-5"><a class="say" href="../../blocks/signal.html#block-signal--practice-5">会話で読む</a><span class="ln" id="L113">113</span>    - Pura.say:
-<span class="ln" id="L114">114</span>        styles: [pura]
-<span class="ln" id="L115">115</span>        anchor: practice-5
-<span class="ln" id="L116">116</span>        text: &quot;赤い停止ボタンを押し、左の一覧の Moko をダブルクリックしよう。右側のコードで jump と step を受け取る二つのまとまりを探そう。&quot;
-<span class="ln" id="L117">117</span>        waitFor: advance
-</div><div class="action" id="practice-return"><a class="say" href="../../blocks/signal.html#block-signal--practice-return">会話で読む</a><span class="ln" id="L118">118</span>    - Moko.say:
-<span class="ln" id="L119">119</span>        styles: [moko]
-<span class="ln" id="L120">120</span>        anchor: practice-return
-<span class="ln" id="L121">121</span>        text: &quot;ぼくのコードに変わっても、実行画面と緑の旗は見えたままだね。&quot;
-<span class="ln" id="L122">122</span>        waitFor: advance
-</div><div class="action" id="practice-replay"><a class="say" href="../../blocks/signal.html#block-signal--practice-replay">会話で読む</a><span class="ln" id="L123">123</span>    - Pura.say:
-<span class="ln" id="L124">124</span>        styles: [pura]
-<span class="ln" id="L125">125</span>        anchor: practice-replay
-<span class="ln" id="L126">126</span>        text: &quot;コードを開いたまま、実行画面の緑の旗を押そう。もう一度始めて、モコが左に動くか見よう。&quot;
-<span class="ln" id="L127">127</span>        waitFor: advance
-</div><span class="ln" id="L128">128</span>    - goto: more
-<span class="ln" id="L129">129</span><span id="scene-more"></span>  more:
-<span class="ln" id="L130">130</span>    - stage: board
-<span class="ln" id="L131">131</span>    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
-<span class="ln" id="L132">132</span>    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
-<span class="ln" id="L133">133</span>    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
-<span class="ln" id="L134">134</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n4 &quot;, { variable: more_title }] }] } } }
-<div class="action" id="more-1"><a class="say" href="../../blocks/signal.html#block-signal--more-1">会話で読む</a><span class="ln" id="L135">135</span>    - Pura.say:
+<span class="ln" id="L93">93</span>        figure:
+<span class="ln" id="L94">94</span>          asset: result_signal_practice_1
+<span class="ln" id="L95">95</span>          alt: &quot;上はモコが上へ動いた画面、下は元の位置に戻り、プラが「もどってきたね！」と言っている画面。&quot;
+<span class="ln" id="L96">96</span>          caption: &quot;jump の結果：モコが上に動いて戻り、次の言葉が出る&quot;
+<span class="ln" id="L97">97</span>        waitFor: advance
+</div><div class="action" id="practice-2"><a class="say" href="../../blocks/signal.html#block-signal--practice-2">会話で読む</a><span class="ln" id="L98">98</span>    - Pura.say:
+<span class="ln" id="L99">99</span>        styles: [pura]
+<span class="ln" id="L100">100</span>        anchor: practice-2
+<span class="ln" id="L101">101</span>        text: &quot;止めて、ステージの find の中で「を送って待つ」の jump を半角小文字の step に替えよう。&quot;
+<span class="ln" id="L102">102</span>        figure:
+<span class="ln" id="L103">103</span>          asset: blocks_signal_send
+<span class="ln" id="L104">104</span>          alt: &quot;シーン find。「モコ、お願い！」と言ったあと、赤い枠の「jump を送って待つ」があり、その下に「もどってきたね！」と言うブロックがある。&quot;
+<span class="ln" id="L105">105</span>          caption: &quot;合図を送って待つ（赤い枠）&quot;
+<span class="ln" id="L106">106</span>        waitFor: advance
+</div><div class="action" id="practice-3"><a class="say" href="../../blocks/signal.html#block-signal--practice-3">会話で読む</a><span class="ln" id="L107">107</span>    - Moko.say:
+<span class="ln" id="L108">108</span>        styles: [moko]
+<span class="ln" id="L109">109</span>        anchor: practice-3
+<span class="ln" id="L110">110</span>        text: &quot;セリフの「モコ、お願い！」は変えなくていいんだね。&quot;
+<span class="ln" id="L111">111</span>        waitFor: advance
+</div><div class="action" id="practice-4"><a class="say" href="../../blocks/signal.html#block-signal--practice-4">会話で読む</a><span class="ln" id="L112">112</span>    - Pura.say:
+<span class="ln" id="L113">113</span>        styles: [pura]
+<span class="ln" id="L114">114</span>        anchor: practice-4
+<span class="ln" id="L115">115</span>        text: &quot;再生し、モコが左に寄って元の位置に戻れば成功だよ。最後のセリフが出る時も見てね。&quot;
+<span class="ln" id="L116">116</span>        figure:
+<span class="ln" id="L117">117</span>          asset: result_signal_practice_4
+<span class="ln" id="L118">118</span>          alt: &quot;上はモコが左へ寄った画面、下は元の位置に戻り、プラが「もどってきたね！」と言っている画面。&quot;
+<span class="ln" id="L119">119</span>          caption: &quot;step にした結果：モコが左へ動いて戻る&quot;
+<span class="ln" id="L120">120</span>        waitFor: advance
+</div><div class="action" id="practice-5"><a class="say" href="../../blocks/signal.html#block-signal--practice-5">会話で読む</a><span class="ln" id="L121">121</span>    - Pura.say:
+<span class="ln" id="L122">122</span>        styles: [pura]
+<span class="ln" id="L123">123</span>        anchor: practice-5
+<span class="ln" id="L124">124</span>        text: &quot;赤い停止ボタンを押し、左の一覧の Moko をダブルクリックしよう。右側のコードで jump と step を受け取る二つのまとまりを探そう。&quot;
+<span class="ln" id="L125">125</span>        figure:
+<span class="ln" id="L126">126</span>          asset: result_signal_practice_5
+<span class="ln" id="L127">127</span>          alt: &quot;上は、左の一覧で Moko が赤い枠で囲まれ、コードに jump と step を受け取る二つのまとまりがある画面。下は実行画面で、緑の旗が赤い枠で囲まれている。&quot;
+<span class="ln" id="L128">128</span>          caption: &quot;Moko をダブルクリックした後：コードと実行画面が並ぶ&quot;
+<span class="ln" id="L129">129</span>        waitFor: advance
+</div><div class="action" id="practice-return"><a class="say" href="../../blocks/signal.html#block-signal--practice-return">会話で読む</a><span class="ln" id="L130">130</span>    - Moko.say:
+<span class="ln" id="L131">131</span>        styles: [moko]
+<span class="ln" id="L132">132</span>        anchor: practice-return
+<span class="ln" id="L133">133</span>        text: &quot;ぼくのコードに変わっても、実行画面と緑の旗は見えたままだね。&quot;
+<span class="ln" id="L134">134</span>        waitFor: advance
+</div><div class="action" id="practice-replay"><a class="say" href="../../blocks/signal.html#block-signal--practice-replay">会話で読む</a><span class="ln" id="L135">135</span>    - Pura.say:
 <span class="ln" id="L136">136</span>        styles: [pura]
-<span class="ln" id="L137">137</span>        anchor: more-1
-<span class="ln" id="L138">138</span>        text: &quot;モコが動かずすぐ次の言葉が出たよ。まずどこを見る？&quot;
+<span class="ln" id="L137">137</span>        anchor: practice-replay
+<span class="ln" id="L138">138</span>        text: &quot;コードを開いたまま、実行画面の緑の旗を押そう。もう一度始めて、モコが左に動くか見よう。&quot;
 <span class="ln" id="L139">139</span>        waitFor: advance
-</div><div class="action" id="more-2"><a class="say" href="../../blocks/signal.html#block-signal--more-2">会話で読む</a><span class="ln" id="L140">140</span>    - Moko.say:
-<span class="ln" id="L141">141</span>        styles: [moko]
-<span class="ln" id="L142">142</span>        anchor: more-2
-<span class="ln" id="L143">143</span>        text: &quot;送った step と受け取る step が同じか見るよ。大文字や余分な空白にも気をつけるね。&quot;
-<span class="ln" id="L144">144</span>        waitFor: advance
-</div><div class="action" id="more-3"><a class="say" href="../../blocks/signal.html#block-signal--more-3">会話で読む</a><span class="ln" id="L145">145</span>    - Pura.say:
-<span class="ln" id="L146">146</span>        styles: [pura]
-<span class="ln" id="L147">147</span>        anchor: more-3
-<span class="ln" id="L148">148</span>        text: &quot;モコのコードを見た後、台本を直すときはステージのコードに戻ろう。&quot;
-<span class="ln" id="L149">149</span>        waitFor: advance
-</div><div class="action" id="why-ask"><a class="say" href="../../blocks/signal.html#block-signal--why-ask">会話で読む</a><span class="ln" id="L150">150</span>    - Moko.say:
-<span class="ln" id="L151">151</span>        styles: [moko]
-<span class="ln" id="L152">152</span>        anchor: why-ask
-<span class="ln" id="L153">153</span>        text: &quot;ねえプラ。合図だけでも、お話は作れるよね。どうして台本も使うの？&quot;
-<span class="ln" id="L154">154</span>        waitFor: advance
-</div><div class="action" id="why-relay"><a class="say" href="../../blocks/signal.html#block-signal--why-relay">会話で読む</a><span class="ln" id="L155">155</span>    - Pura.say:
-<span class="ln" id="L156">156</span>        styles: [pura]
-<span class="ln" id="L157">157</span>        anchor: why-relay
-<span class="ln" id="L158">158</span>        text: &quot;いい質問！　もし合図だけで作ったらどうなるかな。この図で、お話の順番を指でたどってみて。&quot;
-<span class="ln" id="L159">159</span>        figure:
-<span class="ln" id="L160">160</span>          asset: figure_signal_relay
-<span class="ln" id="L161">161</span>          alt: &quot;プラ、モコ、背景がそれぞれ別のコードを持ち、合図の矢印があちこちに伸びる。&quot;
-<span class="ln" id="L162">162</span>          caption: &quot;合図だけでつなぐと…&quot;
-<span class="ln" id="L163">163</span>        waitFor: advance
-</div><div class="action" id="why-lost"><a class="say" href="../../blocks/signal.html#block-signal--why-lost">会話で読む</a><span class="ln" id="L164">164</span>    - Moko.say:
-<span class="ln" id="L165">165</span>        styles: [moko]
-<span class="ln" id="L166">166</span>        anchor: why-lost
-<span class="ln" id="L167">167</span>        text: &quot;プラを見て、ぼくを見て、背景を見て、またプラ……。あれ、今どこだっけ？&quot;
-<span class="ln" id="L168">168</span>        waitFor: advance
-</div><div class="action" id="why-script"><a class="say" href="../../blocks/signal.html#block-signal--why-script">会話で読む</a><span class="ln" id="L169">169</span>    - Pura.say:
-<span class="ln" id="L170">170</span>        styles: [pura]
-<span class="ln" id="L171">171</span>        anchor: why-script
-<span class="ln" id="L172">172</span>        text:
-<span class="ln" id="L173">173</span>          - &quot;同じお話を台本に書くと、こうなるよ。&quot;
-<span class="ln" id="L174">174</span>          - { span: { text: &quot;上から読むだけ&quot;, style: keyword } }
-<span class="ln" id="L175">175</span>          - &quot;！&quot;
-<span class="ln" id="L176">176</span>        figure:
-<span class="ln" id="L177">177</span>          asset: figure_signal_script
-<span class="ln" id="L178">178</span>          alt: &quot;一つの台本に、プラが話す、モコが話す、夜にする、プラが話すが上から順に並ぶ。&quot;
-<span class="ln" id="L179">179</span>          caption: &quot;台本なら、上から読むだけ&quot;
+</div><span class="ln" id="L140">140</span>    - goto: more
+<span class="ln" id="L141">141</span><span id="scene-more"></span>  more:
+<span class="ln" id="L142">142</span>    - stage: board
+<span class="ln" id="L143">143</span>    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+<span class="ln" id="L144">144</span>    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+<span class="ln" id="L145">145</span>    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+<span class="ln" id="L146">146</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n4 &quot;, { variable: more_title }] }] } } }
+<div class="action" id="more-1"><a class="say" href="../../blocks/signal.html#block-signal--more-1">会話で読む</a><span class="ln" id="L147">147</span>    - Pura.say:
+<span class="ln" id="L148">148</span>        styles: [pura]
+<span class="ln" id="L149">149</span>        anchor: more-1
+<span class="ln" id="L150">150</span>        text: &quot;モコが動かずすぐ次の言葉が出たよ。まずどこを見る？&quot;
+<span class="ln" id="L151">151</span>        waitFor: advance
+</div><div class="action" id="more-2"><a class="say" href="../../blocks/signal.html#block-signal--more-2">会話で読む</a><span class="ln" id="L152">152</span>    - Moko.say:
+<span class="ln" id="L153">153</span>        styles: [moko]
+<span class="ln" id="L154">154</span>        anchor: more-2
+<span class="ln" id="L155">155</span>        text: &quot;送った step と受け取る step が同じか見るよ。大文字や余分な空白にも気をつけるね。&quot;
+<span class="ln" id="L156">156</span>        waitFor: advance
+</div><div class="action" id="more-3"><a class="say" href="../../blocks/signal.html#block-signal--more-3">会話で読む</a><span class="ln" id="L157">157</span>    - Pura.say:
+<span class="ln" id="L158">158</span>        styles: [pura]
+<span class="ln" id="L159">159</span>        anchor: more-3
+<span class="ln" id="L160">160</span>        text: &quot;モコのコードを見た後、台本を直すときはステージのコードに戻ろう。&quot;
+<span class="ln" id="L161">161</span>        waitFor: advance
+</div><div class="action" id="why-ask"><a class="say" href="../../blocks/signal.html#block-signal--why-ask">会話で読む</a><span class="ln" id="L162">162</span>    - Moko.say:
+<span class="ln" id="L163">163</span>        styles: [moko]
+<span class="ln" id="L164">164</span>        anchor: why-ask
+<span class="ln" id="L165">165</span>        text: &quot;ねえプラ。合図だけでも、お話は作れるよね。どうして台本も使うの？&quot;
+<span class="ln" id="L166">166</span>        waitFor: advance
+</div><div class="action" id="why-relay"><a class="say" href="../../blocks/signal.html#block-signal--why-relay">会話で読む</a><span class="ln" id="L167">167</span>    - Pura.say:
+<span class="ln" id="L168">168</span>        styles: [pura]
+<span class="ln" id="L169">169</span>        anchor: why-relay
+<span class="ln" id="L170">170</span>        text: &quot;いい質問！　もし合図だけで作ったらどうなるかな。この図で、お話の順番を指でたどってみて。&quot;
+<span class="ln" id="L171">171</span>        figure:
+<span class="ln" id="L172">172</span>          asset: figure_signal_relay
+<span class="ln" id="L173">173</span>          alt: &quot;プラ、モコ、背景がそれぞれ別のコードを持ち、合図の矢印があちこちに伸びる。&quot;
+<span class="ln" id="L174">174</span>          caption: &quot;合図だけでつなぐと…&quot;
+<span class="ln" id="L175">175</span>        waitFor: advance
+</div><div class="action" id="why-lost"><a class="say" href="../../blocks/signal.html#block-signal--why-lost">会話で読む</a><span class="ln" id="L176">176</span>    - Moko.say:
+<span class="ln" id="L177">177</span>        styles: [moko]
+<span class="ln" id="L178">178</span>        anchor: why-lost
+<span class="ln" id="L179">179</span>        text: &quot;プラを見て、ぼくを見て、背景を見て、またプラ……。あれ、今どこだっけ？&quot;
 <span class="ln" id="L180">180</span>        waitFor: advance
-</div><div class="action" id="why-insert"><a class="say" href="../../blocks/signal.html#block-signal--why-insert">会話で読む</a><span class="ln" id="L181">181</span>    - Moko.say:
-<span class="ln" id="L182">182</span>        styles: [moko]
-<span class="ln" id="L183">183</span>        anchor: why-insert
-<span class="ln" id="L184">184</span>        text: &quot;これなら迷わない！　セリフを一つ足したいときは？&quot;
-<span class="ln" id="L185">185</span>        waitFor: advance
-</div><div class="action" id="why-insert-answer"><a class="say" href="../../blocks/signal.html#block-signal--why-insert-answer">会話で読む</a><span class="ln" id="L186">186</span>    - Pura.say:
-<span class="ln" id="L187">187</span>        styles: [pura]
-<span class="ln" id="L188">188</span>        anchor: why-insert-answer
-<span class="ln" id="L189">189</span>        text:
-<span class="ln" id="L190">190</span>          - &quot;台本なら、&quot;
-<span class="ln" id="L191">191</span>          - { span: { text: &quot;間にはさむだけ&quot;, style: keyword } }
-<span class="ln" id="L192">192</span>          - &quot;。合図だけだと、送る側と受け取る側の両方を直すことになるんだ。&quot;
-<span class="ln" id="L193">193</span>        waitFor: advance
-</div><div class="action" id="why-remove"><a class="say" href="../../blocks/signal.html#block-signal--why-remove">会話で読む</a><span class="ln" id="L194">194</span>    - Moko.say:
-<span class="ln" id="L195">195</span>        styles: [moko]
-<span class="ln" id="L196">196</span>        anchor: why-remove
-<span class="ln" id="L197">197</span>        text: &quot;じゃあ、もう合図はいらないの？&quot;
-<span class="ln" id="L198">198</span>        waitFor: advance
-</div><div class="action" id="why-roles"><a class="say" href="../../blocks/signal.html#block-signal--why-roles">会話で読む</a><span class="ln" id="L199">199</span>    - Pura.say:
-<span class="ln" id="L200">200</span>        styles: [pura]
-<span class="ln" id="L201">201</span>        anchor: why-roles
-<span class="ln" id="L202">202</span>        text:
-<span class="ln" id="L203">203</span>          - &quot;ううん、大事な仲間だよ。台本は順番を決める&quot;
-<span class="ln" id="L204">204</span>          - { span: { text: &quot;監督&quot;, style: keyword } }
-<span class="ln" id="L205">205</span>          - &quot;、モコは自分の動きを知っている&quot;
-<span class="ln" id="L206">206</span>          - { span: { text: &quot;役者&quot;, style: keyword } }
-<span class="ln" id="L207">207</span>          - &quot;。合図は「モコ、出番だよ！」の&quot;
-<span class="ln" id="L208">208</span>          - { span: { text: &quot;声かけ&quot;, style: keyword } }
-<span class="ln" id="L209">209</span>          - &quot;なんだ。&quot;
-<span class="ln" id="L210">210</span>        figure:
-<span class="ln" id="L211">211</span>          asset: figure_signal_roles
-<span class="ln" id="L212">212</span>          alt: &quot;台本はお話の順番を決める監督、モコのコードは跳び方を知る役者で、合図が二つをつなぐ。&quot;
-<span class="ln" id="L213">213</span>          caption: &quot;台本とメッセージは仲間&quot;
-<span class="ln" id="L214">214</span>        waitFor: advance
-</div><div class="action" id="why-mine"><a class="say" href="../../blocks/signal.html#block-signal--why-mine">会話で読む</a><span class="ln" id="L215">215</span>    - Moko.say:
-<span class="ln" id="L216">216</span>        styles: [moko]
-<span class="ln" id="L217">217</span>        anchor: why-mine
-<span class="ln" id="L218">218</span>        text: &quot;跳び方は、ぼくにまかせてってことだね！&quot;
-<span class="ln" id="L219">219</span>        waitFor: advance
-</div><div class="action" id="why-games"><a class="say" href="../../blocks/signal.html#block-signal--why-games">会話で読む</a><span class="ln" id="L220">220</span>    - Pura.say:
-<span class="ln" id="L221">221</span>        styles: [pura]
-<span class="ln" id="L222">222</span>        anchor: why-games
-<span class="ln" id="L223">223</span>        text:
-<span class="ln" id="L224">224</span>          - &quot;そう！　たくさんのキャラクターが&quot;
-<span class="ln" id="L225">225</span>          - { span: { text: &quot;同時に動き回るゲーム&quot;, style: keyword } }
-<span class="ln" id="L226">226</span>          - &quot;なら、合図を中心に作るのがぴったりだよ。&quot;
-<span class="ln" id="L227">227</span>        waitFor: advance
-</div><div class="action" id="why-rule"><a class="say" href="../../blocks/signal.html#block-signal--why-rule">会話で読む</a><span class="ln" id="L228">228</span>    - Moko.say:
-<span class="ln" id="L229">229</span>        styles: [moko]
-<span class="ln" id="L230">230</span>        anchor: why-rule
-<span class="ln" id="L231">231</span>        text:
-<span class="ln" id="L232">232</span>          - &quot;順番に進むお話は&quot;
-<span class="ln" id="L233">233</span>          - { span: { text: &quot;台本&quot;, style: keyword } }
-<span class="ln" id="L234">234</span>          - &quot;。みんなが自由に動くなら&quot;
-<span class="ln" id="L235">235</span>          - { span: { text: &quot;合図&quot;, style: keyword } }
-<span class="ln" id="L236">236</span>          - &quot;。両方を組み合わせてもいいんだね！&quot;
-<span class="ln" id="L237">237</span>        waitFor: advance
-</div><span class="ln" id="L238">238</span>    - Moko.setSkin: MokoCelebrate
-<div class="action" id="more-4"><a class="say" href="../../blocks/signal.html#block-signal--more-4">会話で読む</a><span class="ln" id="L239">239</span>    - Moko.say:
-<span class="ln" id="L240">240</span>        styles: [moko]
-<span class="ln" id="L241">241</span>        anchor: more-4
-<span class="ln" id="L242">242</span>        text: &quot;合図の名前を変えるだけで別の動きを頼めたよ！&quot;
-<span class="ln" id="L243">243</span>        waitFor: advance
-</div><span class="ln" id="L244">244</span>bubbleStyles:
-<span class="ln" id="L245">245</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
-<span class="ln" id="L246">246</span>  pura: { fillColor: '#cfe2ff' }
-<span class="ln" id="L247">247</span>  moko: { fillColor: '#d3f1c8' }
-<span class="ln" id="L248">248</span>inlineStyles:
-<span class="ln" id="L249">249</span>  keyword: {color: &quot;#1d4ed8&quot;, fontWeight: bold}
-<span class="ln" id="L250">250</span>  important: {fontWeight: bold}
-<span class="ln" id="L251">251</span>textStyles:
-<span class="ln" id="L252">252</span>  # 上部の見出し。単元名と場面名は variables から表示します。
-<span class="ln" id="L253">253</span>  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
-<span class="ln" id="L254">254</span>assets:
-<span class="ln" id="L255">255</span>  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
-<span class="ln" id="L256">256</span>  blocks_signal_send:
-<span class="ln" id="L257">257</span>    kind: image
-<span class="ln" id="L258">258</span>    file: figures/blocks/signal-send.svg
-<span class="ln" id="L259">259</span>    delivery: embedded
-<span class="ln" id="L260">260</span>    loading: eager
-<span class="ln" id="L261">261</span>    retention: story
-<span class="ln" id="L262">262</span>  blocks_signal_moko:
-<span class="ln" id="L263">263</span>    kind: image
-<span class="ln" id="L264">264</span>    file: figures/blocks/signal-moko.svg
-<span class="ln" id="L265">265</span>    delivery: embedded
-<span class="ln" id="L266">266</span>    loading: eager
-<span class="ln" id="L267">267</span>    retention: story
-<span class="ln" id="L268">268</span>  figure_signal:
-<span class="ln" id="L269">269</span>    kind: image
-<span class="ln" id="L270">270</span>    file: figures/signal.svg
-<span class="ln" id="L271">271</span>    delivery: embedded
-<span class="ln" id="L272">272</span>    loading: eager
-<span class="ln" id="L273">273</span>    retention: story
-<span class="ln" id="L274">274</span>  figure_signal_relay:
-<span class="ln" id="L275">275</span>    kind: image
-<span class="ln" id="L276">276</span>    file: figures/signal-relay.svg
-<span class="ln" id="L277">277</span>    delivery: embedded
-<span class="ln" id="L278">278</span>    loading: eager
-<span class="ln" id="L279">279</span>    retention: story
-<span class="ln" id="L280">280</span>  figure_signal_script:
-<span class="ln" id="L281">281</span>    kind: image
-<span class="ln" id="L282">282</span>    file: figures/signal-script.svg
-<span class="ln" id="L283">283</span>    delivery: embedded
-<span class="ln" id="L284">284</span>    loading: eager
-<span class="ln" id="L285">285</span>    retention: story
-<span class="ln" id="L286">286</span>  figure_signal_roles:
-<span class="ln" id="L287">287</span>    kind: image
-<span class="ln" id="L288">288</span>    file: figures/signal-roles.svg
-<span class="ln" id="L289">289</span>    delivery: embedded
-<span class="ln" id="L290">290</span>    loading: eager
-<span class="ln" id="L291">291</span>    retention: story
-<span class="ln" id="L292">292</span>  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
-<span class="ln" id="L293">293</span>  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
-<span class="ln" id="L294">294</span>  MokoThink: { kind: costume, target: Moko, name: MokoThink }
-<span class="ln" id="L295">295</span>  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
-<span class="ln" id="L296">296</span>  board: { kind: backdrop, name: board }
-<span class="ln" id="L297">297</span>  Heading: { kind: costume, target: Heading, name: Heading }
-<span class="ln" id="L298">298</span>actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
-<span class="ln" id="L299">299</span>cover: { backdrop: board }
-<span class="ln" id="L300">300</span>controls:
-<span class="ln" id="L301">301</span>  keymaps:
-<span class="ln" id="L302">302</span>    tutorial:
-<span class="ln" id="L303">303</span>      ArrowLeft: history.previousAction
-<span class="ln" id="L304">304</span>      ArrowRight: navigation.nextAction
-<span class="ln" id="L305">305</span>      ArrowUp: history.previousScene
-<span class="ln" id="L306">306</span>      ArrowDown: navigation.nextScene
+</div><div class="action" id="why-script"><a class="say" href="../../blocks/signal.html#block-signal--why-script">会話で読む</a><span class="ln" id="L181">181</span>    - Pura.say:
+<span class="ln" id="L182">182</span>        styles: [pura]
+<span class="ln" id="L183">183</span>        anchor: why-script
+<span class="ln" id="L184">184</span>        text:
+<span class="ln" id="L185">185</span>          - &quot;同じお話を台本に書くと、こうなるよ。&quot;
+<span class="ln" id="L186">186</span>          - { span: { text: &quot;上から読むだけ&quot;, style: keyword } }
+<span class="ln" id="L187">187</span>          - &quot;！&quot;
+<span class="ln" id="L188">188</span>        figure:
+<span class="ln" id="L189">189</span>          asset: figure_signal_script
+<span class="ln" id="L190">190</span>          alt: &quot;一つの台本に、プラが話す、モコが話す、夜にする、プラが話すが上から順に並ぶ。&quot;
+<span class="ln" id="L191">191</span>          caption: &quot;台本なら、上から読むだけ&quot;
+<span class="ln" id="L192">192</span>        waitFor: advance
+</div><div class="action" id="why-insert"><a class="say" href="../../blocks/signal.html#block-signal--why-insert">会話で読む</a><span class="ln" id="L193">193</span>    - Moko.say:
+<span class="ln" id="L194">194</span>        styles: [moko]
+<span class="ln" id="L195">195</span>        anchor: why-insert
+<span class="ln" id="L196">196</span>        text: &quot;これなら迷わない！　セリフを一つ足したいときは？&quot;
+<span class="ln" id="L197">197</span>        waitFor: advance
+</div><div class="action" id="why-insert-answer"><a class="say" href="../../blocks/signal.html#block-signal--why-insert-answer">会話で読む</a><span class="ln" id="L198">198</span>    - Pura.say:
+<span class="ln" id="L199">199</span>        styles: [pura]
+<span class="ln" id="L200">200</span>        anchor: why-insert-answer
+<span class="ln" id="L201">201</span>        text:
+<span class="ln" id="L202">202</span>          - &quot;台本なら、&quot;
+<span class="ln" id="L203">203</span>          - { span: { text: &quot;間にはさむだけ&quot;, style: keyword } }
+<span class="ln" id="L204">204</span>          - &quot;。合図だけだと、送る側と受け取る側の両方を直すことになるんだ。&quot;
+<span class="ln" id="L205">205</span>        waitFor: advance
+</div><div class="action" id="why-remove"><a class="say" href="../../blocks/signal.html#block-signal--why-remove">会話で読む</a><span class="ln" id="L206">206</span>    - Moko.say:
+<span class="ln" id="L207">207</span>        styles: [moko]
+<span class="ln" id="L208">208</span>        anchor: why-remove
+<span class="ln" id="L209">209</span>        text: &quot;じゃあ、もう合図はいらないの？&quot;
+<span class="ln" id="L210">210</span>        waitFor: advance
+</div><div class="action" id="why-roles"><a class="say" href="../../blocks/signal.html#block-signal--why-roles">会話で読む</a><span class="ln" id="L211">211</span>    - Pura.say:
+<span class="ln" id="L212">212</span>        styles: [pura]
+<span class="ln" id="L213">213</span>        anchor: why-roles
+<span class="ln" id="L214">214</span>        text:
+<span class="ln" id="L215">215</span>          - &quot;ううん、大事な仲間だよ。台本は順番を決める&quot;
+<span class="ln" id="L216">216</span>          - { span: { text: &quot;監督&quot;, style: keyword } }
+<span class="ln" id="L217">217</span>          - &quot;、モコは自分の動きを知っている&quot;
+<span class="ln" id="L218">218</span>          - { span: { text: &quot;役者&quot;, style: keyword } }
+<span class="ln" id="L219">219</span>          - &quot;。合図は「モコ、出番だよ！」の&quot;
+<span class="ln" id="L220">220</span>          - { span: { text: &quot;声かけ&quot;, style: keyword } }
+<span class="ln" id="L221">221</span>          - &quot;なんだ。&quot;
+<span class="ln" id="L222">222</span>        figure:
+<span class="ln" id="L223">223</span>          asset: figure_signal_roles
+<span class="ln" id="L224">224</span>          alt: &quot;台本はお話の順番を決める監督、モコのコードは跳び方を知る役者で、合図が二つをつなぐ。&quot;
+<span class="ln" id="L225">225</span>          caption: &quot;台本とメッセージは仲間&quot;
+<span class="ln" id="L226">226</span>        waitFor: advance
+</div><div class="action" id="why-mine"><a class="say" href="../../blocks/signal.html#block-signal--why-mine">会話で読む</a><span class="ln" id="L227">227</span>    - Moko.say:
+<span class="ln" id="L228">228</span>        styles: [moko]
+<span class="ln" id="L229">229</span>        anchor: why-mine
+<span class="ln" id="L230">230</span>        text: &quot;跳び方は、ぼくにまかせてってことだね！&quot;
+<span class="ln" id="L231">231</span>        waitFor: advance
+</div><div class="action" id="why-games"><a class="say" href="../../blocks/signal.html#block-signal--why-games">会話で読む</a><span class="ln" id="L232">232</span>    - Pura.say:
+<span class="ln" id="L233">233</span>        styles: [pura]
+<span class="ln" id="L234">234</span>        anchor: why-games
+<span class="ln" id="L235">235</span>        text:
+<span class="ln" id="L236">236</span>          - &quot;そう！　たくさんのキャラクターが&quot;
+<span class="ln" id="L237">237</span>          - { span: { text: &quot;同時に動き回るゲーム&quot;, style: keyword } }
+<span class="ln" id="L238">238</span>          - &quot;なら、合図を中心に作るのがぴったりだよ。&quot;
+<span class="ln" id="L239">239</span>        waitFor: advance
+</div><div class="action" id="why-rule"><a class="say" href="../../blocks/signal.html#block-signal--why-rule">会話で読む</a><span class="ln" id="L240">240</span>    - Moko.say:
+<span class="ln" id="L241">241</span>        styles: [moko]
+<span class="ln" id="L242">242</span>        anchor: why-rule
+<span class="ln" id="L243">243</span>        text:
+<span class="ln" id="L244">244</span>          - &quot;順番に進むお話は&quot;
+<span class="ln" id="L245">245</span>          - { span: { text: &quot;台本&quot;, style: keyword } }
+<span class="ln" id="L246">246</span>          - &quot;。みんなが自由に動くなら&quot;
+<span class="ln" id="L247">247</span>          - { span: { text: &quot;合図&quot;, style: keyword } }
+<span class="ln" id="L248">248</span>          - &quot;。両方を組み合わせてもいいんだね！&quot;
+<span class="ln" id="L249">249</span>        waitFor: advance
+</div><span class="ln" id="L250">250</span>    - Moko.setSkin: MokoCelebrate
+<div class="action" id="more-4"><a class="say" href="../../blocks/signal.html#block-signal--more-4">会話で読む</a><span class="ln" id="L251">251</span>    - Moko.say:
+<span class="ln" id="L252">252</span>        styles: [moko]
+<span class="ln" id="L253">253</span>        anchor: more-4
+<span class="ln" id="L254">254</span>        text: &quot;合図の名前を変えるだけで別の動きを頼めたよ！&quot;
+<span class="ln" id="L255">255</span>        waitFor: advance
+</div><span class="ln" id="L256">256</span>bubbleStyles:
+<span class="ln" id="L257">257</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
+<span class="ln" id="L258">258</span>  pura: { fillColor: '#cfe2ff' }
+<span class="ln" id="L259">259</span>  moko: { fillColor: '#d3f1c8' }
+<span class="ln" id="L260">260</span>inlineStyles:
+<span class="ln" id="L261">261</span>  keyword: {color: &quot;#1d4ed8&quot;, fontWeight: bold}
+<span class="ln" id="L262">262</span>  important: {fontWeight: bold}
+<span class="ln" id="L263">263</span>textStyles:
+<span class="ln" id="L264">264</span>  # 上部の見出し。単元名と場面名は variables から表示します。
+<span class="ln" id="L265">265</span>  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
+<span class="ln" id="L266">266</span>assets:
+<span class="ln" id="L267">267</span>  result_signal_practice_5:
+<span class="ln" id="L268">268</span>    kind: image
+<span class="ln" id="L269">269</span>    file: figures/results/signal-practice-5.svg
+<span class="ln" id="L270">270</span>    delivery: embedded
+<span class="ln" id="L271">271</span>    loading: eager
+<span class="ln" id="L272">272</span>  result_signal_practice_4:
+<span class="ln" id="L273">273</span>    kind: image
+<span class="ln" id="L274">274</span>    file: figures/results/signal-practice-4.svg
+<span class="ln" id="L275">275</span>    delivery: embedded
+<span class="ln" id="L276">276</span>    loading: eager
+<span class="ln" id="L277">277</span>  result_signal_practice_1:
+<span class="ln" id="L278">278</span>    kind: image
+<span class="ln" id="L279">279</span>    file: figures/results/signal-practice-1.svg
+<span class="ln" id="L280">280</span>    delivery: embedded
+<span class="ln" id="L281">281</span>    loading: eager
+<span class="ln" id="L282">282</span>  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+<span class="ln" id="L283">283</span>  blocks_signal_send:
+<span class="ln" id="L284">284</span>    kind: image
+<span class="ln" id="L285">285</span>    file: figures/blocks/signal-send.svg
+<span class="ln" id="L286">286</span>    delivery: embedded
+<span class="ln" id="L287">287</span>    loading: eager
+<span class="ln" id="L288">288</span>    retention: story
+<span class="ln" id="L289">289</span>  blocks_signal_moko:
+<span class="ln" id="L290">290</span>    kind: image
+<span class="ln" id="L291">291</span>    file: figures/blocks/signal-moko.svg
+<span class="ln" id="L292">292</span>    delivery: embedded
+<span class="ln" id="L293">293</span>    loading: eager
+<span class="ln" id="L294">294</span>    retention: story
+<span class="ln" id="L295">295</span>  figure_signal:
+<span class="ln" id="L296">296</span>    kind: image
+<span class="ln" id="L297">297</span>    file: figures/signal.svg
+<span class="ln" id="L298">298</span>    delivery: embedded
+<span class="ln" id="L299">299</span>    loading: eager
+<span class="ln" id="L300">300</span>    retention: story
+<span class="ln" id="L301">301</span>  figure_signal_relay:
+<span class="ln" id="L302">302</span>    kind: image
+<span class="ln" id="L303">303</span>    file: figures/signal-relay.svg
+<span class="ln" id="L304">304</span>    delivery: embedded
+<span class="ln" id="L305">305</span>    loading: eager
+<span class="ln" id="L306">306</span>    retention: story
+<span class="ln" id="L307">307</span>  figure_signal_script:
+<span class="ln" id="L308">308</span>    kind: image
+<span class="ln" id="L309">309</span>    file: figures/signal-script.svg
+<span class="ln" id="L310">310</span>    delivery: embedded
+<span class="ln" id="L311">311</span>    loading: eager
+<span class="ln" id="L312">312</span>    retention: story
+<span class="ln" id="L313">313</span>  figure_signal_roles:
+<span class="ln" id="L314">314</span>    kind: image
+<span class="ln" id="L315">315</span>    file: figures/signal-roles.svg
+<span class="ln" id="L316">316</span>    delivery: embedded
+<span class="ln" id="L317">317</span>    loading: eager
+<span class="ln" id="L318">318</span>    retention: story
+<span class="ln" id="L319">319</span>  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+<span class="ln" id="L320">320</span>  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+<span class="ln" id="L321">321</span>  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+<span class="ln" id="L322">322</span>  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+<span class="ln" id="L323">323</span>  board: { kind: backdrop, name: board }
+<span class="ln" id="L324">324</span>  Heading: { kind: costume, target: Heading, name: Heading }
+<span class="ln" id="L325">325</span>actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
+<span class="ln" id="L326">326</span>cover: { backdrop: board }
+<span class="ln" id="L327">327</span>controls:
+<span class="ln" id="L328">328</span>  keymaps:
+<span class="ln" id="L329">329</span>    tutorial:
+<span class="ln" id="L330">330</span>      ArrowLeft: history.previousAction
+<span class="ln" id="L331">331</span>      ArrowRight: navigation.nextAction
+<span class="ln" id="L332">332</span>      ArrowUp: history.previousScene
+<span class="ln" id="L333">333</span>      ArrowDown: navigation.nextScene
 </pre><script>const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView({block:"center"});</script></main></html>

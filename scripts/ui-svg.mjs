@@ -46,6 +46,12 @@ export async function screen({clip,marks=[]}){
    if(style.transform!=='none'&&!node.getAttribute('transform')){const m=new DOMMatrix(style.transform);e.setAttribute('transform',`matrix(${[m.a,m.b,m.c,m.d,m.e,m.f].map(n=>Math.round(n*1000)/1000).join(' ')})`)}
   }
   for(const c of node.childNodes){const k=await copy(c,live,own);if(k)e.append(k)}
+  if(live&&node.localName==='path'&&style.markerEnd!=='none'&&node.getTotalLength()){ // 線の先の矢印。
+   const L=node.getTotalLength(),a=node.getPointAtLength(L),b=node.getPointAtLength(Math.max(0,L-4)),all=el('g');
+   all.append(e,el('path',{d:'M0 0 L-9 -5 L-9 5 z',fill:style.stroke,'fill-opacity':style.strokeOpacity,transform:`translate(${round(a.x)} ${round(a.y)}) rotate(${Math.round(Math.atan2(a.y-b.y,a.x-b.x)*180/Math.PI)})`}));return all}
+  if(live&&(/blocklyStackGlow/.test(node.getAttribute('filter')??'')||/tw-script-contour/.test(style.filter))){ // 選んだスクリプトの青い枠。
+   const all=el('g');for(const [color,width] of [['#1a5fff',11],['#ffffff',5]]){const line=e.cloneNode(true);for(const t of line.querySelectorAll('text,image,svg'))t.remove();for(const n of line.querySelectorAll('path,rect')){n.setAttribute('stroke',color);n.setAttribute('stroke-width',width);n.setAttribute('stroke-linejoin','round')}all.append(line)}
+   all.append(e);return all}
   return e;
  }
  /** 画像の中の <style> の指定を、部品ごとの style に移す。 */
@@ -71,6 +77,27 @@ export async function screen({clip,marks=[]}){
    line.s+=s[i];if(s[i].trim())line.r=Math.max(line.r,r.right)}
   flush();
  }
+ /** 1色で型抜きした印（mask-image）を、その色の絵として描く。 */
+ const stencil=async(style,x,y,w,h)=>{const m=(style.maskImage||'').match(/^url\("?(.*?)"?\)$/s);if(!m||clear(style.backgroundColor))return null;const t=await read(m[1].replace(/\\"/g,'"'));if(!t)return null;
+  const e=await picture(t,x,y,w,h);for(const n of [e,...e.querySelectorAll('*')])for(const a of ['fill','stroke'])if(n.getAttribute(a)&&n.getAttribute(a)!=='none')n.setAttribute(a,style.backgroundColor);if(!e.getAttribute('fill'))e.setAttribute('fill',style.backgroundColor);return e};
+ /** ::before・::after の飾り（型抜きの絵、短い文字、線、三角の矢印）。 */
+ const badge=async(node,r,style,out)=>{for(const which of ['::before','::after']){
+  const s=getComputedStyle(node,which);if(s.content==='none'||s.content==='normal'||s.display==='none'||s.visibility==='hidden')continue;
+  const w=parseFloat(s.width)||0,h=parseFloat(s.height)||0,b=['Top','Right','Bottom','Left'].map(k=>s['border'+k+'Style']==='none'?0:parseFloat(s['border'+k+'Width'])),color=k=>s['border'+['Top','Right','Bottom','Left'][k]+'Color'],W=w+b[1]+b[3],H=h+b[0]+b[2],abs=s.position==='absolute';
+  const inner=(parseFloat(style.borderLeftWidth)||0)+(parseFloat(style.paddingLeft)||0),edge=(parseFloat(style.borderRightWidth)||0)+(parseFloat(style.paddingRight)||0);
+  const text=s.content.match(/^"(.+)"$/)?.[1],size=parseFloat(s.fontSize);
+  let x=abs?r.left+(parseFloat(s.left)||0):which==='::before'||W>r.width*.8?r.left+inner:r.right-edge-(text?size*.8:W),y=abs?r.top+(parseFloat(s.top)||0):r.top+(r.height-H)/2;
+  const move=/^matrix/.test(s.transform)?new DOMMatrix(s.transform):null;if(move){x+=move.e;y+=move.f}
+  if(text){if(text.length<3)word(out,text,{left:x,top:abs?y:r.top,width:size*.8,height:abs?H||size:r.height},s);continue}
+  if(w&&h){const e=await stencil(s,x,y,w,h);if(e){out.append(e);continue}}
+  const lit=b.map((n,k)=>n&&!clear(color(k)));
+  if(!w&&!h&&lit.filter(Boolean).length===1&&b.filter(Boolean).length>1){const k=lit.indexOf(true),q=[[[0,0],[W,0],[W/2,H]],[[W,0],[W,H],[0,H/2]],[[0,H],[W,H],[W/2,0]],[[0,0],[0,H],[W,H/2]]][k];out.append(el('path',{d:q.map(([a,c],i)=>(i?'L':'M')+round(x+a)+' '+round(y+c)).join(' ')+' z',fill:color(k)}));continue}
+  const cut=s.clipPath.match(/^polygon\((.*)\)$/);
+  if(cut&&w&&h&&!clear(s.backgroundColor)){const n=(v,m)=>v.includes('%')?parseFloat(v)/100*m:parseFloat(v);out.append(el('path',{d:cut[1].split(',').map((q,i)=>{const [a,c]=q.trim().split(/\s+/);return (i?'L':'M')+round(x+n(a,w))+' '+round(y+n(c,h))}).join(' ')+' z',fill:s.backgroundColor}));continue}
+  const turn=move?Math.round(Math.atan2(move.b,move.a)*180/Math.PI):0,g=turn?el('g',{transform:`rotate(${turn} ${round(x+W/2)} ${round(y+H/2)})`}):out;
+  if(w&&h&&!clear(s.backgroundColor))g.append(el('rect',{x,y,width:W,height:H,rx:Math.min(parseFloat(s.borderTopLeftRadius)||0,W/2,H/2)||'',fill:s.backgroundColor}));
+  for(const [k,q] of [[0,[x,y,W,b[0]]],[1,[x+W-b[1],y,b[1],H]],[2,[x,y+H-b[2],W,b[2]]],[3,[x,y,b[3],H]]])if(lit[k]&&q[2]&&q[3])g.append(el('rect',{x:q[0],y:q[1],width:q[2],height:q[3],fill:color(k)}));
+  if(g!==out&&g.childNodes.length)out.append(g)}};
  const modal=[];
  async function paint(node,out,ctx,late=false){
   if(node.nodeType===3){const st=getComputedStyle(node.parentElement);if(st.visibility!=='hidden')texts(node,out,st);return}
@@ -110,6 +137,16 @@ export async function screen({clip,marks=[]}){
     return el('path',{d:`M${round(x+a)} ${round(y)} H${round(x+w-b)} q${b} 0 ${b} ${b} V${round(y+h-c)} q0 ${c} ${-c} ${c} H${round(x+d)} q${-d} 0 ${-d} ${-d} V${round(y+a)} q0 ${-a} ${a} ${-a} z`,...attrs})};
    const b=['Top','Right','Bottom','Left'].map(s=>style['border'+s+'Style']==='none'||clear(style['border'+s+'Color'])?0:parseFloat(style['border'+s+'Width']));
    const same=b.every(x=>x===b[0]),bg=clear(style.backgroundColor)?'none':style.backgroundColor;
+   const cut=await stencil(style,r.left,r.top,r.width,r.height);
+   const spin=/^matrix\(/.test(style.transform)&&node.tagName!=='IMG'&&!node.childNodes.length?Math.round(Math.atan2(new DOMMatrix(style.transform).b,new DOMMatrix(style.transform).a)*180/Math.PI):0;
+   if(cut){out.append(cut);return}
+   const shape=style.clipPath.match(/^polygon\((.*)\)$/);
+   if(shape&&bg!=='none'){const at=(v,n)=>v.includes('%')?parseFloat(v)/100*n:parseFloat(v);out.append(el('path',{d:shape[1].split(',').map((q,i)=>{const [a,c]=q.trim().split(/\s+/);return (i?'L':'M')+round(r.left+at(a,r.width))+' '+round(r.top+at(c,r.height))}).join(' ')+' z',fill:bg}));return}
+   if(spin){ // 45度回した四角の角で描いた矢印など。
+    const w=node.offsetWidth,h=node.offsetHeight,x=r.left+(r.width-w)/2,y=r.top+(r.height-h)/2,g=el('g',{transform:`rotate(${spin} ${round(x+w/2)} ${round(y+h/2)})`});
+    if(bg!=='none')g.append(el('rect',{x,y,width:w,height:h,fill:bg}));
+    for(const [i,q] of [[0,[x,y,w,b[0]]],[1,[x+w-b[1],y,b[1],h]],[2,[x,y+h-b[2],w,b[2]]],[3,[x,y,b[3],h]]])if(b[i])g.append(el('rect',{x:q[0],y:q[1],width:q[2],height:q[3],fill:style['border'+['Top','Right','Bottom','Left'][i]+'Color']}));
+    out.append(g);return}
    if(style.boxShadow!=='none'&&!clear(style.boxShadow.match(/^rgba?\([^)]*\)/)?.[0])&&!/inset/.test(style.boxShadow)&&bg!=='none')out.append(el('rect',{x:r.left-2,y:r.top,width:r.width+4,height:r.height+3,rx:radius+2,fill:'#000000','fill-opacity':'0.12'}));
    if(bg!=='none'||(same&&b[0]))out.append(box(same?b[0]/2:0,{fill:bg,'stroke-dasharray':same&&b[0]&&style.borderTopStyle==='dashed'?'6 4':'',stroke:same&&b[0]?style.borderTopColor:'','stroke-width':same&&b[0]?b[0]:''}));
    if(!same)for(const [i,q] of [[0,[r.left,r.top,r.width,b[0]]],[1,[r.right-b[1],r.top,b[1],r.height]],[2,[r.left,r.bottom-b[2],r.width,b[2]]],[3,[r.left,r.top,b[3],r.height]]])if(b[i])out.append(el('rect',{x:q[0],y:q[1],width:q[2],height:q[3],fill:style['border'+['Top','Right','Bottom','Left'][i]+'Color']}));
@@ -118,14 +155,16 @@ export async function screen({clip,marks=[]}){
    const image=style.backgroundImage.match(/^url\("?(.*?)"?\)/s);
    if(image){const t=await read(image[1].replace(/\\"/g,'"'));if(t){const k=Math.min(r.width,r.height,parseFloat(style.backgroundSize)||999);out.append(await picture(t,r.left+(r.width-k)/2,r.top+(r.height-k)/2,k,k))}}
   }
+  if(shown&&!(node instanceof SVGElement))await badge(node,r,style,out);
   if(node.tagName==='IMG'){if(shown){
    if(/^matrix\(/.test(style.transform)){const m=new DOMMatrix(style.transform),turn=Math.round(Math.atan2(m.b,m.a)*180/Math.PI),t=turn&&await read(node.currentSrc||node.src);if(t){const w=node.offsetWidth,h=node.offsetHeight,x=r.left+(r.width-w)/2,y=r.top+(r.height-h)/2,g=el('g',{transform:`rotate(${turn} ${round(x+w/2)} ${round(y+h/2)})`});g.append(dye(await picture(t,x,y,w,h),style.filter));out.append(g);return}}
    const t=await read(node.currentSrc||node.src);if(t){const [a,b,c,d]=['Top','Right','Bottom','Left'].map(x=>parseFloat(style['padding'+x])+(parseFloat(style['border'+x+'Width'])||0));out.append(dye(await picture(t,r.left+d,r.top+a,r.width-b-d,r.height-a-c),style.filter))}else skipped.push('img '+(node.alt||node.src.slice(0,60)))}return}
-  if(node.localName==='svg'){if(shown){const e=await copy(node,true);for(const n of ['x','y','width','height','transform'])e.removeAttribute(n);for(const [k,v] of Object.entries({x:r.left,y:r.top,width:r.width,height:r.height}))e.setAttribute(k,round(v));if(!node.getAttribute('viewBox'))e.setAttribute('viewBox',`0 0 ${round(r.width)} ${round(r.height)}`);out.append(e)}return}
+  if(node.localName==='svg'){if(shown){const e=await copy(node,true);for(const n of ['x','y','width','height','transform'])e.removeAttribute(n);for(const [k,v] of Object.entries({x:r.left,y:r.top,width:r.width,height:r.height}))e.setAttribute(k,round(v));if(!node.getAttribute('viewBox'))e.setAttribute('viewBox',`0 0 ${round(r.width)} ${round(r.height)}`);out.append(e);for(const t of node.querySelectorAll('foreignObject textarea'))if(t.checkVisibility()&&t.value)await body(t,out,ctx,getComputedStyle(t))}return}
   if(node.tagName==='CANVAS'){
    if(shown&&node===window.vm?.runtime.renderer?.canvas){const {stageWidth:sw,stageHeight:sh}=vm.runtime,g=el('svg',{x:r.left,y:r.top,width:r.width,height:r.height,viewBox:`0 0 ${sw} ${sh}`});g.append(el('rect',{width:sw,height:sh,fill:'#ffffff'}));
     for(const t of vm.runtime.executableTargets.filter(t=>t.isStage||t.visible).sort((a,b)=>(b.isStage-a.isStage)||a.getLayerOrder()-b.getLayerOrder())){const skin=vm.runtime.renderer._allDrawables[t.drawableID]?.skin?.id,c=t.getCostumes().find(c=>c.skinId===skin)??t.getCostumes()[t.currentCostume];if(c.dataFormat!=='svg'){skipped.push('bitmap '+t.getName());continue}
      const k=t.isStage?1:t.size/100,turn=t.isStage||t.rotationStyle!=='all around'?0:t.direction-90,h=el('g',{transform:`translate(${round(sw/2+(t.x||0))},${round(sh/2-(t.y||0))}) rotate(${round(turn)}) scale(${k}) translate(${-c.rotationCenterX},${-c.rotationCenterY})`}),root=new DOMParser().parseFromString(c.asset.decodeText(),'image/svg+xml').documentElement;
+     const thin=t.effects.ghost;if(thin)h.setAttribute('opacity',round(1-thin/100)); // 透明度の効果
      h.append(await copy(root,false));g.append(h)}
     out.append(g)}
    else if(shown&&/paper-canvas/.test(node.className)&&vm.editingTarget.isStage){ // 背景の編集画面。開いたときの倍率（縦540が収まる大きさ）で中央に描く。

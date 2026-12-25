@@ -91,11 +91,19 @@ scenes:
         styles: [moko]
         anchor: practice-2
         text: "まだ昼だよ。今度は実行画面の空のところを一度クリックしてみるね。"
+        figure:
+          asset: result_reader_practice_2
+          alt: "昼の背景でプラが「読めたら進もう」と言い、ふきだしに次へ進む印が出ている。"
+          caption: "待っている間：ふきだしの右下に小さな三角"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-3
         text: "5秒たっても言葉が残っていたら、実行画面の空を1回だけクリックして手を離そう。「夜空を見てね」が出て、約2秒で夜になったら止めよう。"
+        figure:
+          asset: result_reader_practice_3
+          alt: "上でプラが「夜空を見てね」、下は夜の背景で「星を見つけた！」と言っている。"
+          caption: "空を1回クリックした後"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -110,6 +118,10 @@ scenes:
         styles: [pura]
         anchor: practice-5
         text: "もう一度始めて、新しい言葉で待つか確認しよう。空を1回クリックし、今度は5秒間ヒントを読めたら成功だよ。"
+        figure:
+          asset: result_reader_practice_5
+          alt: "昼の背景でプラが「準備ができたら空を押してね」と言い、ふきだしに次へ進む印が出ている。"
+          caption: "書き替えた後：新しい言葉で待つ"
         waitFor: advance
     - goto: more
   more:
@@ -150,6 +162,21 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_reader_practice_5:
+    kind: image
+    file: figures/results/reader-practice-5.svg
+    delivery: embedded
+    loading: eager
+  result_reader_practice_3:
+    kind: image
+    file: figures/results/reader-practice-3.svg
+    delivery: embedded
+    loading: eager
+  result_reader_practice_2:
+    kind: image
+    file: figures/results/reader-practice-2.svg
+    delivery: embedded
+    loading: eager
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_reader_say:
     kind: image

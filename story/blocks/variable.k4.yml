@@ -120,11 +120,19 @@ scenes:
         styles: [moko]
         anchor: practice-4
         text: "0点から2点になったよ。緑の旗でもう一度始めても、最初は0点だ。"
+        figure:
+          asset: result_variable_practice_4
+          alt: "上でプラが「いまは 0 点。」、下で「星を見つけた！ 2 点！」と言っている。"
+          caption: "足す数を 2 にした結果：0点 → 2点"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-5
         text: "今度は最初の「0 にする」を 5 に変えてみよう。5から7になったら、代入と足し算を使い分けられたね。"
+        figure:
+          asset: result_variable_practice_5
+          alt: "上でプラが「いまは 5 点。」、下で「星を見つけた！ 7 点！」と言っている。"
+          caption: "最初の数を 5 にした結果：5点 → 7点"
         waitFor: advance
     - goto: more
   more:
@@ -165,6 +173,16 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_variable_practice_5:
+    kind: image
+    file: figures/results/variable-practice-5.svg
+    delivery: embedded
+    loading: eager
+  result_variable_practice_4:
+    kind: image
+    file: figures/results/variable-practice-4.svg
+    delivery: embedded
+    loading: eager
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_variable_set:
     kind: image

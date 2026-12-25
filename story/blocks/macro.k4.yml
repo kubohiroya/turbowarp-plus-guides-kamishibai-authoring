@@ -110,6 +110,10 @@ scenes:
         styles: [moko]
         anchor: practice-2
         text: "line の値「星が光ったよ！」だけを「一番星だよ！」にするね。昼の方は変えないよ。"
+        figure:
+          asset: result_macro_practice_2
+          alt: "「シーン find」の「命令のまとまり call を使う」の欄が {\"line\":\"一番星だよ！\"} になり、赤い枠で囲まれている。"
+          caption: "find の引数だけを書き替えた後"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -120,6 +124,10 @@ scenes:
         styles: [moko]
         anchor: practice-4
         text: "昼も夜も5秒になった！　同じまとまりを使っているから、両方に効くんだね。"
+        figure:
+          asset: result_macro_practice_4
+          alt: "上は昼の背景でプラが「空を見てね！」、下は夜の背景で「一番星だよ！」と言っている。"
+          caption: "昼と夜で言葉は違い、待つ時間はどちらも5秒"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -170,6 +178,16 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_macro_practice_4:
+    kind: image
+    file: figures/results/macro-practice-4.svg
+    delivery: embedded
+    loading: eager
+  result_macro_practice_2:
+    kind: image
+    file: figures/results/macro-practice-2.svg
+    delivery: embedded
+    loading: eager
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_macro_script:
     kind: image

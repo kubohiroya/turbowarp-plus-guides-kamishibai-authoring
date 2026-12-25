@@ -386,7 +386,7 @@ test('every tutorial page offers a parent link and a direct route to the upper i
 
 test('every unit explains its idea with a picture in the conversation and on its page', async () => {
     for (const {id, document} of await readBlockLessons(root)) {
-        const pictures = [...speechFigures(document).values()].filter(({file}) => !file.startsWith('figures/blocks/'));
+        const pictures = [...speechFigures(document).values()].filter(({file}) => !/^figures\/(blocks|results)\//.test(file));
         assert.equal(pictures.length, ({signal: 4, include: 2} as Record<string, number>)[id] ?? 1, id);
         const page = await read(id + '.html');
         for (const {file, alt} of pictures) {

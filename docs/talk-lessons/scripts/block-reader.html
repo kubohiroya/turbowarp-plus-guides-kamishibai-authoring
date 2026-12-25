@@ -91,97 +91,124 @@
 <span class="ln" id="L91">91</span>        styles: [moko]
 <span class="ln" id="L92">92</span>        anchor: practice-2
 <span class="ln" id="L93">93</span>        text: &quot;まだ昼だよ。今度は実行画面の空のところを一度クリックしてみるね。&quot;
-<span class="ln" id="L94">94</span>        waitFor: advance
-</div><div class="action" id="practice-3"><a class="say" href="../../blocks/reader.html#block-reader--practice-3">会話で読む</a><span class="ln" id="L95">95</span>    - Pura.say:
-<span class="ln" id="L96">96</span>        styles: [pura]
-<span class="ln" id="L97">97</span>        anchor: practice-3
-<span class="ln" id="L98">98</span>        text: &quot;5秒たっても言葉が残っていたら、実行画面の空を1回だけクリックして手を離そう。「夜空を見てね」が出て、約2秒で夜になったら止めよう。&quot;
-<span class="ln" id="L99">99</span>        waitFor: advance
-</div><div class="action" id="practice-4"><a class="say" href="../../blocks/reader.html#block-reader--practice-4">会話で読む</a><span class="ln" id="L100">100</span>    - Pura.say:
-<span class="ln" id="L101">101</span>        styles: [pura]
-<span class="ln" id="L102">102</span>        anchor: practice-4
-<span class="ln" id="L103">103</span>        text: &quot;最初の「が言う 指定」に単元ページの「待って読むセリフ」を入れ、その下の「2 秒言う」を 5 秒にしよう。&quot;
-<span class="ln" id="L104">104</span>        figure:
-<span class="ln" id="L105">105</span>          asset: blocks_reader_edit
-<span class="ln" id="L106">106</span>          alt: &quot;シーン greet。赤い枠は「が言う 指定」と、その下の「夜空を見てね」と2秒言うブロック。&quot;
-<span class="ln" id="L107">107</span>          caption: &quot;直す二つのセリフ（赤い枠）&quot;
-<span class="ln" id="L108">108</span>        waitFor: advance
-</div><div class="action" id="practice-5"><a class="say" href="../../blocks/reader.html#block-reader--practice-5">会話で読む</a><span class="ln" id="L109">109</span>    - Pura.say:
-<span class="ln" id="L110">110</span>        styles: [pura]
-<span class="ln" id="L111">111</span>        anchor: practice-5
-<span class="ln" id="L112">112</span>        text: &quot;もう一度始めて、新しい言葉で待つか確認しよう。空を1回クリックし、今度は5秒間ヒントを読めたら成功だよ。&quot;
-<span class="ln" id="L113">113</span>        waitFor: advance
-</div><span class="ln" id="L114">114</span>    - goto: more
-<span class="ln" id="L115">115</span><span id="scene-more"></span>  more:
-<span class="ln" id="L116">116</span>    - stage: board
-<span class="ln" id="L117">117</span>    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
-<span class="ln" id="L118">118</span>    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
-<span class="ln" id="L119">119</span>    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
-<span class="ln" id="L120">120</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n4 &quot;, { variable: more_title }] }] } } }
-<div class="action" id="more-1"><a class="say" href="../../blocks/reader.html#block-reader--more-1">会話で読む</a><span class="ln" id="L121">121</span>    - Pura.say:
-<span class="ln" id="L122">122</span>        styles: [pura]
-<span class="ln" id="L123">123</span>        anchor: more-1
-<span class="ln" id="L124">124</span>        text: &quot;クリックしなくても次へ進んでしまう。どう直そう？&quot;
+<span class="ln" id="L94">94</span>        figure:
+<span class="ln" id="L95">95</span>          asset: result_reader_practice_2
+<span class="ln" id="L96">96</span>          alt: &quot;昼の背景でプラが「読めたら進もう」と言い、ふきだしに次へ進む印が出ている。&quot;
+<span class="ln" id="L97">97</span>          caption: &quot;待っている間：ふきだしの右下に小さな三角&quot;
+<span class="ln" id="L98">98</span>        waitFor: advance
+</div><div class="action" id="practice-3"><a class="say" href="../../blocks/reader.html#block-reader--practice-3">会話で読む</a><span class="ln" id="L99">99</span>    - Pura.say:
+<span class="ln" id="L100">100</span>        styles: [pura]
+<span class="ln" id="L101">101</span>        anchor: practice-3
+<span class="ln" id="L102">102</span>        text: &quot;5秒たっても言葉が残っていたら、実行画面の空を1回だけクリックして手を離そう。「夜空を見てね」が出て、約2秒で夜になったら止めよう。&quot;
+<span class="ln" id="L103">103</span>        figure:
+<span class="ln" id="L104">104</span>          asset: result_reader_practice_3
+<span class="ln" id="L105">105</span>          alt: &quot;上でプラが「夜空を見てね」、下は夜の背景で「星を見つけた！」と言っている。&quot;
+<span class="ln" id="L106">106</span>          caption: &quot;空を1回クリックした後&quot;
+<span class="ln" id="L107">107</span>        waitFor: advance
+</div><div class="action" id="practice-4"><a class="say" href="../../blocks/reader.html#block-reader--practice-4">会話で読む</a><span class="ln" id="L108">108</span>    - Pura.say:
+<span class="ln" id="L109">109</span>        styles: [pura]
+<span class="ln" id="L110">110</span>        anchor: practice-4
+<span class="ln" id="L111">111</span>        text: &quot;最初の「が言う 指定」に単元ページの「待って読むセリフ」を入れ、その下の「2 秒言う」を 5 秒にしよう。&quot;
+<span class="ln" id="L112">112</span>        figure:
+<span class="ln" id="L113">113</span>          asset: blocks_reader_edit
+<span class="ln" id="L114">114</span>          alt: &quot;シーン greet。赤い枠は「が言う 指定」と、その下の「夜空を見てね」と2秒言うブロック。&quot;
+<span class="ln" id="L115">115</span>          caption: &quot;直す二つのセリフ（赤い枠）&quot;
+<span class="ln" id="L116">116</span>        waitFor: advance
+</div><div class="action" id="practice-5"><a class="say" href="../../blocks/reader.html#block-reader--practice-5">会話で読む</a><span class="ln" id="L117">117</span>    - Pura.say:
+<span class="ln" id="L118">118</span>        styles: [pura]
+<span class="ln" id="L119">119</span>        anchor: practice-5
+<span class="ln" id="L120">120</span>        text: &quot;もう一度始めて、新しい言葉で待つか確認しよう。空を1回クリックし、今度は5秒間ヒントを読めたら成功だよ。&quot;
+<span class="ln" id="L121">121</span>        figure:
+<span class="ln" id="L122">122</span>          asset: result_reader_practice_5
+<span class="ln" id="L123">123</span>          alt: &quot;昼の背景でプラが「準備ができたら空を押してね」と言い、ふきだしに次へ進む印が出ている。&quot;
+<span class="ln" id="L124">124</span>          caption: &quot;書き替えた後：新しい言葉で待つ&quot;
 <span class="ln" id="L125">125</span>        waitFor: advance
-</div><div class="action" id="more-2"><a class="say" href="../../blocks/reader.html#block-reader--more-2">会話で読む</a><span class="ln" id="L126">126</span>    - Moko.say:
-<span class="ln" id="L127">127</span>        styles: [moko]
-<span class="ln" id="L128">128</span>        anchor: more-2
-<span class="ln" id="L129">129</span>        text: &quot;最初の白い欄に waitFor と advance が残っているか調べるよ。秒数の方だけ直していたかも。&quot;
-<span class="ln" id="L130">130</span>        waitFor: advance
-</div><div class="action" id="more-3"><a class="say" href="../../blocks/reader.html#block-reader--more-3">会話で読む</a><span class="ln" id="L131">131</span>    - Pura.say:
-<span class="ln" id="L132">132</span>        styles: [pura]
-<span class="ln" id="L133">133</span>        anchor: more-3
-<span class="ln" id="L134">134</span>        text: &quot;逆に止まったままなら、編集する場所から実行画面へ移って、背景を一度押そう。&quot;
-<span class="ln" id="L135">135</span>        waitFor: advance
-</div><span class="ln" id="L136">136</span>    - Moko.setSkin: MokoCelebrate
-<div class="action" id="more-4"><a class="say" href="../../blocks/reader.html#block-reader--more-4">会話で読む</a><span class="ln" id="L137">137</span>    - Moko.say:
-<span class="ln" id="L138">138</span>        styles: [moko]
-<span class="ln" id="L139">139</span>        anchor: more-4
-<span class="ln" id="L140">140</span>        text: &quot;読む速さを選べると、長いヒントも安心だね。&quot;
-<span class="ln" id="L141">141</span>        waitFor: advance
-</div><span class="ln" id="L142">142</span>bubbleStyles:
-<span class="ln" id="L143">143</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
-<span class="ln" id="L144">144</span>  pura: { fillColor: '#cfe2ff' }
-<span class="ln" id="L145">145</span>  moko: { fillColor: '#d3f1c8' }
-<span class="ln" id="L146">146</span>inlineStyles:
-<span class="ln" id="L147">147</span>  keyword: {color: &quot;#1d4ed8&quot;, fontWeight: bold}
-<span class="ln" id="L148">148</span>  important: {fontWeight: bold}
-<span class="ln" id="L149">149</span>textStyles:
-<span class="ln" id="L150">150</span>  # 上部の見出し。単元名と場面名は variables から表示します。
-<span class="ln" id="L151">151</span>  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
-<span class="ln" id="L152">152</span>assets:
-<span class="ln" id="L153">153</span>  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
-<span class="ln" id="L154">154</span>  blocks_reader_say:
-<span class="ln" id="L155">155</span>    kind: image
-<span class="ln" id="L156">156</span>    file: figures/blocks/reader-say.svg
-<span class="ln" id="L157">157</span>    delivery: embedded
-<span class="ln" id="L158">158</span>    loading: eager
-<span class="ln" id="L159">159</span>    retention: story
-<span class="ln" id="L160">160</span>  blocks_reader_edit:
-<span class="ln" id="L161">161</span>    kind: image
-<span class="ln" id="L162">162</span>    file: figures/blocks/reader-edit.svg
-<span class="ln" id="L163">163</span>    delivery: embedded
-<span class="ln" id="L164">164</span>    loading: eager
-<span class="ln" id="L165">165</span>    retention: story
-<span class="ln" id="L166">166</span>  figure_reader:
-<span class="ln" id="L167">167</span>    kind: image
-<span class="ln" id="L168">168</span>    file: figures/reader.svg
-<span class="ln" id="L169">169</span>    delivery: embedded
-<span class="ln" id="L170">170</span>    loading: eager
-<span class="ln" id="L171">171</span>    retention: story
-<span class="ln" id="L172">172</span>  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
-<span class="ln" id="L173">173</span>  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
-<span class="ln" id="L174">174</span>  MokoThink: { kind: costume, target: Moko, name: MokoThink }
-<span class="ln" id="L175">175</span>  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
-<span class="ln" id="L176">176</span>  board: { kind: backdrop, name: board }
-<span class="ln" id="L177">177</span>  Heading: { kind: costume, target: Heading, name: Heading }
-<span class="ln" id="L178">178</span>actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
-<span class="ln" id="L179">179</span>cover: { backdrop: board }
-<span class="ln" id="L180">180</span>controls:
-<span class="ln" id="L181">181</span>  keymaps:
-<span class="ln" id="L182">182</span>    tutorial:
-<span class="ln" id="L183">183</span>      ArrowLeft: history.previousAction
-<span class="ln" id="L184">184</span>      ArrowRight: navigation.nextAction
-<span class="ln" id="L185">185</span>      ArrowUp: history.previousScene
-<span class="ln" id="L186">186</span>      ArrowDown: navigation.nextScene
+</div><span class="ln" id="L126">126</span>    - goto: more
+<span class="ln" id="L127">127</span><span id="scene-more"></span>  more:
+<span class="ln" id="L128">128</span>    - stage: board
+<span class="ln" id="L129">129</span>    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+<span class="ln" id="L130">130</span>    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+<span class="ln" id="L131">131</span>    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+<span class="ln" id="L132">132</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n4 &quot;, { variable: more_title }] }] } } }
+<div class="action" id="more-1"><a class="say" href="../../blocks/reader.html#block-reader--more-1">会話で読む</a><span class="ln" id="L133">133</span>    - Pura.say:
+<span class="ln" id="L134">134</span>        styles: [pura]
+<span class="ln" id="L135">135</span>        anchor: more-1
+<span class="ln" id="L136">136</span>        text: &quot;クリックしなくても次へ進んでしまう。どう直そう？&quot;
+<span class="ln" id="L137">137</span>        waitFor: advance
+</div><div class="action" id="more-2"><a class="say" href="../../blocks/reader.html#block-reader--more-2">会話で読む</a><span class="ln" id="L138">138</span>    - Moko.say:
+<span class="ln" id="L139">139</span>        styles: [moko]
+<span class="ln" id="L140">140</span>        anchor: more-2
+<span class="ln" id="L141">141</span>        text: &quot;最初の白い欄に waitFor と advance が残っているか調べるよ。秒数の方だけ直していたかも。&quot;
+<span class="ln" id="L142">142</span>        waitFor: advance
+</div><div class="action" id="more-3"><a class="say" href="../../blocks/reader.html#block-reader--more-3">会話で読む</a><span class="ln" id="L143">143</span>    - Pura.say:
+<span class="ln" id="L144">144</span>        styles: [pura]
+<span class="ln" id="L145">145</span>        anchor: more-3
+<span class="ln" id="L146">146</span>        text: &quot;逆に止まったままなら、編集する場所から実行画面へ移って、背景を一度押そう。&quot;
+<span class="ln" id="L147">147</span>        waitFor: advance
+</div><span class="ln" id="L148">148</span>    - Moko.setSkin: MokoCelebrate
+<div class="action" id="more-4"><a class="say" href="../../blocks/reader.html#block-reader--more-4">会話で読む</a><span class="ln" id="L149">149</span>    - Moko.say:
+<span class="ln" id="L150">150</span>        styles: [moko]
+<span class="ln" id="L151">151</span>        anchor: more-4
+<span class="ln" id="L152">152</span>        text: &quot;読む速さを選べると、長いヒントも安心だね。&quot;
+<span class="ln" id="L153">153</span>        waitFor: advance
+</div><span class="ln" id="L154">154</span>bubbleStyles:
+<span class="ln" id="L155">155</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
+<span class="ln" id="L156">156</span>  pura: { fillColor: '#cfe2ff' }
+<span class="ln" id="L157">157</span>  moko: { fillColor: '#d3f1c8' }
+<span class="ln" id="L158">158</span>inlineStyles:
+<span class="ln" id="L159">159</span>  keyword: {color: &quot;#1d4ed8&quot;, fontWeight: bold}
+<span class="ln" id="L160">160</span>  important: {fontWeight: bold}
+<span class="ln" id="L161">161</span>textStyles:
+<span class="ln" id="L162">162</span>  # 上部の見出し。単元名と場面名は variables から表示します。
+<span class="ln" id="L163">163</span>  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
+<span class="ln" id="L164">164</span>assets:
+<span class="ln" id="L165">165</span>  result_reader_practice_5:
+<span class="ln" id="L166">166</span>    kind: image
+<span class="ln" id="L167">167</span>    file: figures/results/reader-practice-5.svg
+<span class="ln" id="L168">168</span>    delivery: embedded
+<span class="ln" id="L169">169</span>    loading: eager
+<span class="ln" id="L170">170</span>  result_reader_practice_3:
+<span class="ln" id="L171">171</span>    kind: image
+<span class="ln" id="L172">172</span>    file: figures/results/reader-practice-3.svg
+<span class="ln" id="L173">173</span>    delivery: embedded
+<span class="ln" id="L174">174</span>    loading: eager
+<span class="ln" id="L175">175</span>  result_reader_practice_2:
+<span class="ln" id="L176">176</span>    kind: image
+<span class="ln" id="L177">177</span>    file: figures/results/reader-practice-2.svg
+<span class="ln" id="L178">178</span>    delivery: embedded
+<span class="ln" id="L179">179</span>    loading: eager
+<span class="ln" id="L180">180</span>  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+<span class="ln" id="L181">181</span>  blocks_reader_say:
+<span class="ln" id="L182">182</span>    kind: image
+<span class="ln" id="L183">183</span>    file: figures/blocks/reader-say.svg
+<span class="ln" id="L184">184</span>    delivery: embedded
+<span class="ln" id="L185">185</span>    loading: eager
+<span class="ln" id="L186">186</span>    retention: story
+<span class="ln" id="L187">187</span>  blocks_reader_edit:
+<span class="ln" id="L188">188</span>    kind: image
+<span class="ln" id="L189">189</span>    file: figures/blocks/reader-edit.svg
+<span class="ln" id="L190">190</span>    delivery: embedded
+<span class="ln" id="L191">191</span>    loading: eager
+<span class="ln" id="L192">192</span>    retention: story
+<span class="ln" id="L193">193</span>  figure_reader:
+<span class="ln" id="L194">194</span>    kind: image
+<span class="ln" id="L195">195</span>    file: figures/reader.svg
+<span class="ln" id="L196">196</span>    delivery: embedded
+<span class="ln" id="L197">197</span>    loading: eager
+<span class="ln" id="L198">198</span>    retention: story
+<span class="ln" id="L199">199</span>  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+<span class="ln" id="L200">200</span>  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+<span class="ln" id="L201">201</span>  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+<span class="ln" id="L202">202</span>  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+<span class="ln" id="L203">203</span>  board: { kind: backdrop, name: board }
+<span class="ln" id="L204">204</span>  Heading: { kind: costume, target: Heading, name: Heading }
+<span class="ln" id="L205">205</span>actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
+<span class="ln" id="L206">206</span>cover: { backdrop: board }
+<span class="ln" id="L207">207</span>controls:
+<span class="ln" id="L208">208</span>  keymaps:
+<span class="ln" id="L209">209</span>    tutorial:
+<span class="ln" id="L210">210</span>      ArrowLeft: history.previousAction
+<span class="ln" id="L211">211</span>      ArrowRight: navigation.nextAction
+<span class="ln" id="L212">212</span>      ArrowUp: history.previousScene
+<span class="ln" id="L213">213</span>      ArrowDown: navigation.nextScene
 </pre><script>const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView({block:"center"});</script></main></html>

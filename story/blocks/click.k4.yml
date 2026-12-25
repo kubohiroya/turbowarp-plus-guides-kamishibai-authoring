@@ -110,6 +110,10 @@ scenes:
         styles: [moko]
         anchor: practice-2
         text: "「夜空の右上を見てね！」と聞いてから星が出た！　次は左右の行き先を交換したいな。"
+        figure:
+          asset: result_click_practice_2
+          alt: "上はモコが「夜空の右上を見てね！」、下は夜の背景でプラが「星が見えた！」と言っている。"
+          caption: "モコをクリックした結果：ヒントを聞いてから夜になる"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -124,11 +128,19 @@ scenes:
         styles: [moko]
         anchor: practice-4
         text: "Pura の右を hint、Moko の右を find に直したよ。登場人物やシーンの名前そのものは変えないんだね。"
+        figure:
+          asset: result_click_practice_4
+          alt: "「登場人物へのタッチで移る」の欄が {\"Pura\":\"hint\",\"Moko\":\"find\"} になり、赤い枠で囲まれている。"
+          caption: "行き先を入れ替えた後"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-5
         text: "今度は左でヒント、右ですぐ夜になるかな？　緑の旗から2回始めて一方ずつ試そう。"
+        figure:
+          asset: result_click_practice_5
+          alt: "上はプラを押した場合で、モコのヒントが出る。下はモコを押した場合で、すぐに夜になり「星が見えた！」と出る。"
+          caption: "入れ替えた結果：プラならヒント、モコならすぐ夜"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -174,6 +186,21 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_click_practice_5:
+    kind: image
+    file: figures/results/click-practice-5.svg
+    delivery: embedded
+    loading: eager
+  result_click_practice_4:
+    kind: image
+    file: figures/results/click-practice-4.svg
+    delivery: embedded
+    loading: eager
+  result_click_practice_2:
+    kind: image
+    file: figures/results/click-practice-2.svg
+    delivery: embedded
+    loading: eager
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_click_choose:
     kind: image

@@ -96,6 +96,10 @@ scenes:
         styles: [moko]
         anchor: practice-2
         text: "「もう少し」だったよ。あと一つ集めたことにしてみたい！"
+        figure:
+          asset: result_condition_practice_2
+          alt: "上でプラが「星の数は 2」、下で「もう少し」と言っている。"
+          caption: "星が 2 のとき：下のセリフ「もう少し」"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -110,6 +114,10 @@ scenes:
         styles: [pura]
         anchor: practice-4
         text: "Enter キーで決め、緑の旗からもう一度。「星の数は 3」の次に「やった！」だけが出れば成功だよ。"
+        figure:
+          asset: result_condition_practice_4
+          alt: "上でプラが「星の数は 3」、下で「やった！」と言っている。"
+          caption: "星を 3 にしたとき：上のセリフ「やった！」"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -160,6 +168,16 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_condition_practice_4:
+    kind: image
+    file: figures/results/condition-practice-4.svg
+    delivery: embedded
+    loading: eager
+  result_condition_practice_2:
+    kind: image
+    file: figures/results/condition-practice-2.svg
+    delivery: embedded
+    loading: eager
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_condition_if:
     kind: image
