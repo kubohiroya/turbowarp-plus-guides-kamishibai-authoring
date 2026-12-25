@@ -111,9 +111,9 @@ scenes:
         point: panel.code
         text: "「コード」の場所を確認しよう。操作するのは練習作品のほうだよ。練習作品を止めて、find のセリフを「星がこたえてくれた！」に変えよう。クリックのあとにその文が出れば成功だよ。"
         figure:
-          asset: blocks_pose_find
-          alt: "練習作品のシーン find。赤い枠は「夜空に星が光ったよ！」と言うブロック。"
-          caption: "直すセリフ（赤い枠）"
+          asset: result_pose_practice_1
+          alt: "上は find のセリフが「星がこたえてくれた！」に変わったブロックで、赤い枠で囲まれている。下は夜の背景でプラが同じ言葉を言っている。"
+          caption: "直したセリフと、プラをクリックした結果"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -179,6 +179,11 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_pose_practice_1:
+    kind: image
+    file: figures/results/pose-practice-1.svg
+    delivery: embedded
+    loading: eager
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_pose_model:
     kind: image
@@ -189,12 +194,6 @@ assets:
   blocks_pose_steps:
     kind: image
     file: figures/blocks/pose-steps.svg
-    delivery: embedded
-    loading: eager
-    retention: story
-  blocks_pose_find:
-    kind: image
-    file: figures/blocks/pose-find.svg
     delivery: embedded
     loading: eager
     retention: story

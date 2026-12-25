@@ -85,6 +85,10 @@ scenes:
         anchor: practice-1
         point: editor.stage
         text: "練習作品では、ステージのここに注目してね。練習作品を再生し、左の星が薄くなって戻るたびに一回と数えよう。右の星は変わらないよ。"
+        figure:
+          asset: result_sparkle_practice_1
+          alt: "上は左右の星がどちらもはっきり見える画面、下は左の星だけが薄くなった画面。"
+          caption: "左の星：はっきり見えるときと、薄くなったとき"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -99,6 +103,10 @@ scenes:
         styles: [moko]
         anchor: practice-3
         text: "2回になったよ。今度はもっとゆっくり光らせたいな。"
+        figure:
+          asset: result_sparkle_practice_3
+          alt: "「回くりかえす」の数が 2 になり、赤い枠で囲まれている。"
+          caption: "回数を直した後"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -113,6 +121,10 @@ scenes:
         styles: [pura]
         anchor: practice-5
         text: "再生し、1秒で薄く、1秒で元に戻る動きが2回続くか見よう。最後には左の星もはっきり見えるよ。"
+        figure:
+          asset: result_sparkle_practice_5
+          alt: "「アニメーションさせる」の二つのブロックが赤い枠で囲まれている。上の欄は transparency が 90、下は 0 で始まる。"
+          caption: "書き替えた後：薄くするのも戻すのも1秒"
         waitFor: advance
     - goto: more
   more:
@@ -153,6 +165,21 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_sparkle_practice_5:
+    kind: image
+    file: figures/results/sparkle-practice-5.svg
+    delivery: embedded
+    loading: eager
+  result_sparkle_practice_3:
+    kind: image
+    file: figures/results/sparkle-practice-3.svg
+    delivery: embedded
+    loading: eager
+  result_sparkle_practice_1:
+    kind: image
+    file: figures/results/sparkle-practice-1.svg
+    delivery: embedded
+    loading: eager
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_sparkle_animate:
     kind: image

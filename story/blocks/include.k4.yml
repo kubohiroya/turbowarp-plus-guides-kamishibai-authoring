@@ -122,6 +122,10 @@ scenes:
         anchor: practice-1
         point: panel.code
         text: "「コード」の場所を確認しよう。操作するのは練習作品のほうだよ。練習作品で緑の旗を押そう。表紙から始めると、昼のヒント、夜の「星を見つけた！」、最後に「また明日ね！」と続くよ。"
+        figure:
+          asset: result_include_practice_1
+          alt: "上から順に、昼の背景で「夜になったら右上を見てね！」、夜の背景で「星を見つけた！」「また明日ね！」とプラが言っている。"
+          caption: "直す前の三つの言葉"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -145,6 +149,10 @@ scenes:
         styles: [pura]
         anchor: practice-4
         text: "もう一度、緑の旗から。表紙の題名と、夜の言葉が変わったね！"
+        figure:
+          asset: result_include_practice_4
+          alt: "上は題名「星をさがしに」の表紙、下は夜の背景でプラが「金色の一番星だ！」と言っている画面。"
+          caption: "二か所を直した結果：表紙の題名と、夜の言葉が変わる"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -159,6 +167,10 @@ scenes:
         styles: [pura]
         anchor: practice-6
         text: "先に、ステージをよけておこう。ステージの右上の四角いボタンから「引出しを自動的に隠す」を選んでね。見たいときは右端の「‹」を押すよ。"
+        figure:
+          asset: result_include_practice_6
+          alt: "メニューの「引出しを自動的に隠す」と、右上のボタンが赤い枠で囲まれている。"
+          caption: "ステージの右上の四角いボタンを押すと出るメニュー"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -173,6 +185,10 @@ scenes:
         styles: [pura]
         anchor: practice-8
         text: "空の白い欄に end.k4.yml と書こう。これが新しい台本の名前だよ。"
+        figure:
+          asset: result_include_practice_8
+          alt: "紫の「紙芝居 4.0」のブロックの欄に end.k4.yml と書かれ、赤い枠で囲まれている。"
+          caption: "何もない所に置き、名前を書いた後"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -187,6 +203,10 @@ scenes:
         styles: [pura]
         anchor: practice-10
         text: "次は「ブロックを取り込む」を出して、昼の台本の「ブロックを取り込む」のすぐ下につなごう。"
+        figure:
+          asset: result_include_practice_10
+          alt: "昼の台本で night.k4.yml を取り込むブロックのすぐ下に、欄がまだ空の「ブロックを取り込む」がつながり、赤い枠で囲まれている。"
+          caption: "昼の台本に、二つ目の「ブロックを取り込む」をつないだ後"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -201,6 +221,10 @@ scenes:
         styles: [pura]
         anchor: practice-12
         text: "緑の旗で確かめよう。前と同じように「また明日ね！」まで続けば大成功！"
+        figure:
+          asset: result_include_practice_12
+          alt: "夜の背景でプラが「また明日ね！」と言っている。"
+          caption: "分けた後も、同じように最後まで続く"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -246,6 +270,36 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_include_practice_12:
+    kind: image
+    file: figures/results/include-practice-12.svg
+    delivery: embedded
+    loading: eager
+  result_include_practice_10:
+    kind: image
+    file: figures/results/include-practice-10.svg
+    delivery: embedded
+    loading: eager
+  result_include_practice_8:
+    kind: image
+    file: figures/results/include-practice-8.svg
+    delivery: embedded
+    loading: eager
+  result_include_practice_6:
+    kind: image
+    file: figures/results/include-practice-6.svg
+    delivery: embedded
+    loading: eager
+  result_include_practice_4:
+    kind: image
+    file: figures/results/include-practice-4.svg
+    delivery: embedded
+    loading: eager
+  result_include_practice_1:
+    kind: image
+    file: figures/results/include-practice-1.svg
+    delivery: embedded
+    loading: eager
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_include_scripts:
     kind: image

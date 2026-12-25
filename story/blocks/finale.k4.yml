@@ -96,6 +96,10 @@ scenes:
         styles: [moko]
         anchor: practice-2
         text: "プラが一番星を見つけた！　表紙に戻ったらもう一度始めて、今度は「丘に登る」を選ぶよ。"
+        figure:
+          asset: result_finale_practice_2
+          alt: "上は「空を見上げる」と「丘に登る」のボタンが出た画面、下は夜の背景でプラが「一番星を見つけたよ！」と言っている画面。"
+          caption: "「空を見上げる」を選んだ結果"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -129,11 +133,19 @@ scenes:
         styles: [moko]
         anchor: practice-7
         text: "どちらの道も自分のお話になったよ！　どうやって残すの？"
+        figure:
+          asset: result_finale_practice_7
+          alt: "上は空の結末でプラが「雲の上から、おやすみ！」、下は丘の結末でモコが「明日もここで会おう！」と言っている。"
+          caption: "書き替えた二つの結末"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-8
         text: "練習作品の「ファイル」から「プロジェクトを保存」を選ぼう。別名の SB3 ファイルを開き直して、両方の道をもう一度読もう。"
+        figure:
+          asset: result_finale_practice_8
+          alt: "「プロジェクトを保存」の画面。名前の欄に「わたしの紙芝居」と入り、赤い枠で囲まれている。保存先は「SB3 ファイル」が選ばれている。"
+          caption: "保存の画面：別の名前を付ける"
         waitFor: advance
     - goto: more
   more:
@@ -174,6 +186,21 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_finale_practice_8:
+    kind: image
+    file: figures/results/finale-practice-8.svg
+    delivery: embedded
+    loading: eager
+  result_finale_practice_7:
+    kind: image
+    file: figures/results/finale-practice-7.svg
+    delivery: embedded
+    loading: eager
+  result_finale_practice_2:
+    kind: image
+    file: figures/results/finale-practice-2.svg
+    delivery: embedded
+    loading: eager
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_finale_choose:
     kind: image

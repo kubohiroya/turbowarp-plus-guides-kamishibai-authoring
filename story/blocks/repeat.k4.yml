@@ -110,6 +110,10 @@ scenes:
         styles: [pura]
         anchor: practice-3
         text: "もう一度始めよう。きらりが2回で、合計は2点になったかな？"
+        figure:
+          asset: result_repeat_practice_3
+          alt: "上から順に、「きらり！ 1 点！」「きらり！ 2 点！」「合計 2 点！」とプラが言っている。"
+          caption: "2回にした結果：きらりが2回、合計は1回"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -164,6 +168,11 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_repeat_practice_3:
+    kind: image
+    file: figures/results/repeat-practice-3.svg
+    delivery: embedded
+    loading: eager
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_repeat_scene:
     kind: image

@@ -105,6 +105,10 @@ scenes:
         styles: [pura]
         anchor: practice-4
         text: "「星を見つけた！」から下を「星はどこかな？」の下につなぎ直そう。Bell を紫の枠のすぐ下と最初のセリフの間へ差し込もう。"
+        figure:
+          asset: result_sound_practice_4
+          alt: "「シーン find」の中で、曲の枠のすぐ下に「終わるまで音 Bell を鳴らす」があり、赤い枠で囲まれている。その下に「星はどこかな？」「星を見つけた！」「BGM を止める」が続く。"
+          caption: "つなぎ直した後：Bell は最初のセリフのすぐ上"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -150,6 +154,11 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_sound_practice_4:
+    kind: image
+    file: figures/results/sound-practice-4.svg
+    delivery: embedded
+    loading: eager
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_sound_bgm:
     kind: image

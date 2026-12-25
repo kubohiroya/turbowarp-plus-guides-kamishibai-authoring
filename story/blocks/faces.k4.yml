@@ -85,6 +85,10 @@ scenes:
         anchor: practice-1
         point: editor.stage
         text: "練習作品では、ステージのここに注目してね。練習作品でモコの顔と、二人が重なるところを見よう。最初は驚いたモコが手前で、2秒後に笑うよ。"
+        figure:
+          asset: result_faces_practice_1
+          alt: "上は驚いた顔のモコがプラの手前にいる画面、下は笑った顔に替わった画面。"
+          caption: "最初の並び：驚いたモコが手前、2秒後に笑う"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -99,6 +103,10 @@ scenes:
         styles: [moko]
         anchor: practice-3
         text: "顔が替わる順番は同じだ。次は先に笑って、後から驚くようにしたいな。"
+        figure:
+          asset: result_faces_practice_3
+          alt: "プラが手前に、驚いた顔のモコがその後ろに見える。"
+          caption: "重なりを back にした結果：プラが手前"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -113,6 +121,10 @@ scenes:
         styles: [pura]
         anchor: practice-5
         text: "再生し、プラの後ろでモコが笑い、次に驚いたら成功だよ。"
+        figure:
+          asset: result_faces_practice_5
+          alt: "上はプラの後ろで笑うモコ、下は2秒後に驚いた顔になったモコ。"
+          caption: "顔を入れ替えた結果：先に笑い、後から驚く"
         waitFor: advance
     - goto: more
   more:
@@ -153,6 +165,21 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_faces_practice_5:
+    kind: image
+    file: figures/results/faces-practice-5.svg
+    delivery: embedded
+    loading: eager
+  result_faces_practice_3:
+    kind: image
+    file: figures/results/faces-practice-3.svg
+    delivery: embedded
+    loading: eager
+  result_faces_practice_1:
+    kind: image
+    file: figures/results/faces-practice-1.svg
+    delivery: embedded
+    loading: eager
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_faces_skins:
     kind: image

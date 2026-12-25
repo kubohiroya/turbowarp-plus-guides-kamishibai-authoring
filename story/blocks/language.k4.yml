@@ -86,6 +86,10 @@ scenes:
         anchor: practice-1
         point: editor.stage
         text: "練習作品では、ステージのここに注目してね。練習作品で「日本語」を選び、次は緑の旗から始め直して「English」を選ぼう。どちらも星を一つ見つけるお話だよ。"
+        figure:
+          asset: result_language_practice_1
+          alt: "昼の背景に「日本語」と「English」のボタンが出ている。"
+          caption: "最初に読む言葉を選ぶ画面"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -100,6 +104,10 @@ scenes:
         styles: [moko]
         anchor: practice-3
         text: "もう片方にも同じ発見を書きたいな。英語で何と言うの？"
+        figure:
+          asset: result_language_practice_3
+          alt: "夜の背景でプラが「一番星だ！」と言っている。"
+          caption: "「日本語」を選んだ結果：セリフが「一番星だ！」に変わった"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -114,6 +122,10 @@ scenes:
         styles: [pura]
         anchor: practice-5
         text: "最初から一方ずつ選び、選んだ言葉だけ出れば成功。別名で保存して、開き直してから両方を読んでみよう。"
+        figure:
+          asset: result_language_practice_5
+          alt: "夜の背景でプラが「The first star!」と言っている。"
+          caption: "「English」を選んだ結果：英語だけが出る"
         waitFor: advance
     - goto: more
   more:
@@ -154,6 +166,21 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_language_practice_5:
+    kind: image
+    file: figures/results/language-practice-5.svg
+    delivery: embedded
+    loading: eager
+  result_language_practice_3:
+    kind: image
+    file: figures/results/language-practice-3.svg
+    delivery: embedded
+    loading: eager
+  result_language_practice_1:
+    kind: image
+    file: figures/results/language-practice-1.svg
+    delivery: embedded
+    loading: eager
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_language_choice:
     kind: image

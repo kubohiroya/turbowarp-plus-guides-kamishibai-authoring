@@ -96,6 +96,10 @@ scenes:
         styles: [moko]
         anchor: practice-2
         text: "空なら「空の星」、丘なら「丘の星」。最後はどちらも「おしまい」だったよ。"
+        figure:
+          asset: result_memory_practice_2
+          alt: "上から順に、プラが「夜になったよ」「空の星」「おしまい」と言っている。"
+          caption: "「空を探す」を選んだときの三つの言葉"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -110,6 +114,10 @@ scenes:
         styles: [pura]
         anchor: practice-4
         text: "再生し「空を探す」を押そう。「夜になったよ」→「丘の星」→「おしまい」の順になれば、記録が効いているよ。"
+        figure:
+          asset: result_memory_practice_4
+          alt: "上でプラが「夜になったよ」、下で「丘の星」と言っている。"
+          caption: "route を hill にした結果：同じボタンでも「丘の星」になる"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -155,6 +163,16 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_memory_practice_4:
+    kind: image
+    file: figures/results/memory-practice-4.svg
+    delivery: embedded
+    loading: eager
+  result_memory_practice_2:
+    kind: image
+    file: figures/results/memory-practice-2.svg
+    delivery: embedded
+    loading: eager
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_memory_branch:
     kind: image

@@ -7,24 +7,34 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {createRequire} from 'node:module';
-import {screens} from './screen-figures.mjs';
 import {screen} from './ui-svg.mjs';
+import {unzipSync,zipSync,strToU8,strFromU8} from 'fflate';
 import {publish} from './attach-figure.mjs';
+const {screens}=await import('./screen-figures.mjs');
+// 台本のブロック編など、定義を分けた講座では block-screen-figures.mjs も読む。
+if(await fs.access(new URL('./block-screen-figures.mjs',import.meta.url)).then(()=>true,()=>false))Object.assign(screens,(await import('./block-screen-figures.mjs')).screens);
 const {chromium}=await import('playwright').catch(()=>createRequire(import.meta.url)('playwright'));
 const editor=process.env.PLUS_EDITOR_URL||'https://kubohiroya.github.io/turbowarp-plus-editor/editor.html';
 const only=new Set(process.argv.slice(2)),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const course=JSON.parse(await fs.readFile('story/course.json','utf8'));
 const browser=await chromium.launch({args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'],...(process.env.CHROMIUM?{executablePath:process.env.CHROMIUM}:{})});
+/** 会話用の作品から、練習用スプライトだけの作品を作る（open に practice:単元ID と書く）。 */
+async function practice(id){
+ const files=unzipSync(await fs.readFile(`docs/work/${id}-4.0.sb3`)),project=JSON.parse(strFromU8(files['project.json'])),[stage,...sprites]=project.targets,sprite=sprites.find(t=>Object.keys(t.blocks).length);
+ Object.assign(stage,{blocks:{},comments:{},variables:{},lists:{},broadcasts:stage.broadcasts});Object.assign(sprite,{layerOrder:1,visible:true});
+ const keep=new Set([stage,sprite].flatMap(t=>[...t.costumes,...t.sounds]).map(a=>a.md5ext));
+ return Buffer.from(zipSync({...Object.fromEntries(Object.entries(files).filter(([n])=>keep.has(n))),'project.json':strToU8(JSON.stringify({targets:[stage,sprite],monitors:[],extensions:[],meta:{semver:'3.0.0',vm:'0.2.0',agent:'screen figure'}}))}));
+}
 /** 部品（または四角）を全部含む範囲。 */
 async function around(list,pad=0){
- const boxes=await Promise.all([list].flat().map(async x=>typeof x.boundingBox==='function'?await x.boundingBox():x));assert.ok(boxes.every(Boolean),'not visible');
+ const boxes=await Promise.all([list].flat().map(async x=>{x=await x;return typeof x?.boundingBox==='function'?await x.boundingBox():x}));assert.ok(boxes.every(Boolean),'not visible');
  const x=Math.min(...boxes.map(b=>b.x))-pad,y=Math.min(...boxes.map(b=>b.y))-pad;
  return {x,y,width:Math.max(...boxes.map(b=>b.x+b.width))+pad-x,height:Math.max(...boxes.map(b=>b.y+b.height))+pad-y};
 }
 try{
  for(const [id,byAnchor] of Object.entries(screens)){
   if(only.size&&!only.has(id))continue;
-  const lesson=course.lessons.find(l=>l.id===id);assert.ok(lesson,id);
+  const lesson=course.lessons.find(l=>l.id===id)??(await fs.access(`story/blocks/${id}.k4.yml`).then(()=>({id,source:`blocks/${id}.k4.yml`}),()=>null));assert.ok(lesson,id);
   // 同じ単元の図は、同じ画面で続けて操作して作る。
   let page,context;
   for(const [anchor,f] of Object.entries(byAnchor)){
@@ -33,14 +43,14 @@ try{
     if(process.env.FIGURE_ROUTES)await (await import(process.env.FIGURE_ROUTES)).routes(context);
     page=await context.newPage();
     const url=new URL(editor);url.searchParams.set('lang','ja');
-    if(f.open&&f.open!==true){const bytes=await fs.readFile(f.open);await page.route('https://result-figure.invalid/**',r=>r.fulfill({body:bytes,headers:{'access-control-allow-origin':'*'}}));url.searchParams.set('project_url','https://result-figure.invalid/'+encodeURIComponent(f.open.split('/').pop()))}
+    if(f.open&&f.open!==true){const bytes=f.open.startsWith('practice:')?await practice(f.open.slice(9)):await fs.readFile(f.open);await page.route('https://result-figure.invalid/**',r=>r.fulfill({body:bytes,headers:{'access-control-allow-origin':'*'}}));url.searchParams.set('project_url','https://result-figure.invalid/'+encodeURIComponent(f.open.startsWith('practice:')?'練習.sb3':f.open.split('/').pop()))}
     await f.before?.(page);
     await page.goto(url.href,{waitUntil:'domcontentloaded'});
     await page.waitForFunction(()=>(window.vm?.runtime.targets.length>1&&document.querySelector('.blocklyBlockCanvas'))||document.body?.innerText.includes('この作品は機能拡張を使います'),null,{timeout:180000});await page.waitForTimeout(2500);
    }
    const shots=[f.steps].flat(),parts=[];
    for(const step of shots){
-    const s=await step(page);await page.waitForTimeout(s.wait??500);
+    const s=await step(page);if(s.page)page=s.page;await page.waitForTimeout(s.wait??500); // 新しいタブで開いたら、以後はそのタブを写す。
     const clip=await around(s.clip,s.pad??0),marks=await Promise.all((s.marks??[]).map(m=>around(m)));
     const r=await page.evaluate(screen,{clip,marks});if(process.env.FIGURE_CHECK)await page.screenshot({path:process.env.FIGURE_CHECK+'/'+id+'-'+anchor+'-'+parts.length+'.png',clip});
     if(r.skipped.length)console.log('  写せない部品:',[...new Set(r.skipped)].join(' / '));

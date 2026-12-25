@@ -90,6 +90,10 @@ scenes:
         anchor: practice-1
         point: editor.stage
         text: "練習作品では、ステージのここに注目してね。練習作品を再生し、右のモコが上に動いて戻ってから、次の言葉が出るか見よう。"
+        figure:
+          asset: result_signal_practice_1
+          alt: "上はモコが上へ動いた画面、下は元の位置に戻り、プラが「もどってきたね！」と言っている画面。"
+          caption: "jump の結果：モコが上に動いて戻り、次の言葉が出る"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -109,11 +113,19 @@ scenes:
         styles: [pura]
         anchor: practice-4
         text: "再生し、モコが左に寄って元の位置に戻れば成功だよ。最後のセリフが出る時も見てね。"
+        figure:
+          asset: result_signal_practice_4
+          alt: "上はモコが左へ寄った画面、下は元の位置に戻り、プラが「もどってきたね！」と言っている画面。"
+          caption: "step にした結果：モコが左へ動いて戻る"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-5
         text: "赤い停止ボタンを押し、左の一覧の Moko をダブルクリックしよう。右側のコードで jump と step を受け取る二つのまとまりを探そう。"
+        figure:
+          asset: result_signal_practice_5
+          alt: "上は、左の一覧で Moko が赤い枠で囲まれ、コードに jump と step を受け取る二つのまとまりがある画面。下は実行画面で、緑の旗が赤い枠で囲まれている。"
+          caption: "Moko をダブルクリックした後：コードと実行画面が並ぶ"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -252,6 +264,21 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_signal_practice_5:
+    kind: image
+    file: figures/results/signal-practice-5.svg
+    delivery: embedded
+    loading: eager
+  result_signal_practice_4:
+    kind: image
+    file: figures/results/signal-practice-4.svg
+    delivery: embedded
+    loading: eager
+  result_signal_practice_1:
+    kind: image
+    file: figures/results/signal-practice-1.svg
+    delivery: embedded
+    loading: eager
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_signal_send:
     kind: image

@@ -148,13 +148,6 @@ figures:
       highlight: [{opcode: poseSteps}]
       caption: 「ポーズを順に認識する」（赤い枠）
       alt: カメラ版のシーン dance。赤い枠の「ポーズを順に認識する」の中に dance1 と dance2 の手順があり、その下に「シーン find へ移る」がある。
-    - anchors: [practice-1]
-      file: pose-find.svg
-      project: docs/blocks/manual.sb3
-      parts: [{block: {opcode: scene, label: find}}]
-      highlight: [{opcode: sayText, scene: find}]
-      caption: 直すセリフ（赤い枠）
-      alt: 練習作品のシーン find。赤い枠は「夜空に星が光ったよ！」と言うブロック。
   condition:
     - anchors: [feature-1]
       file: condition-if.svg
