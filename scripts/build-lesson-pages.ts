@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 import {speechFigures} from './lesson-dsl.ts';
 import {addGuideNavigation} from './guide-navigation.mjs';
-import {readFile, writeFile, readdir} from 'node:fs/promises';
+import {mkdir, readFile, writeFile, readdir} from 'node:fs/promises';
 import path from 'node:path';
 import {pairedHelp, projectHref, projectLink} from './project-links.ts';
 import {readBlockLessons, runViewHelp} from './block-lessons.ts';
@@ -14,7 +14,14 @@ const theme = ':root{color-scheme:light dark;--page:#f3f5fa;--ink:#263044;--card
 const style = theme + 'body{font:16px/1.8 system-ui,sans-serif;background:var(--page);color:var(--ink);margin:0}main{max-width:960px;margin:auto;padding:clamp(12px,4vw,24px);overflow-wrap:anywhere}article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:18px 0}h1{font-size:26px;text-wrap:balance}h2{font-size:20px}a{color:var(--link)}a:focus-visible,summary:focus-visible{outline:3px solid #7051b5;outline-offset:3px}article:target{outline:2px solid #7956d8;scroll-margin-top:12px}.unit-flow{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center}.unit-flow a{display:inline;margin:0}dl dt{font-weight:700}dl dd{margin:0 0 .7rem}summary{cursor:pointer;font-weight:650}nav,a[data-project]{display:block;margin:12px 0}a[data-project]{padding:8px 12px;background:var(--soft);border-radius:6px}details{margin-top:12px}li{margin:6px 0}';
 const localLinks = '<script src="../local-links.js"></script>';
 const page = (title: string, body: string) => `<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${escape(title)}</title><style>${style}</style><link rel="stylesheet" href="../start.css"><main>${body}</main>${localLinks}</html>\n`;
-const picture = (item?: {file: string; alt: string}) => item ? `<figure class="picture"><img src="${item.file}" width="480" height="360" loading="lazy" alt="${escape(item.alt)}"></figure>` : '';
+// 操作した後の画面の図（figures/results）。大きさは図ごとに違い、狭い画面では図を押すと元の大きさで開ける。
+const sizes = new Map<string, [string, string]>();
+const picture = (item?: {file: string; alt: string}) => {
+    if (!item) return '';
+    const size = sizes.get(item.file), [width, height] = size ?? ['480', '360'];
+    const image = `<img src="${item.file}" width="${width}" height="${height}"${size ? ` style="width:min(100%,${width}px);max-width:100%;height:auto"` : ''} loading="lazy" alt="${escape(item.alt)}">`;
+    return `<figure class="picture">${size ? `<a href="${item.file}" target="_blank" rel="noopener">${image}</a>` : image}</figure>`;
+};
 const transcript = (sections: any[], withLinks = true, pictures?: ReturnType<typeof speechFigures>) => sections.map(s => `<h3>${escape(s.title)}</h3><ol>${s.steps.map((step: any) => `<li><strong>${step.actor === 'pura' ? 'プラ' : 'モコ'}</strong>：${escape(step.text).replaceAll('\n', '<br>')}${withLinks && step.links?.length ? '<p>' + step.links.map((link: any) => `<a href="${escape(link.url)}">${escape(link.label)}</a>`).join(' · ') + '</p>' : ''}${picture(pictures?.get(step.id))}</li>`).join('')}</ol>`).join('');
 
 export async function buildLessonPages(root: string, course: any, lessons: any[]) {
@@ -66,6 +73,14 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
     const assessments: Record<string, string> = JSON.parse(await readFile(path.join(root, 'story/assessment-checks.json'), 'utf8'));
     if (Object.keys(assessments).length !== index.length || index.some(item => !assessments[item.id]?.trim())) throw new Error('Each unit must have a specific assessment check');
     const conditions = (item: any, manifest: any) => '<dl><dt>開始条件</dt><dd>会話作品を開き、練習作品は第1単元で開いたものを使って続ける。途中の状態を保存してから次の単元へ進む。</dd><dt>終了条件</dt><dd>' + escape(item.summary) + ' 会話だけでなく、実行結果や説明を自分で確かめる。</dd><dt>実習の確認ポイント（会話より）</dt><dd>' + escape(manifest.sections.find((section: any) => section.id === 'practice').steps.at(-1).text) + '</dd><dt>自分で確かめる課題</dt><dd>' + escape(assessments[item.id]) + '</dd></dl>';
+    for (const {document} of lessons) for (const {file} of speechFigures(document).values()) {
+        if (!file.startsWith('figures/results/')) continue;
+        const svg = await readFile(path.join(root, 'story/lessons', file), 'utf8');
+        const [, width, height] = svg.match(/^<svg[^>]* width="(\d+)" height="(\d+)"/)!;
+        sizes.set(file, [width!, height!]);
+        await mkdir(path.join(output, 'figures/results'), {recursive: true});
+        await writeFile(path.join(output, file), svg);
+    }
     const cards = index.map((item: any, i: number) => `<article id="chapter-${String(i + 1).padStart(2, '0')}"><h2>${i + 1}　${escape(item.title)}</h2><p>${escape(item.summary)}</p>${native(item)}${conditions(item, lessons[i].manifest)}
 ${item.unit === 'plan' ? '<a href="#start">練習作品の入口へ</a>' : item.unit === 'guide' ? guide('../work/') : '<p>第1単元で開いた練習作品に戻りましょう。</p>'}
 <details><summary>会話と操作手順を読む</summary>${transcript(lessons[i].manifest.sections, true, speechFigures(lessons[i].document))}</details>

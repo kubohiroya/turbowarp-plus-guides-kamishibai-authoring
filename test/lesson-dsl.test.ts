@@ -405,3 +405,16 @@ test('first story opens the Stage and the four joins reproduce the working examp
         assert.ok(page.includes('download href="' + prefix + '"'));
     }
 });
+
+test('every local image on the published pages exists', async () => {
+    let count = 0;
+    for (const folder of ['docs', 'docs/talk-lessons', 'docs/blocks']) for (const name of await readdir(path.join(root, folder))) {
+        if (!name.endsWith('.html')) continue;
+        const page = await readFile(path.join(root, folder, name), 'utf8');
+        for (const [, src] of page.matchAll(/<img\b[^>]*? src="([^":]+)"/g)) {
+            count++;
+            await assert.doesNotReject(readFile(path.join(root, folder, src!)), `${folder}/${name}: ${src}`);
+        }
+    }
+    assert.ok(count > 100);
+});
