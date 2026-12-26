@@ -44,6 +44,8 @@ jobs:
           fi
       - run: npm run check:runtimes
       - run: npx playwright install --with-deps chromium
+      - name: Check headings after following expanded chapter links
+        run: node test/browser/chapter-scroll.mjs
       - run: npm run check:launch
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
