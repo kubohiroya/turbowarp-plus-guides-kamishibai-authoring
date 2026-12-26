@@ -18,6 +18,16 @@ const navigation = {ArrowLeft: 'history.previousAction', ArrowRight: 'navigation
 const sha = (bytes: Uint8Array | string) => createHash('sha256').update(bytes).digest('hex');
 const readJSON = async (file: string) => JSON.parse(await readFile(path.join(root, file), 'utf8'));
 
+test('the optional Git workshop opens its own story and separates reading from live practice', async () => {
+    const git = 'https://kubohiroya.github.io/turbowarp-plus-guides-git/';
+    for (const file of ['docs/index.html', 'docs/talk-lessons/index.html', 'docs/work/' + course.legacyName + '-index.html']) {
+        const html = await readFile(path.join(root, file), 'utf8');
+        assert.ok(html.includes('href="' + git + 'talk-lessons/applied.html#chapter-16"'), file);
+        assert.ok(html.includes('href="' + git + 'practice-guide.html#applied"'), file);
+        assert.match(html, /玉手箱の約束.*ログインせずに読めます/);
+    }
+});
+
 test('the lesson and the working copy are accessible before the diagram index', async () => {
     for (const file of ['docs/index.html', 'docs/talk-lessons/index.html']) {
         const html = await readFile(path.join(root, file), 'utf8');
