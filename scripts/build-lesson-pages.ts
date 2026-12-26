@@ -63,7 +63,8 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
         <p>第5単元の検索の見本や完成見本は、コードを見ながら動かせます。書き替える場合は「コピーを作って編集」を選びます。</p>
         <details><summary>SB3ファイルを自分で開くには</summary><p><span data-manual><a download href="${work}${index[0].id}-4.0.sb3">第1単元</a> と <a download href="${work}first-story.sb3">練習作品</a> を保存します。</span>会話は<a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;mode=play" target="_blank" rel="noopener">再生専用</a>、見本は<a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;mode=view" target="_blank" rel="noopener">閲覧専用</a>で開きます。練習作品は<a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja" target="_blank" rel="noopener">Plus Editor</a> の「ファイル」→「SB3ファイルを開く」で選びます。拡張は内容と製作者を確認し、信頼できる場合だけ有効にします。</p></details>
         </details>
-        <p><a data-catalog href="${work === 'work/' ? '' : '../'}blocks/index.html">第7〜25単元　ブロック台本編へ</a></p></article>`;
+        <p><a data-catalog href="${work === 'work/' ? '' : '../'}blocks/index.html">第7〜25単元　ブロック台本編へ</a></p>
+        <p>セリフを変えて上演できたら、<a href="https://kubohiroya.github.io/turbowarp-plus-guides-git/talk-lessons/applied.html#chapter-16">Git教室の応用編（第16単元）</a>で、別の紙芝居「玉手箱の約束」をみんなで作る流れを見てみましょう。会話はログインせずに読めます。共同制作を始める前に、<a href="https://kubohiroya.github.io/turbowarp-plus-guides-git/practice-guide.html#applied">練習用の作品とGitHubの準備</a>を確認しましょう。</p></article>`;
     const native = (item: any) => projectLink(folder, item.project, 'play', escape(item.title) + 'の会話を開く');
     const chapterHref = (i: number) => '#chapter-' + String(i + 1).padStart(2, '0');
     const flow = (i: number) => '<nav class="unit-flow" aria-label="単元間の移動">' +
