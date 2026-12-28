@@ -12,7 +12,7 @@ import {blockUnits, readBlockLessons} from './block-lessons.ts';
 import {editorWorkspace} from './editor-workspace.ts';
 import {escape, lineAnchor} from './glossary.ts';
 import {lessonManifest, speechFigures} from './lesson-dsl.ts';
-import {localeWords} from './locale-words.mjs';
+import {unitWords} from './locale-words.mjs';
 import {projectHref} from './project-links.ts';
 
 /** The practice projects of a unit. Unit 12 has one without a camera; unit 7 has a finished example. */
@@ -50,11 +50,9 @@ export async function readBlockLocale(root: string, locale: string, storyRoot: s
     const ids = await translatedBlocks(root, locale), units: any[] = [];
     await mkdir(out, {recursive: true});
     for (const unit of (await readBlockLessons(root)).filter(l => ids.includes(l.id))) {
-        const id = unit.id, wording = await readUnit(folder, 'blocks/' + id), where = `${locale}/${id}`;
-        // A unit's own wording wins: "使い方" is a section name in units 1-6 and a table row in unit 7.
-        const common = wording.common.filter((c: any) => !wording.strings.some((own: any) => own.ja === c.ja));
-        const catalog = new Catalog(where, common, wording.strings, wording.resultLabels), words = localeWords(catalog);
-        const document = localizeDocument(unit.document, wording, catalog, id);
+        const id = unit.id, where = `${locale}/${id}`;
+        const {kept, wording, catalog, words} = unitWords(Catalog, where, await readUnit(folder, 'blocks/' + id));
+        const document = kept.restore(localizeDocument(unit.document, wording, catalog, id));
         for (const file of practiceFiles(id)) await writeFile(path.join(out, file + '.sb3'),
             localizeProject(await readFile(path.join(root, 'docs/blocks', file + '.sb3')), words));
         const drawn = new Set<string>();
@@ -64,9 +62,9 @@ export async function readBlockLocale(root: string, locale: string, storyRoot: s
             await mkdir(path.dirname(target), {recursive: true});
             if (wording.figures?.[file]) {
                 drawn.add(file);
-                await writeFile(target, resizeLabels(localizeSvg(await readFile(original, 'utf8'), wording.figures[file], `${where}: ${file}`), wording.figures[file]));
+                await writeFile(target, kept.restore(resizeLabels(localizeSvg(await readFile(original, 'utf8'), wording.figures[file], `${where}: ${file}`), wording.figures[file])));
             } else if (existsSync(redrawn)) {
-                assert.ok(!hasJapanese(await readFile(redrawn, 'utf8')), `${where}: ${file} still has Japanese text`);
+                assert.ok(!hasJapanese(kept.strip(await readFile(redrawn, 'utf8'))), `${where}: ${file} still has Japanese text`);
                 await copyFile(redrawn, target);
             } else {
                 assert.ok(draft, `${where}: ${file} is missing; run figures:blocks or figures:screens with -- --locale=${locale} ${id}`);
@@ -117,11 +115,15 @@ export async function writeBlockPages(root: string, locale: string, storyRoot: s
         const talk = (steps: any[]) => steps.map(line).join('\n');
         const [why, how, change, more] = manifest.sections;
         const samples = (g.samples ?? []).map(({label, value, field}: any, i: number) => {
-            assert.ok(!field, `${id}: the page has no input fields for samples yet`);
-            JSON.parse(value);
-            return `<div class="example"><h3 id="sample-${i}">${escape(label)}</h3><pre><code>${escape(value)}</code></pre></div>`;
+            if (field !== 'plain') JSON.parse(value);
+            const input = field ? `<label hidden>Your words<input data-field="${escape(field)}" aria-labelledby="sample-${i}" maxlength="48" required></label>What to paste into the practice project` : '';
+            return `<div class="example"><h3 id="sample-${i}">${escape(label)}</h3>${input}<pre><code>${escape(value)}</code></pre></div>`;
         }).join('\n');
+        // Unit 21 talks about the comparison between its quiz and its last line. Elsewhere the comparison comes before the quiz.
+        const aside = more.steps.filter((s: any) => s.id.startsWith('why-')), from = more.steps.indexOf(aside[0]);
+        const quiz = aside.length ? more.steps.slice(0, from) : more.steps, last = aside.length ? more.steps.slice(from + aside.length) : [];
         const c = g.compare, comparison = c ? `<section id="compare"><h2>${escape(c.title)}</h2><p>${escape(c.intro)}</p>
+${talk(aside)}
 <div class="compare"><table><thead><tr>${c.columns.map((x: string) => x ? `<th scope="col">${escape(x)}</th>` : '<td></td>').join('')}</tr></thead>
 <tbody>${c.rows.map(([head, ...cells]: string[]) => `<tr><th scope="row">${escape(head!)}</th>${cells.map(x => `<td>${escape(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
 <p>${escape(c.good)}</p><p>${escape(c.summary)}</p></section>` : '';
@@ -149,16 +151,18 @@ ${camera ? `<article class="start"><h3>The camera version is optional</h3><p>It 
 <figure class="poses"><div><img alt="One elbow bent with the fist raised, and the other hand at the hip" src="../../blocks/dance1.png">First: dance1</div><div><img alt="One arm raised high, and the other stretched out to the side" src="../../blocks/dance2.png">Second: dance2</div><figcaption>Look at the shape of the arms, and only do what is comfortable. The pictures and the model come from <a href="https://github.com/kubohiroya/turbowarp-kamishibai-samples/tree/main/stories/urashima" hreflang="ja">the Urashima Taro sample (Japanese)</a>.</figcaption></figure></article>` : ''}
 <ol>${steps.map(step => `<li>${escape(step)}</li>`).join('')}</ol>
 ${samples}
+${id === 'ending' ? '<p><strong>After you change the title</strong>, click the green flag and check that the new title is above "Start Kamishibai" on the cover. If it is still the old one, click the red stop button and check titleScreen in kamishibaiConfig.</p>' : ''}
 ${id === 'include' ? `<p>If you can't join them, compare your blocks with the finished example: ${open('split.sb3', 'view', 'open the split script')}</p>` : ''}
 <h3>What Pura and Moko do</h3>
 ${talk(change.steps)}
 <h3>Hints for building your own</h3><p>${escape(g.tip)}</p></section>
-${comparison}
+${aside.length ? '' : comparison}
 <section id="check"><h2>${escape(more.title)}</h2><h3>Try this yourself</h3><p>${escape(unit.assessment)}</p><p>Compare what you expected with what happened. Note which parts you ran, which you only saw in the pictures, and which you didn't try.</p>
-${talk(more.steps.slice(0, 1))}
-<details><summary>The answer, and hints if it doesn't work</summary>${talk(more.steps.slice(1))}</details>
+${talk(quiz.slice(0, 1))}
+<details><summary>The answer, and hints if it doesn't work</summary>${talk(quiz.slice(1))}</details>
 <p>To compare with the original practice project, save yours under another name first, and open the practice project again from the top of this page.</p>
 <p>When you're done, choose "File", then "Save Project" and "SB3 file", and give it a name of your own. Then <a href="../index.html#chapter-06">open the saved project again</a>, and check what you changed from the green flag and "Start Kamishibai".</p></section>
+${aside.length ? comparison + (last.length ? `<section>${talk(last)}</section>` : '') : ''}
 <footer>${before.id.startsWith('block-') ? link(before) : `<a href="../index.html#chapter-06">${before.number}. ${escape(before.title)}</a>`}<span>${after ? 'Next: ' + link(after) : '<a href="../index.html">All units</a>'}</span></footer>
 <script src="../../blocks/examples.js"></script>
 <script>const line=document.getElementById(decodeURIComponent(location.hash.slice(1)));for(let e=line?.parentElement;e;e=e.parentElement)if(e.tagName==="DETAILS")e.open=true;line?.scrollIntoView({block:"center"});</script>`);

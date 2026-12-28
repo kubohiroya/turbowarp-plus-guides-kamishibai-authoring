@@ -1,0 +1,141 @@
+# 第20単元　星をゆっくり点滅させる の英訳。lines は会話、strings は練習作品と解説ページ、resultLabels は画面の図の言葉です。
+# 原文を直したら、訳を見直してから ja も同じ文に直します（それまでビルドが止まります）。
+strings:
+  - ja: 第20単元　星をゆっくり点滅させる
+    en: "Unit 20: Make the star twinkle slowly"
+  - ja: 透明度を少しずつ変えて星を光らせます。繰り返す回数と、変化にかかる時間を調整します。
+    en: Change the transparency little by little to make the star shine. Adjust how many times it repeats and how long each change takes.
+  - ja: 星を見つけた！
+    en: You found the star!
+  - ja: 第18単元で位置を少しずつ変えたように、絵の透け具合も時間をかけて変えられます。第10単元の繰り返しで、点滅の回数を決めます。
+    en: In unit 18 you changed a position little by little. You can change how see-through a picture is over time, too. The repeat from unit 10 sets how many times it twinkles.
+  - ja: 左の星を薄くする → 元に戻す → 3回繰り返す
+    en: Fade the left star → bring it back → repeat 3 times
+  - ja: Star を表示した下の茶色い枠に、二つのアニメーションが並びます。左上が動かす星、右上は背景の星です。
+    en: Below the block that shows Star, the brown frame holds two "animate actor" blocks. The star you change is at the top left. The one at the top right is part of the backdrop.
+  - ja: 薄くする
+    en: Fade
+  - ja: 元に戻す
+    en: Bring back
+  - ja: 絵の表示は繰り返しの前に一度だけ置きます。薄くする命令と戻す命令を両方とも枠に入れます。点滅が苦手な人は再生せずに二つの値を見比べて進められます。
+    en: "Show the picture just once, before the repeat. Put both the block that fades it and the block that brings it back inside the frame. If you don't like blinking lights, you can go on without playing it: just compare the two values."
+  - ja: 点滅の回数または時間を調整し、変化前後を比較する。苦手なら図で予測する。
+    en: Change how many times it twinkles, or how long it takes, and compare before and after. If you don't like blinking lights, use the pictures to say what will happen.
+lines:
+  motivation-1:
+    ja: 右上の星の横に、もう一つ星を出したいな。ゆっくり光らせたい！
+    en: I want another star, besides the one at the top right. And I want it to shine slowly!
+  motivation-2:
+    ja: 練習作品には左上に Star という絵を用意したよ。背景に描いてある右の星と比べてみよう。
+    en: The practice project has a picture called Star at the top left. Compare it with the star on the right, which is painted on the backdrop.
+  feature-1:
+    ja: 透明度は、どれだけ透けるかを表す数だよ。0 ならはっきり、100 なら見えなくなるよ。
+    en:
+      - span:
+          text: Transparency
+          style: keyword
+      - " is a number for how much you can see through something. At 0 it's clear to see, and at 100 you can't see it at all."
+  feature-2:
+    ja: 一つ目の命令で 90 まで薄くして、二つ目で 0 に戻すんだね。
+    en: The first block fades it to 90, and the second one brings it back to 0.
+    figure:
+      alt:
+        ja: シーン find。「3 回くりかえす」の口の中に、Star の透明度を 90 にする指定と 0 に戻す指定が並び、どちらも赤い枠で囲まれている。
+        en: 'The scene find. In the mouth of "repeat 3 times" are two blocks for Star: one takes its transparency to 90, the other back to 0. Both are outlined in red.'
+      caption:
+        ja: 薄くする命令と戻す命令（赤い枠）
+        en: The block that fades it and the block that brings it back (red outlines)
+  feature-3:
+    ja: この二つで点滅が一回。seconds は変わるまでの秒数で、今は片道 0.6 秒だよ。
+    en:
+      - "Those two make "
+      - span:
+          text: one twinkle
+          style: keyword
+      - . seconds is how long the change takes. Now it's 0.6 seconds each way.
+    figure:
+      alt:
+        ja: 透明度0の星が90まで薄くなり、また0に戻る。これで点滅1回。
+        en: A star at transparency 0 fades to 90, then comes back to 0. That is one twinkle.
+      caption:
+        ja: 薄くして、戻すと、きらり
+        en: Fade, come back, twinkle
+  practice-1:
+    ja: 練習作品では、ステージのここに注目してね。練習作品を再生し、左の星が薄くなって戻るたびに一回と数えよう。右の星は変わらないよ。
+    en: In the practice project, look at the stage, here. Play the practice project, and count one each time the left star fades and comes back. The right star doesn't change.
+    figure:
+      alt:
+        ja: 上は左右の星がどちらもはっきり見える画面、下は左の星だけが薄くなった画面。
+        en: At the top, both stars are clear to see. At the bottom, only the left star is faint.
+      caption:
+        ja: 左の星：はっきり見えるときと、薄くなったとき
+        en: "The left star: clear, and faint"
+  practice-2:
+    ja: 止めて、茶色の「3 回くりかえす」を 2 回に直そう。最初から再生して回数だけを確認してね。
+    en: Stop it, and change "repeat 3 times", in the brown block, to 2. Play it from the start, and check only how many times it twinkles.
+    figure:
+      alt:
+        ja: シーン find。赤い枠は「3 回くりかえす」。
+        en: The scene find. The red outline marks "repeat 3 times".
+      caption:
+        ja: 直す回数（赤い枠）
+        en: The number to change (red outline)
+  practice-3:
+    ja: 2回になったよ。今度はもっとゆっくり光らせたいな。
+    en: Now it's 2 times. This time, I want it to shine more slowly.
+    figure:
+      alt:
+        ja: 「回くりかえす」の数が 2 になり、赤い枠で囲まれている。
+        en: The number in "repeat" is now 2. It is outlined in red.
+      caption:
+        ja: 回数を直した後
+        en: After changing the number of times
+  practice-4:
+    ja: 止めて、枠の上の Star の指定欄に「薄くする」、下の Star の指定欄に「元に戻す」の例を入れよう。
+    en: Stop it. Put the example "Fade" into the spec slot of the upper Star block in the frame, and "Bring back" into the lower one.
+    figure:
+      alt:
+        ja: シーン find。「3 回くりかえす」の口の中に、Star の透明度を 90 にする指定と 0 に戻す指定が並び、どちらも赤い枠で囲まれている。
+        en: 'The scene find. In the mouth of "repeat 3 times" are two blocks for Star: one takes its transparency to 90, the other back to 0. Both are outlined in red.'
+      caption:
+        ja: 薄くする命令と戻す命令（赤い枠）
+        en: The block that fades it and the block that brings it back (red outlines)
+  practice-5:
+    ja: 再生し、1秒で薄く、1秒で元に戻る動きが2回続くか見よう。最後には左の星もはっきり見えるよ。
+    en: Play it, and see if it takes 1 second to fade and 1 second to come back, two times. At the end, the left star is clear to see, too.
+    figure:
+      alt:
+        ja: 「アニメーションさせる」の二つのブロックが赤い枠で囲まれている。上の欄は transparency が 90、下は 0 で始まる。
+        en: Two "animate actor" blocks are outlined in red. The upper slot starts with transparency 90, and the lower one with 0.
+      caption:
+        ja: 書き替えた後：薄くするのも戻すのも1秒
+        en: "After the change: 1 second to fade and 1 second to come back"
+  more-1:
+    ja: 最後に左の星が消えたまま。何が足りないのかな？
+    en: The left star is gone at the end, and it stays gone. What's missing?
+  more-2:
+    ja: 下の指定の transparency が 0 か確かめよう。上と同じ 90 を貼ったのかもしれない。
+    en: I check that transparency is 0 in the lower one. Maybe I pasted 90 there, the same as in the upper one.
+  more-3:
+    ja: 右の星が変わらないのは正しいよ。動かしているのは左の Star だよ。
+    en: It's fine that the right star doesn't change. The one you're moving is Star, on the left.
+  more-4:
+    ja: 時間を変えるだけで、星が呼吸しているみたいになったよ！
+    en: Just by changing the time, the star looks like it's breathing!
+figures:
+  figures/sparkle.svg:
+    - ja: 薄くして、戻すと、きらり
+      en: Fade, come back, twinkle
+    - ja: はっきり
+      en: Clear
+    - ja: ほとんど見えない
+      en: Almost gone
+    - ja: 透明度 = どれだけ透けるか（0〜100）
+      en: "Transparency: how see-through (0–100)"
+    - ja: ここまでで点滅が1回
+      en: This makes one twinkle
+resultLabels:
+  - ja: はっきり
+    en: Clear
+  - ja: 薄いとき
+    en: Faint

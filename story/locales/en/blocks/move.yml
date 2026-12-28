@@ -1,0 +1,135 @@
+# 第18単元　丘を登って夜にする の英訳。lines は会話、strings は練習作品と解説ページ、resultLabels は画面の図の言葉です。
+# 原文を直したら、訳を見直してから ja も同じ文に直します（それまでビルドが止まります）。
+strings:
+  - ja: 第18単元　丘を登って夜にする
+    en: "Unit 18: Climb the hill into the night"
+  - ja: プラを丘の上へ動かし、背景を暗くしてから昼と夜を入れ替えます。
+    en: Move Pura up the hill, darken the backdrop, and then change day to night.
+  - ja: 星を見つけた！
+    en: You found the star!
+  - ja: 絵を置く場所は、横の位置と高さを表す二つの数（座標）で決めます。出発点と到着点を決めて、その間を何秒で進むか試します。
+    en: "Two numbers, called coordinates, set where a picture goes: how far across, and how high. Decide where to start and where to stop, and try how many seconds it takes."
+  - ja: 3秒で移動 → 暗くする → Night → 明るくする
+    en: Move in 3 seconds → go dark → Night → get bright
+  - ja: walk の移動先は x が 60、y が -25 です。青い切り替えブロックの間に Night を置きます。
+    en: In walk, Pura moves to x 60, y -25. Night goes between the two blue "transition" blocks.
+  - ja: 最初に登場させ、次に動かします。背景を入れ替える命令は暗くする命令と明るくする命令の間に置きます。動きと背景を一つずつ試すと違いを見つけやすくなります。
+    en: Show the actor first, then move it. Put the block that changes the backdrop between the one that goes dark and the one that gets bright. It is easier to see what changed if you try the move and the backdrop one at a time.
+  - ja: 丘への移動、暗転、背景切替の順を再生して観察する。
+    en: "Play it, and watch the order: the move up the hill, the dark screen, and the change of backdrop."
+lines:
+  motivation-1:
+    ja: 星を探しに行く途中も見せたいな。丘の上までプラが歩いていくようにできる？
+    en: I want to show the way to the star, too. Can we make Pura walk to the top of the hill?
+  motivation-2:
+    ja: まず、どこからどこまで何秒で動くかを決めよう。それから日が暮れる様子を足すよ。
+    en: First, let's decide where Pura starts, where Pura stops, and how many seconds it takes. Then we'll add nightfall.
+  feature-1:
+    ja: 画面の真ん中は x も y も 0。x が大きいほど右へ、y が大きいほど上へ行くよ。
+    en:
+      - "The middle of the screen is 0 for both "
+      - span:
+          text: x
+          style: keyword
+      - " and y. A bigger x is further right, and a bigger y is higher up."
+  feature-2:
+    ja: 左の x が -110 の場所から 60 へ。高さも -65 から -25 に上がるんだね。
+    en: From x -110, on the left, to 60. And up from -65 to -25.
+    figure:
+      alt:
+        ja: シーン walk。赤い枠の「登場人物 Pura を x 60 y -25 へ 3 秒で動かす」のあと、フェードアウト、背景 Night、フェードアップ、プラの表示、セリフが続く。
+        en: The scene walk. After "move actor Pura to x 60 y -25 in 3 seconds", outlined in red, come fadeOut, the backdrop Night, fadeUp, the block that shows Pura, and a line.
+      caption:
+        ja: 「へ動かす」（赤い枠）
+        en: '"move actor" (red outline)'
+  feature-3:
+    ja: 着いたらフェードアウトで暗くするよ。暗いうちに背景を Night にして、フェードアップで少しずつ見せるんだ。
+    en:
+      - "When Pura gets there, fadeOut makes the screen dark. "
+      - span:
+          text: While it's dark
+          style: keyword
+      - ", the backdrop changes to Night, and fadeUp slowly shows it."
+    figure:
+      alt:
+        ja: プラが左下から丘の上へ移動し、画面が暗くなり、夜の背景が現れる。
+        en: Pura moves from the bottom left to the top of the hill, the screen goes dark, and the night backdrop appears.
+      caption:
+        ja: 動く→暗くする→夜を見せる
+        en: Move, go dark, show the night
+  practice-1:
+    ja: 練習作品では、ステージのここに注目してね。練習作品を再生しよう。プラが右へ動く間にゆっくり3まで数えて、その後に背景が切り替わるところを見よう。
+    en: In the practice project, look at the stage, here. Play the practice project. Count slowly to 3 while Pura moves right, then watch the backdrop change.
+    figure:
+      alt:
+        ja: 上から順に、丘を登り始めたプラ、丘の上へ動いたプラ、夜の背景で「星を見つけた！」と言うプラ。
+        en: 'From top to bottom: Pura starting up the hill, Pura at the top of the hill, and Pura saying "You found the star!" in front of the night backdrop.'
+      caption:
+        ja: 丘を登って、夜になる
+        en: Up the hill and into the night
+  practice-2:
+    ja: 止めて、walk の「へ動かす」の 3 秒を 1 秒にしよう。すぐ下の青いブロックの 1 秒は残してね。
+    en: Stop it, and change 3 seconds to 1 in "move actor" in walk. Leave the 1 second in the blue block right below it.
+    figure:
+      alt:
+        ja: シーン walk。赤い枠の「登場人物 Pura を x 60 y -25 へ 3 秒で動かす」のあと、フェードアウト、背景 Night、フェードアップ、プラの表示、セリフが続く。
+        en: The scene walk. After "move actor Pura to x 60 y -25 in 3 seconds", outlined in red, come fadeOut, the backdrop Night, fadeUp, the block that shows Pura, and a line.
+      caption:
+        ja: 「へ動かす」（赤い枠）
+        en: '"move actor" (red outline)'
+  practice-3:
+    ja: 早く登れた！　星にもう少し近づけたいな。
+    en: That was a quick climb! I want to get a little closer to the star.
+  practice-4:
+    ja: もう一度止め、移動先の x を 60 から 95 にしよう。下の Night の後にあるプラの表示も x を 95 にそろえよう。
+    en: Stop it again, and change the x to move to from 60 to 95. Change x to 95 in the block that shows Pura after Night, too.
+    figure:
+      alt:
+        ja: シーン walk。赤い枠は「へ動かす」と、背景を Night にしたあとのプラの表示。どちらも x が 60。
+        en: The scene walk. The red outlines mark "move actor" and the block that shows Pura after the backdrop changes to Night. Both have x 60.
+      caption:
+        ja: x をそろえる二つのブロック（赤い枠）
+        en: The two blocks whose x must match (red outlines)
+  practice-5:
+    ja: 再生し、夜になってもプラが同じ位置にいれば成功だよ。
+    en: Play it. It worked if Pura is still in the same place when it turns to night.
+    figure:
+      alt:
+        ja: 上は昼で右の丘の上に着いたプラ、下は夜で同じ位置のプラが「星を見つけた！」と言っている。
+        en: At the top, Pura has reached the right side of the hill by day. At the bottom, Pura is in the same place at night, saying "You found the star!".
+      caption:
+        ja: x を二つとも 95 にした結果：夜になっても同じ位置
+        en: "With both x values at 95: the same place, even at night"
+  more-1:
+    ja: 夜になった瞬間にプラが左へ戻ったよ。どうして？
+    en: Pura jumped back to the left the moment it turned to night. Why?
+  more-2:
+    ja: 動かす先だけを 95 にしたからだ。夜に表示し直す方も 95 にするよ。
+    en: Because only the place to move to was changed to 95. The block that shows Pura again at night needs 95 too.
+  more-3:
+    ja: 暗いままなら Night の下にフェードアップがあるかも確かめてね。
+    en: If it stays dark, check that there's a fadeUp below Night.
+  more-4:
+    ja: 場所と秒数を変えると、急いだりゆっくり登ったりできるね！
+    en: By changing the place and the seconds, Pura can hurry, or climb slowly!
+figures:
+  figures/move.svg:
+    - ja: 動く→暗くする→夜を見せる
+      en: Move, go dark, show the night
+    - ja: 暗くする
+      en: Go dark
+    - ja: 夜にする
+      en: Night
+    - ja: x が大きいほど右、y が大きいほど上
+      en: "Bigger x: right. Bigger y: up."
+    - ja: 暗いうちに背景を入れ替えよう
+      en: Change the backdrop while it is dark
+resultLabels:
+  - ja: 歩き始め
+    en: Setting off
+  - ja: 丘の上
+    en: Top of the hill
+  - ja: 夜
+    en: Night
+  - ja: 昼
+    en: Day

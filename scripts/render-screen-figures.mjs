@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {Catalog,readLocales,readUnit} from '@kubohiroya/turbowarp-plus-guides-template/src/i18n.mjs';
-import {localeWords} from './locale-words.mjs';
+import {unitWords} from './locale-words.mjs';
 import {screen} from './ui-svg.mjs';
 import {unzipSync,zipSync,strToU8,strFromU8} from 'fflate';
 import {publish} from './attach-figure.mjs';
@@ -42,9 +42,8 @@ try{
   const lesson=course.lessons.find(l=>l.id===id)??(await fs.access(`story/blocks/${id}.k4.yml`).then(()=>({id,source:`blocks/${id}.k4.yml`}),()=>null));assert.ok(lesson,id);
   // 第7単元からの訳は blocks/ にあり、訳のある単元だけを描く。
   const unit=lesson.presentation?id:'blocks/'+id;if(locale&&!await fs.access(`story/locales/${locale}/${unit}.yml`).then(()=>true,()=>false))continue;
-  const words=locale&&await readUnit(`story/locales/${locale}`,unit),own=new Set([...words?.strings??[],...words?.resultLabels??[]].map(e=>e.ja));
-  const catalog=locale&&localeWords(new Catalog(`${locale}/${id}`,words.common.filter(e=>!own.has(e.ja)),words.strings,words.resultLabels));
-  const t=v=>locale?catalog.text(v):v;setWords(t);
+  const catalog=locale&&unitWords(Catalog,`${locale}/${id}`,await readUnit(`story/locales/${locale}`,unit)),words=catalog&&catalog.kept.restore(catalog.wording);
+  const t=v=>locale?catalog.words.text(v):v;setWords(t);
   // 同じ単元の図は、同じ画面で続けて操作して作る。
   let page,context;
   for(const [anchor,source] of Object.entries(byAnchor)){

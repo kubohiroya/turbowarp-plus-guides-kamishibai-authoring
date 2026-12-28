@@ -1,0 +1,151 @@
+# 第15単元　選んだ道を覚えておく の英訳。lines は会話、strings は練習作品と解説ページ、resultLabels は画面の図の言葉です。
+# 原文を直したら、訳を見直してから ja も同じ文に直します（それまでビルドが止まります）。
+strings:
+  - ja: 第15単元　選んだ道を覚えておく
+    en: "Unit 15: Remember the chosen path"
+  - ja: 昼の選択を変数に記録します。二つの道がいったん同じ夜の場面に集まり、そこから結末が分かれます。
+    en: Record the daytime choice in a variable. The two paths meet in the same night scene, and the endings split from there.
+  - ja: 空を探す
+    en: Search the sky
+  - ja: 丘を探す
+    en: Search the hill
+  - ja: 夜になったよ
+    en: Night has come.
+  - ja: 空の星
+    en: A star in the sky.
+  - ja: 丘の星
+    en: A star over the hill.
+  - ja: おしまい
+    en: The end.
+  - ja: 第14単元の道を後で思い出すには、選んだ直後に記録します。第9単元の点数と同じように、短い文字も変数に入れられます。
+    en: To remember the path from unit 14 later, you record it right after the choice. A variable can hold a short word, just as it held the score in unit 9.
+  - ja: 昼の選択 → route に記録 → night で判定 → 結末 → finish
+    en: Choose by day → record in route → check in night → ending → finish
+  - ja: sky と hill で route に入れる文字、night の分岐 dest、二つの結末から finish への移動が目印です。
+    en: Look for the words put into route in sky and hill, the branch dest in night, and the moves from both endings to finish.
+  - ja: 紙に「選んだボタン」「記録した文字」「出た結末」を並べて書くと、どこで行き先が変わったか追えます。共通の場面に着いてから route に初期値を入れ直さないようにします。
+    en: On paper, write the button you chose, the word that was recorded and the ending you got, side by side. Then you can see where the path changed. Don't put the first value into route again after you reach the shared scene.
+  - ja: 選んだ道・変数route・結末を対応表にし、共通の夜で記録が残るか確かめる。
+    en: Make a table of the path you chose, the variable route and the ending. Check that the record is still there in the shared night scene.
+lines:
+  motivation-1:
+    ja: 昼に選んだことを、夜になってから思い出せる？
+    en: Can the story remember at night what I chose by day?
+  motivation-2:
+    ja: 第14単元のボタンと第9単元の変数を組み合わせよう。route という箱に、選んだ道の名前を入れるよ。
+    en:
+      - "Let's put together the buttons from unit 14 and the variable from unit 9. We put the name of the chosen path into a box called "
+      - span:
+          text: route
+          style: keyword
+      - .
+  feature-1:
+    ja: 空なら sky、丘なら hill を route に入れて、両方とも night に移るよ。
+    en: For the sky, sky goes into route. For the hill, hill does. Then both go to night.
+    figure:
+      alt:
+        ja: 昼の選択をrouteの箱に入れ、同じ夜の場面を通ったあと、箱の中身で結末が分かれる。
+        en: The daytime choice goes into the route box. After the same night scene, the ending depends on what is in the box.
+      caption:
+        ja: 選んだ道を、箱に覚えておく
+        en: Remember the chosen path in a box
+  feature-2:
+    ja: 同じ「夜になったよ」を聞いてから、どうして別々の星を見つけられるの？
+    en: Both hear the same "Night has come." So how do they find different stars after that?
+  feature-3:
+    ja: night の分岐 dest が、台本の上の方にある同じ名前の決まりを使うんだ。route が sky なら skyEnd、それ以外なら hillEnd だよ。
+    en:
+      - The "
+      - span:
+          text: branch
+          style: keyword
+      - '" dest in night uses the rule with the same name near the top of the script. If route is sky, it goes to skyEnd. If not, to hillEnd.'
+    figure:
+      alt:
+        ja: 台本の上の方に分岐 dest の決まりがあり、route が sky なら skyEnd、それ以外は hillEnd へ移る。シーン night の最後に「分岐 dest」がある。赤い枠はこの二か所。
+        en: 'Near the top of the script is the rule for the branch dest: skyEnd if route is sky, hillEnd if not. "choose branch dest" is at the end of the scene night. Both are outlined in red.'
+      caption:
+        ja: 分岐の決まりと、使うところ（赤い枠）
+        en: The rule for the branch, and where it is used (red outlines)
+  feature-4:
+    ja: どちらの結末からも finish に移るね。片方が終わったら、もう片方まで続けて読まないようにするんだ！
+    en: Both endings go to finish. That way, when one ends, it doesn't run on into the other!
+  practice-1:
+    ja: 練習作品では、ステージのここに注目してね。練習作品で空と丘を一度ずつ選ぼう。毎回、緑の旗から始めて「夜になったよ」の次の言葉を比べよう。
+    en: In the practice project, look at the stage, here. Choose the sky once and the hill once. Start from the green flag each time, and compare what comes after "Night has come."
+  practice-2:
+    ja: 空なら「空の星」、丘なら「丘の星」。最後はどちらも「おしまい」だったよ。
+    en: For the sky, "A star in the sky." For the hill, "A star over the hill." Both finished with "The end."
+    figure:
+      alt:
+        ja: 上から順に、プラが「夜になったよ」「空の星」「おしまい」と言っている。
+        en: From top to bottom, Pura says "Night has come.", "A star in the sky." and "The end."
+      caption:
+        ja: 「空を探す」を選んだときの三つの言葉
+        en: The three lines after choosing "Search the sky"
+  practice-3:
+    ja: 停止して、紫のシーン sky の内側にある route の右の sky だけを小文字の hill に変えよう。シーンの名前は残すよ。
+    en: Stop it. Inside the purple scene sky, change only the sky to the right of route to hill, in small letters. Leave the name of the scene.
+    figure:
+      alt:
+        ja: シーン sky。赤い枠は「台本の変数 route を sky にする」。その下に「シーン night へ移る」がある。
+        en: The scene sky. The red outline marks "set story variable route to sky". Below it is "go to scene night".
+      caption:
+        ja: 直す route の値（赤い枠）
+        en: The value of route to change (red outline)
+  practice-4:
+    ja: 再生し「空を探す」を押そう。「夜になったよ」→「丘の星」→「おしまい」の順になれば、記録が効いているよ。
+    en: Play it, and click "Search the sky". If you get "Night has come.", "A star over the hill.", "The end.", in that order, the record is working.
+    figure:
+      alt:
+        ja: 上でプラが「夜になったよ」、下で「丘の星」と言っている。
+        en: At the top, Pura says "Night has come.". At the bottom, "A star over the hill."
+      caption:
+        ja: route を hill にした結果：同じボタンでも「丘の星」になる
+        en: 'With route set to hill: the same button, but "A star over the hill."'
+  practice-5:
+    ja: 最後に hill を sky に戻そう。両方のボタンから違う結末に戻ることを確かめて保存しよう。
+    en: Finally, change hill back to sky. Check that the two buttons lead to different endings again, and save it.
+  more-1:
+    ja: 二つの結末が続けて出たら、どこを調べる？
+    en: If the two endings play one after the other, what do you check?
+  more-2:
+    ja: skyEnd と hillEnd の最後に、どちらも finish へ移るブロックがあるか見るよ。
+    en: Whether skyEnd and hillEnd both have a block that goes to finish at the end.
+  more-3:
+    ja: いつも丘なら、sky の中の route に半角小文字で sky と入れたか見よう。空白が付いても違う文字になるよ。
+    en: If it's always the hill, check that route in sky is set to sky, in small letters. An extra space makes it a different word, too.
+  more-4:
+    ja: 最初に選んだ道で、ずっと後の結末を変えられたよ！
+    en: The path I chose at the start changed the ending much later!
+figures:
+  figures/memory.svg:
+    - ja: 選んだ道を、箱に覚えておく
+      en: Remember the path in a box
+    - ja: 空
+      en: Sky
+    - ja: 丘
+      en: Hill
+    - ja: 昼に選ぶ
+      en: By day
+    - ja: 同じ夜
+      en: Same night
+    - ja: 空の星
+      en: Sky star
+      size: 14
+    - ja: 丘の星
+      en: Hill star
+      size: 14
+    - ja: 結末
+      en: Endings
+    - ja: 夜になってから箱の中を見て、
+      en: At night, look in the box
+    - ja: どちらの結末に進むか決める
+      en: and pick the ending
+    - ja: 変数＋分かれ道
+      en: Variable + branch
+resultLabels:
+  - ja: 「空を探す」を押す
+    en: Click "Search the sky"
+  - ja: 次
+    en: Next
