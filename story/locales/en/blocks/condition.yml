@@ -1,0 +1,143 @@
+# 第13単元　星の数でセリフを変える の英訳。lines は会話、strings は練習作品と解説ページ、resultLabels は画面の図の言葉です。
+# 原文を直したら、訳を見直してから ja も同じ文に直します（それまでビルドが止まります）。
+strings:
+  - ja: 第13単元　星の数でセリフを変える
+    en: "Unit 13: Change the line by the number of stars"
+  - ja: 星が3つ以上なら「やった！」、足りなければ「もう少し」。数を変えて、どちらのセリフを読むか試します。
+    en: With 3 or more stars, "We did it!"; with fewer, "Almost there". Change the number and see which line you get.
+  - ja: "星の数は "
+    en: "Stars: "
+  - ja: やった！
+    en: We did it!
+  - ja: もう少し
+    en: Almost there!
+  - ja: 第9単元で覚えた点を使い、言葉を選びます。分かれ道を決めるのは、押した相手から「星が3つ以上あるか」に変わります。
+    en: You use a number like the score in unit 9 to choose the words. The path no longer depends on who you click, but on whether there are 3 or more stars.
+  - ja: stars に数を入れる → 3以上か比べる → 片方だけ話す
+    en: Put a number in stars → is it 3 or more? → say only one line
+  - ja: find の中で、星の数を入れる 2 と、比べる基準の 3 を見分けます。
+    en: In find, tell the 2, the number of stars, from the 3 it is compared with.
+  - ja: 集めた数を決める処理の下に「もし」と「でなければ」のある枠を置きます。上と下に違うセリフを入れ、境目の一つ手前、ちょうど、ひとつ先の順に試します。
+    en: Put the "if" frame below the part that sets the number. Put different lines in the upper and lower mouths. Then try one below the limit, exactly the limit, and one above it.
+  - ja: 星の数2と3で異なるセリフになることを確かめる。
+    en: Check that you get different lines with 2 stars and with 3.
+lines:
+  motivation-1:
+    ja: 星を集めた数に合わせて、プラに違う言葉を言ってほしいな。
+    en: I want Pura to say different things, depending on how many stars were collected.
+  motivation-2:
+    ja: 第9単元の変数を使おう。stars は星の数をしまう箱だよ。今回は星を数え終わったところから始めるよ。
+    en: Let's use the variable from unit 9. stars is a box for the number of stars. This time we start where the counting is already done.
+  motivation-3:
+    ja: 星がちょうど3つなら、もう成功にしよう！
+    en: If there are exactly 3 stars, let's call that a success!
+  feature-1:
+    ja: 「もし」の後ろに置く約束が条件だよ。stars >= 3 は「星の数が3以上」。同じ3も入るよ。
+    en:
+      - The rule after "if" is a "
+      - span:
+          text: condition
+          style: keyword
+      - '". stars >= 3 means "3 or more stars". Exactly 3 counts too.'
+    figure:
+      alt:
+        ja: シーン find。赤い枠の「もし」に条件 stars >= 3 があり、上の口に「やった！」、下の口に「もう少し」のセリフが入っている。
+        en: The scene find. "if", outlined in red, has the condition stars >= 3. "We did it!" is in the upper mouth, and "Almost there!" in the lower one.
+      caption:
+        ja: 「もし」の枠（赤い枠）
+        en: The "if" frame (red outline)
+  feature-2:
+    ja: 条件に合ったら上の「やった！」、合わなかったら下の「もう少し」か。
+    en: So if the condition is met, it's "We did it!" at the top. If not, it's "Almost there!" at the bottom.
+    figure:
+      alt:
+        ja: 星が3以上ならやった、3より少なければもう少しと話す分かれ道。
+        en: 'A fork: with 3 or more stars, "We did it!"; with fewer than 3, "Almost there!".'
+      caption:
+        ja: 条件に合うかで、セリフが変わる
+        en: The line depends on the condition
+  feature-3:
+    ja: そう。一度に読むのは片方だけ。枠の外につなぐと、どちらの後でも読むセリフになるよ。
+    en:
+      - "Right. "
+      - span:
+          text: Only one of them
+          style: keyword
+      - " is said each time. A line joined outside the frame is said after either one."
+  practice-1:
+    ja: 練習作品で変数を探す場所はここだよ。練習作品で緑の旗から始めよう。「星の数は 2」の後の言葉を覚えてね。
+    en: 'This is where to find the variables in the practice project. Start it from the green flag. Remember what comes after "Stars: 2".'
+  practice-2:
+    ja: 「もう少し」だったよ。あと一つ集めたことにしてみたい！
+    en: It was "Almost there!". Let's pretend I found one more!
+    figure:
+      alt:
+        ja: 上でプラが「星の数は 2」、下で「もう少し」と言っている。
+        en: 'At the top, Pura says "Stars: 2". At the bottom, "Almost there!".'
+      caption:
+        ja: 星が 2 のとき：下のセリフ「もう少し」
+        en: 'With 2 stars: the lower line, "Almost there!"'
+  practice-3:
+    ja: 赤い停止ボタンを押そう。シーン find の中で、プラを表示したすぐ下の stars の 2 を 3 に変えよう。
+    en: Click the red stop button. In the scene find, right below the block that shows Pura, change the 2 for stars to 3.
+    figure:
+      alt:
+        ja: シーン find。プラを表示したすぐ下の「台本の変数 stars を 2 にする」が赤い枠で囲まれている。
+        en: The scene find. "set story variable stars to 2", right below the block that shows Pura, is outlined in red.
+      caption:
+        ja: 直す数（赤い枠）
+        en: The number to change (red outline)
+  practice-4:
+    ja: Enter キーで決め、緑の旗からもう一度。「星の数は 3」の次に「やった！」だけが出れば成功だよ。
+    en: 'Press Enter, then play again from the green flag. It worked if "Stars: 3" is followed only by "We did it!".'
+    figure:
+      alt:
+        ja: 上でプラが「星の数は 3」、下で「やった！」と言っている。
+        en: 'At the top, Pura says "Stars: 3". At the bottom, "We did it!".'
+      caption:
+        ja: 星を 3 にしたとき：上のセリフ「やった！」
+        en: 'With 3 stars: the upper line, "We did it!"'
+  practice-5:
+    ja: 4ならどうかな？
+    en: What about 4?
+  practice-6:
+    ja: 同じ場所を 4 にして再生しよう。比べる側の 3 はそのままにしてね。
+    en: Put 4 in the same place and play it. Leave the 3 you compare with as it is.
+  more-1:
+    ja: 4個で成功した？　3に変えたはずなのに2個と表示されたら、どこを見る？
+    en: Did 4 stars work? And if it still says 2 after you changed it to 3, where do you look?
+  more-2:
+    ja: 4個でも成功！　上の変数の初期値を変えても、find の中で 2 を入れ直すんだね。
+    en: 4 worked too! Even if I change the first value of the variable at the top, find puts 2 in again.
+  more-3:
+    ja: 数が合っていたら、条件の右側が 3 か、記号が >= かを確認しよう。
+    en: If the number is right, check that the right side of the condition is 3, and that the sign is >=.
+  more-4:
+    ja: 2、3、4で試すと、約束どおりに動くか分かるね！
+    en: Trying 2, 3 and 4 shows me whether it follows the rule!
+figures:
+  figures/condition.svg:
+    - ja: 条件に合うかで、セリフが変わる
+      en: The condition picks the line
+    - ja: 星は3つ以上？
+      en: 3 stars or more?
+    - ja: はい
+      en: Yes
+    - ja: いいえ
+      en: No
+    - ja: やった！
+      en: We did it!
+    - ja: もう少し
+      en: Almost there!
+      size: 14
+    - ja: 読むのは、どちらか片方だけ
+      en: Only one of them is said
+resultLabels:
+  - ja: 最初
+    en: First
+  - ja: 次
+    en: Next
+  - ja: 星の数は 2
+    en: "Stars: 2"
+  - ja: 星の数は 3
+    en: "Stars: 3"

@@ -9,7 +9,7 @@ export const localeWords = catalog => {
         if (!hasJapanese(value)) return value;
         // Argument IDs are named after the Japanese block and are never shown.
         if (/^(\[")?kamishibai-authoring-[\w-]+-argument-/.test(value)) return value;
-        return value.startsWith('{"') ? JSON.stringify(visit(JSON.parse(value))) : catalog.text(value);
+        return /^(\[?\{")/.test(value) ? JSON.stringify(visit(JSON.parse(value))) : catalog.text(value);
     };
     return {text, visit};
 };

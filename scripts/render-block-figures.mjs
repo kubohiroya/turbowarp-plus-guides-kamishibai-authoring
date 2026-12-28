@@ -56,7 +56,11 @@ try {
     const units = new Set([...Object.keys(spec.figures ?? {}), ...Object.keys(spec.pages ?? {})]);
     for (const unit of units) {
         if (only.size && !only.has(unit)) continue;
-        if (locale && !existsSync(path.join(root, 'story/locales', locale, 'blocks', unit + '.yml'))) continue;
+        const wording = locale && path.join(root, 'story/locales', locale, 'blocks', unit + '.yml');
+        if (locale && !existsSync(wording)) continue;
+        // `has` names a block by its words, so look for the translated words.
+        const words = locale ? new Map(YAML.parse(await readFile(wording, 'utf8')).strings.map(entry => [entry.ja, entry.en])) : new Map();
+        const translate = mark => mark.has ? {...mark, has: words.get(mark.has) ?? mark.has} : mark;
         const whole = spec.pages?.[unit];
         const figures = [...pagesOnly ? [] : spec.figures?.[unit] ?? [], ...whole ? [{...whole, file: `page-${unit}.svg`}] : []];
         const byProject = new Map();
@@ -84,7 +88,7 @@ try {
                     if (vm.editingTarget !== target) vm.setEditingTarget(target.id);
                 }, figure.target ?? 'Stage');
                 await page.waitForTimeout(1200);
-                const result = await page.evaluate(render, figure);
+                const result = await page.evaluate(render, {...figure, highlight: figure.highlight?.map(translate)});
                 const file = path.join(outputRoot, figure.file);
                 await mkdir(path.dirname(file), {recursive: true});
                 await writeFile(file, result.svg + '\n');

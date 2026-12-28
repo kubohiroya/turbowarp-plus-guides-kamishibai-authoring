@@ -1,0 +1,161 @@
+# 第14単元　ボタンで行き先を選ぶ の英訳。lines は会話、strings は練習作品と解説ページ、resultLabels は画面の図の言葉です。
+# 原文を直したら、訳を見直してから ja も同じ文に直します（それまでビルドが止まります）。
+strings:
+  - ja: 第14単元　ボタンで行き先を選ぶ
+    en: "Unit 14: Choose where to go with buttons"
+  - ja: 「空を探す」「丘を探す」の二つのボタンを出し、読む人が選んだ場面へ進めます。
+    en: Show two buttons, "Search the sky" and "Search the hill", and go to the scene the reader chooses.
+  - ja: 空を探す
+    en: Search the sky
+  - ja: 丘を探す
+    en: Search the hill
+  - ja: 空の星だ！
+    en: A star in the sky!
+  - ja: 丘の星だ！
+    en: A star over the hill!
+  - ja: また探そう！
+    en: Let's look again!
+  - ja: 空を見上げる
+    en: Look up at the sky
+  - ja: 第11単元は絵を押しました。今度は行き先を書いたボタンから選びます。ボタンに見える言葉と台本の中で使う場面名を見比べましょう。
+    en: In unit 11 you clicked pictures. This time you choose from buttons that say where they lead. Compare the words on the buttons with the scene names used in the script.
+  - ja: choose → sky または hill → finish
+    en: choose → sky or hill → finish
+  - ja: choose のオレンジ色の選択肢と、その下の sky、hill、finish の三つのシーンをたどります。
+    en: "Follow the orange choice block in choose, and the three scenes below it: sky, hill and finish."
+  - ja: ボタンの言葉を替えた例
+    en: Example with new button words
+  - ja: 選択肢を増やすときは先に行き先のシーンを作りましょう。選択肢ごとに異なる名前を付け、scene に行き先、button の text に短い動作を書きます。
+    en: To add a choice, make the scene it leads to first. Give each choice a different name. Put where it goes in scene, and a short action in the text of button.
+  - ja: 二つのボタンを別々に選び、表示名と行き先が対応するか確認する。
+    en: Choose each of the two buttons, and check that each one leads where its words say.
+lines:
+  motivation-1:
+    ja: 第11単元では、どの絵を押すかでお話が変わったね。行き先を文字で教えられる？
+    en: In unit 11, the story changed depending on which picture you clicked. Can we show in words where you'll go?
+  motivation-2:
+    ja: 選択肢のボタンを使おう。読む人は「空を探す」と「丘を探す」を見てから選べるよ。
+    en:
+      - "Let's use "
+      - span:
+          text: choice buttons
+          style: keyword
+      - . The reader sees "Search the sky" and "Search the hill" before choosing.
+  feature-1:
+    ja: choose は選ぶ場面。選択肢の白い欄を開くと、空の分が sky、丘の分が hill にまとまっているよ。
+    en: choose is the scene where you choose. Open the white slot of the choice block. sky holds everything for the sky, and hill everything for the hill.
+    figure:
+      alt:
+        ja: シーン choose。二人を表示したあと、赤い枠の「選択肢で移る キー・タッチ・ポーズ」があり、白い欄に sky と hill の選択肢が入っている。
+        en: The scene choose. After the two actors are shown comes "wait for choice by key, touch or pose", outlined in red. Its white slot holds the choices sky and hill.
+      caption:
+        ja: 選択肢のブロック（赤い枠）
+        en: The choice block (red outline)
+  feature-2:
+    ja: 空の方に scene と button があるよ。どこがボタンに出るの？
+    en: The sky part has scene and button. Which one appears on the button?
+  feature-3:
+    ja: button の中の text が見せる言葉。scene は飛んでいく場面の名前だよ。今回は言葉だけを変えよう。
+    en:
+      - "text, inside button, is "
+      - span:
+          text: the words you see
+          style: keyword
+      - ". scene is the "
+      - span:
+          text: name of the scene
+          style: keyword
+      - " it jumps to. This time, we'll only change the words."
+    figure:
+      alt:
+        ja: 空を探すボタンはskyへ、丘を探すボタンはhillへ進み、最後は同じ場面に集まる。
+        en: The "Search the sky" button leads to sky, and "Search the hill" to hill. Both end in the same scene.
+      caption:
+        ja: ボタンの言葉と、行き先は別
+        en: The words on a button are not where it goes
+  feature-4:
+    ja: どちらの道にも finish へ移るブロックがあるから、最後は一緒だね。
+    en: Both paths have a block that goes to finish, so they end in the same place.
+    figure:
+      alt:
+        ja: シーン sky と hill。どちらも最後に赤い枠の「シーン finish へ移る」がある。
+        en: The scenes sky and hill. Both end with "go to scene finish", outlined in red.
+      caption:
+        ja: どちらも finish へ移る
+        en: Both go to finish
+  practice-1:
+    ja: 練習作品では、ステージのここに注目してね。練習作品で「空を探す」を押そう。プラの「空の星だ！」を読んだら、緑の旗から始め直して「丘を探す」も押そう。
+    en: In the practice project, look at the stage, here. Click "Search the sky" in the practice project. When you've read Pura's "A star in the sky!", start again from the green flag and click "Search the hill" too.
+    figure:
+      alt:
+        ja: 昼の背景の下のほうに、「空を探す」と「丘を探す」のボタンが縦に並んでいる。
+        en: Two buttons, "Search the sky" and "Search the hill", one above the other near the bottom of the day backdrop.
+      caption:
+        ja: 最初の画面：二つのボタンから選ぶ
+        en: "The first screen: choose one of two buttons"
+  practice-2:
+    ja: 今度はモコが「丘の星だ！」と言ったよ。
+    en: "This time Moko's line came up: \"A star over the hill!\""
+    figure:
+      alt:
+        ja: 夜の背景でモコが「丘の星だ！」と言っている。
+        en: Moko says "A star over the hill!" in front of the night backdrop.
+      caption:
+        ja: 「丘を探す」を押した結果
+        en: After clicking "Search the hill"
+  practice-3:
+    ja: 停止し、choose の最後の選択肢の白い欄を開こう。単元ページの「ボタンの言葉を替えた例」を全部コピーして、欄全体を置き換えよう。
+    en: Stop it, and open the white slot of the choice block at the end of choose. Copy all of "Example with new button words" from the unit's page and replace everything in the slot.
+    figure:
+      alt:
+        ja: シーン choose。二人を表示したあと、赤い枠の「選択肢で移る キー・タッチ・ポーズ」があり、白い欄に sky と hill の選択肢が入っている。
+        en: The scene choose. After the two actors are shown comes "wait for choice by key, touch or pose", outlined in red. Its white slot holds the choices sky and hill.
+      caption:
+        ja: 選択肢のブロック（赤い枠）
+        en: The choice block (red outline)
+  practice-4:
+    ja: 確定して再生し、「空を見上げる」を押してみよう。プラが同じ「空の星だ！」と言えば成功だよ。
+    en: Press Enter or Save, play it, and click "Look up at the sky". It worked if Pura still says "A star in the sky!".
+    figure:
+      alt:
+        ja: 上はボタンが「空を見上げる」に変わった画面、下はそれを押した後で、プラが「空の星だ！」と言っている。
+        en: At the top, the button now says "Look up at the sky". At the bottom, after clicking it, Pura says "A star in the sky!".
+      caption:
+        ja: 言葉だけを替えた結果：ボタンは変わり、行き先は同じ
+        en: "Only the words changed: a new button, the same place to go"
+  practice-5:
+    ja: もう一度始め、「丘を探す」でモコが話すことも確かめよう。
+    en: Start once more, and check that Moko speaks when you click "Search the hill".
+  more-1:
+    ja: ボタンの文字を変えたのに、行き先が見つからないときは？
+    en: You changed the words on a button, and now it can't find where to go. What do you check?
+  more-2:
+    ja: scene の右を日本語にしていないか見るよ。行き先は sky のままだよね。
+    en: I check that I didn't change what's to the right of scene. It should still be sky.
+  more-3:
+    ja: 欄が途中までしか見えなくても、開くと続きがあるよ。例の最初の { から最後の } までを入れ直してみよう。
+    en: Even if you only see part of the slot, there's more when you open it. Put in the example again, from the first { to the last }.
+  more-4:
+    ja: 読む人に見える言葉と、台本で使う名前を別々にできたよ！
+    en: The words readers see and the names the script uses can be different!
+figures:
+  figures/choice.svg:
+    - ja: ボタンの言葉と、行き先は別
+      en: Button words and scene names
+    - ja: 読む人に見える言葉
+      en: Words readers see
+    - ja: 行き先の名前
+      en: Scene name
+    - ja: 空を探す
+      en: Search the sky
+    - ja: 丘を探す
+      en: Search the hill
+    - ja: 変えるのは左の言葉だけ
+      en: Change only the words on the left
+    - ja: 行き先の名前は、そのまま残そう
+      en: Leave the scene names as they are
+resultLabels:
+  - ja: ボタンの言葉
+    en: Button words
+  - ja: 押した後
+    en: After the click
