@@ -2,17 +2,17 @@
   "version": 1,
   "course": "kamishibai-authoring",
   "app": {
-    "version": "4.0.137",
-    "baseSha256": "9f23db7e1f7323c1c91d837589bc57620961bd0b829824352351b5fd2a7ea171",
-    "runtimeSha256": "1c30c634b2d7207c86a3fd9e950608a0dfb144e11626d089cb4aa010c6f5fcc4",
-    "runtimeUrl": "https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-kamishibai-app@4.0.137/dist/builder/generated/dsl4-playback-runtime-extension.js",
+    "version": "4.0.138",
+    "baseSha256": "157e8c17c685a83bcb3416f335863f3403798d1fbec85538a2b85853f86a8bd0",
+    "runtimeSha256": "61addcfea22b96ecff2b40202ed679f014a422161335705afae6c6dbfb5377a8",
+    "runtimeUrl": "https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-kamishibai-app@4.0.138/dist/builder/generated/dsl4-playback-runtime-extension.js",
     "requiredCapability": "direct-story-start-v1"
   },
   "artifacts": [
     {
       "filename": "kamishibai-authoring-plan-4.0.sb3",
-      "bytes": 152916,
-      "sha256": "c61e33b959b46142331d64a6270c38b8489c6d21c9eff0cad5078c0351b63dd7",
+      "bytes": 152918,
+      "sha256": "b6f2d2884994a60c34d8ce618aa364f8c88de1f4ada49a696db65ea66aff523e",
       "source": "story/lessons/kamishibai-authoring-plan.k4.yml",
       "sourceSha256": "c4d0ad87493aa1bb99ff26721ea0e03ebb777f5675f855c93b510fdb26e732d3",
       "sections": 4,
@@ -27,8 +27,8 @@
     },
     {
       "filename": "kamishibai-authoring-scene-4.0.sb3",
-      "bytes": 182529,
-      "sha256": "c270d33936265076b48a4876be5f9a97f4eb9cea85e6cba4d2bc138ffc32ec6c",
+      "bytes": 182530,
+      "sha256": "bd9d224c9ea4a7ac8396f02a15070d6ad290a976e3c58b4b06f7a54d4a51a2cc",
       "source": "story/lessons/kamishibai-authoring-scene.k4.yml",
       "sourceSha256": "456fae00e55e5822a974fc5a2a12bcba39c3672d084e431c516e444e71e93fbb",
       "sections": 4,
@@ -44,7 +44,7 @@
     {
       "filename": "kamishibai-authoring-assets-4.0.sb3",
       "bytes": 131225,
-      "sha256": "ae703b65a7ace9b23408d3022d7ad496266d0f48cc09a2dddd747f80ae257f58",
+      "sha256": "320ffa6d8a67c341890314fbea11fb88a34387c92dd3e97c347715aec4682bfc",
       "source": "story/lessons/kamishibai-authoring-assets.k4.yml",
       "sourceSha256": "1f91c86594acda0dc31b8291db2c4c26e488543135632934a58a3d60589c93f5",
       "sections": 4,
@@ -59,8 +59,8 @@
     },
     {
       "filename": "kamishibai-authoring-navigate-4.0.sb3",
-      "bytes": 230895,
-      "sha256": "7fd62875963784409712c5e58d653ff22a9c5646c65b5d2937eb23b5dbeaae31",
+      "bytes": 230898,
+      "sha256": "b162a85112eb0606664a2483792df78d79b42d5036a7774fcb3fcb513b78e59b",
       "source": "story/lessons/kamishibai-authoring-navigate.k4.yml",
       "sourceSha256": "1e80cfa9821ba1a64be7a1a0bff97794436a42951b2c4abd6e3d5ff40b9a540f",
       "sections": 4,
@@ -75,8 +75,8 @@
     },
     {
       "filename": "kamishibai-authoring-guide-4.0.sb3",
-      "bytes": 119452,
-      "sha256": "1a16e24183e8962ce80f03003aa74de78c3f1f7d8f49e1845f55876e65410ff7",
+      "bytes": 119454,
+      "sha256": "35dba4eab428820f5584d99a8e173ae91e24ea968af49acc71a738c235d12f51",
       "source": "story/lessons/kamishibai-authoring-guide.k4.yml",
       "sourceSha256": "6695abca00c41785841652b03abae06e5f0934f9d4df809dc350679b48b1f325",
       "sections": 4,
@@ -92,7 +92,7 @@
     {
       "filename": "kamishibai-authoring-finish-4.0.sb3",
       "bytes": 105113,
-      "sha256": "267ea991d1b4a0ff39d393b125da9b6c7198c1991c91fdef70fa63a95c614543",
+      "sha256": "c3ce43ca57d7d8109e98c49c3501f6a195a9a38f6b39a73e0ffd43726926d55a",
       "source": "story/lessons/kamishibai-authoring-finish.k4.yml",
       "sourceSha256": "102ede442442f2f9f9e53b0df68f124bf1ffdf906814e75dc5f1efa71858bd3f",
       "sections": 4,
@@ -107,8 +107,8 @@
     },
     {
       "filename": "kamishibai-authoring-4.0.sb3",
-      "bytes": 520541,
-      "sha256": "5bfa52dac015456efe89cd9ca12fea247952af9bac29f042801982f04eded75a",
+      "bytes": 520542,
+      "sha256": "f3a5735462d66f25821893b697c83fcab77bf27faa745ab46c95e1d233003328",
       "source": "story/kamishibai-authoring.k4.yml",
       "sourceSha256": "ce280d16a451739e6467c94d1d54b683108daa1b4199ed9fd2dda6118635b448",
       "sections": 24,
