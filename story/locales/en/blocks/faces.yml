@@ -1,0 +1,140 @@
+# 第22単元　表情と重なりを変える の英訳。lines は会話、strings は練習作品と解説ページ、resultLabels は画面の図の言葉です。
+# 原文を直したら、訳を見直してから ja も同じ文に直します（それまでビルドが止まります）。
+strings:
+  - ja: 第22単元　表情と重なりを変える
+    en: "Unit 22: Change faces and layers"
+  - ja: モコの驚いた顔を笑顔に替えます。二人が重なったとき、どちらが手前に見えるかを決めます。
+    en: Swap Moko's surprised face for a smile, and decide who is in front when the two overlap.
+  - ja: 第3単元のコスチュームは役者に着せる絵です。同じ場所に違う顔の絵を出すと、モコが表情を変えたように見えます。
+    en: The costumes in unit 3 are pictures an actor wears. Show a different face in the same place, and Moko seems to change expression.
+  - ja: モコが手前 → 驚く → 2秒待つ → 笑う
+    en: Moko in front → surprised → wait 2 seconds → smile
+  - ja: Moko の重なりを決める front と、その下のコスチューム Wow、Happy を見つけます。
+    en: Find front, which sets Moko's layer, and below it the skins Wow and Happy.
+  - ja: 二人を少し重なる位置に表示してから、重なり順を決めます。同じ登場人物に用意した絵を使い、表情が変わる前後に読む時間を置きましょう。
+    en: Show the two so that they overlap a little, then set who is in front. Use pictures made for the same character, and leave time to see the face before and after it changes.
+  - ja: 表情と重なり順を変更し、どちらが手前に見えるか確認する。
+    en: Change the faces and the layer, and check who you see in front.
+lines:
+  motivation-1:
+    ja: 星を見つけたとき、びっくりした顔の後に笑顔も見せたいな。
+    en: When we find the star, I want to look surprised first, and then smile.
+  motivation-2:
+    ja: 同じ登場人物の絵を着替えよう。絵のことをコスチュームと言うよ。位置を変えずに表情だけ替えられるよ。
+    en:
+      - "Let's change the picture of the same character. Such a picture is called a "
+      - span:
+          text: costume
+          style: keyword
+      - . You can change just the face, without moving.
+  feature-1:
+    ja: Wow は驚いた顔、Happy は喜んだ顔だよ。間に2秒の待ち時間があるね。
+    en: Wow is a surprised face, and Happy is a happy face. There's a wait of 2 seconds between them.
+    figure:
+      alt:
+        ja: シーン find。モコのコスチュームを Wow にする、2 秒待つ、Happy にする、の三つが赤い枠で囲まれている。
+        en: "The scene find. Three blocks are outlined in red: set Moko's skin to Wow, wait 2 seconds, and set it to Happy."
+      caption:
+        ja: 顔を替える二つと、間の待ち時間（赤い枠）
+        en: The two blocks that change the face, and the wait between them (red outlines)
+  feature-2:
+    ja: 二人が少し重なっているところは、どちらが手前に見えるの？
+    en: Where the two of us overlap a little, who do you see in front?
+  feature-3:
+    ja: 重なりの front は一番手前、back は一番奥。二人の境目を見てみよう。
+    en:
+      - "For the "
+      - span:
+          text: layer
+          style: keyword
+      - ", front is the very front, and back is the very back. Look at the edge between the two of us."
+    figure:
+      alt:
+        ja: 驚いたモコの絵が2秒後に笑顔の絵に替わる。右では手前のモコが奥のプラに重なる。
+        en: The picture of a surprised Moko changes to a smiling one after 2 seconds. On the right, Moko in front overlaps Pura behind.
+      caption:
+        ja: 絵を着替えると、表情が変わる
+        en: Change the picture, change the face
+  practice-1:
+    ja: 練習作品では、ステージのここに注目してね。練習作品でモコの顔と、二人が重なるところを見よう。最初は驚いたモコが手前で、2秒後に笑うよ。
+    en: In the practice project, look at the stage, here. Watch Moko's face, and the place where we overlap. First a surprised Moko is in front, and 2 seconds later Moko smiles.
+    figure:
+      alt:
+        ja: 上は驚いた顔のモコがプラの手前にいる画面、下は笑った顔に替わった画面。
+        en: At the top, a surprised Moko is in front of Pura. At the bottom, the face has changed to a smile.
+      caption:
+        ja: 最初の並び：驚いたモコが手前、2秒後に笑う
+        en: "At first: a surprised Moko in front, smiling 2 seconds later"
+  practice-2:
+    ja: 停止し、find の Moko の「重なりを」の front を back に替えよう。再生して、プラが手前に見えるか比べよう。
+    en: Stop it. In find, change front to back in the "layer" block for Moko. Play it, and see if I'm in front now.
+    figure:
+      alt:
+        ja: シーン find。赤い枠は「登場人物 Moko の重なりを front にする」。
+        en: The scene find. The red outline marks "set actor Moko layer front".
+      caption:
+        ja: 直す「重なりを」（赤い枠）
+        en: The "layer" block to change (red outline)
+  practice-3:
+    ja: 顔が替わる順番は同じだ。次は先に笑って、後から驚くようにしたいな。
+    en: The faces change in the same order. Next I want to smile first, and be surprised after that.
+    figure:
+      alt:
+        ja: プラが手前に、驚いた顔のモコがその後ろに見える。
+        en: Pura is in front, and a surprised Moko can be seen behind.
+      caption:
+        ja: 重なりを back にした結果：プラが手前
+        en: "With the layer set to back: Pura in front"
+  practice-4:
+    ja: 止めて、上のコスチューム Wow を Happy に、下の Happy を Wow に替えよう。間の「2 秒待つ」は残そう。
+    en: Stop it. Change the upper skin, Wow, to Happy, and the lower one, Happy, to Wow. Leave "wait 2 seconds" between them.
+    figure:
+      alt:
+        ja: シーン find。赤い枠は Wow にするブロックと Happy にするブロック。間の「2 秒待つ」はそのまま。
+        en: The scene find. The red outlines mark the block that sets Wow and the block that sets Happy. "wait 2 seconds" between them stays.
+      caption:
+        ja: 入れ替える二つの顔（赤い枠）
+        en: The two faces to swap (red outlines)
+  practice-5:
+    ja: 再生し、プラの後ろでモコが笑い、次に驚いたら成功だよ。
+    en: Play it. It worked if Moko, behind me, smiles first and then looks surprised.
+    figure:
+      alt:
+        ja: 上はプラの後ろで笑うモコ、下は2秒後に驚いた顔になったモコ。
+        en: At the top, Moko smiles behind Pura. At the bottom, 2 seconds later, Moko looks surprised.
+      caption:
+        ja: 顔を入れ替えた結果：先に笑い、後から驚く
+        en: "After swapping the faces: a smile first, then surprise"
+  more-1:
+    ja: 最後の顔しか分からないときは？
+    en: What if you only ever see the last face?
+  more-2:
+    ja: 二つのコスチュームの間の待ち時間を見るよ。両方に同じ絵を選んでいないかも確かめるね。
+    en: I check the wait between the two skins. And I check that I didn't choose the same picture for both.
+  more-3:
+    ja: 姿が消えたら名前を確認しよう。Moko が着替える人、Wow と Happy が絵の名前だよ。
+    en: If someone disappears, check the names. Moko is who changes, and Wow and Happy are the names of the pictures.
+  more-4:
+    ja: 言葉がなくても、どんな気持ちか伝えられたね！
+    en: You can tell how I feel, even without words!
+figures:
+  figures/faces.svg:
+    - ja: 絵を着替えると、表情が変わる
+      en: Change the picture, change the face
+    - ja: 2秒
+      en: 2 s
+    - ja: 同じ場所でコスチュームを替える
+      en: Same place, new costume
+    - ja: 奥 back
+      en: back
+    - ja: 手前 front
+      en: front
+    - ja: 重なったら、どちらを手前にするか決める
+      en: When they overlap, choose who is in front
+    - ja: 位置は変えなくていい
+      en: No need to move
+resultLabels:
+  - ja: 最初
+    en: First
+  - ja: 2秒後
+    en: 2 seconds later

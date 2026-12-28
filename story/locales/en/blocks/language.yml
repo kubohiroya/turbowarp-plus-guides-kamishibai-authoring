@@ -1,0 +1,148 @@
+# 第24単元　日本語と英語で届ける の英訳。lines は会話、strings は練習作品と解説ページ、resultLabels は画面の図の言葉です。
+# 原文を直したら、訳を見直してから ja も同じ文に直します（それまでビルドが止まります）。
+keep:
+  - 日本語
+  - 星を見つけた！
+  - 一番星だ！
+strings:
+  - ja: 第24単元　日本語と英語で届ける
+    en: "Unit 24: Tell it in Japanese and English"
+  - ja: 最初に読む言葉を選べる作品を作ります。同じ場面のセリフを日本語と英語で書いて、両方を読み比べます。
+    en: Make a project where the reader first chooses a language. Write the lines of the same scene in both, and compare them.
+  - ja: 日本語
+    en: 日本語
+  - ja: 星を見つけた！
+    en: 星を見つけた！
+  - ja: 第14単元の二つの道を、同じお話を別々の言葉で読むために使います。どちらの道も同じ絵を使い、セリフを自分で書き分けます。
+    en: You use the two paths from unit 14 to read the same story in two languages. Both paths use the same pictures, and you write the lines for each yourself.
+  - ja: 日本語 → japanese ／ English → english。どちらも最後は finish へ
+    en: 日本語 → japanese / English → english. Both end at finish
+  - ja: language のボタンから二つの場面に分かれます。japanese と english の各シーンのセリフを一つずつ直します。
+    en: The buttons in language lead to two scenes. Change one line in each of the scenes japanese and english.
+  - ja: 自動翻訳は行いません。日本語と英語を紙の左右に書き、対応するセリフを一行ずつ確かめます。共通の絵は同じ素材を選び、言葉ごとに読む時間を調整できます。
+    en: Nothing is translated for you. Write the two languages on the left and right of a sheet of paper, and check the lines one pair at a time. Use the same assets for the pictures. You can set a different reading time for each language. You can use languages other than Japanese, too.
+  - ja: 日本語・英語をそれぞれ選んで、同じ場面のセリフが切り替わるか確認する。
+    en: Choose Japanese, then English, and check that the line in the same scene changes.
+lines:
+  motivation-1:
+    ja: 英語で読む友だちにも、星を見つけるお話を届けたいな。
+    en: I want friends who read in another language to enjoy the story of finding the star, too.
+  motivation-2:
+    ja: 第14単元の選択肢を使って、読む人が最初に言葉を選べるようにしよう。
+    en: Let's use the choices from unit 14, so that readers can choose a language first.
+  feature-1:
+    ja: 最初のシーン language には「日本語」と「English」のボタンがあるよ。選んだ方の場面へ進むよ。
+    en:
+      - "The first scene, "
+      - span:
+          text: language
+          style: keyword
+      - ', has the buttons "日本語", which means Japanese, and "English". It goes to the scene you choose.'
+    figure:
+      alt:
+        ja: シーン language。赤い枠の選択肢に、日本語と English の二つのボタンが入っている。
+        en: The scene language. The choice block, outlined in red, has two buttons, 日本語 and English.
+      caption:
+        ja: 言葉を選ぶボタン（赤い枠）
+        en: The buttons for choosing a language (red outline)
+  feature-2:
+    ja: 背景もプラの場所も同じだね。英語の方には I found a star! と書いてあるよ。
+    en: The backdrop is the same, and Pura is in the same place. The English one says "I found a star!".
+  feature-3:
+    ja: 二つのセリフは自分で書き分けるんだ。どちらも最後に finish に移るから、選んだ方だけ読めるよ。
+    en:
+      - "You write the two lines yourself. Both go to finish at the end, so you read "
+      - span:
+          text: only the one you chose
+          style: keyword
+      - .
+    figure:
+      alt:
+        ja: 日本語とEnglishのボタンから、同じ夜の場面を選んだ言葉で読む。
+        en: From the buttons 日本語 and English, you read the same night scene in the language you chose.
+      caption:
+        ja: 最初に、読む言葉を選ぶ
+        en: First, choose a language
+  practice-1:
+    ja: 練習作品では、ステージのここに注目してね。練習作品で「日本語」を選び、次は緑の旗から始め直して「English」を選ぼう。どちらも星を一つ見つけるお話だよ。
+    en: In the practice project, look at the stage, here. Choose "日本語" in the practice project. Then start again from the green flag and choose "English". Both tell the story of finding one star.
+    figure:
+      alt:
+        ja: 昼の背景に「日本語」と「English」のボタンが出ている。
+        en: The buttons "日本語" and "English" in front of the day backdrop.
+      caption:
+        ja: 最初に読む言葉を選ぶ画面
+        en: The screen where you choose a language first
+  practice-2:
+    ja: 止めて、japanese のプラのセリフを「一番星だ！」に替えよう。かぎかっこは入れないよ。
+    en: Stop it. In japanese, change Pura's line to 一番星だ！ It means "The first star!". You can copy it from this step on the unit's page.
+    figure:
+      alt:
+        ja: シーン japanese。赤い枠は「星を見つけた！」と4秒言うブロック。
+        en: The scene japanese. The red outline marks the block that says "星を見つけた！" for 4 seconds.
+      caption:
+        ja: 直す日本語のセリフ（赤い枠）
+        en: The Japanese line to change (red outline)
+  practice-3:
+    ja: もう片方にも同じ発見を書きたいな。英語で何と言うの？
+    en: I want the other side to tell the same discovery. What do I write in English?
+    figure:
+      alt:
+        ja: 夜の背景でプラが「一番星だ！」と言っている。
+        en: Pura says "一番星だ！" in front of the night backdrop.
+      caption:
+        ja: 「日本語」を選んだ結果：セリフが「一番星だ！」に変わった
+        en: 'After choosing "日本語": the line is now "一番星だ！"'
+  practice-4:
+    ja: english の I found a star! を The first star! に替えよう。4秒で短ければ、英語の横の 4 を 6 にしよう。
+    en: In english, change I found a star! to The first star! If 4 seconds is too short, change the 4 after the English line to 6.
+    figure:
+      alt:
+        ja: シーン english。赤い枠は「I found a star!」と4秒言うブロック。
+        en: The scene english. The red outline marks the block that says "I found a star!" for 4 seconds.
+      caption:
+        ja: 直す英語のセリフ（赤い枠）
+        en: The English line to change (red outline)
+  practice-5:
+    ja: 最初から一方ずつ選び、選んだ言葉だけ出れば成功。別名で保存して、開き直してから両方を読んでみよう。
+    en: Start from the beginning and choose one at a time. It worked if you see only the language you chose. Save it under another name, open it again, and read both.
+    figure:
+      alt:
+        ja: 夜の背景でプラが「The first star!」と言っている。
+        en: Pura says "The first star!" in front of the night backdrop.
+      caption:
+        ja: 「English」を選んだ結果：英語だけが出る
+        en: 'After choosing "English": only the English appears'
+  more-1:
+    ja: 日本語を選んだ後に英語まで出てきたら？
+    en: What if you choose Japanese, and then the English comes up too?
+  more-2:
+    ja: japanese の最後に「シーン finish へ移る」があるか調べるよ。
+    en: I check that "go to scene finish" is at the end of japanese.
+  more-3:
+    ja: その通り。次は好きな作品のコピーで、読み手に選んでほしいことを一つだけ足してみよう。
+    en: That's right. Next, make a copy of a project you like, and add just one thing for readers to choose.
+  more-4:
+    ja: 完成！　ぼくは第15単元の二つの結末を、両方の言葉で読めるようにしてみるよ。
+    en: Done! I'm going to make the two endings from unit 15 readable in both languages.
+figures:
+  figures/language.svg:
+    - ja: 最初に、読む言葉を選ぶ
+      en: First, choose a language
+    - ja: 日本語
+      en: 日本語
+    - ja: 星を見つけた！
+      en: 星を見つけた！
+    - ja: 絵も場所も
+      en: Same picture,
+    - ja: 同じ
+      en: same place
+    - ja: 言葉だけ
+      en: Only words
+    - ja: 書き分ける
+      en: differ
+    - ja: 選んだほうだけを読む
+      en: Read only the one you chose
+resultLabels:
+  - ja: 一番星だ！
+    en: 一番星だ！

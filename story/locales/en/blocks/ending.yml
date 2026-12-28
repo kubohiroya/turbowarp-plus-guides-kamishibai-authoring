@@ -1,0 +1,173 @@
+# 第23単元　表紙とおしまいを作る の英訳。lines は会話、strings は練習作品と解説ページ、resultLabels は画面の図の言葉です。
+# 原文を直したら、訳を見直してから ja も同じ文に直します（それまでビルドが止まります）。
+strings:
+  - ja: 第23単元　表紙とおしまいを作る
+    en: "Unit 23: Make a cover and an ending"
+  - ja: 作品名と最後の一言を自分の言葉に替えて、読み終わったらもう一度始められるようにします。
+    en: Put the title and the last words into your own words, and let readers start again when they finish.
+  - ja: 星を見つけた！
+    en: You found the star!
+  - ja: おしまい
+    en: The end
+  - ja: プラと星の丘
+    en: The Star Hill
+  - ja: 読んでくれてありがとう
+    en: Thank you for reading
+  - ja: 始める前に見るのが表紙、最後のセリフの後に見るのが終わりのカード。どちらも第7単元で使った「紙芝居の設定」で決めます。シーンの中には置きません。
+    en: You see the cover before you start, and the ending card after the last line. You set both in kamishibaiConfig, from unit 7. They don't go inside a scene.
+  - ja: 表紙 → お話 → 終わりのカード → 表紙
+    en: Cover → story → ending card → cover
+  - ja: 一番上の「紙芝居の設定」に、「表紙に出す題名と作者」と「台本の終わりに到達したときの設定」があります。その下がお話の台本です。
+    en: kamishibaiConfig, at the top, has titleScreen and ending. Below it is the script of the story.
+  - ja: 新しい題名
+    en: New title
+  - ja: 最後のカード
+    en: Last card
+  - ja: 「紙芝居の設定」が見えない場合は、ブロックのないところを下へドラッグします。表紙に使う絵、表紙に出す題名、最後のカードにはそれぞれ別の欄があります。一つずつ変えると区別できます。
+    en: If you can't see kamishibaiConfig, drag an empty spot downward. The picture for the cover, the title on the cover and the last card each have their own slot. Change them one at a time to tell them apart.
+  - ja: 「紙芝居の設定」で決めた題名と最後の一言が表示され、表紙に戻って再開できるか確認する。
+    en: Check that the title and the last words you set in kamishibaiConfig appear, and that it goes back to the cover so you can start again.
+lines:
+  motivation-1:
+    ja: 友だちに見せるなら、最初に題名、最後に「読んでくれてありがとう」って出したい！
+    en: When I show it to my friends, I want a title at the start and "Thank you for reading" at the end!
+  motivation-2:
+    ja: 表紙と終わりのカードを付けよう。読み終わったら表紙に戻って、何度でも始められるよ。
+    en:
+      - "Let's add a cover and an "
+      - span:
+          text: ending card
+          style: keyword
+      - . After the end it goes back to the cover, so you can start as many times as you like.
+  feature-1:
+    ja: 練習作品の「コード」の一番上を見よう。第7単元で使った「紙芝居の設定」だよ。表紙と終わりのカードも、始めに決めることだからここに置くよ。
+    en: Look at the top of "Code" in the practice project. It's kamishibaiConfig, from unit 7. The cover and the ending card go here too, because you decide them at the start.
+    figure:
+      alt:
+        ja: 「紙芝居の設定」のまとまり。素材、「表紙」、「表紙に出す題名と作者」、「台本の終わりに到達したときの設定」、登場人物の順に並ぶ。
+        en: 'The kamishibaiConfig script. In order: the assets, "cover", "titleScreen", "ending" and the actor.'
+      caption:
+        ja: 紙芝居の設定
+        en: kamishibaiConfig
+  feature-2:
+    ja: 「表紙に出す題名と作者」の title が題名、subtitle がその下の小さな文字だね。「台本の終わりに到達したとき」って、いつ？
+    en: In titleScreen, title is the title, and subtitle is the small text under it. And "ending"? When does that appear?
+    figure:
+      alt:
+        ja: 「紙芝居の設定」の中の「表紙に出す題名と作者」が赤い枠で囲まれている。title と subtitle が入っている。
+        en: In kamishibaiConfig, "titleScreen" is outlined in red. It holds title and subtitle.
+      caption:
+        ja: 「表紙に出す題名と作者」（赤い枠）
+        en: '"titleScreen" (red outline)'
+  feature-3:
+    ja: 台本を最後まで読み終えたときだよ。card の title は最後の一言で、seconds は表示する秒数。returnToTitle が true なら表紙に戻るよ。
+    en:
+      - "When the script has been "
+      - span:
+          text: read to the very end
+          style: keyword
+      - . In card, title is the last words, and seconds is how long they stay. If returnToTitle is true, it goes back to the cover.
+    figure:
+      alt:
+        ja: 表紙、お話、おしまいのカードの順に進み、また表紙に戻る。
+        en: The cover, the story and the ending card come in order, and then the cover again.
+      caption:
+        ja: 表紙で始まり、カードで終わる
+        en: Start with a cover, end with a card
+  practice-1:
+    ja: 練習作品では、ステージのここに注目してね。練習作品の緑の旗を押そう。表紙に「練習作品」と出たら、その下の「紙芝居を始める」を押そう。「星を見つけた！」の後は何も押さず、「おしまい」から表紙に戻るのを待とう。
+    en: In the practice project, look at the stage, here. Click the green flag of the practice project. When the cover says "Practice project", click "Start Kamishibai" below it. After "You found the star!", don't click anything. Wait for "The end" and then the cover.
+    figure:
+      alt:
+        ja: 上は題名「練習作品」の表紙、下は「おしまい」のカードが出た画面。
+        en: At the top, the cover with the title "Practice project". At the bottom, the card that says "The end".
+      caption:
+        ja: 表紙と、終わりのカード
+        en: The cover and the ending card
+  practice-2:
+    ja: 止めて、一番上の「紙芝居の設定」に戻ろう。「表紙に出す題名と作者」に単元ページの「新しい題名」を入れて、「練習作品」を自分の題名に変えよう。
+    en: Stop it, and go back to kamishibaiConfig at the top. Put "New title" from the unit's page into titleScreen, and change "Practice project" to a title of your own.
+    figure:
+      alt:
+        ja: 「紙芝居の設定」の中の「表紙に出す題名と作者」が赤い枠で囲まれている。title と subtitle が入っている。
+        en: In kamishibaiConfig, "titleScreen" is outlined in red. It holds title and subtitle.
+      caption:
+        ja: 「表紙に出す題名と作者」（赤い枠）
+        en: '"titleScreen" (red outline)'
+  practice-3:
+    ja: 背景の Day が入った「表紙」はそのままにするんだね。
+    en: And "cover", with the backdrop Day in it, stays as it is.
+    figure:
+      alt:
+        ja: 「表紙に出す題名と作者」の欄が {"title":"プラと星の丘"} になり、赤い枠で囲まれている。すぐ上の「表紙」は Day のまま。
+        en: The slot of "titleScreen" is now {"title":"The Star Hill"}. It is outlined in red. "cover", right above it, still has Day.
+      caption:
+        ja: 題名を替えた後：背景の Day はそのまま
+        en: "After changing the title: the backdrop is still Day"
+  practice-4:
+    ja: その下の「台本の終わりに到達したときの設定」に「最後のカード」の例を入れよう。題名の白い欄に新しい題名が入ったら、緑の旗から始めよう。
+    en: Below it, put the example "Last card" into "ending". When your new title is in the white slot of titleScreen, start from the green flag.
+    figure:
+      alt:
+        ja: 「紙芝居の設定」の中の「台本の終わりに到達したときの設定」が赤い枠で囲まれている。card の title、seconds、returnToTitle が入っている。
+        en: In kamishibaiConfig, "ending" is outlined in red. It holds title and seconds of card, and returnToTitle.
+      caption:
+        ja: 「台本の終わりに到達したときの設定」（赤い枠）
+        en: '"ending" (red outline)'
+  practice-5:
+    ja: 最後の一言が約5秒見えて最初の画面に戻ったら、同じ方法でもう一度始めよう。最初のセリフを読めたら完成だよ。
+    en: When the last words have stayed for about 5 seconds and the first screen is back, start once more in the same way. If you can read the first line, you've done it.
+    figure:
+      alt:
+        ja: 上は題名「プラと星の丘」の表紙、下は「また会おうね」のカードが出た画面。
+        en: At the top, the cover with the title "The Star Hill". At the bottom, the card that says "See you again".
+      caption:
+        ja: 両方を替えた結果
+        en: After both changes
+  more-1:
+    ja: カードを待っても出ないとき、どうやって終わったか思い出そう。
+    en: If you wait and the card doesn't come, think about how the story ended.
+  more-2:
+    ja: 赤い停止ボタンで途中で止めていたよ。最後のセリフが終わるまで待つんだね。
+    en: I stopped it partway with the red button. I have to wait until the last line is over.
+  more-3:
+    ja: 「次へ」を押すと早く進めるよ。時間を測るときは押さずに見よう。
+    en: "\"Continue\" takes you on sooner. When you're timing it, just watch, and don't click."
+  more-4:
+    ja: 読んだ後にもう一度始められたよ！
+    en: After reading it, I could start again!
+figures:
+  figures/ending.svg:
+    - ja: 表紙で始まり、カードで終わる
+      en: Start with a cover, end with a card
+    - ja: プラと
+      en: The Star
+    - ja: 星の丘
+      en: Hill
+    - ja: 表紙
+      en: Cover
+    - ja: お話
+      en: Story
+    - ja: 読んでくれて
+      en: Thank you
+    - ja: ありがとう
+      en: for reading
+    - ja: 終わりのカード
+      en: Ending card
+    - ja: もう一度読める
+      en: Read it again
+    - ja: 表紙とカードは「紙芝居の設定」で決める
+      en: Both are set in kamishibaiConfig
+resultLabels:
+  - ja: 表紙
+    en: Cover
+  - ja: 最後のセリフの後
+    en: After the last line
+  - ja: 次へ
+    en: Continue
+  - ja: また会おうね
+    en: See you again
+  - ja: 新しい表紙
+    en: New cover
+  - ja: 約5秒見えるカード
+    en: The card stays for about 5 seconds

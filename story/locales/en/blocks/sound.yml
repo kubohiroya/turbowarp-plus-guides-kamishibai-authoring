@@ -1,0 +1,128 @@
+# 第19単元　音で星の発見を知らせる の英訳。lines は会話、strings は練習作品と解説ページ、resultLabels は画面の図の言葉です。
+# 原文を直したら、訳を見直してから ja も同じ文に直します（それまでビルドが止まります）。
+strings:
+  - ja: 第19単元　音で星の発見を知らせる
+    en: "Unit 19: Announce the star with sound"
+  - ja: 背景で流れる曲と、一度だけ鳴る効果音を聞き分けます。効果音を鳴らすタイミングを自分で決めます。
+    en: Tell background music from a sound effect that plays once, and decide when to play the effect.
+  - ja: 星はどこかな？
+    en: Where is the star?
+  - ja: 星を見つけた！
+    en: You found the star!
+  - ja: セリフの前と後では、同じ音でも聞こえ方が変わります。曲を流したまま短い音を重ね、どの言葉を目立たせたいか考えましょう。
+    en: The same sound feels different before and after a line. Play a short sound over the music, and think about which words you want to stand out.
+  - ja: BGM の Walk → 最初のセリフ → Bell → 発見のセリフ → BGM を止める
+    en: BGM Walk → first line → Bell → the discovery → stop BGM
+  - ja: 紫の追加設定の中に BGM の Walk、二つのセリフの間に「終わるまで音 Bell を鳴らす」があります。
+    en: The BGM Walk is inside the purple "action options", and "play sound Bell until done" is between the two lines.
+  - ja: つなぐ場所に線が出たところで手を離します。紫の枠の内側には Walk だけを残します。音を出せないときは上から指でたどり、どこでベルを待つか言ってみましょう。
+    en: Let go when you see where the block will join. Leave only Walk inside the purple frame. If you can't play sounds, follow the blocks from the top with your finger, and say where it waits for the bell.
+  - ja: 曲と効果音の役割を区別し、効果音が選んだ時点で一度鳴るか確認する。
+    en: Tell what the music does from what the sound effect does. Check that the effect plays once, at the moment you chose.
+lines:
+  motivation-1:
+    ja: 目を閉じても、星を見つけた瞬間が分かるといいね。
+    en: I'd like to know the moment the star is found, even with my eyes closed.
+  motivation-2:
+    ja: お話の後ろで流れる音楽を BGM、発見を知らせる短い音を効果音にしよう。二つの音はもう練習作品に入っているよ。
+    en:
+      - "Music behind the story is called BGM. For the short sound that announces the star, let's use a "
+      - span:
+          text: sound effect
+          style: keyword
+      - . Both sounds are already in the practice project.
+  feature-1:
+    ja: Walk は繰り返し流れる曲だよ。その上にある追加設定の loop が繰り返し、volume が曲の音量だよ。
+    en: Walk is music that plays again and again. In the options above it, loop makes it repeat, and volume is how loud it is.
+    figure:
+      alt:
+        ja: シーン find。赤い枠の追加設定に loop が true、volume が 35 と入り、内側で曲 Walk を流す。その下にセリフ、Bell の音、セリフ、曲を止めるブロックが続く。
+        en: The scene find. The options, outlined in red, have loop true and volume 35, and inside them the music Walk plays. Below come a line, the sound Bell, a line, and the block that stops the music.
+      caption:
+        ja: 曲の追加設定（赤い枠）
+        en: Options for the music (red outline)
+  feature-2:
+    ja: プラが話している間も、曲は続くんだね。Bell はいつ鳴るの？
+    en: So the music goes on while Pura is speaking. When does Bell play?
+  feature-3:
+    ja: 「星はどこかな？」の後だよ。「終わるまで音」とあるから、ベルが鳴り終わってから次のセリフが始まるんだ。
+    en:
+      - 'After "Where is the star?". The block says "until done", so the next line starts '
+      - span:
+          text: after the bell has finished
+          style: keyword
+      - .
+    figure:
+      alt:
+        ja: 下の段でBGMが流れ続け、上の段ではセリフ、ベル、次のセリフの順に進む。
+        en: In the bottom row the BGM keeps playing. In the top row come a line, the bell and the next line, in that order.
+      caption:
+        ja: 流れ続ける曲と、一度だけの音
+        en: Music that goes on, and a sound that plays once
+  practice-1:
+    ja: 練習作品では、ステージのここに注目してね。練習作品は音が出るよ。小さめの音量で始めよう。曲の途中で、短い高い音がどの言葉の前に鳴るか聞いてね。
+    en: In the practice project, look at the stage, here. It makes sounds, so start with the volume low. While the music plays, listen for a short, high sound. Which words come right after it?
+  practice-2:
+    ja: 「星を見つけた！」の直前だね。次は最初のセリフの前に鳴らしたいな。
+    en: It's right before "You found the star!". Next, I want it before the first line.
+  practice-3:
+    ja: 止めて、まず「星を見つけた！」から下をまとめて横に外そう。残った青い Bell を横に外すと、一つだけ動かせるよ。
+    en: Stop it. First, drag "You found the star!" and everything below it off to the side. Then drag the blue Bell block to the side. Now you can move it on its own.
+    figure:
+      alt:
+        ja: シーン find。「星はどこかな？」と「星を見つけた！」の間にある、音 Bell を鳴らすブロックが赤い枠で囲まれている。
+        en: The scene find. The block that plays the sound Bell, between "Where is the star?" and "You found the star!", is outlined in red.
+      caption:
+        ja: 動かす Bell（赤い枠）
+        en: The Bell to move (red outline)
+  practice-4:
+    ja: 「星を見つけた！」から下を「星はどこかな？」の下につなぎ直そう。Bell を紫の枠のすぐ下と最初のセリフの間へ差し込もう。
+    en: Join "You found the star!" and the blocks below it under "Where is the star?". Then put Bell between the bottom of the purple frame and the first line.
+    figure:
+      alt:
+        ja: 「シーン find」の中で、曲の枠のすぐ下に「終わるまで音 Bell を鳴らす」があり、赤い枠で囲まれている。その下に「星はどこかな？」「星を見つけた！」「BGM を止める」が続く。
+        en: In "scene find", "play sound Bell until done" is right below the frame with the music, outlined in red. Below it are "Where is the star?", "You found the star!" and "stop BGM".
+      caption:
+        ja: つなぎ直した後：Bell は最初のセリフのすぐ上
+        en: "After joining them again: Bell is right above the first line"
+  practice-5:
+    ja: 再生し、最初にベル、その後に質問と発見の順になれば成功だよ。最後は曲も止まるか聞いてみよう。
+    en: Play it. It worked if the bell comes first, then the question, then the discovery. Listen for the music to stop at the end, too.
+  more-1:
+    ja: ベルの後にセリフが出なくなったら、何を確かめる？
+    en: If no lines appear after the bell, what do you check?
+  more-2:
+    ja: 外したセリフが find の枠の中につながったか見るよ。末尾の「BGM を止める」も一緒にね。
+    en: Whether the lines I took off are joined inside the find frame again. And "stop BGM" at the end, too.
+  more-3:
+    ja: 音だけ聞こえないときは、タブや実行画面の消音表示と Walk、Bell の名前を確認しよう。
+    en: If only the sounds are missing, check whether the tab or the run view is muted, and check the names Walk and Bell.
+  more-4:
+    ja: 同じ音でも置く場所を変えると、発見の合図が始まりの合図になったよ！
+    en: The same sound in a different place turned from "found it" into "here we go"!
+figures:
+  figures/sound.svg:
+    - ja: 流れ続ける曲と、一度だけの音
+      en: Music goes on, the bell plays once
+    - ja: お話
+      en: Story
+      size: 13
+    - ja: 星はどこかな？
+      en: Where is the star?
+      size: 14
+    - ja: 見つけた！
+      en: Found it!
+    - ja: 曲
+      en: Music
+      size: 13
+    - ja: ♪　Walk（BGM）　♪　　♪　　♪
+      en: ♪  Walk (BGM)  ♪   ♪   ♪
+    - ja: ベルが鳴り終わるまで待ってから、
+      en: It waits until the bell has finished,
+    - ja: 次の言葉を話す
+      en: then says the next line
+    - ja: BGM はその間も流れている
+      en: The BGM keeps playing all the while
+resultLabels:
+  - ja: 星はどこかな
+    en: Where is the star
