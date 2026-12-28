@@ -2,17 +2,17 @@
   "version": 1,
   "course": "kamishibai-authoring",
   "app": {
-    "version": "4.0.137",
-    "baseSha256": "9f23db7e1f7323c1c91d837589bc57620961bd0b829824352351b5fd2a7ea171",
-    "runtimeSha256": "1c30c634b2d7207c86a3fd9e950608a0dfb144e11626d089cb4aa010c6f5fcc4",
-    "runtimeUrl": "https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-kamishibai-app@4.0.137/dist/builder/generated/dsl4-playback-runtime-extension.js",
+    "version": "4.0.138",
+    "baseSha256": "157e8c17c685a83bcb3416f335863f3403798d1fbec85538a2b85853f86a8bd0",
+    "runtimeSha256": "61addcfea22b96ecff2b40202ed679f014a422161335705afae6c6dbfb5377a8",
+    "runtimeUrl": "https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-kamishibai-app@4.0.138/dist/builder/generated/dsl4-playback-runtime-extension.js",
     "requiredCapability": "direct-story-start-v1"
   },
   "artifacts": [
     {
       "filename": "kamishibai-authoring-plan-4.0.sb3",
-      "bytes": 150937,
-      "sha256": "b90a5235078e5d603d624abed2370382afe7fd78efb1f6618ebf6fb1985a85a7",
+      "bytes": 150939,
+      "sha256": "e90a00ecaff13e0dff211c901699a4c0fe4847e36a3eb4243071597a106f2b8f",
       "source": "docs/en/work/kamishibai-authoring-plan.k4.yml",
       "sourceSha256": "0640592d11ed32eee0309cd920b681237214e48641c6a954a2b7b59819fbe28e",
       "sections": 4,
@@ -27,8 +27,8 @@
     },
     {
       "filename": "kamishibai-authoring-scene-4.0.sb3",
-      "bytes": 176020,
-      "sha256": "7959e77b5eb08436efc2ee0c5d4046f9af6fe56f6ab3b55b79e971cb52144149",
+      "bytes": 176022,
+      "sha256": "8917ecfbedcd4165b07167473152a7aa5278a32cb57c391b61ce08ec469e6a66",
       "source": "docs/en/work/kamishibai-authoring-scene.k4.yml",
       "sourceSha256": "2d0973f4db3b781879bebe1aac7ebd271656a746a5bed668552bb057ae9daa36",
       "sections": 4,
@@ -43,8 +43,8 @@
     },
     {
       "filename": "kamishibai-authoring-assets-4.0.sb3",
-      "bytes": 131111,
-      "sha256": "d61612c601014f05a7c43c3a251d26dfbb8a229b71f2b769132a8efcc3e41f6d",
+      "bytes": 131112,
+      "sha256": "77b77ce48112bcaf6fd137cc333119a2f20774fabc21909378f10c93dd5ccfc4",
       "source": "docs/en/work/kamishibai-authoring-assets.k4.yml",
       "sourceSha256": "9f255eba0a169390248a0f6efa9aa651aeaaef8abc55278f83ad720eb0f91246",
       "sections": 4,
@@ -60,7 +60,7 @@
     {
       "filename": "kamishibai-authoring-navigate-4.0.sb3",
       "bytes": 223015,
-      "sha256": "4a68b1a216271bb3ac0ca6b43c4eee35859fcfd7c8a52d48c4c8a76d8c013998",
+      "sha256": "2f2720b44d64770e5dcbbba7329f52b520db5809e9a8df8052ebed355a425bba",
       "source": "docs/en/work/kamishibai-authoring-navigate.k4.yml",
       "sourceSha256": "2bed62780ec2340a4ea52774a69f035619c9bd2a3011a2dda914732c164134a9",
       "sections": 4,
@@ -75,8 +75,8 @@
     },
     {
       "filename": "kamishibai-authoring-guide-4.0.sb3",
-      "bytes": 118414,
-      "sha256": "5ae403641ce311bf0bb60b0c7f528537a8ed7cd2dc7ef43dd066734a996d93f7",
+      "bytes": 118415,
+      "sha256": "7c0175d3a1ab25c3c43c7e45b37d8280d49dc9e887d0f93f8cb9c3578076c9cb",
       "source": "docs/en/work/kamishibai-authoring-guide.k4.yml",
       "sourceSha256": "4ed52f466ee78de815af613fa729dd4d0c6a1eee261c9077d5fdba6ffc192dfb",
       "sections": 4,
@@ -91,8 +91,8 @@
     },
     {
       "filename": "kamishibai-authoring-finish-4.0.sb3",
-      "bytes": 103898,
-      "sha256": "7cf2c8a1cfe914f56d948a27d17881cb966aa86df00e7c9ab16eb49ee483c4b8",
+      "bytes": 103900,
+      "sha256": "8c7fd9c39194dd184981c0abd871ecd603fef786a574d1496bcd6a257ce192d4",
       "source": "docs/en/work/kamishibai-authoring-finish.k4.yml",
       "sourceSha256": "6936466e9904b1f7b914c8b8220c7486ae233e5c1c977afa66b9c4d5e02756b8",
       "sections": 4,
@@ -107,8 +107,8 @@
     },
     {
       "filename": "kamishibai-authoring-4.0.sb3",
-      "bytes": 508752,
-      "sha256": "12527f390c316027afe6fc40c186a38e202c00a75a95f536d5abc2e26abf8050",
+      "bytes": 508753,
+      "sha256": "2ab6abc06dd018432d8f0dd538e18db715bf081f342d07b38a65284726583466",
       "source": "docs/en/work/kamishibai-authoring.k4.yml",
       "sourceSha256": "09b63c8581c9a8e6ddd062a01516af86e682c42156d663acc2b406087346ed6b",
       "sections": 24,
