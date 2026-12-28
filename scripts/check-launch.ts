@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import path from 'node:path';
 import {chromium, type Frame} from 'playwright';
+import {readLocales} from '@kubohiroya/turbowarp-plus-guides-template/src/i18n.mjs';
 import {projectRoot} from './app-dependency.ts';
 import {blockUnits} from './block-lessons.ts';
 import {catalogURL} from './check-runtimes.ts';
@@ -11,7 +12,7 @@ const courseURL = 'https://kubohiroya.github.io/turbowarp-plus-guides-kamishibai
 const editor = 'https://kubohiroya.github.io/turbowarp-plus-editor/editor.html';
 const docs = path.join(projectRoot, 'docs');
 const course = JSON.parse(await readFile(path.join(projectRoot, 'story/course.json'), 'utf8'));
-type Launch = {unit: string; file: string; exercise: string; talk: string};
+type Launch = {locale?: string; unit: string; file: string; exercise: string; talk: string};
 const launches: Launch[] = [
     {unit: '1–6', file: 'talk-lessons/index.html', exercise: 'work/first-story.sb3',
         talk: 'work/' + course.legacyName + '-4.0.sb3'},
@@ -23,13 +24,16 @@ const launches: Launch[] = [
         exercise: 'blocks/' + (id === 'pose' ? 'manual' : id) + '.sb3', talk: 'blocks/' + id + '-talk-4.0.sb3'
     }))
 ];
+const japanese = launches.filter(item => item.talk.startsWith('work/'));
+for (const locale of await readLocales(projectRoot)) for (const {unit, exercise, talk} of japanese)
+    launches.push({locale, unit: locale + ' ' + unit, file: locale + '/index.html', exercise: exercise && locale + '/' + exercise, talk: locale + '/' + talk});
 assert.equal(course.lessons.length, 6);
 assert.equal(blockUnits.length, 19);
-assert.equal(new Set(launches.map(item => item.talk)).size, 26);
+assert.equal(new Set(launches.filter(item => !item.locale).map(item => item.talk)).size, 26);
 const browser = await chromium.launch({headless: true, args: ['--enable-unsafe-swiftshader']});
 
-async function check({unit, file, exercise, talk}: Launch) {
-    const context = await browser.newContext({locale: 'ja-JP', serviceWorkers: 'block',
+async function check({locale, unit, file, exercise, talk}: Launch) {
+    const context = await browser.newContext({locale: locale ?? 'ja-JP', serviceWorkers: 'block',
         viewport: {width: 1440, height: 900}});
     try {
         const html = await readFile(path.join(docs, file), 'utf8');
@@ -39,6 +43,7 @@ async function check({unit, file, exercise, talk}: Launch) {
                 url.searchParams.get('tutorial_url') === (exercise ? courseURL + talk : null));
         assert.ok(link, 'Missing launch link for ' + unit);
         assert.equal(link.origin + link.pathname, editor);
+        assert.equal(link.searchParams.get('lang'), locale ?? 'ja');
         // Only the proposed SB3 files are local. The editor, catalog and pinned JS are live.
         for (const name of [talk, exercise].filter(Boolean)) {
             await context.route(courseURL + name, route => route.fulfill({
@@ -89,7 +94,7 @@ try {
     await Promise.all(Array.from({length: 3}, async () => {
         for (const item of pending) await check(item);
     }));
-    console.log('25 lessons passed (20 paired launches and 6 individual talks)');
+    console.log(`25 lessons passed (20 paired launches and 6 individual talks), and ${launches.length - 26} translated launches`);
 } finally {
     await browser.close();
 }

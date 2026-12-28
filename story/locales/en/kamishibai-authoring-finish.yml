@@ -1,0 +1,141 @@
+# kamishibai-authoring-finish の英訳。lines は台本の anchor、ja は原文です。
+# 原文を直したら、訳を見直してから ja も同じ文に直します（それまでビルドが止まります）。
+strings:
+  - ja: 紙芝居をつくる：書き出して開き直す
+    en: "Make a kamishibai: Save it and open it again"
+  - ja: 自分の紙芝居をSB3ファイルに保存します。開き直して、セリフ、星の色、場面の順を確かめます。
+    en: Save your kamishibai as an SB3 file. Open it again and check the lines, the star's color and the order of the scenes.
+  - ja: 「実行画面を開く」の場所を見る
+    en: See where "Open run view" is
+lines:
+  want:
+    ja: できた！　友だちにも見せたいな。どのファイルを渡せばいいの？ お弁当箱ごと渡すわけにはいかないし。
+    en: It's done! I want to show my friends too. Which file do I give them? I can't just hand over my whole lunch box.
+  clarify:
+    ja: いま作った紙芝居に名前を付けて保存しよう。
+    en: Give the kamishibai you made a name, and save it.
+  answer:
+    ja: 最初に開いた練習作品と、見分けられるようにするんだね。
+    en: So I can tell it apart from the practice project I opened first.
+  capability:
+    ja: 自分の紙芝居をSB3ファイルに保存します。開き直して、セリフ、星の色、場面の順を確かめます。
+    en: Save your kamishibai as an SB3 file. Open it again and check the lines, the star's color and the order of the scenes.
+  feature-0:
+    ja: SB3って、何が入っているの？
+    en: What's in an SB3?
+  feature-1:
+    ja: この作品では、台本のブロック、昼と夜の背景、プラの絵を一つにまとめたファイルだよ。
+    en:
+      - "For this project, it's one file that holds "
+      - span:
+          text: the script blocks, the day and night backdrops, and Pura's picture
+          style: keyword
+      - .
+    figure:
+      alt:
+        ja: 作品をSB3ファイルに保存し、開き直して緑の旗で再生する三つの手順。
+        en: "Three steps: save the project as an SB3 file, open it again, and play it with the green flag."
+      caption:
+        ja: 保存して、開き直して確かめる
+        en: Save it, then open it again to check
+  feature-2:
+    ja: 開き直して、書いたヒントが出るか、星が自分の色かを確かめよう。
+    en: Open it again, and check that the hint you wrote appears and that the star is your color.
+  how:
+    ja: どのタブで保存すればいい？
+    en: Which tab do I save from?
+  prepare:
+    ja: 「コード」の場所を確認しよう。操作するのは練習作品のほうだよ。自分で組み立てたタブに戻ろう。ステージのコードに greet と find が縦に並んでいるかな？
+    en: Check where "Code" is. You'll be working in the practice project, so go back to the tab where you built your story. In the Stage's code, are greet and find one above the other?
+  practice-0:
+    ja: 「ファイル」から「プロジェクトを保存」を選ぼう。名前の欄が出たら「ぼくの星」と書いてね。
+    en: In "File", choose "Save Project". When you see the box for the name, write "My star".
+    figure:
+      alt:
+        ja: 「プロジェクトを保存」の画面。名前の欄に「ぼくの星」と入り、赤い枠で囲まれている。保存先は「SB3 ファイル」が選ばれている。
+        en: The "Save Project" screen. The name box says "My star" and is outlined in red. "SB3 file" is selected as the place to save.
+      caption:
+        ja: 保存の画面：名前に「ぼくの星」、保存先は「SB3 ファイル」
+        en: 'Saving: "My star" as the name, "SB3 file" as the place'
+  practice-1:
+    ja: 保存先に「SB3 ファイル」を選んで保存するよ。保存したフォルダーとファイル名も覚えておくね。
+    en: I choose "SB3 file" as the place to save, and save it. I'll remember the folder and the file name too.
+  practice-2:
+    ja: 新しいタブで Plus Editor を開こう。「ファイル」→「SB3ファイルを開く」で、さっき保存した「ぼくの星.sb3」を選んでね。
+    en: Open Plus Editor in a new tab. Choose "File", then "Open SB3 File…", and pick the "My star.sb3" you just saved.
+  opened-tab:
+    ja: 元の画面がそのままでも、別のタブが開いていたら、そっちを見ればいいんだね。
+    en: If the first screen hasn't changed but another tab has opened, I should look there.
+  confirm-project:
+    ja: 拡張の確認が出たら、内容と作った人を確かめて、信頼できるときだけ有効にしよう。左上に自分の作品名が出たかな？
+    en: If you're asked about extensions, check what they are and who made them, and turn them on only if you trust them. Is your project's name at the top left?
+  missing-flag:
+    ja: 「ぼくの星」って出てる！　でも、緑の旗が見つからないよ。
+    en: It says "My star"! But I can't find the green flag.
+  open-run-view:
+    ja: 画面の上にある「実行画面を開く」の右端の「▾」を押して、「引出しで表示」を選ぼう。右側に実行画面が開くよ。別のウィンドウが開いたら、そちらの左上に緑の旗があるよ。
+    en: Click the ▾ at the right end of "Open run view" at the top, and choose "Show in the drawer". The run view opens on the right. If another window opens instead, the green flag is at its top left.
+    figure:
+      alt:
+        ja: 「実行画面を開く」の右端の「▾」と、メニューの「引出しで表示」が赤い枠で囲まれている。
+        en: The ▾ at the right end of "Open run view" and "Show in the drawer" in the menu are outlined in red.
+      caption:
+        ja: 「▾」を押して出るメニュー：「引出しで表示」を選ぶ
+        en: 'The menu under ▾: choose "Show in the drawer"'
+  practice-3:
+    ja: 緑の旗を押して「紙芝居を始める」。昼にぼくのヒントが出た！　夜の星の色も、答えも合ってるよ。
+    en: Green flag, then "Start Kamishibai". My hint appeared by day! The star's color and the answer at night are right too.
+  question:
+    ja: |-
+      友だちに渡す前に、何を開いて試す？
+      A　最初の練習作品
+      B　自分が保存したSB3ファイル
+    en: |-
+      Before you give it to a friend, what do you open and try?
+      A: The practice project you started with
+      B: The SB3 file you saved
+  explanation:
+    ja: B。渡すファイルを自分で開いて、最後まで再生してみよう。
+    en: B. Open the file you're going to give, and play it to the end yourself.
+  caution-0:
+    ja: 古いセリフが出たら、開いたファイル名と保存した時刻を確かめよう。編集したタブは確認が終わるまで残してね。
+    en: If you see an old line, check the name of the file you opened and when it was saved. Keep the tab you edited open until you've finished checking.
+  caution-1:
+    ja: 友だちにも「Plus Editor で作品を開いて、旗が見えなければ『実行画面を開く』の右端の『▾』から『引出しで表示』を選んでね。緑の旗、紙芝居を始めるの順だよ」って伝えるね。
+    en: "I'll tell my friends too: \"Open the project in Plus Editor. If you don't see the flag, click the ▾ at the right end of 'Open run view' and choose 'Show in the drawer'. Then click the green flag, and Start Kamishibai.\""
+  takeaway:
+    ja: これで完成！　次は星を月に描き替えて、ヒントと答えも変えてみよう。
+    en: All done! Next, I'll repaint the star as a moon, and change the hint and the answer too.
+figures:
+  figures/finish.svg:
+    - ja: 保存して、開き直して確かめる
+      en: Save it, then open it again to check
+    - ja: 作品を作る
+      en: Make it
+    - ja: 保存する
+      en: Save it
+    - ja: 開いて再生
+      en: Open and play
+    - ja: 絵・台本・セリフが一つのファイルに入る
+      en: Pictures, script and lines go into one file
+    - ja: 渡す前に、最後まで見てみよう
+      en: Watch it to the end before you share it
+resultLabels:
+  - ja: ファイル
+    en: File
+  - ja: プロジェクトを保存
+    en: Save Project
+  - ja: ぼくの星
+    en: My star
+  - ja: SB3 ファイル
+    en: SB3 file
+  - ja: 保存先を選ぶ
+    en: Choose Where to Save
+  - ja: 実行画面を開く
+    en: Open run view
+  - ja: 引出しで表示
+    en: Show in the drawer
+  - ja: 別ウィンドウで表示
+    en: Show in a separate window
+  - ja: テスト実行画面を開く
+    en: Open the test run view

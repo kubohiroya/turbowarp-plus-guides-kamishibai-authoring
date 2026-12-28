@@ -21,11 +21,12 @@
     "test:runtimes": "node --test test/check-runtimes.test.ts",
     "build:dsl": "node scripts/build-dsl-lessons.ts",
     "figures:blocks": "node scripts/render-block-figures.mjs",
+    "check:locales": "node scripts/check-locales.ts",
     "check:dsl": "node --test test/lesson-dsl.test.ts test/block-lessons.test.ts"
   },
   "dependencies": {
     "@kubohiroya/turbowarp-kamishibai-app": "4.0.124",
-    "@kubohiroya/turbowarp-plus-guides-template": "0.10.0",
+    "@kubohiroya/turbowarp-plus-guides-template": "0.11.0",
     "fflate": "0.8.4",
     "yaml": "2.9.1"
   },

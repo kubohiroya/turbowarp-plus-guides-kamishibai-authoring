@@ -1,0 +1,384 @@
+# Make a kamishibai: Join the scenes
+# Generated from the Japanese source story/lessons/kamishibai-authoring-navigate.k4.yml and story/locales/en/kamishibai-authoring-navigate.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: "Make a kamishibai: Join the scenes"
+  summary: Join the night scene to the script, so the star and the answer appear after the daytime hint.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Try it
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: I painted the night sky, but the story still stops at daytime. At this rate it'll be a kamishibai about a very long nap.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: Let's join the night scene to the script. Then we'll decide when to move to the night.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: I want to show the star right after they've read the hint!
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text: Join the night scene to the script, so the star and the answer appear after the daytime hint.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: feature-0
+        text: There's a purple find and an orange find. Do I use both?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-1
+        text:
+          - Yes. The purple "
+          - span:
+              text: scene find
+              style: keyword
+          - '" is a frame that holds what you show at night.'
+        figure:
+          asset: figure_kamishibai_authoring_navigate
+          alt: The day script ends with a block that goes to scene find, and an arrow leads to the night script.
+          caption: '"go to scene" leads to the next scene'
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-2
+        text: 'The orange "go to scene find" is the signal that says: go on to the night from here.'
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: Purple is the place to go, and orange is the signal. Which do I join first?
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point: panel.code
+        text: Check where "Code" is. You'll be working in the practice project. Open "Code" for its "Stage", scroll down, and look for the purple "scene find".
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-2
+        text: First, fit the orange "go to scene find" inside the greet frame, right under the day line. Grab it by its words.
+        figure:
+          asset: result_navigate_practice_2
+          alt: Inside the "scene greet" frame, the orange "go to scene find" is joined right under the line block and outlined in red.
+          caption: '"go to scene find" goes at the very bottom, inside the greet frame'
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-0
+        text: Next, grab the words "scene find" and move the whole night scene. Join it outside the greet frame, right under its bottom edge.
+        figure:
+          asset: result_navigate_practice_0
+          alt: The "scene find" frame is joined under the purple "scene greet" frame, and their left edges line up. The find frame is outlined in red.
+          caption: "After joining: the left edges of the two purple frames line up"
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-1
+        text: Two purple frames, one above the other! Inside find, it goes Night, Pura's entrance, then the line.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: edit-night-line
+        text: Now the night line. Inside find, click the white slot that starts with "You found the star!".
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: night-line
+        text: The "Edit text" screen opened. I'll delete the old line and write "I found a pink star at the top right!". I'll match the color to my own star.
+        figure:
+          asset: result_navigate_night_line
+          alt: The "Edit text" screen. The text box says "I found a pink star at the top right!". "Save" at the bottom right is outlined in red.
+          caption: The line rewritten on the "Edit text" screen
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: save-night-line
+        text: Click "Save" at the bottom right. Did the screen close, and are your new words in the white slot? This only sets the line. You'll save the whole project in unit 6.
+        figure:
+          asset: result_navigate_save_night_line
+          alt: The slot for the line inside "scene find" now shows the beginning of "I found a pink star at the top right!". It is outlined in red.
+          caption: "After saving: the new words show in the white slot"
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: replay
+        text: Click the green flag, then "Start Kamishibai". Wait for the day line to finish, without pressing any keys.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-3
+        text: After the daytime hint, it turned to night! There's the star in the color I chose, and the line with the answer.
+        figure:
+          asset: result_navigate_practice_3
+          alt: 'At the top, the day scene: Pura gives the hint. At the bottom, the night scene: a pink star at the top right, and Pura says "I found a pink star at the top right!".'
+          caption: After the daytime hint, night comes with the star you painted
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: question
+        text: |-
+          Where do you put the signal to move to the night?
+          A: Before the day line
+          B: After the day line
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: explanation
+        text: B. Show the hint first, then go on to the night.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: caution-0
+        text: If it doesn't turn to night, check that the purple frames are joined, and that the orange block goes to find.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: caution-1
+        text: I'll try it again from the green flag. If it starts by day, I've got it!
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: takeaway
+        text: Unit 5 is an extra, where you try a guide for the search box. To save first, go on to unit 6.
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_navigate_practice_3:
+    kind: image
+    file: figures/results/navigate-practice-3.svg
+    delivery: embedded
+  result_navigate_save_night_line:
+    kind: image
+    file: figures/results/navigate-save-night-line.svg
+    delivery: embedded
+  result_navigate_night_line:
+    kind: image
+    file: figures/results/navigate-night-line.svg
+    delivery: embedded
+  result_navigate_practice_2:
+    kind: image
+    file: figures/results/navigate-practice-2.svg
+    delivery: embedded
+  result_navigate_practice_0:
+    kind: image
+    file: figures/results/navigate-practice-0.svg
+    delivery: embedded
+  figure_kamishibai_authoring_navigate:
+    kind: image
+    file: figures/navigate.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

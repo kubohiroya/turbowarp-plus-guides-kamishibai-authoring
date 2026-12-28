@@ -1,0 +1,604 @@
+# 目次と用語索引の英訳。ja を原文（story の各台本、story/terms.tsv）と照合します。
+title:
+  ja: プラとモコの紙芝居をつくる講座
+  en: Make a kamishibai with Pura and Moko
+summary:
+  ja: 「星を見つけよう」を作ろう。昼にプラがヒントを出し、夜に星が現れる、二場面の紙芝居です。
+  en: 'Make "Find the star": a picture story in two scenes. Pura gives a hint by day, and a star appears at night.'
+units:
+  kamishibai-authoring-plan:
+    title:
+      ja: 紙芝居をつくる：場面を二つ考える
+      en: "Make a kamishibai: Plan two scenes"
+    summary:
+      ja: 昼に星のヒントを出し、夜に答えを見せる紙芝居を作ります。まず練習用の台本を開きましょう。
+      en: Make a picture story that gives a hint about a star by day and shows the answer at night. First, open the practice script.
+  kamishibai-authoring-scene:
+    title:
+      ja: 紙芝居をつくる：舞台とセリフを書く
+      en: "Make a kamishibai: Set the stage and write a line"
+    summary:
+      ja: 昼の場面にプラを登場させて、星を探すヒントを自分の言葉で書きます。
+      en: Bring Pura into the day scene, and write a hint for finding the star in your own words.
+  kamishibai-authoring-assets:
+    title:
+      ja: 紙芝居をつくる：画像を指定する
+      en: "Make a kamishibai: Choose the pictures"
+    summary:
+      ja: 夜の背景を開いて星の色を変えます。背景とプラの絵がどこにあるかも確かめます。
+      en: Open the night backdrop and change the star's color. Also find out where the backdrops and Pura's picture are kept.
+  kamishibai-authoring-navigate:
+    title:
+      ja: 紙芝居をつくる：場面をつなぐ
+      en: "Make a kamishibai: Join the scenes"
+    summary:
+      ja: 夜の場面を台本につなぎ、昼のヒントのあとで星と答えが出るようにします。
+      en: Join the night scene to the script, so the star and the answer appear after the daytime hint.
+  kamishibai-authoring-guide:
+    title:
+      ja: 紙芝居をつくる：Editor の中を案内する
+      en: "Make a kamishibai: Guide people around the editor"
+    summary:
+      ja: 発展編です。検索の見本で、案内がどの操作を待つか読み取ります。星の紙芝居はそのまま残します。
+      en: This unit is an extra. In the search example, work out which action the guide waits for. Your star story stays as it is.
+  kamishibai-authoring-finish:
+    title:
+      ja: 紙芝居をつくる：書き出して開き直す
+      en: "Make a kamishibai: Save it and open it again"
+    summary:
+      ja: 自分の紙芝居をSB3ファイルに保存します。開き直して、セリフ、星の色、場面の順を確かめます。
+      en: Save your kamishibai as an SB3 file. Open it again and check the lines, the star's color and the order of the scenes.
+  block-include:
+    title:
+      ja: 第7単元　設定と台本を分ける
+      en: "Unit 7: Split the settings from the script"
+    summary:
+      ja: 始めに決めることは「紙芝居の設定」に、長いお話は名前を付けた別の台本に分けます。ブロックを出して、自分でも台本を一つ分けてみます。
+      en: Put what you decide at the start into kamishibaiConfig, and split a long story into other scripts with names. You also split off a script yourself.
+  block-macro:
+    title:
+      ja: 第8単元　命令のまとまりを作る
+      en: "Unit 8: Make a macro"
+    summary:
+      ja: プラの登場とセリフを一つのまとまりにして、昼と夜で違う言葉を渡します。
+      en: Turn Pura's entrance and line into one macro, and give it different words for day and night.
+  block-variable:
+    title:
+      ja: 第9単元　台本の変数で点を覚える
+      en: "Unit 9: Keep score with a script variable"
+    summary:
+      ja: 星を見つける前と後の点数を覚え、プラのセリフに現在の値を入れます。
+      en: Remember the score before and after finding a star, and put the current value into Pura's line.
+  block-repeat:
+    title:
+      ja: 第10単元　回数を決めて繰り返す
+      en: "Unit 10: Repeat a set number of times"
+    summary:
+      ja: 星が光るたびに1点ずつ増やし、最後に一度だけ合計を表示します。
+      en: Add one point each time the star shines, and show the total once at the end.
+  block-click:
+    title:
+      ja: 第11単元　クリックで道を選ぶ
+      en: "Unit 11: Choose a path with a click"
+    summary:
+      ja: プラならすぐ夜へ、モコならヒントを聞いてから夜へ。二つの道を同じ結末につなぎます。
+      en: Pura goes straight to the night. Moko gives a hint first. Both paths lead to the same ending.
+  block-pose:
+    title:
+      ja: 第12単元　ポーズで物語を進める
+      en: "Unit 12: Move the story with a pose"
+    summary:
+      ja: ひじを曲げる、腕を広げる。カメラが二つのポーズを順に見分けると、昼から星の夜に進みます。
+      en: Bend your elbows, then spread your arms. When the camera has recognized the two poses in order, day turns to a starry night.
+  block-condition:
+    title:
+      ja: 第13単元　星の数でセリフを変える
+      en: "Unit 13: Change the line by the number of stars"
+    summary:
+      ja: 星が3つ以上なら「やった！」、足りなければ「もう少し」。数を変えて、どちらのセリフを読むか試します。
+      en: With 3 or more stars, "We did it!"; with fewer, "Almost there". Change the number and see which line you get.
+  block-choice:
+    title:
+      ja: 第14単元　ボタンで行き先を選ぶ
+      en: "Unit 14: Choose where to go with buttons"
+    summary:
+      ja: 「空を探す」「丘を探す」の二つのボタンを出し、読む人が選んだ場面へ進めます。
+      en: Show two buttons, "Search the sky" and "Search the hill", and go to the scene the reader chooses.
+  block-memory:
+    title:
+      ja: 第15単元　選んだ道を覚えておく
+      en: "Unit 15: Remember the chosen path"
+    summary:
+      ja: 昼の選択を変数に記録します。二つの道がいったん同じ夜の場面に集まり、そこから結末が分かれます。
+      en: Record the daytime choice in a variable. The two paths meet in the same night scene, and the endings split from there.
+  block-list:
+    title:
+      ja: 第16単元　ヒントを順番に読む
+      en: "Unit 16: Read hints in order"
+    summary:
+      ja: 星の名前とヒントを一組ずつ一覧に入れます。組を一つ足すだけで、同じ二つのセリフをもう一度使えます。
+      en: Put star names and hints into a list, one pair at a time. Add one pair and the same two lines are used again.
+  block-reader:
+    title:
+      ja: 第17単元　読み終わるまで待つ
+      en: "Unit 17: Wait until it has been read"
+    summary:
+      ja: 読む人がクリックして送るセリフと、秒数で自動的に進むセリフを使い分けます。
+      en: Use lines the reader clicks through, and lines that move on after some seconds.
+  block-move:
+    title:
+      ja: 第18単元　丘を登って夜にする
+      en: "Unit 18: Climb the hill into the night"
+    summary:
+      ja: プラを丘の上へ動かし、背景を暗くしてから昼と夜を入れ替えます。
+      en: Move Pura up the hill, darken the backdrop, and then change day to night.
+  block-sound:
+    title:
+      ja: 第19単元　音で星の発見を知らせる
+      en: "Unit 19: Announce the star with sound"
+    summary:
+      ja: 背景で流れる曲と、一度だけ鳴る効果音を聞き分けます。効果音を鳴らすタイミングを自分で決めます。
+      en: Tell background music from a sound effect that plays once, and decide when to play the effect.
+  block-sparkle:
+    title:
+      ja: 第20単元　星をゆっくり点滅させる
+      en: "Unit 20: Make the star twinkle slowly"
+    summary:
+      ja: 透明度を少しずつ変えて星を光らせます。繰り返す回数と、変化にかかる時間を調整します。
+      en: Change the transparency little by little to make the star shine. Adjust how many times it repeats and how long each change takes.
+  block-signal:
+    title:
+      ja: 第21単元　合図でモコを動かす
+      en: "Unit 21: Move Moko with a signal"
+    summary:
+      ja: 台本からメッセージを送り、モコの動きが終わるまで待ちます。合図を変えて、ジャンプと横移動を切り替えます。
+      en: Send a message from the script and wait until Moko has finished moving. Change the signal to switch between a jump and a step sideways.
+  block-faces:
+    title:
+      ja: 第22単元　表情と重なりを変える
+      en: "Unit 22: Change faces and layers"
+    summary:
+      ja: モコの驚いた顔を笑顔に替えます。二人が重なったとき、どちらが手前に見えるかを決めます。
+      en: Swap Moko's surprised face for a smile, and decide who is in front when the two overlap.
+  block-ending:
+    title:
+      ja: 第23単元　表紙とおしまいを作る
+      en: "Unit 23: Make a cover and an ending"
+    summary:
+      ja: 作品名と最後の一言を自分の言葉に替えて、読み終わったらもう一度始められるようにします。
+      en: Put the title and the last words into your own words, and let readers start again when they finish.
+  block-language:
+    title:
+      ja: 第24単元　日本語と英語で届ける
+      en: "Unit 24: Tell it in Japanese and English"
+    summary:
+      ja: 最初に読む言葉を選べる作品を作ります。同じ場面のセリフを日本語と英語で書いて、両方を読み比べます。
+      en: Make a project where the reader first chooses a language. Write the lines of the same scene in both, and compare them.
+  block-finale:
+    title:
+      ja: 第25単元　総合演習　自分だけの紙芝居
+      en: "Unit 25: Final project: Your own kamishibai"
+    summary:
+      ja: 表紙を開き、読む人が選んだ道で結末が変わる紙芝居を作ります。自分で題名とセリフを考え、保存した作品を両方の道で読みましょう。
+      en: Make a kamishibai with a cover, where the ending depends on the path the reader chooses. Think up your own title and lines, and read the saved project along both paths.
+terms:
+  story:
+    term:
+      ja: 紙芝居
+      en: kamishibai
+    definition:
+      ja: 絵を順に見せながら、登場人物の言葉や語りでお話を伝える作品。
+      en: A story told by showing pictures in order, with the characters' words or a narrator.
+  script:
+    term:
+      ja: 台本
+      en: script
+    definition:
+      ja: どの絵を見せ、誰が何を言い、次にどの場面へ進むかを順番に書いたもの。
+      en: What to show, who says what, and which scene comes next, written in order.
+  scene:
+    term:
+      ja: シーン
+      en: scene
+    definition:
+      ja: お話を区切った一つの場面。台本の中から名前で呼び出せます。
+      en: One part of a story. You can call it by name from the script.
+  greet:
+    term:
+      ja: greet
+      en: greet
+    definition:
+      ja: 練習作品で、昼の空を見せてプラがヒントを出すシーンの名前。
+      en: In the practice project, the name of the scene that shows the daytime sky, where Pura gives a hint.
+  find:
+    term:
+      ja: find
+      en: find
+    definition:
+      ja: 練習作品で、夜空に星が現れて答えを見せるシーンの名前。
+      en: In the practice project, the name of the scene where a star appears in the night sky and shows the answer.
+  stage:
+    term:
+      ja: ステージ
+      en: Stage
+    definition:
+      ja: 作品が映る場所。ここでは背景や、紙芝居を進めるコードも管理します。
+      en: Where a project is shown. In this course it also holds the backdrops and the code that runs the kamishibai.
+  block:
+    term:
+      ja: ブロック
+      en: block
+    definition:
+      ja: 命令などを形で表した部品。つないで作品の動きを組み立てます。
+      en: A piece that stands for a command or a value. You join blocks to build what a project does.
+  backdrop:
+    term:
+      ja: 背景
+      en: backdrop
+    definition:
+      ja: 登場人物の後ろに見える、ステージ全体の絵。
+      en: The picture that fills the stage behind the characters.
+  day:
+    term:
+      ja: Day
+      en: Day
+    definition:
+      ja: 練習作品の昼の空を描いた背景の名前。
+      en: The name of the backdrop with the daytime sky in the practice project.
+  speech:
+    term:
+      ja: セリフ
+      en: line
+    definition:
+      ja: 物語の中で登場人物が話す言葉。
+      en: The words a character says in a story.
+  pura-idle:
+    term:
+      ja: PuraIdle
+      en: PuraIdle
+    definition:
+      ja: 練習作品で、プラの立ち姿を描いたコスチュームの名前。
+      en: In the practice project, the name of the costume that shows Pura standing.
+  night:
+    term:
+      ja: Night
+      en: Night
+    definition:
+      ja: 練習作品の星が見える夜空を描いた背景の名前。
+      en: The name of the backdrop with the starry night sky in the practice project.
+  costume:
+    term:
+      ja: コスチューム
+      en: costume
+    definition:
+      ja: 登場人物などの見た目を表す絵。一人の登場人物に複数の絵を持たせられます。
+      en: A picture of how a character or thing looks. One character can have several.
+  transition:
+    term:
+      ja: シーン find へ移る
+      en: go to scene find
+    definition:
+      ja: 台本の続きを夜の場面に切り替える命令。実行する位置で場面の変わるタイミングが決まります。
+      en: The command that moves the script on to the night scene. Where you put it decides when the scene changes.
+  guide:
+    term:
+      ja: Editor Guide
+      en: Editor Guide
+    definition:
+      ja: エディターの操作場所を示したり、指定した操作を待って説明を進めたりする仕組み。
+      en: A tool that points at places in the editor, and can wait for a certain action before the explanation goes on.
+  search:
+    term:
+      ja: project.search
+      en: project.search
+    definition:
+      ja: Editor Guideから作品の検索欄を指し示すための名前。
+      en: The name Editor Guide uses for the box that searches the project.
+  sprite:
+    term:
+      ja: スプライト
+      en: sprite
+    definition:
+      ja: ステージに登場するキャラクターや物。見た目や動きを個別に設定できます。
+      en: A character or thing on the stage. Each has its own looks and actions.
+  save:
+    term:
+      ja: 保存
+      en: save
+    definition:
+      ja: 作品の内容をファイルなどに記録し、後で開き直せるようにすること。
+      en: To record a project in a file or elsewhere, so you can open it again later.
+  sb3:
+    term:
+      ja: SB3
+      en: SB3
+    definition:
+      ja: 作品のブロックや背景、登場人物の絵、音などを一つにまとめて保存するファイル形式。
+      en: A file format that holds a project's blocks, backdrops, pictures of characters and sounds in one file.
+  settings:
+    term:
+      ja: 紙芝居の設定
+      en: kamishibaiConfig
+    definition:
+      ja: 登場人物や表紙など、物語を始める前に決めておくことをまとめるブロック。
+      en: The block that gathers what you decide before the story starts, such as the characters and the cover.
+  include:
+    term:
+      ja: インクルード
+      en: include
+    definition:
+      ja: 別の台本に分けておいたブロックを、名前で指定して取り込むこと。
+      en: To bring in blocks kept in another script, by naming that script.
+  macro:
+    term:
+      ja: 命令のまとまり
+      en: macro
+    definition:
+      ja: 何度も使う手順に名前を付け、必要な場所から呼び出せるようにしたもの。
+      en: Steps you use many times, given a name so you can call them wherever you need them.
+  json:
+    term:
+      ja: JSON
+      en: JSON
+    definition:
+      ja: 項目の名前と値の組や、順番に並んだ値を文字で書き表す形式。
+      en: A way to write named values, or a list of values, as text.
+  params:
+    term:
+      ja: params
+      en: params
+    definition:
+      ja: 命令のまとまりを呼び出すときに受け取るものの名前や種類を決める項目。
+      en: The part that sets the names and types of what a macro receives when it is called.
+  string:
+    term:
+      ja: string
+      en: string
+    definition:
+      ja: 名前やセリフなどを文字の並びとして扱うデータの種類。
+      en: The type of data for a run of characters, such as a name or a line.
+  variable:
+    term:
+      ja: 変数
+      en: variable
+    definition:
+      ja: 数や言葉などを覚えておくために名前を付けた場所。途中で中身を変えられます。
+      en: A named place that remembers a number or words. You can change what is in it along the way.
+  stars:
+    term:
+      ja: stars
+      en: stars
+    definition:
+      ja: 練習作品で、星を見つけた数や点数を覚えておく変数の名前。
+      en: In the practice project, the variable that remembers how many stars were found, or the score.
+  loop-count:
+    term:
+      ja: 回くりかえす
+      en: repeat
+    definition:
+      ja: 内側につないだ命令を、指定した回数だけ順番に実行するブロック。
+      en: The block that runs the commands inside it, in order, the number of times you choose.
+  reset:
+    term:
+      ja: リセット
+      en: reset
+    definition:
+      ja: 点数などを、決めておいた最初の状態に戻すこと。
+      en: To put something, such as a score, back to its starting state.
+  touch:
+    term:
+      ja: 登場人物へのタッチで移る
+      en: go to a scene when an actor is touched
+    definition:
+      ja: 読む人がどの登場人物を押したかで、次に進むシーンを決める命令。
+      en: The command that chooses the next scene by which character the reader clicked.
+  scene-id:
+    term:
+      ja: シーン名
+      en: scene name
+    definition:
+      ja: 台本の中で一つの場面を見分け、行き先に指定するための名前。
+      en: The name that tells one scene from another in a script, and that you use as a place to go.
+  layer:
+    term:
+      ja: 重なり
+      en: layer
+    definition:
+      ja: 複数の絵が同じ場所にあるとき、どれを手前に見せるかを決める順序。
+      en: The order that decides which picture is in front when several are in the same place.
+  front:
+    term:
+      ja: front
+      en: front
+    definition:
+      ja: 絵の重なりを一番手前にする指定。
+      en: The setting that puts a picture in front of all the others.
+  back:
+    term:
+      ja: back
+      en: back
+    definition:
+      ja: 絵の重なりを一番奥にする指定。
+      en: The setting that puts a picture behind all the others.
+  condition:
+    term:
+      ja: 条件
+      en: condition
+    definition:
+      ja: 「星の数が3以上」のように、当てはまるかどうかを判定できる決まり。
+      en: Something that is either true or not, such as "stars is 3 or more".
+  choice:
+    term:
+      ja: 選択肢
+      en: choice
+    definition:
+      ja: 読む人が次の展開を決めるために選べる候補。
+      en: One of the options a reader can pick to decide what happens next.
+  button:
+    term:
+      ja: button
+      en: button
+    definition:
+      ja: 選択肢に出すボタンの内容を指定する項目。
+      en: The part that sets what is on a button in a choice.
+  text:
+    term:
+      ja: text
+      en: text
+    definition:
+      ja: セリフやボタンに表示する言葉を指定する項目。
+      en: The part that sets the words shown in a line or on a button.
+  branch:
+    term:
+      ja: 分岐
+      en: branch
+    definition:
+      ja: 条件や選んだ答えに応じて、次に進む場面や行う処理を変えること。
+      en: To change the next scene or action depending on a condition or an answer.
+  route:
+    term:
+      ja: route
+      en: route
+    definition:
+      ja: 練習作品で、読む人が選んだ道の名前を後の場面まで覚えておく変数。
+      en: In the practice project, the variable that remembers which way the reader chose, for use in later scenes.
+  fade-out:
+    term:
+      ja: フェードアウト
+      en: fade out
+    definition:
+      ja: ここでは、画面を少しずつ暗くして、今の場面を見えなくする演出。
+      en: Here, an effect that slowly darkens the screen until the scene can no longer be seen.
+  fade-in:
+    term:
+      ja: フェードアップ
+      en: fade in
+    definition:
+      ja: 暗い画面から少しずつ絵を見せていく演出。
+      en: An effect that slowly brings a picture out of a dark screen.
+  wait:
+    term:
+      ja: waitFor
+      en: waitFor
+    definition:
+      ja: 台本を次へ進める前に何を待つかを指定する項目。
+      en: The part that sets what to wait for before the script goes on.
+  advance:
+    term:
+      ja: advance
+      en: advance
+    definition:
+      ja: 読む人が実行画面を押すなどして、次へ進んでよいと知らせる合図。
+      en: The signal that the reader is ready to go on, such as a click on the run view.
+  bgm:
+    term:
+      ja: BGM
+      en: background music
+    definition:
+      ja: お話の背景に流して、場面の雰囲気を作る音楽。
+      en: Music that plays behind the story and sets the mood of a scene.
+  effect:
+    term:
+      ja: 効果音
+      en: sound effect
+    definition:
+      ja: 星を見つけた瞬間など、出来事を音で伝えるために鳴らす音。
+      en: A sound played to mark something that happens, such as the moment you find a star.
+  loop:
+    term:
+      ja: loop
+      en: loop
+    definition:
+      ja: 曲が終わったら最初から繰り返して再生するかを決める設定。
+      en: The setting for whether music starts again from the beginning when it ends.
+  volume:
+    term:
+      ja: volume
+      en: volume
+    definition:
+      ja: 音楽などをどれくらいの大きさで鳴らすかを決める設定。
+      en: The setting for how loud music and other sounds play.
+  transparency:
+    term:
+      ja: 透明度
+      en: transparency
+    definition:
+      ja: 絵がどれだけ透けるかを表す数。この教材では0ではっきり見え、100で見えなくなります。
+      en: A number for how see-through a picture is. In this course, 0 is fully visible and 100 is invisible.
+  seconds:
+    term:
+      ja: seconds
+      en: seconds
+    definition:
+      ja: 見た目や位置などが変わるのにかける時間を、秒で指定する項目。
+      en: The part that sets how many seconds a change in looks or position takes.
+  message:
+    term:
+      ja: メッセージ
+      en: message
+    definition:
+      ja: ほかのスクリプトに処理を始めてもらうために送る、名前の付いた合図。
+      en: A named signal you send to ask other scripts to start working.
+  broadcast-wait:
+    term:
+      ja: 送って待つ
+      en: broadcast and wait
+    definition:
+      ja: 合図を受け取って始まった処理が終わるまで、送った側が次の命令に進まずに待つこと。
+      en: When the sender waits for the scripts started by a signal to finish before its next command.
+  list-entry:
+    term:
+      ja: hint.star
+      en: hint.star
+    definition:
+      ja: 練習作品で、一覧から今取り出している一組のうち、星の名前を読む書き方。
+      en: In the practice project, how you read the star's name from the pair now taken from the list.
+  clue:
+    term:
+      ja: hint.clue
+      en: hint.clue
+    definition:
+      ja: 練習作品で、一覧から今取り出している一組のうち、星のヒントを読む書き方。
+      en: In the practice project, how you read the star's hint from the pair now taken from the list.
+  language:
+    term:
+      ja: language
+      en: language
+    definition:
+      ja: 練習作品で、日本語か英語かを読む人が選ぶ場面の名前。
+      en: In the practice project, the name of the scene where the reader chooses Japanese or English.
+  cover:
+    term:
+      ja: 表紙
+      en: cover
+    definition:
+      ja: お話の入り口となる画面。作品の題名などを見せます。
+      en: The screen at the start of a story. It shows things like the title.
+  card:
+    term:
+      ja: 終わりのカード
+      en: ending card
+    definition:
+      ja: 台本を最後まで読み終えたときに、締めくくりの言葉などを見せる画面。
+      en: The screen shown when the script has been read to the end, with closing words.
+  model:
+    term:
+      ja: モデル
+      en: model
+    definition:
+      ja: ここでは、カメラに映った姿勢が、学習したどのポーズに近いかを調べる仕組み。
+      en: Here, what checks which of the poses it learned is closest to the pose in the camera.
+  recognition:
+    term:
+      ja: recognitionModel
+      en: recognitionModel
+    definition:
+      ja: ポーズを見分けるために使うモデルの名前を指定する項目。
+      en: The part that names the model used to tell poses apart.
+  finish:
+    term:
+      ja: finish
+      en: finish
+    definition:
+      ja: 練習作品で、別々の道を読んだ後に合流してお話を終える場面の名前。
+      en: In the practice project, the name of the scene where the different paths meet and the story ends.

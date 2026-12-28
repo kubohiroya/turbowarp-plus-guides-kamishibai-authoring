@@ -1,0 +1,348 @@
+# Make a kamishibai: Choose the pictures
+# Generated from the Japanese source story/lessons/kamishibai-authoring-assets.k4.yml and story/locales/en/kamishibai-authoring-assets.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: "Make a kamishibai: Choose the pictures"
+  summary: Open the night backdrop and change the star's color. Also find out where the backdrops and Pura's picture are kept.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Try it
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: I want the night star to be pink. Do I open Pura's picture? If I paint on it without asking, I might get in trouble...
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: Let's find out which picture the star is drawn in.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: You can't see it by day, so maybe it's in the night sky picture.
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text: Open the night backdrop and change the star's color. Also find out where the backdrops and Pura's picture are kept.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: feature-0
+        text: Where are the backdrops kept?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-1
+        text:
+          - "On the Stage. "
+          - span:
+              text: Day
+              style: keyword
+          - " is the daytime backdrop, and "
+          - span:
+              text: Night
+              style: keyword
+          - " is the nighttime one. The script picks a picture by its name."
+        figure:
+          asset: figure_kamishibai_authoring_assets
+          alt: The block that sets the backdrop to Night is linked to the night picture, which has a tag saying Night.
+          caption: The picture with the same name appears
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-2
+        text: The picture of Pura standing is PuraIdle, in Pura's "Costumes".
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: So to change the star, I choose the Stage.
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point: editor.stage
+        text: In the practice project, look at the Stage, here. In the tab where you wrote the day line, click the red stop button. For the "Stage", open "Backdrops", the picture icon on the left.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-0
+        text: Choose Night in the list of backdrops. Is there a yellow star at the top right?
+        figure:
+          asset: result_assets_practice_0
+          alt: Night is selected in the list of backdrops and outlined in red. The picture on the right is a night sky with a yellow star at the top right.
+          caption: 'Night selected in "Backdrops": a yellow star at the top right'
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-1
+        text: There it is! I'll click the star with the Select arrow, then pick the color I like with "Fill".
+        figure:
+          asset: result_assets_practice_1
+          alt: The "Fill" color is now pink and outlined in red. The star in the picture on the right is pink too.
+          caption: After clicking the star and changing the color with "Fill"
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-2
+        text: Keep the name Night. Choose Day and Night in turn, and check that you only see the star at night.
+        figure:
+          asset: result_assets_practice_2
+          alt: "At the top, Day is selected: the sun in a daytime sky. At the bottom, Night is selected: a pink star in the night sky."
+          caption: "Comparing Day and Night: only the night has a star"
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-3
+        text: Done! Back in "Code", find is still on its own. Next, I want to play through to the night.
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: question
+        text: |-
+          Where do you change the star's color?
+          A: The Stage's backdrop, Night
+          B: Pura's costume, PuraIdle
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: explanation
+        text: A. The star is in the same picture as the night sky.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: caution-0
+        text: If you selected the whole picture, click an empty spot once, then click the middle of the star again.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: caution-1
+        text: If I change the colors too much, I can start over with Undo.
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: takeaway
+        text: Backdrops belong to the Stage, and the standing picture belongs to the actor. Each one has its own name.
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_assets_practice_2:
+    kind: image
+    file: figures/results/assets-practice-2.svg
+    delivery: embedded
+  result_assets_practice_1:
+    kind: image
+    file: figures/results/assets-practice-1.svg
+    delivery: embedded
+  result_assets_practice_0:
+    kind: image
+    file: figures/results/assets-practice-0.svg
+    delivery: embedded
+  figure_kamishibai_authoring_assets:
+    kind: image
+    file: figures/assets.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

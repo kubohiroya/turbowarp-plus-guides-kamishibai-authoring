@@ -1,0 +1,142 @@
+# kamishibai-authoring-scene の英訳。lines は台本の anchor、ja は原文です。
+# 原文を直したら、訳を見直してから ja も同じ文に直します（それまでビルドが止まります）。
+strings:
+  - ja: 紙芝居をつくる：舞台とセリフを書く
+    en: "Make a kamishibai: Set the stage and write a line"
+  - ja: 昼の場面にプラを登場させて、星を探すヒントを自分の言葉で書きます。
+    en: Bring Pura into the day scene, and write a hint for finding the star in your own words.
+lines:
+  want:
+    ja: 昼の空は用意できたよ。プラ、もう話せる？ ぼく、まだ心の準備ができてないけど。
+    en: The daytime sky is ready. Pura, can you talk yet? I'm not sure I'm ready myself.
+  clarify:
+    ja: まずぼくを絵の中に出してね。それからセリフをつなごう。
+    en: First, put me in the picture. Then we'll add the line.
+  answer:
+    ja: そっか。背景、登場、セリフの順だね！
+    en: I see. Backdrop, entrance, then the line!
+  capability:
+    ja: 昼の場面にプラを登場させて、星を探すヒントを自分の言葉で書きます。
+    en: Bring Pura into the day scene, and write a hint for finding the star in your own words.
+  feature-0:
+    ja: 緑色のブロックが二つあるね。長い方の Pura って？
+    en: There are two green blocks. What's the Pura in the longer one?
+  feature-1:
+    ja: ぼくの名前だよ。PuraIdle は、ぼくの立ち姿の絵の名前なんだ。
+    en:
+      - "That's my name. "
+      - span:
+          text: PuraIdle
+          style: keyword
+      - " is the name of the picture of me standing."
+    figure:
+      alt:
+        ja: 背景、登場、セリフの順に三つのブロックが並び、右の舞台でプラが話している。
+        en: "Three blocks in order: backdrop, entrance, line. On the stage at the right, Pura is speaking."
+      caption:
+        ja: 台本は上から順番に動く
+        en: A script runs from top to bottom
+  feature-2:
+    ja: 短い方の白い欄に、ぼくが言う言葉を書くよ。最後の数字は見せる秒数だよ。
+    en: In the white slot of the shorter one, you write what I say. The last number is how many seconds it stays up.
+  feature-3:
+    ja: 長い方でプラを出して、短い方でしゃべらせるんだ。
+    en: So the long one brings Pura on, and the short one makes Pura talk.
+  how:
+    ja: どこにくっつけたら、昼の場面で話せるの？
+    en: Where do I join them so Pura talks in the day scene?
+  prepare:
+    ja: 「コード」の場所を確認しよう。操作するのは練習作品のほうだよ。第1単元で開いた練習作品に戻ろう。「ステージ」の「コード」で greet を探してね。
+    en: Check where "Code" is. You'll be working in the practice project, so go back to the one you opened in unit 1. In "Code" for the "Stage", look for greet.
+  practice-0:
+    ja: 長い「登場人物 Pura を…」の文字の所をつかんで（左の絵の所ではつかめないよ）、紫の枠の内側、青い Day のすぐ下に重ねて離そう。
+    en: Grab the long block by the words "show actor" (you can't grab it by the icon on the left). Bring it inside the purple frame, right under the blue Day block, and let go.
+    figure:
+      alt:
+        ja: 紫の「シーン greet」の枠の内側で、「背景を Day にする」のすぐ下に「登場人物 Pura を…」がつながり、赤い枠で囲まれている。
+        en: Inside the purple "scene greet" frame, "show actor Pura" is joined right under "set stage backdrop Day" and outlined in red.
+      caption:
+        ja: Day のすぐ下につないだ後：紫の枠が広がる
+        en: "Joined right under Day: the purple frame gets bigger"
+  practice-1:
+    ja: 次は「ここにセリフを書く」を含むブロックを、今つないだ登場ブロックの下にはめるよ。
+    en: Next, I'll fit the block with "Write a line here" under the entrance block I just joined.
+    figure:
+      alt:
+        ja: 紫の枠の中に、背景、登場、セリフの三つのブロックが縦につながっている。セリフのブロックが赤い枠で囲まれている。
+        en: "Inside the purple frame, three blocks are joined in a column: backdrop, entrance and line. The line block is outlined in red."
+      caption:
+        ja: セリフもつないだ後：背景 → 登場 → セリフの順
+        en: "With the line joined too: backdrop, entrance, line"
+  practice-2:
+    ja: 白い文の欄をクリックして、例えば「夜になったら、空の右上を見てね！」と書いてみよう。
+    en: Click the white text slot and write something like "At night, look at the top right of the sky!"
+    figure:
+      alt:
+        ja: セリフのブロックの白い欄が「夜になったら、空の右上を見て…」に変わり、赤い枠で囲まれている。
+        en: The white slot of the line block now shows the beginning of "At night, look at the top right of the sky!". It is outlined in red.
+      caption:
+        ja: 書き替えた後：長い文は、ブロックの中では途中まで見える
+        en: "After writing: a long line is cut short inside the block"
+  play:
+    ja: 緑の旗を押して、タイトルの「紙芝居を始める」を押そう。まず昼の場面だけを試すよ。
+    en: Click the green flag, then "Start Kamishibai" on the title screen. For now, we're only trying the day scene.
+    figure:
+      alt:
+        ja: 実行画面。左上の緑の旗と、題名の下の「紙芝居を始める」が赤い枠で囲まれている。
+        en: The run view. The green flag at the top left and "Start Kamishibai" under the title are outlined in red.
+      caption:
+        ja: 緑の旗を押し、次に「紙芝居を始める」を押す
+        en: Click the green flag, then "Start Kamishibai"
+  practice-3:
+    ja: 昼の空にプラが出て、書いたヒントを言ったよ。短すぎたら、5秒を7秒にしてみよう。
+    en: Pura appeared in the daytime sky and said my hint! If it's too quick, I could change 5 seconds to 7.
+    figure:
+      alt:
+        ja: 昼の背景にプラが立ち、「夜になったら、空の右上を見てね！」と言っている。
+        en: Pura stands in front of the day backdrop and says "At night, look at the top right of the sky!".
+      caption:
+        ja: 再生した結果：昼の空でプラがヒントを言う
+        en: "The result: Pura gives the hint in the daytime sky"
+  question:
+    ja: |-
+      プラが話す直前に置くのは？
+      A　夜へ移るブロック
+      B　プラを表示するブロック
+    en: |-
+      What goes right before Pura speaks?
+      A: The block that moves to the night
+      B: The block that shows Pura
+  explanation:
+    ja: B。プラが登場してから、言葉が出るよ。
+    en: B. Pura comes on first, and then the words appear.
+  caution-0:
+    ja: 動かせないときは左端の絵を避けて、緑の部分をつかもう。背景しか見えないときは greet の中のつなぎ目を見てね。
+    en: If the block won't move, avoid the icon at the left end and grab the green part. If you only see the backdrop, check the joins inside greet.
+  caution-1:
+    ja: 枠の下に置いただけだと、昼のセリフにならないんだね。
+    en: If I just drop it below the frame, it isn't part of the day scene.
+  takeaway:
+    ja: 最初の一場面ができた！　次は夜空に自分の色の星を描こう。
+    en: My first scene is done! Next, I'll paint a star in my own color in the night sky.
+figures:
+  figures/scene.svg:
+    - ja: 台本は上から順番に動く
+      en: A script runs from top to bottom
+    - ja: 背景を昼にする
+      en: Set the backdrop
+    - ja: プラが登場する
+      en: Pura comes on
+    - ja: プラが話す
+      en: Pura speaks
+    - ja: 右上を見てね
+      en: Look top right
+    - ja: 舞台 → 役者 → 言葉
+      en: Stage → actor → words
+    - ja: 先に役者を出してから話してもらおう
+      en: Bring the actor on before the words
+resultLabels:
+  - ja: ここに
+    en: Write a
+  - ja: 夜になったら
+    en: At night

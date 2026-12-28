@@ -1,0 +1,122 @@
+# kamishibai-authoring-assets の英訳。lines は台本の anchor、ja は原文です。
+# 原文を直したら、訳を見直してから ja も同じ文に直します（それまでビルドが止まります）。
+strings:
+  - ja: 紙芝居をつくる：画像を指定する
+    en: "Make a kamishibai: Choose the pictures"
+  - ja: 夜の背景を開いて星の色を変えます。背景とプラの絵がどこにあるかも確かめます。
+    en: Open the night backdrop and change the star's color. Also find out where the backdrops and Pura's picture are kept.
+lines:
+  want:
+    ja: 夜の星をピンクにしたいな。プラの絵を開けばいい？ 勝手に塗ったら、怒られそう……。
+    en: I want the night star to be pink. Do I open Pura's picture? If I paint on it without asking, I might get in trouble...
+  clarify:
+    ja: 星がどの絵に描いてあるか、探してみよう。
+    en: Let's find out which picture the star is drawn in.
+  answer:
+    ja: 昼には見えないから、夜空の絵かもしれないね。
+    en: You can't see it by day, so maybe it's in the night sky picture.
+  capability:
+    ja: 夜の背景を開いて星の色を変えます。背景とプラの絵がどこにあるかも確かめます。
+    en: Open the night backdrop and change the star's color. Also find out where the backdrops and Pura's picture are kept.
+  feature-0:
+    ja: 背景はどこにしまってあるの？
+    en: Where are the backdrops kept?
+  feature-1:
+    ja: ステージだよ。Day は昼の背景、Night は夜の背景。台本からこの名前で絵を選ぶんだ。
+    en:
+      - "On the Stage. "
+      - span:
+          text: Day
+          style: keyword
+      - " is the daytime backdrop, and "
+      - span:
+          text: Night
+          style: keyword
+      - " is the nighttime one. The script picks a picture by its name."
+    figure:
+      alt:
+        ja: 背景をNightにするブロックが、Nightという名札の付いた夜の絵につながる。
+        en: The block that sets the backdrop to Night is linked to the night picture, which has a tag saying Night.
+      caption:
+        ja: 名前が同じ絵が出てくる
+        en: The picture with the same name appears
+  feature-2:
+    ja: プラの立ち姿は、Pura の「コスチューム」にある PuraIdle だよ。
+    en: The picture of Pura standing is PuraIdle, in Pura's "Costumes".
+  how:
+    ja: じゃあ、星を変えるときはステージを選ぶんだね。
+    en: So to change the star, I choose the Stage.
+  prepare:
+    ja: 練習作品では、ステージのここに注目してね。昼のセリフを書いたタブで、赤い停止ボタンを押そう。「ステージ」で左の絵のアイコン「背景画像」を開こう。
+    en: In the practice project, look at the Stage, here. In the tab where you wrote the day line, click the red stop button. For the "Stage", open "Backdrops", the picture icon on the left.
+  practice-0:
+    ja: 背景の一覧で Night を選ぼう。右上に黄色い星があるかな？
+    en: Choose Night in the list of backdrops. Is there a yellow star at the top right?
+    figure:
+      alt:
+        ja: 背景の一覧で Night が選ばれ、赤い枠で囲まれている。右の絵は夜空で、右上に黄色い星がある。
+        en: Night is selected in the list of backdrops and outlined in red. The picture on the right is a night sky with a yellow star at the top right.
+      caption:
+        ja: 「背景画像」で Night を選んだ画面：右上に黄色い星
+        en: 'Night selected in "Backdrops": a yellow star at the top right'
+  practice-1:
+    ja: あった！　「選択」の矢印で星をクリックして、「塗りつぶし」で好きな色を選ぶね。
+    en: There it is! I'll click the star with the Select arrow, then pick the color I like with "Fill".
+    figure:
+      alt:
+        ja: 「塗りつぶし」の色がピンクになり、赤い枠で囲まれている。右の絵の星もピンクに変わっている。
+        en: The "Fill" color is now pink and outlined in red. The star in the picture on the right is pink too.
+      caption:
+        ja: 星をクリックし、「塗りつぶし」で色を変えた後
+        en: After clicking the star and changing the color with "Fill"
+  practice-2:
+    ja: 名前は Night のままにしよう。Day と Night を交互に選んで、夜だけ星が見えるか確かめてね。
+    en: Keep the name Night. Choose Day and Night in turn, and check that you only see the star at night.
+    figure:
+      alt:
+        ja: 上は Day を選んだ画面で、昼の空に太陽がある。下は Night を選んだ画面で、夜空にピンクの星がある。
+        en: "At the top, Day is selected: the sun in a daytime sky. At the bottom, Night is selected: a pink star in the night sky."
+      caption:
+        ja: Day と Night を選び比べる：星があるのは夜だけ
+        en: "Comparing Day and Night: only the night has a star"
+  practice-3:
+    ja: できた！　「コード」に戻ると、まだ find は離れているね。次は夜まで再生したいな。
+    en: Done! Back in "Code", find is still on its own. Next, I want to play through to the night.
+  question:
+    ja: |-
+      星の色を変えるのはどこ？
+      A　ステージの背景 Night
+      B　プラのコスチューム PuraIdle
+    en: |-
+      Where do you change the star's color?
+      A: The Stage's backdrop, Night
+      B: Pura's costume, PuraIdle
+  explanation:
+    ja: A。星は夜空と同じ絵に入っているよ。
+    en: A. The star is in the same picture as the night sky.
+  caution-0:
+    ja: 絵全体を選んだら、一度余白をクリックして、星の真ん中を選び直そう。
+    en: If you selected the whole picture, click an empty spot once, then click the middle of the star again.
+  caution-1:
+    ja: 色を変えすぎたら「元に戻す」でやり直せるね。
+    en: If I change the colors too much, I can start over with Undo.
+  takeaway:
+    ja: 背景はステージ、立ち姿は登場人物。それぞれに名前があるんだ。
+    en: Backdrops belong to the Stage, and the standing picture belongs to the actor. Each one has its own name.
+figures:
+  figures/assets.svg:
+    - ja: 名前が同じ絵が出てくる
+      en: The name picks the picture
+    - ja: 台本
+      en: Script
+    - ja: 背景を Night にする
+      en: set backdrop Night
+    - ja: 星の色を変えたよ
+      en: New color!
+    - ja: 名前はそのまま、絵だけ描き直せる
+      en: Keep the name and redraw only the picture
+resultLabels:
+  - ja: Day を選んだとき
+    en: Day selected
+  - ja: Night を選んだとき
+    en: Night selected

@@ -1,0 +1,372 @@
+# Make a kamishibai: Set the stage and write a line
+# Generated from the Japanese source story/lessons/kamishibai-authoring-scene.k4.yml and story/locales/en/kamishibai-authoring-scene.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: "Make a kamishibai: Set the stage and write a line"
+  summary: Bring Pura into the day scene, and write a hint for finding the star in your own words.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Try it
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: The daytime sky is ready. Pura, can you talk yet? I'm not sure I'm ready myself.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: First, put me in the picture. Then we'll add the line.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: I see. Backdrop, entrance, then the line!
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text: Bring Pura into the day scene, and write a hint for finding the star in your own words.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: feature-0
+        text: There are two green blocks. What's the Pura in the longer one?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-1
+        text:
+          - "That's my name. "
+          - span:
+              text: PuraIdle
+              style: keyword
+          - " is the name of the picture of me standing."
+        figure:
+          asset: figure_kamishibai_authoring_scene
+          alt: "Three blocks in order: backdrop, entrance, line. On the stage at the right, Pura is speaking."
+          caption: A script runs from top to bottom
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-2
+        text: In the white slot of the shorter one, you write what I say. The last number is how many seconds it stays up.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: feature-3
+        text: So the long one brings Pura on, and the short one makes Pura talk.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: Where do I join them so Pura talks in the day scene?
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point: panel.code
+        text: Check where "Code" is. You'll be working in the practice project, so go back to the one you opened in unit 1. In "Code" for the "Stage", look for greet.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-0
+        text: Grab the long block by the words "show actor" (you can't grab it by the icon on the left). Bring it inside the purple frame, right under the blue Day block, and let go.
+        figure:
+          asset: result_scene_practice_0
+          alt: Inside the purple "scene greet" frame, "show actor Pura" is joined right under "set stage backdrop Day" and outlined in red.
+          caption: "Joined right under Day: the purple frame gets bigger"
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-1
+        text: Next, I'll fit the block with "Write a line here" under the entrance block I just joined.
+        figure:
+          asset: result_scene_practice_1
+          alt: "Inside the purple frame, three blocks are joined in a column: backdrop, entrance and line. The line block is outlined in red."
+          caption: "With the line joined too: backdrop, entrance, line"
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-2
+        text: Click the white text slot and write something like "At night, look at the top right of the sky!"
+        figure:
+          asset: result_scene_practice_2
+          alt: The white slot of the line block now shows the beginning of "At night, look at the top right of the sky!". It is outlined in red.
+          caption: "After writing: a long line is cut short inside the block"
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: play
+        text: Click the green flag, then "Start Kamishibai" on the title screen. For now, we're only trying the day scene.
+        figure:
+          asset: result_scene_play
+          alt: The run view. The green flag at the top left and "Start Kamishibai" under the title are outlined in red.
+          caption: Click the green flag, then "Start Kamishibai"
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-3
+        text: Pura appeared in the daytime sky and said my hint! If it's too quick, I could change 5 seconds to 7.
+        figure:
+          asset: result_scene_practice_3
+          alt: Pura stands in front of the day backdrop and says "At night, look at the top right of the sky!".
+          caption: "The result: Pura gives the hint in the daytime sky"
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: question
+        text: |-
+          What goes right before Pura speaks?
+          A: The block that moves to the night
+          B: The block that shows Pura
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: explanation
+        text: B. Pura comes on first, and then the words appear.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: caution-0
+        text: If the block won't move, avoid the icon at the left end and grab the green part. If you only see the backdrop, check the joins inside greet.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: caution-1
+        text: If I just drop it below the frame, it isn't part of the day scene.
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: takeaway
+        text: My first scene is done! Next, I'll paint a star in my own color in the night sky.
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_scene_practice_3:
+    kind: image
+    file: figures/results/scene-practice-3.svg
+    delivery: embedded
+  result_scene_play:
+    kind: image
+    file: figures/results/scene-play.svg
+    delivery: embedded
+  result_scene_practice_2:
+    kind: image
+    file: figures/results/scene-practice-2.svg
+    delivery: embedded
+  result_scene_practice_1:
+    kind: image
+    file: figures/results/scene-practice-1.svg
+    delivery: embedded
+  result_scene_practice_0:
+    kind: image
+    file: figures/results/scene-practice-0.svg
+    delivery: embedded
+  figure_kamishibai_authoring_scene:
+    kind: image
+    file: figures/scene.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

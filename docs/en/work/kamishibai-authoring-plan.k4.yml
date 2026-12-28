@@ -1,0 +1,373 @@
+# Make a kamishibai: Plan two scenes
+# Generated from the Japanese source story/lessons/kamishibai-authoring-plan.k4.yml and story/locales/en/kamishibai-authoring-plan.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: "Make a kamishibai: Plan two scenes"
+  summary: Make a picture story that gives a hint about a star by day and shows the answer at night. First, open the practice script.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Try it
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: I've never made a kamishibai before. Can I do it?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: Sure! You tell a story while showing pictures one at a time. What do you want to show at the end?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: A star in the night sky! During the day, I want to give a hint about where to look.
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text: Make a picture story that gives a hint about a star by day and shows the answer at night. First, open the practice script.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: feature-0
+        text: So the story is split where the picture changes from day to night.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-1
+        text:
+          - Right. One part of the story is called a "
+          - span:
+              text: scene
+              style: keyword
+          - "\". Let's name the day scene "
+          - span:
+              text: greet
+              style: keyword
+          - " and the night scene "
+          - span:
+              text: find
+              style: keyword
+          - .
+        figure:
+          asset: figure_kamishibai_authoring_plan
+          alt: In the day scene Pura says "Look at the top right". In the night scene that follows, the star is found.
+          caption: A kamishibai shows the picture for each scene in turn
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-2
+        text: Which picture do you show, and who says what? Put those in order and you have a script.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: By day, Pura says "Look at the top right". At night, "I found the star!". Where do I write that?
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point: panel.code
+        text: This is where "Code" is. Keep this conversation open. Before you open another project, save anything you're still working on.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-0
+        text: "Look at the screen. There are two things: our conversation, and the practice project with its blocks. If you can't see the practice project, click \"Open the practice project\" on the course page."
+        figure:
+          asset: figure_kamishibai_authoring_screen
+          alt: A computer screen. The large area is the practice project, where you move blocks. The narrow area at the side is the conversation with Pura and Moko.
+          caption: Listen to the conversation, build in the practice project
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-1
+        text: So this is my workspace. The next units use the same practice project, so I'll leave it open.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: trust
+        text: If you're asked about extensions, check the name and who made it. Turn it on only if you trust it.
+        figure:
+          asset: result_plan_trust
+          alt: The "This project wants to run extensions" screen. The extension's name and creator are outlined in red. Below are the buttons "Do not run", "Review each extension" and "Enable all and run".
+          caption: "The extension check: look at the name and creator before you decide"
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-2
+        text: Look at "Code" for the "Stage". The kamishibaiConfig script at the top is ready for you. Below it, if you can see the blue "set stage backdrop Day" inside the purple "scene greet", you're all set!
+        figure:
+          asset: result_plan_practice_2
+          alt: The kamishibaiConfig script at the top, and the purple "scene greet" below it. The blue "set stage backdrop Day" inside is outlined in red.
+          caption: 'Ready to go: "set stage backdrop Day" is inside "scene greet"'
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-3
+        text: There are some loose blocks further down too. Next, I'll join them up so Pura can talk by day.
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: question
+        text: |-
+          What do you edit first?
+          A: The Stage in the practice project
+          B: Moko's code in the lesson
+          Decide on your answer, then continue.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: explanation
+        text: A. Your story is on the "Stage" of the practice project.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: caution-0
+        text: If the code area is empty, open "Stage" in the list on the left. It's near the bottom.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: caution-1
+        text: The conversation is where I listen to the story. The practice project is where I make things.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: why-script
+        text: I thought Pura's moves would go in Pura's code. Why put them all in one script?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: why-script-answer
+        text: Because then you can read the whole story in order, in one place. If you want another line, just slip it in where you want it.
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: takeaway
+        text: A hint by day, the answer at night. I'll leave the practice project open. In unit 2, Pura gets to talk!
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_plan_practice_2:
+    kind: image
+    file: figures/results/plan-practice-2.svg
+    delivery: embedded
+  result_plan_trust:
+    kind: image
+    file: figures/results/plan-trust.svg
+    delivery: embedded
+  figure_kamishibai_authoring_plan:
+    kind: image
+    file: figures/plan.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_kamishibai_authoring_screen:
+    kind: image
+    file: figures/screen.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene
