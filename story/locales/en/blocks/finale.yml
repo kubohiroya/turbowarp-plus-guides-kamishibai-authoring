@@ -1,0 +1,211 @@
+# 第25単元　総合演習　自分だけの紙芝居 の英訳。lines は会話、strings は練習作品と解説ページ、resultLabels は画面の図の言葉です。
+# 原文を直したら、訳を見直してから ja も同じ文に直します（それまでビルドが止まります）。
+strings:
+  - ja: 第25単元　総合演習　自分だけの紙芝居
+    en: "Unit 25: Final project: Your own kamishibai"
+  - ja: 表紙を開き、読む人が選んだ道で結末が変わる紙芝居を作ります。自分で題名とセリフを考え、保存した作品を両方の道で読みましょう。
+    en: Make a kamishibai with a cover, where the ending depends on the path the reader chooses. Think up your own title and lines, and read the saved project along both paths.
+  - ja: おしまい
+    en: The end
+  - ja: 星を探そう。読めたら空を押してね。
+    en: Let's look for stars. Click the sky when you're ready.
+  - ja: 空を見上げる
+    en: Look up at the sky
+  - ja: 丘に登る
+    en: Climb the hill
+  - ja: 一番星を見つけたよ！
+    en: I found the first star!
+  - ja: 丘の上にも星が出たよ！
+    en: There's a star over the hill, too!
+  - ja: これまでの練習作品は保存したままにしましょう。今回は一つの新しい台本に、クリックを待つセリフ、二つの選択肢、表紙と終わりのカードを用意しました。あなたが決めるのは、どんな星に出会うかです。
+    en: Keep your earlier practice projects as you saved them. This time there is one new script, with a line that waits for a click, two choices, a cover and an ending card. What you decide is what kind of star people will meet.
+  - ja: 表紙 → 昼のひとこと → 空を1回押す → 空か丘を選ぶ → 選んだ結末だけを読む → カード → 表紙
+    en: Cover → first words by day → click the sky once → choose the sky or the hill → read only that ending → card → cover
+  - ja: 一番上の「紙芝居の設定」に表紙とカードがあります。その下は choose（昼）、sky（空）、hill（丘）、finish（共通の終わり）の順です。
+    en: kamishibaiConfig, at the top, has the cover and the card. Below it come choose (day), sky, hill and finish (the shared end), in that order.
+  - ja: まず練習作品を再生します。緑の旗 →「紙芝居を始める」→ 昼のセリフが出たら空を1回クリック →「空を見上げる」。夜にプラが「一番星を見つけたよ！」と話します。
+    en: 'First, play the practice project: green flag, "Start Kamishibai", click the sky once when the daytime line appears, then "Look up at the sky". At night Pura says "I found the first star!".'
+  - ja: 「おしまい」の後、表紙に戻ったらもう一度始め、同じように空を押して今度は「丘に登る」を選びます。モコだけが答えたら赤い停止ボタンを押します。
+    en: After "The end", when the cover is back, start again. Click the sky in the same way, and choose "Climb the hill" this time. When only Moko has answered, click the red stop button.
+  - ja: 下の「わたしの台本」で、二人がそれぞれ何を見つけたか考えます。例では星が手紙を届けます。題名、最初の言葉、二つの答え、最後のカードを自分の言葉にしましょう。
+    en: In "My script" below, think about what each of the two finds. In the example, the stars bring a letter. Put the title, the first words, the two answers and the last card into your own words.
+  - ja: 練習作品のステージで sky の「一番星を見つけたよ！」を空の結末に、hill の「丘の上にも星が出たよ！」を丘の結末に替えます。各欄を確定し、両方の道を読んでから止めます。「シーン finish へ移る」は二つとも残します。
+    en: On the Stage of the practice project, change "I found the first star!" in sky to your sky ending, and "There's a star over the hill, too!" in hill to your hill ending. Press Enter or Save for each slot, read both paths, and stop it. Leave both "go to scene finish" blocks.
+  - ja: choose に戻り、「が言う 指定」の白い欄全体に、下の「昼のひとこと」の枠の中身を貼ります。一つ下の選択肢はそのまま。再生すると自分の言葉で待ち、空を押すとボタンが出ます。確認したら止めます。
+    en: Go back to choose, and paste what is in the box "First words by day" below over the whole white slot of "say spec". Leave the choice block under it as it is. When you play it, it waits with your own words, and the buttons appear when you click the sky. Check that, and stop it.
+  - ja: 一番上の「紙芝居の設定」に戻ります。見えないときは、コードの横の白い余白を下へドラッグしましょう。「表紙に出す題名と作者」に題名、「台本の終わりに到達したときの設定」に最後のカードを、それぞれ記号ごと貼って確定します。「表紙」の背景欄は変えません。
+    en: Go back to kamishibaiConfig at the top. If you can't see it, drag the white space beside the code downward. Paste the title into titleScreen and the last card into ending, brackets and all, and press Enter or Save for each. Don't change the backdrop in cover.
+  - ja: 「表紙に出す題名と作者」に新しい題名が入ったら、緑の旗から再生します。片方を読み終えてカードが約4秒出たら、表紙からもう一方も読みます。下の「完成チェック」で、保存したファイルからも試しましょう。
+    en: When your new title is in titleScreen, play from the green flag. After one ending, when the card has stayed for about 4 seconds, read the other ending from the cover. Then try your saved file too, with "Final check" below.
+  - ja: 空の結末（sky のプラのセリフ）
+    en: Sky ending (Pura's line in sky)
+  - ja: 雲の上から、おやすみ！
+    en: Good night from above the clouds!
+  - ja: 丘の結末（hill のモコのセリフ）
+    en: Hill ending (Moko's line in hill)
+  - ja: 明日もここで会おう！
+    en: Let's meet here again tomorrow!
+  - ja: 昼のひとこと（choose の「が言う 指定」）
+    en: First words by day ("say spec" in choose)
+  - ja: 星から手紙が来たよ。読めたら空を押してね。
+    en: A letter came from the stars. Click the sky when you're ready.
+  - ja: 題名（表紙に出す題名と作者）
+    en: Title (titleScreen)
+  - ja: 星からの手紙
+    en: A Letter from the Stars
+  - ja: 最後のカード（台本の終わりに到達したときの設定）
+    en: Last card (ending)
+  - ja: きみにも届いたかな？
+    en: Did one reach you, too?
+  - ja: 二つの結末が同じになったら、sky と hill で別々の白い欄を直したか確認します。文が長くて読み切れないときは、横の「4 秒言う」を 6 秒にしてみましょう。余裕があれば第3単元の方法で夜の星を自分の好きな色に変えられます。
+    en: If the two endings are the same, check that you changed the white slots in both sky and hill. If a line is too long to finish reading, change the 4 seconds beside it to 6. If you have time, you can give the night star a color you like, the way you did in unit 3.
+  - ja: 別名保存したファイルを開き直し、両方の道で異なる結末とカード、表紙への復帰を確認する。
+    en: "Open the file you saved under a new name, and check both paths: different endings, the card, and the return to the cover."
+lines:
+  motivation-1:
+    ja: お話をもう一度読みたくなる仕掛けを作りたいな。
+    en: I want to put something in my story that makes people want to read it again.
+  motivation-2:
+    ja: 今度はきみが作者だよ。同じ昼から始めて、選んだ道で違う夜のお話にしよう。
+    en:
+      - "This time, "
+      - span:
+          text: you're the author
+          style: keyword
+      - . Everyone starts in the same daytime, and the path they choose leads to a different story at night.
+  motivation-3:
+    ja: ぼくの題名は「星からの手紙」。空を見た人と丘に登った人に、違う手紙を届けるよ。
+    en: My title is "A Letter from the Stars". People who look at the sky and people who climb the hill get different letters.
+  feature-1:
+    ja: 第17単元を思い出そう。最初の言葉を読むまで待つところだよ。空を1回押すと、第14単元の二つのボタンが出るよ。
+    en: Think back to unit 17, where the story waits until the first words are read. Click the sky once, and the two buttons from unit 14 appear.
+    figure:
+      alt:
+        ja: シーン choose。赤い枠の「が言う 指定」で最初の一言を読むまで待ち、その下に空と丘の二つのボタンの選択肢がある。
+        en: The scene choose. "say spec", outlined in red, waits until the first words are read. Below it is the choice block with two buttons, for the sky and the hill.
+      caption:
+        ja: 読むまで待つ最初の一言（赤い枠）
+        en: The first words, which wait until they are read (red outline)
+  feature-2:
+    ja: 空を選ぶと sky でプラが話す。丘なら hill でぼくが話すんだね。
+    en: Choose the sky, and Pura speaks in sky. Choose the hill, and I speak in hill.
+  feature-3:
+    ja: どちらの下にも「シーン finish へ移る」があるね。もう一方の結末を飛ばし、第23単元の終わりのカードから表紙に戻るよ。
+    en:
+      - 'Both have "go to scene finish" at the end. That skips the other ending. Then, after the ending card from unit 23, it '
+      - span:
+          text: goes back to the cover
+          style: keyword
+      - .
+    figure:
+      alt:
+        ja: 表紙から昼へ進み、空か丘を選ぶと別の結末になり、終わりのカードから表紙へ戻る。
+        en: From the cover it goes to the day. The sky and the hill lead to different endings, and the ending card leads back to the cover.
+      caption:
+        ja: きみの紙芝居の地図
+        en: The map of your kamishibai
+  practice-1:
+    ja: 練習作品では、ステージのここに注目してね。練習作品の緑の旗を押そう。表紙に「練習作品」と出たら、その下の「紙芝居を始める」を押そう。最初の言葉で空を1回押して「空を見上げる」を選ぼう。
+    en: In the practice project, look at the stage, here. Click the green flag of the practice project. When the cover says "Practice project", click "Start Kamishibai" below it. At the first words, click the sky once, and choose "Look up at the sky".
+  practice-2:
+    ja: プラが一番星を見つけた！　表紙に戻ったらもう一度始めて、今度は「丘に登る」を選ぶよ。
+    en: Pura found the first star! When it's back at the cover, I'll start again and choose "Climb the hill" this time.
+    figure:
+      alt:
+        ja: 上は「空を見上げる」と「丘に登る」のボタンが出た画面、下は夜の背景でプラが「一番星を見つけたよ！」と言っている画面。
+        en: At the top, the buttons "Look up at the sky" and "Climb the hill". At the bottom, Pura says "I found the first star!" in front of the night backdrop.
+      caption:
+        ja: 「空を見上げる」を選んだ結果
+        en: After choosing "Look up at the sky"
+  practice-3:
+    ja: 二つの結末を見たら止めよう。第25単元のページで題名、最初の一言、空と丘の結末、最後のカードを考えよう。
+    en: When you've seen both endings, stop it. On the page for unit 25, think up a title, the first words, an ending for the sky and one for the hill, and the last card.
+  practice-4:
+    ja: 空では「雲の上から、おやすみ！」、丘では「明日もここで会おう！」にするよ。
+    en: For the sky, "Good night from above the clouds!" For the hill, "Let's meet here again tomorrow!"
+  practice-5:
+    ja: 練習作品の sky と hill のセリフを一つずつ書き替えよう。行き先の名前はそのままだよ。両方を再生してみよう。
+    en: Change the lines in sky and hill in the practice project, one at a time. Leave the names of the scenes they go to. Then play both.
+    figure:
+      alt:
+        ja: シーン sky のプラのセリフと、シーン hill のモコのセリフが赤い枠で囲まれている。どちらも最後は finish へ移る。
+        en: Pura's line in the scene sky and Moko's line in the scene hill are outlined in red. Both scenes end by going to finish.
+      caption:
+        ja: 書き替える二つの結末（赤い枠）
+        en: The two endings to change (red outlines)
+  practice-6:
+    ja: 次は choose の最初の一言。それから一番上の「紙芝居の設定」で、題名とカードを直すよ。第7単元と第23単元で使ったブロックだね。ページの入力例を使ってね。
+    en: Next, the first words in choose. Then, in kamishibaiConfig at the top, change the title and the card. These are the blocks from units 7 and 23. Use the examples on the page.
+    figure:
+      alt:
+        ja: 上は「紙芝居の設定」で、「表紙に出す題名と作者」と「台本の終わりに到達したときの設定」が赤い枠。下はシーン choose で、最初の一言のブロックが赤い枠。
+        en: At the top is kamishibaiConfig, with "titleScreen" and "ending" outlined in red. At the bottom is the scene choose, with the block for the first words outlined in red.
+      caption:
+        ja: 題名、最後のカード、最初の一言（赤い枠）
+        en: The title, the last card and the first words (red outlines)
+  practice-7:
+    ja: どちらの道も自分のお話になったよ！　どうやって残すの？
+    en: Both paths tell my own story now! How do I keep it?
+    figure:
+      alt:
+        ja: 上は空の結末でプラが「雲の上から、おやすみ！」、下は丘の結末でモコが「明日もここで会おう！」と言っている。
+        en: At the top is the sky ending, where Pura says "Good night from above the clouds!". At the bottom is the hill ending, where Moko says "Let's meet here again tomorrow!".
+      caption:
+        ja: 書き替えた二つの結末
+        en: The two endings after the change
+  practice-8:
+    ja: 練習作品の「ファイル」から「プロジェクトを保存」を選ぼう。別名の SB3 ファイルを開き直して、両方の道をもう一度読もう。
+    en: In "File" of the practice project, choose "Save Project". Give the SB3 file a new name, open it again, and read both paths once more.
+    figure:
+      alt:
+        ja: 「プロジェクトを保存」の画面。名前の欄に「わたしの紙芝居」と入り、赤い枠で囲まれている。保存先は「SB3 ファイル」が選ばれている。
+        en: The "Save Project" screen. The name box says "My kamishibai" and is outlined in red. "SB3 file" is selected as the place to save.
+      caption:
+        ja: 保存の画面：別の名前を付ける
+        en: "Saving: give it a new name"
+  more-1:
+    ja: 空を選んだのに、丘の結末まで続いたよ。どこを見る？
+    en: You chose the sky, but it went on into the hill ending. Where do you look?
+  more-2:
+    ja: sky のセリフのすぐ下だね。「シーン finish へ移る」があれば丘を飛ばせるよ。
+    en: Right below the line in sky. If "go to scene finish" is there, it skips the hill.
+  more-3:
+    ja: 道を選ぶボタンが出ないときは、最初の一言が出たところで空を1回押そう。表紙の題名が前のままなら「表紙に出す題名と作者」の白い欄を確認しよう。
+    en: If the buttons don't appear, click the sky once when the first words come up. If the cover still has the old title, check the white slot of titleScreen.
+  more-4:
+    ja: 自分の題名、違う二つの結末、最後のカード。開き直して全部読めたら、ぼくの紙芝居の完成だ！
+    en: My own title, two different endings, and a last card. When I've opened it again and read it all, my kamishibai is finished!
+figures:
+  figures/finale.svg:
+    - ja: きみの紙芝居の地図
+      en: The map of your kamishibai
+    - ja: 表紙
+      en: Cover
+    - ja: 昼・読むまで待つ
+      en: "Day: wait for the reader"
+      size: 13
+    - ja: 空
+      en: Sky
+    - ja: 丘
+      en: Hill
+    - ja: カード
+      en: Card
+    - ja: もう一度読んで、違う道へ
+      en: Read again, take the other path
+    - ja: 題名と言葉は、きみが決めよう
+      en: You decide the title and the words
+resultLabels:
+  - ja: 空を1回押すとボタンが出る
+    en: Click the sky once, and the buttons appear
+  - ja: 「空を見上げる」を押した後
+    en: After clicking "Look up at the sky"
+  - ja: 読めたら空を押してね
+    en: Click the sky when you're ready
+  - ja: ファイル
+    en: File
+  - ja: プロジェクトを保存
+    en: Save Project
+  - ja: わたしの紙芝居
+    en: My kamishibai
+  - ja: SB3 ファイル
+    en: SB3 file
