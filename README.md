@@ -137,10 +137,12 @@ Pages の公開元はリポジトリの Settings → Pages → Source で **GitH
 
 ## 英語版
 
-第1〜6単元、完成見本、練習作品、検索の見本に英語版があります。第7〜25単元はまだ日本語だけで、英語版の目次と用語索引から日本語のページへ案内します。訳文は `story/locales/en/` に置き、ブロック、配置、案内先は日本語版と共通です。書き方は[講座テンプレートの説明](https://github.com/kubohiroya/turbowarp-plus-guides-template#英語版を作る専門講座)を参照してください。
+第1〜12単元、完成見本、練習作品、検索の見本に英語版があります。第13〜25単元はまだ日本語だけで、英語版の目次と用語索引から日本語のページへ案内します。訳文は `story/locales/en/` に置き、ブロック、配置、案内先は日本語版と共通です。書き方は[講座テンプレートの説明](https://github.com/kubohiroya/turbowarp-plus-guides-template#英語版を作る専門講座)を参照してください。
 
 - `common.yml` は全単元と練習作品に共通の言葉、`practice/guide-example.yml` は検索の見本、`course.yml` は目次と全25単元の題名、用語索引の訳です。
+- 第7単元からの訳は `blocks/<単元>.yml` に置きます。`lines` は会話、`strings` は練習作品と解説ページ、`figures` は手描きの図、`resultLabels` は画面の図の言葉です。このファイルがある単元だけ、英語版の会話、練習作品、解説ページが作られます。
 - `npm run build` で `docs/en/` を作ります。英語版だけなら `npm run build:dsl -- --locale=en` です。原文を直すと、訳を見直して `ja` をそろえるまでビルドが止まります。
+- 第7単元からのブロックの図は `npm run figures:blocks -- --locale=en <単元>` で描きます。
 - 画面の図は `npm run figures:screens -- --locale=en <単元ID>` で、英語の Plus Editor を操作して描きます。図がまだないときは、先に `npm run build:dsl -- --locale=en --draft` で作品を作ります。
 - `npm run check:locales` で日英のブロック構造の一致と、残った日本語、リンクを検査します。
 

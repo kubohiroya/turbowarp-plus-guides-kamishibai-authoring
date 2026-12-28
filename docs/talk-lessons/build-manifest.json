@@ -68,7 +68,7 @@
     "exercises/talk/practice.ts": "44071e8f0ca51aac4a126019b0fc9b5889e39dadd4c85252f47da7a1440b6de1",
     "exercises/starter/starter.k4.yml": "a4e5ca775600c4dc951a6938bd0fb9de7306f49cfd180385320de7cd468a5795",
     "scripts/build-first-story.ts": "c570e84cad9b4c9f9969eebeb8691443d370dde8be1e68070991521f63d97cd6",
-    "scripts/build-dsl-lessons.ts": "f0a773c5ce14043e9949b4c742d21292e98b91222d186580a58455c59a772a71",
+    "scripts/build-dsl-lessons.ts": "d23f45db35fd96eaea205e2b660ef8f740b50fab90e964ddea039ed1cfae12f8",
     "docs/work/starter-4.0.sb3": "ba1f32c9ddc0c8dc8ed7ec73e797ba42d45944a2ec7196151afe95f250274397"
   },
   "files": {
@@ -105,7 +105,7 @@
     "../blocks/dance1.png": "e6336bf7dbc733f116d93af5cafd0818f4aa30d9bb7c8ee967779f1d8c940389",
     "../blocks/dance2.png": "45e616158d384f96c6412d2d562e043648c2708f718590a81e7639d70911b4b7",
     "../blocks/ending.html": "a3dbbda8a683597ea64aca7646fea8c4a86170a45e28f710efc11743eeefbe0a",
-    "../blocks/examples.js": "c978fb837cd0a4ee9521cd187b39c3e0eaa5696c97cf93bc1133813e1349e661",
+    "../blocks/examples.js": "46c3db52901c322b12fb169dd8770b66f0ad2bb8b85c7cab26e8747fd693df95",
     "../blocks/faces.html": "de9c89bad2cf95a27162d5dafe877aff2216d27b24fca29a8dbae788fd116a66",
     "../blocks/finale.html": "924198cde03dff7357225b8671258328959a57c60d11fd94f1046f57fd796d0e",
     "../blocks/include.html": "f49be09afd139d80aa426dca517434b444ca84759ccd154459b1b05f1dc9ef45",
@@ -135,7 +135,7 @@
     "../work/first-story.sb3": "c15b286929d2d28b5edf4e6265af3a38b64206ea17da46e08b8a958a76f83f81",
     "../work/guide-example.sb3": "4c6eb376d6f724e5fa9afadd5baea7b43d57e99485deacf8a0e12ec6614b2843",
     "../work/kamishibai-authoring-index.html": "476583f957d06182cb19ecb8f6f7cbc6d45dfbab0bb6fd772e85500e5bf38049",
-    "../index.html": "14c21ebd42776f5586b27eefd85da0c628fe4b1754c7249a86829a1119ad248d",
+    "../index.html": "4d02fd9c69e9c8e1805e5e56f088c520b0972cb0a953b9e2af184dc4d67aca05",
     "practice-checks.json": "1d6da72d58b0df920c4ac463ccd6101bff6aee5bf02a2c90f8d328dba994a4e1",
     "plan.json": "6b16a22e2ffa7a09f9d3e7e89ad9a88598c713c09ebf79f990f666f6223d94ed",
     "scene.json": "d8a0c1df6833e5ca9f5c4c7a18acba1c11aed816d78ea0bad0a8de8f154f2116",

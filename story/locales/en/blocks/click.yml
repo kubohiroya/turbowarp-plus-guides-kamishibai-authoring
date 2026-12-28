@@ -1,0 +1,174 @@
+# 第11単元　クリックで道を選ぶ の英訳。lines は会話、strings は練習作品と解説ページ、resultLabels は画面の図の言葉です。
+# 原文を直したら、訳を見直してから ja も同じ文に直します（それまでビルドが止まります）。
+strings:
+  - ja: 第11単元　クリックで道を選ぶ
+    en: "Unit 11: Choose a path with a click"
+  - ja: プラならすぐ夜へ、モコならヒントを聞いてから夜へ。二つの道を同じ結末につなぎます。
+    en: Pura goes straight to the night. Moko gives a hint first. Both paths lead to the same ending.
+  - ja: この文が消えたら、どちらかをクリック！
+    en: When this goes away, click one of us!
+  - ja: 夜空の右上を見てね！
+    en: Look at the top right of the night sky!
+  - ja: 星が見えた！
+    en: I can see the star!
+  - ja: 第4単元では次の場面を一つに決めました。ここでは押した相手によって行き先が分かれます。この仕組みを「分岐」といいます。
+    en: In unit 4, there was only one next scene. Here, where you go depends on who you click. This is called a "branch".
+  - ja: プラ → 夜　／　モコ → ヒント → 夜
+    en: Pura → night / Moko → hint → night
+  - ja: choose で二人を表示し、クリックを待ちます。hint の最後とプラからの行き先が、どちらも find です。
+    en: choose shows the two actors and waits for a click. The end of hint and the path from Pura both lead to find.
+  - ja: 最初の案内が消えてから、実行画面の左のプラを押します。すぐ夜になります。
+    en: When the first message goes away, click Pura, on the left of the run view. It turns to night right away.
+  - ja: 緑の旗からやり直して右のモコを押します。今度は昼のヒントを聞いてから夜になります。
+    en: Start again from the green flag and click Moko, on the right. This time you hear a hint by day before the night comes.
+  - ja: choose の「登場人物へのタッチで移る」に下の例を入れます。左でヒント、右ですぐ夜になれば成功です。
+    en: Paste the example below into "wait for actor touch" in choose. It worked if the left gives a hint and the right goes straight to the night.
+  - ja: 入れ替えた例（行き先の白い欄全体）
+    en: Swapped example (the whole routes slot)
+  - ja: 「進行」の「登場人物へのタッチで移る」は、登場人物の名前と行き先のシーン名を組にします。Pura と Moko は表示したまま待ちます。分岐先で背景だけが出たら、そのシーンでも「表示する」をセリフより前に入れましょう。
+    en: "\"wait for actor touch\", from \"Story flow\", pairs each actor's name with the scene to go to. Pura and Moko stay on the stage while it waits. If you see only the backdrop after a branch, put \"show actor\" before the line in that scene too."
+  - ja: プラとモコの両方の道を選び、違う途中経過から同じ結末へ進むことを確認する。
+    en: Take both paths, Pura's and Moko's, and check that they go different ways and reach the same ending.
+lines:
+  motivation-1:
+    ja: すぐ星を探すか、先にヒントを聞くか。読む人が決められるようにしたいな。
+    en: Look for the star right away, or hear a hint first? I want the reader to decide.
+  motivation-2:
+    ja: 練習作品では左にプラ、右にモコが出るよ。案内が消えるまで待って、どちらか一人をクリックしてみて。
+    en: In the practice project, I'm on the left, and you're on the right. Wait until the message goes away, then click one of them.
+  motivation-3:
+    ja: 左を押したらすぐ夜になったよ。右ならどうなるかな？
+    en: I clicked the left one, and it turned to night right away. What happens on the right?
+  feature-1:
+    ja: 紫の choose の最後にある「登場人物へのタッチで移る」を見よう。これはマウスのクリックにも反応するよ。
+    en:
+      - Look at "
+      - span:
+          text: wait for actor touch
+          style: keyword
+      - '" at the end of the purple choose. It works with mouse clicks too.'
+    figure:
+      alt:
+        ja: シーン choose。二人を表示し、案内のセリフのあとに「登場人物へのタッチで移る」がある。白い欄は Pura が find、Moko が hint。
+        en: The scene choose. It shows the two actors, says a message, and then has "wait for actor touch". In the white slot, Pura leads to find and Moko to hint.
+      caption:
+        ja: 「登場人物へのタッチで移る」（赤い枠）
+        en: '"wait for actor touch" (red outline)'
+  feature-2:
+    ja: 白い欄に Pura と find、Moko と hint が対になってるね。
+    en: In the white slot, Pura is paired with find, and Moko with hint.
+  feature-3:
+    ja: 左側が押す登場人物、右側が行き先のシーン名。絵だけの背景を押しても、この二人のどちらも選んだことにならないよ。
+    en:
+      - "The left side is the actor you click, and the right side is the "
+      - span:
+          text: scene name
+          style: keyword
+      - " to go to. Clicking the backdrop doesn't count as choosing either of them."
+    figure:
+      alt:
+        ja: プラを押すとすぐ夜へ、モコを押すとヒントを聞いてから夜へ進む。
+        en: Click Pura to go straight to the night. Click Moko to hear a hint first, then go to the night.
+      caption:
+        ja: 押した相手で、道が変わる
+        en: The path depends on who you click
+  feature-4:
+    ja: hint に行くとモコが話すね。その下の「シーン find へ移る」があるから、こっちも夜になるのか！
+    en: If you go to hint, Moko speaks. And below that is "go to scene find", so this way leads to the night too!
+    figure:
+      alt:
+        ja: シーン hint。モコを表示し「夜空の右上を見てね！」と言ったあと、赤い枠の「シーン find へ移る」がある。
+        en: The scene hint. After Moko is shown and says "Look at the top right of the night sky!" comes "go to scene find", outlined in red.
+      caption:
+        ja: hint の最後は find へ移る
+        en: hint ends by going to find
+  feature-5:
+    ja: そう。各シーンで、話す人を先に表示しているところにも注目してね。
+    en: Right. Notice also that each scene shows the actor before the actor speaks.
+  practice-1:
+    ja: 練習作品では、ステージのここに注目してね。最初から再生し直して、今度は案内が消えてから右のモコをクリックしてね。
+    en: In the practice project, look at the stage, here. Play it again from the start. This time, wait until the message goes away, then click Moko on the right.
+  practice-2:
+    ja: 「夜空の右上を見てね！」と聞いてから星が出た！　次は左右の行き先を交換したいな。
+    en: I heard "Look at the top right of the night sky!", and then the star came out! Next I want to swap where left and right lead.
+    figure:
+      alt:
+        ja: 上はモコが「夜空の右上を見てね！」、下は夜の背景でプラが「星が見えた！」と言っている。
+        en: At the top, Moko says "Look at the top right of the night sky!". At the bottom, Pura says "I can see the star!" at night.
+      caption:
+        ja: モコをクリックした結果：ヒントを聞いてから夜になる
+        en: "After clicking Moko: a hint, then the night"
+  practice-3:
+    ja: 練習作品を止めて、choose の「登場人物へのタッチで移る」の白い欄を開こう。ページの「入れ替えた例」を欄全体に入れてね。
+    en: Stop the practice project, and open the white slot of "wait for actor touch" in choose. Paste "Swapped example" from the page over the whole slot.
+    figure:
+      alt:
+        ja: シーン choose。二人を表示し、案内のセリフのあとに「登場人物へのタッチで移る」がある。白い欄は Pura が find、Moko が hint。
+        en: The scene choose. It shows the two actors, says a message, and then has "wait for actor touch". In the white slot, Pura leads to find and Moko to hint.
+      caption:
+        ja: 「登場人物へのタッチで移る」（赤い枠）
+        en: '"wait for actor touch" (red outline)'
+  practice-4:
+    ja: Pura の右を hint、Moko の右を find に直したよ。登場人物やシーンの名前そのものは変えないんだね。
+    en: Now Pura leads to hint, and Moko leads to find. The names of the actors and the scenes themselves don't change.
+    figure:
+      alt:
+        ja: 「登場人物へのタッチで移る」の欄が {"Pura":"hint","Moko":"find"} になり、赤い枠で囲まれている。
+        en: The slot of "wait for actor touch" is now {"Pura":"hint","Moko":"find"}. It is outlined in red.
+      caption:
+        ja: 行き先を入れ替えた後
+        en: After swapping where they lead
+  practice-5:
+    ja: 今度は左でヒント、右ですぐ夜になるかな？　緑の旗から2回始めて一方ずつ試そう。
+    en: Is it a hint on the left now, and night right away on the right? Start from the green flag twice and try them one at a time.
+    figure:
+      alt:
+        ja: 上はプラを押した場合で、モコのヒントが出る。下はモコを押した場合で、すぐに夜になり「星が見えた！」と出る。
+        en: At the top, Pura was clicked, and Moko's hint appears. At the bottom, Moko was clicked, and "I can see the star!" appears at night right away.
+      caption:
+        ja: 入れ替えた結果：プラならヒント、モコならすぐ夜
+        en: "After the swap: Pura gives the hint, Moko goes straight to the night"
+  practice-6:
+    ja: 自分で作るなら、二人の表示の下に「進行」からこの分岐を置こう。行き先のシーンを別々に作るのも忘れずに。
+    en: To build your own, take this block from "Story flow" and put it below the blocks that show the two actors. Don't forget to make a scene for each place it leads to.
+  more-1:
+    ja: プラを押したのに動かない。何を確かめる？
+    en: You clicked Pura, but nothing happens. What do you check?
+  more-2:
+    ja: 案内が消えて入力待ちになったか、実行画面のプラの絵を押したか、Pura の大文字が合っているかを見るよ。
+    en: Has the message gone, so it's waiting for me? Did I click the picture of Pura in the run view? Does Pura have its capital letter?
+  more-3:
+    ja: 分岐して背景だけ出るなら、行き先で「登場人物を表示する」がセリフの前にあるか見てね。
+    en: If it branches but you only see the backdrop, check that "show actor" comes before the line in the scene it goes to.
+  more-4:
+    ja: 最後は二つの道が合流するから、星を見つける場面は一つでいいんだね。
+    en: The two paths meet at the end, so I only need one scene for finding the star.
+figures:
+  figures/click.svg:
+    - ja: 押した相手で、道が変わる
+      en: The path depends on who you click
+    - ja: プラを押す
+      en: Click Pura
+    - ja: すぐに
+      en: Right away
+    - ja: モコを押す
+      en: Click Moko
+    - ja: ヒント
+      en: Hear the
+    - ja: を聞く
+      en: hint
+    - ja: 夜の場面
+      en: Night scene
+    - ja: 最後は同じ場面に集まる
+      en: Both paths meet here
+resultLabels:
+  - ja: モコをクリック
+    en: Click Moko
+  - ja: そのあと
+    en: After that
+  - ja: 左のプラをクリック
+    en: Click Pura, on the left
+  - ja: もう一度始めて、右のモコをクリック
+    en: Start again and click Moko, on the right
+  - ja: どちらかをクリック
+    en: click one of us

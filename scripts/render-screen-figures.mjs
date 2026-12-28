@@ -9,12 +9,14 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {Catalog,readLocales,readUnit} from '@kubohiroya/turbowarp-plus-guides-template/src/i18n.mjs';
+import {localeWords} from './locale-words.mjs';
 import {screen} from './ui-svg.mjs';
 import {unzipSync,zipSync,strToU8,strFromU8} from 'fflate';
 import {publish} from './attach-figure.mjs';
 const {screens}=await import('./screen-figures.mjs');
 // 台本のブロック編など、定義を分けた講座では block-screen-figures.mjs も読む。
-if(await fs.access(new URL('./block-screen-figures.mjs',import.meta.url)).then(()=>true,()=>false))Object.assign(screens,(await import('./block-screen-figures.mjs')).screens);
+let setWords=()=>{};
+if(await fs.access(new URL('./block-screen-figures.mjs',import.meta.url)).then(()=>true,()=>false)){const blocks=await import('./block-screen-figures.mjs');Object.assign(screens,blocks.screens);setWords=blocks.setWords}
 const {chromium}=await import('playwright').catch(()=>createRequire(import.meta.url)('playwright'));
 const editor=process.env.PLUS_EDITOR_URL||'https://kubohiroya.github.io/turbowarp-plus-editor/editor.html';
 const only=new Set(process.argv.slice(2).filter(a=>!a.startsWith('--'))),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -38,9 +40,11 @@ try{
  for(const [id,byAnchor] of Object.entries(screens)){
   if(only.size&&!only.has(id))continue;
   const lesson=course.lessons.find(l=>l.id===id)??(await fs.access(`story/blocks/${id}.k4.yml`).then(()=>({id,source:`blocks/${id}.k4.yml`}),()=>null));assert.ok(lesson,id);
-  if(locale&&!lesson.presentation)continue; // 第7単元からは、まだ日本語だけ。
-  const words=locale&&await readUnit(`story/locales/${locale}`,id),catalog=locale&&new Catalog(`${locale}/${id}`,words.common,words.strings,words.resultLabels);
-  const t=v=>locale?catalog.text(v):v;
+  // 第7単元からの訳は blocks/ にあり、訳のある単元だけを描く。
+  const unit=lesson.presentation?id:'blocks/'+id;if(locale&&!await fs.access(`story/locales/${locale}/${unit}.yml`).then(()=>true,()=>false))continue;
+  const words=locale&&await readUnit(`story/locales/${locale}`,unit),own=new Set([...words?.strings??[],...words?.resultLabels??[]].map(e=>e.ja));
+  const catalog=locale&&localeWords(new Catalog(`${locale}/${id}`,words.common.filter(e=>!own.has(e.ja)),words.strings,words.resultLabels));
+  const t=v=>locale?catalog.text(v):v;setWords(t);
   // 同じ単元の図は、同じ画面で続けて操作して作る。
   let page,context;
   for(const [anchor,source] of Object.entries(byAnchor)){
@@ -69,7 +73,7 @@ try{
     body+=p.svg.replace(/^<svg xmlns="[^"]*" /,`<svg x="4" y="${y}" `);y+=p.height+4}
    const h=Math.ceil(y),svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(f.alt)}"><title>${esc(f.caption)}</title><rect width="${w}" height="${h}" fill="#f9f9f9"/>${body}</svg>\n`;
    if(locale){
-    const file=`story/locales/${locale}/figures/results/${id.slice(course.id.length+1)}-${anchor}.svg`;
+    const file=lesson.presentation?`story/locales/${locale}/figures/results/${id.slice(course.id.length+1)}-${anchor}.svg`:`story/locales/${locale}/blocks/figures/results/${id}-${anchor}.svg`;
     await fs.mkdir(file.slice(0,file.lastIndexOf('/')),{recursive:true});await fs.writeFile(file,svg);
    }else await publish({course,lesson,anchor,svg,figure:f});console.log(id,anchor,w+'x'+h,Math.round(svg.length/1024)+'KB');
   }

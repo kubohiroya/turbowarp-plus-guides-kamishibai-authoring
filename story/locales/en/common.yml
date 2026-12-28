@@ -1,6 +1,22 @@
 # 全単元に共通する英訳。ja は原文と一致しなければならず、違えばビルドが止まります。
 # 操作の見本（starter、first-story）の言葉と、図を描くときに押すボタンの名前も含みます。
 strings:
+  - ja: やってみたいこと
+    en: What I want to do
+  - ja: ブロックの読み方
+    en: How to read the blocks
+  - ja: 練習作品を変えてみよう
+    en: Change the practice project
+  - ja: 確かめよう
+    en: Check it
+  - ja: 止める
+    en: Stop
+  - ja: 実行画面の表示
+    en: Run view display
+  - ja: 台本の骨組み
+    en: Story structure
+  - ja: 保存
+    en: Save
   - ja: プラとモコ
     en: Pura and Moko
   - ja: プラ
