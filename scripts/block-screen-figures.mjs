@@ -3,6 +3,9 @@
 // 編集用の練習作品（docs/blocks/*.sb3）を開き、会話の順に実際に書き替えて再生する。
 import assert from 'node:assert/strict';
 const wide={width:1800,height:900},B=n=>'dsl4SourceBlock'+n;
+/** 日本語の文字を、写す言語の文字にする。英語の図では render-screen-figures.mjs が訳を渡す。定義には日本語だけを書く。 */
+let t=v=>v;
+export const setWords=words=>{t=words};
 const pause=(p,ms)=>p.waitForTimeout(ms);
 const box=(p,id)=>p.evaluate(id=>{const g=document.querySelector(`.blocklyBlockCanvas g[data-id="${id}"]`),q=[...g.children].find(c=>c.localName==='path').getBoundingClientRect();return {x:q.x,y:q.y,width:q.width,height:q.height}},id);
 const whole=(p,id)=>p.evaluate(id=>{const r=document.querySelector(`.blocklyBlockCanvas g[data-id="${id}"]`).getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height}},id);
@@ -12,12 +15,13 @@ const away=async p=>{await p.mouse.move(1500,860);await pause(p,500)};
 /** ブロックが見える高さ（既定は画面の中ほど）まで、コードを動かす。 */
 const reach=async(p,id,y=420)=>{for(let i=0;i<14;i++){const r=await box(p,id),d=r.y-y;if(Math.abs(d)<60)break;await p.mouse.move(900,700);await p.mouse.wheel(0,Math.max(-500,Math.min(500,d)));await pause(p,450)}await away(p)};
 /** 白い欄を書き替える。長い文の欄は「テキストを編集」の画面で直す。 */
-const edit=async(p,id,name,text)=>{const field=await input(p,id,name),r=await box(p,field);await p.mouse.click(r.x+Math.min(r.width/2,120),r.y+r.height/2);await pause(p,900);
+const edit=async(p,id,name,ja)=>{const text=t(ja),field=await input(p,id,name),r=await box(p,field);await p.mouse.click(r.x+Math.min(r.width/2,120),r.y+r.height/2);await pause(p,900);
  const d=p.locator('.ReactModal__Content:visible,dialog[open]').last();
- if(await d.count()&&await d.locator('textarea').count()){await d.locator('textarea').first().fill(text);await d.getByRole('button',{name:'保存'}).last().click()}
+ if(await d.count()&&await d.locator('textarea').count()){await d.locator('textarea').first().fill(text);await d.getByRole('button',{name:t('保存')}).last().click()}
  else{await p.keyboard.press('Control+A');await p.keyboard.type(text);await p.keyboard.press('Enter')}
  await pause(p,900);assert.equal(await value(p,field),text);await away(p)};
-const start=async p=>{await p.getByText('すべて有効にして実行').click();await pause(p,5000)};
+// 公式の一覧にある拡張には確認の画面が出ないので、出たときだけ答える。
+const start=async p=>{const b=p.getByText(t('すべて有効にして実行'));if(await b.count())await b.click();await pause(p,5000)};
 /** 書き替えたブロックを赤い枠で囲む。from から to までを写す。 */
 const code=async(p,from,to,marks,text=[],label)=>({label,clip:[...await Promise.all([from,to].map(id=>box(p,id))),...await Promise.all(marks.map(id=>box(p,id)))],pad:10,marks:await Promise.all(marks.map(id=>box(p,id))),text});
 const rect=p=>p.evaluate(()=>{const r=vm.runtime.renderer.canvas.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height}});
@@ -27,18 +31,18 @@ const top=async(p,label)=>{const r=await rect(p);return {label,clip:[{...r,heigh
 /** 左の星の透け方が n を過ぎた瞬間の値を留める。写し取るまでの間に、透け方が進んでしまうため。 */
 const freeze=(p,sign,n)=>p.evaluate(([sign,n])=>new Promise((done,fail)=>{const from=Date.now(),e=vm.runtime.targets.find(t=>t.sprite?.name==='Star').effects;let seen=false;delete e.ghost;e.ghost=0;const look=()=>{const t=vm.runtime.targets.find(t=>t.sprite?.name==='Star'),g=t.effects.ghost;seen||=t.visible&&g>50;if(seen&&t.visible&&(sign==='>'?g>n:g<n)){Object.defineProperty(t.effects,'ghost',{get:()=>g,set(){},configurable:true,enumerable:true});return done(g)}if(Date.now()-from>20000)return fail(Error('ghost '+g));requestAnimationFrame(look)};look()}),[sign,n]);
 /** 隠した引出しを出したままに戻す。 */
-const unhide=async p=>{await p.mouse.click(1794,297);await pause(p,1200);await p.locator('[title="実行画面の表示"]:visible').first().waitFor()};
-const flag=p=>p.locator('[title="実行"]:visible,[aria-label="実行"]:visible').first();
-const stop=async p=>{await p.locator('[title="止める"]:visible,[aria-label="止める"]:visible').first().click();await pause(p,900)};
+const unhide=async p=>{await p.mouse.click(1794,297);await pause(p,1200);await p.locator(`[title="${t('実行画面の表示')}"]:visible`).first().waitFor()};
+const flag=p=>p.locator(`[title="${t('実行')}"]:visible,[aria-label="${t('実行')}"]:visible`).first();
+const stop=async p=>{await p.locator(`[title="${t('止める')}"]:visible,[aria-label="${t('止める')}"]:visible`).first().click();await pause(p,900)};
 /** 緑の旗から表紙まで。 */
 const cover=async p=>{await flag(p).click();await pause(p,1500);await away(p)};
-const play=async p=>{await cover(p);const r=await p.locator('[title="紙芝居を始める"]:visible,[aria-label="紙芝居を始める"]:visible').first().boundingBox();await p.mouse.move(r.x+r.width/2,r.y+r.height/2);await pause(p,200);await p.mouse.down();await pause(p,150);await p.mouse.up();await p.mouse.move(1000,860)};
+const play=async p=>{await cover(p);const r=await p.locator(`[title="${t('紙芝居を始める')}"]:visible,[aria-label="${t('紙芝居を始める')}"]:visible`).first().boundingBox();await p.mouse.move(r.x+r.width/2,r.y+r.height/2);await pause(p,200);await p.mouse.down();await pause(p,150);await p.mouse.up();await p.mouse.move(1000,860)};
 /** ステージの上に出ている文字に text が現れるまで待つ。 */
-const words=(p,text)=>p.waitForFunction(text=>{const c=vm.runtime.renderer.canvas.getBoundingClientRect(),n=s=>s.replace(/\s/g,'');return [...document.querySelectorAll('text,div,button,span')].some(e=>n(e.textContent).includes(n(text))&&!e.closest('.injectionDiv')&&e.checkVisibility?.()&&(r=>r.x>=c.x-5&&r.right<=c.right+5&&r.y>=c.y-5&&r.bottom<=c.bottom+5&&r.width)(e.getBoundingClientRect()))},text,{timeout:25000,polling:60});
+const words=(p,ja)=>p.waitForFunction(text=>{const c=vm.runtime.renderer.canvas.getBoundingClientRect(),n=s=>s.replace(/\s/g,'');return [...document.querySelectorAll('text,div,button,span')].some(e=>n(e.textContent).includes(n(text))&&!e.closest('.injectionDiv')&&e.checkVisibility?.()&&(r=>r.x>=c.x-5&&r.right<=c.right+5&&r.y>=c.y-5&&r.bottom<=c.bottom+5&&r.width)(e.getBoundingClientRect()))},t(ja),{timeout:25000,polling:60});
 const say=(label,text,before)=>async p=>{await before?.(p);await words(p,text);await pause(p,250);return shot(p,label)};
 /** ステージの座標（中央が0,0）を押す。 */
 const tap=async(p,x,y)=>{const r=await rect(p),k=r.width/480;await p.mouse.move(r.x+r.width/2+x*k,r.y+r.height/2-y*k);await pause(p,150);await p.mouse.down();await pause(p,120);await p.mouse.up()};
-const press=async(p,name)=>{await words(p,name);await pause(p,500);const c=await rect(p);const all=p.getByText(name,{exact:true});for(let i=await all.count()-1;i>=0;i--){const b=await all.nth(i).boundingBox();if(b&&b.x>=c.x&&b.y>=c.y&&b.y<c.y+c.height){await p.mouse.move(b.x+b.width/2,b.y+b.height/2);await pause(p,150);await p.mouse.down();await pause(p,120);await p.mouse.up();return}}assert.fail('ボタンがない '+name)};
+const press=async(p,ja)=>{await words(p,ja);const name=t(ja);await pause(p,500);const c=await rect(p);const all=p.getByText(name,{exact:true});for(let i=await all.count()-1;i>=0;i--){const b=await all.nth(i).boundingBox();if(b&&b.x>=c.x&&b.y>=c.y&&b.y<c.y+c.height){await p.mouse.move(b.x+b.width/2,b.y+b.height/2);await pause(p,150);await p.mouse.down();await pause(p,120);await p.mouse.up();return}}assert.fail('ボタンがない '+name)};
 const fig=(unit,caption,alt,steps)=>({open:'docs/blocks/'+unit+'.sb3',viewport:wide,caption,alt,steps});
 const next=(caption,alt,steps)=>({caption,alt,steps});
 const first=f=>async p=>{await start(p);return f(p)};
@@ -49,7 +53,7 @@ const parentOf=(p,id)=>p.evaluate(id=>vm.runtime.targets[0].blocks._blocks[id].p
 const nextOf=(p,id)=>p.evaluate(id=>vm.runtime.targets[0].blocks._blocks[id].next,id);
 const ids=(p,op)=>p.evaluate(op=>Object.values(vm.runtime.targets[0].blocks._blocks).filter(b=>b.opcode.endsWith('__'+op)).map(b=>b.id),op);
 /** 「台本の骨組み」から、名前の始まりが name のブロックを出して置く。 */
-const take=async(p,op,name,x,y)=>{const old=await ids(p,op);const k=await p.getByText(/^Kamishibai DSL 4/).filter({visible:true}).first().boundingBox();await p.mouse.click(k.x+k.width/2,k.y-10);await pause(p,900);await p.getByText('紙芝居',{exact:true}).filter({visible:true}).last().click();await pause(p,900);const g=await p.evaluate(()=>{const e=[...document.querySelectorAll('div,button,span')].filter(e=>e.checkVisibility()&&e.textContent.replace(/\s/g,'')==='台本の骨組み').at(-1);if(!e)return null;const r=e.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]});assert.ok(g,'台本の骨組みがない');await p.mouse.click(...g);await pause(p,1500);
+const take=async(p,op,ja,x,y)=>{const name=t(ja).replace(/\s/g,'');const old=await ids(p,op);const k=await p.getByText(/^Kamishibai DSL 4/).filter({visible:true}).first().boundingBox();await p.mouse.click(k.x+k.width/2,k.y-10);await pause(p,900);await p.getByText(new RegExp('^\\s*'+t('紙芝居')+'\\s*$','i')).filter({visible:true}).last().click();await pause(p,900);const g=await p.evaluate(group=>{const e=[...document.querySelectorAll('div,button,span')].filter(e=>e.checkVisibility()&&e.textContent.replace(/\s/g,'')===group).at(-1);if(!e)return null;const r=e.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]},t('台本の骨組み').replace(/\s/g,''));assert.ok(g,'台本の骨組みがない');await p.mouse.click(...g);await pause(p,1500);
  const seek=()=>p.evaluate(name=>{const c=[...document.querySelectorAll('.blocklyFlyout text')].filter(t=>t.textContent.replace(/\s/g,'')===name).map(t=>t.getBoundingClientRect()).find(r=>r.width&&r.y>90);return c&&[c.x+c.width/2,c.y+c.height/2]},name);let at=await seek();const lo=k.y+60;for(let i=0;i<12&&at&&at[1]>lo+330;i++){await p.mouse.move(k.x+60,lo+200);await p.mouse.wheel(0,at[1]-lo-200);await pause(p,500);at=await seek()}assert.ok(at,'パレットにない '+name);
  await p.mouse.move(...at);await p.mouse.down();await p.mouse.move(at[0]-20,at[1]+20,{steps:5});await p.mouse.move(x,y,{steps:20});await pause(p,350);await p.mouse.up();await pause(p,1200);await away(p);const now=(await ids(p,op)).filter(i=>!old.includes(i));assert.equal(now.length,1,'置けたブロックの数');return now[0]};
 const M=n=>'dsl4Module1Block'+n;
@@ -59,8 +63,8 @@ export const screens={
  include:{
   'practice-1':fig('include','直す前の三つの言葉','上から順に、昼の背景で「夜になったら右上を見てね！」、夜の背景で「星を見つけた！」「また明日ね！」とプラが言っている。',[say('昼の台本','右上を見てね',async p=>{await start(p);await play(p)}),say('夜の台本 find','星を見つけた！'),say('夜の台本 bye','また明日ね！')]),
   'practice-4':next('二か所を直した結果：表紙の題名と、夜の言葉が変わる','上は題名「星をさがしに」の表紙、下は夜の背景でプラが「金色の一番星だ！」と言っている画面。',[async p=>{await stop(p);await reach(p,M(4));await edit(p,M(4),'TEXT','金色の一番星だ！');await reach(p,B(7));await edit(p,B(7),'VALUE','{"title":"星をさがしに","subtitle":"第7単元　設定と台本を分ける"}');await cover(p);await words(p,'星をさがしに');return top(p,'表紙')},say('夜','金色の一番星だ！',play)]),
-  'practice-6':next('ステージの右上の四角いボタンを押すと出るメニュー','メニューの「引出しを自動的に隠す」と、右上のボタンが赤い枠で囲まれている。',async p=>{await stop(p);const b=p.locator('[title="実行画面の表示"]:visible').first();await b.click();await pause(p,900);const m=p.getByText('引出しを自動的に隠す').last(),r=await m.boundingBox();return {clip:[{x:r.x-60,y:r.y-122,width:270,height:344}],marks:[b,m],text:['引出しを自動的に隠す']}}),
-  'practice-8':next('何もない所に置き、名前を書いた後','紫の「紙芝居 4.0」のブロックの欄に end.k4.yml と書かれ、赤い枠で囲まれている。',async p=>{await p.getByText('引出しを自動的に隠す').last().click();await pause(p,1200);await reach(p,M(9),330);const r=await box(p,M(9));END=await take(p,'kamishibai','紙芝居',r.x+60,r.y+210);await edit(p,END,'LABEL','end.k4.yml');return code(p,END,END,[END],['end.k4.yml'])}),
+  'practice-6':next('ステージの右上の四角いボタンを押すと出るメニュー','メニューの「引出しを自動的に隠す」と、右上のボタンが赤い枠で囲まれている。',async p=>{await stop(p);const b=p.locator(`[title="${t('実行画面の表示')}"]:visible`).first();await b.click();await pause(p,900);const m=p.getByText(t('引出しを自動的に隠す')).last(),r=await m.boundingBox();return {clip:[{x:r.x-60,y:r.y-122,width:Math.max(270,r.width+100),height:344}],marks:[b,m],text:['引出しを自動的に隠す']}}),
+  'practice-8':next('何もない所に置き、名前を書いた後','紫の「紙芝居 4.0」のブロックの欄に end.k4.yml と書かれ、赤い枠で囲まれている。',async p=>{await p.getByText(t('引出しを自動的に隠す')).last().click();await pause(p,1200);await reach(p,M(9),330);const r=await box(p,M(9));END=await take(p,'kamishibai','紙芝居',r.x+60,r.y+210);await edit(p,END,'LABEL','end.k4.yml');return code(p,END,END,[END],['end.k4.yml'])}),
   'practice-10':next('昼の台本に、二つ目の「ブロックを取り込む」をつないだ後','昼の台本で night.k4.yml を取り込むブロックのすぐ下に、欄がまだ空の「ブロックを取り込む」がつながり、赤い枠で囲まれている。',async p=>{await drag(p,M(6),END);assert.equal(await parentOf(p,M(6)),END);await reach(p,B(2),420);INC=await take(p,'includeBlocks','ブロックを取り込む',900,700);await drag(p,INC,B(2),{edge:-6});assert.equal(await parentOf(p,INC),B(2));return code(p,B(2),B(10),[INC],['night.k4.yml'])}),
   'practice-12':next('分けた後も、同じように最後まで続く','夜の背景でプラが「また明日ね！」と言っている。',say(undefined,'また明日ね！',async p=>{await edit(p,INC,'LABEL','end.k4.yml');await unhide(p);await play(p);await pause(p,900);await unhide(p)}))},
  pose:{

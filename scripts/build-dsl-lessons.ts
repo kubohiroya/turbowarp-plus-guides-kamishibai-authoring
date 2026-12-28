@@ -13,6 +13,7 @@ import {appBasePath, readAppRelease} from './app-dependency.ts';
 import {editorWorkspace} from './editor-workspace.ts';
 import {readBlockLessons} from './block-lessons.ts';
 import {buildBlockPractice} from './build-block-practice.ts';
+import {readBlockLocale} from './block-locale.ts';
 import {buildLocale} from './build-locale.ts';
 import {drawingSize} from './cast-art.ts';
 import {readCourse, combineCourse} from './lesson-dsl.ts';
@@ -30,7 +31,7 @@ function board(hint: string) {
 // Editor Guide 0.12.0 targets (turbowarp-plus-editor-guide src/targets.ts, plus code.zoom in src/point.ts).
 export {guideTargets} from '@kubohiroya/turbowarp-plus-guides-template/src/popout.mjs';
 
-/** Without a locale this builds the Japanese course; with one, units 1-6 from story/locales into docs/<locale>. */
+/** Without a locale this builds the Japanese course; with one, units 1-6 and the translated later units from story/locales into docs/<locale>. */
 export async function buildDslLessons({locale, draft = false}: {locale?: string; draft?: boolean} = {}) {
     const {course: japanese, lessons: original} = await readCourse(root);
     const translation: any = locale ? await readLocale(root, locale, original, {draft}) : null;
@@ -61,8 +62,8 @@ export async function buildDslLessons({locale, draft = false}: {locale?: string;
         document: lesson.document, waits: lesson.presentation.operationWaits, lessons: [lesson]})),
     {name: course.legacyName, sourcePath: course.legacyName + '.k4.yml', source: combinedSource,
         document: combined.document, waits: combined.waits, lessons}];
-    const blocks = translation ? [] : await readBlockLessons(root);
-    const blockOutput = path.join(root, 'docs/blocks');
+    const blocks: any[] = translation ? await readBlockLocale(root, locale!, storyRoot, draft) : await readBlockLessons(root);
+    const blockOutput = path.join(root, locale ? `docs/${locale}/blocks` : 'docs/blocks');
     const practice = translation ? [] : await buildBlockPractice([...blocks.map(unit => unit.id), 'manual', 'split']);
     const blockJobs = blocks.map(unit => ({...unit, lessons: [unit], waits: {}}));
     const records = [], talks = [];
@@ -154,7 +155,7 @@ export async function buildDslLessons({locale, draft = false}: {locale?: string;
         app: {version: release.version, baseSha256: release.artifact.sha256, runtimeSha256: playback.sha256, runtimeUrl: playback.source.url, requiredCapability: 'direct-story-start-v1'},
         artifacts: records};
     await writeFile(path.join(output, 'dsl-build-manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
-    if (translation) await buildLocale(root, translation, original, course);
+    if (translation) await buildLocale(root, translation, original, course, blocks);
     else await recordCourseBuild(root, course, manifest);
     return records;
 }

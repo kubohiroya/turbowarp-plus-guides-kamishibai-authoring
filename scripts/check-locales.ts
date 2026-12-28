@@ -8,6 +8,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {strFromU8, unzipSync} from 'fflate';
 import YAML from 'yaml';
+import {practiceFiles, translatedBlocks} from './block-locale.ts';
 import {localeProjects} from './build-locale.ts';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -43,7 +44,12 @@ export async function checkLocales() {
     for (const locale of locales) {
         for (const name of names) compareLocaleProject(await readFile(path.join(root, 'docs/work', name)),
             await readFile(path.join(root, 'docs', locale, 'work', name)), `${locale}/${name}`, new Set(['ポーズ認識', 'チャージ']));
-        for (const page of ['index.html', 'glossary.html']) {
+        const blocks = await translatedBlocks(root, locale);
+        const blockFiles = blocks.flatMap(id => [id + '-talk-4.0.sb3', ...practiceFiles(id).map(file => file + '.sb3')]);
+        for (const name of blockFiles) compareLocaleProject(await readFile(path.join(root, 'docs/blocks', name)),
+            await readFile(path.join(root, 'docs', locale, 'blocks', name)), `${locale}/blocks/${name}`, new Set(['ポーズ認識', 'チャージ']));
+        const pages = ['index.html', 'glossary.html', ...blocks.map(id => `blocks/${id}.html`)];
+        for (const page of pages) {
             const from = path.join(root, 'docs', locale, page), html = await readFile(from, 'utf8');
             const prose = html.replace(/<(a|small)\b[^>]* lang="ja"[^>]*>[^<]*<\/\1>/g, '');
             assert.deepEqual(prose.split('\n').filter(hasJapanese), [], `${locale}/${page}: Japanese left`);
@@ -60,7 +66,7 @@ export async function checkLocales() {
                 if (hash) assert.equal(bytes.toString('utf8').split(`id="${hash}"`).length, 2, `${locale}/${page}: ${link}`);
             }
         }
-        console.log(`${locale}: ${names.length} projects and 2 pages checked`);
+        console.log(`${locale}: ${names.length + blockFiles.length} projects and ${pages.length} pages checked`);
     }
 }
 

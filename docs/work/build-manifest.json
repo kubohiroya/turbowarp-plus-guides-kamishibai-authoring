@@ -27,7 +27,7 @@
   "sources": {
     "scripts/build.ts": "70bc1cc7c01c9e4ed878f4114e3828235f48ecda513579e50c3e0302fed9bf55",
     "scripts/kamishibai-loader.ts": "8adab786314cb0a186ddaf8ba9c84138942380859516f6890626ef94c29d9949",
-    "scripts/build-dsl-lessons.ts": "f0a773c5ce14043e9949b4c742d21292e98b91222d186580a58455c59a772a71",
+    "scripts/build-dsl-lessons.ts": "d23f45db35fd96eaea205e2b660ef8f740b50fab90e964ddea039ed1cfae12f8",
     "scripts/lesson-dsl.ts": "edc5b84fbe3938b154838b53a305f94379531f6ce8e1a6f69b8bac2a895a1158",
     "scripts/editor-workspace.ts": "32fff140dc085f01065f5f2f2418bb46d003af77f70c516d5b9f4864fee35685",
     "scripts/story-base.ts": "0ea271f43a96f80f70ce885498dd070bcfb9863bba11c1b6be18cb3bde135a82",

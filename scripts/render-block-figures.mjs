@@ -2,7 +2,7 @@
 // Shared source: turbowarp-plus-guides-kamishibai-authoring/scripts/render-block-figures.mjs
 // Draw block scripts for conversation figures as static SVG, from the real Plus Editor.
 //
-//   npm run figures:blocks [-- unit ...] [-- --pages]
+//   npm run figures:blocks [-- unit ...] [-- --pages] [-- --locale=en]
 //
 // The definitions are story/blocks/block-figures.yml or story/lessons/block-figures.yml
 // (or BLOCK_FIGURE_SPEC). Playwright comes from this course's dependencies; a course without
@@ -32,10 +32,12 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const specFile = process.env.BLOCK_FIGURE_SPEC ||
     ['story/blocks/block-figures.yml', 'story/lessons/block-figures.yml'].find(file => existsSync(path.join(root, file)));
 const spec = YAML.parse(await readFile(path.join(root, specFile), 'utf8'));
-const outputRoot = path.join(root, path.dirname(specFile), spec.output);
+// --locale=en opens docs/en/... in the English editor and writes story/locales/en/blocks/figures/blocks, for translated units only.
+const locale = process.argv.find(a => a.startsWith('--locale='))?.slice(9);
+const outputRoot = locale ? path.join(root, 'story/locales', locale, 'blocks', spec.output) : path.join(root, path.dirname(specFile), spec.output);
 const editor = spec.editor || 'https://kubohiroya.github.io/turbowarp-plus-editor/editor.html';
 const pagesOnly = process.argv.includes('--pages');
-const only = new Set(process.argv.slice(2).filter(a => a !== '--pages'));
+const only = new Set(process.argv.slice(2).filter(a => !a.startsWith('--')));
 
 /** Extensions come from jsDelivr. Where it is unreachable, read the same npm package. */
 const packages = path.join(tmpdir(), 'block-figure-npm');
@@ -54,6 +56,7 @@ try {
     const units = new Set([...Object.keys(spec.figures ?? {}), ...Object.keys(spec.pages ?? {})]);
     for (const unit of units) {
         if (only.size && !only.has(unit)) continue;
+        if (locale && !existsSync(path.join(root, 'story/locales', locale, 'blocks', unit + '.yml'))) continue;
         const whole = spec.pages?.[unit];
         const figures = [...pagesOnly ? [] : spec.figures?.[unit] ?? [], ...whole ? [{...whole, file: `page-${unit}.svg`}] : []];
         const byProject = new Map();
@@ -61,7 +64,7 @@ try {
         for (const [project, list] of byProject) {
             const page = await browser.newPage({viewport: {width: 1600, height: 1000}});
             await page.route('https://block-figure.invalid/**', async route => route.fulfill({
-                body: await readFile(path.join(root, project)), headers: {'access-control-allow-origin': '*'}}));
+                body: await readFile(path.join(root, locale ? project.replace('docs/', `docs/${locale}/`) : project)), headers: {'access-control-allow-origin': '*'}}));
             await page.route('https://cdn.jsdelivr.net/npm/**', async route => {
                 try { return await route.fulfill({response: await route.fetch()}); } catch {}
                 const m = new URL(route.request().url()).pathname.match(/^\/npm\/((?:@[^/]+\/)?[^/@]+@[^/]+)\/(.+)$/);
@@ -69,7 +72,7 @@ try {
                     headers: {'access-control-allow-origin': '*', 'content-type': 'text/javascript'}});
             });
             const url = new URL(editor);
-            url.searchParams.set('locale', 'ja'); url.searchParams.set('project_url', 'https://block-figure.invalid/project.sb3');
+            if (locale) url.searchParams.set('lang', locale); else url.searchParams.set('locale', 'ja'); url.searchParams.set('project_url', 'https://block-figure.invalid/project.sb3');
             await page.goto(url.href, {waitUntil: 'domcontentloaded'});
             await page.waitForFunction(() => window.vm?.editingTarget && document.querySelector(
                 '.injectionDiv > svg.blocklySvg .blocklyBlockCanvas > .blocklyDraggable'), null, {timeout: 180000});
@@ -203,7 +206,10 @@ async function render(figure) {
         const skip = new Set(part.block && block.next ? [block.next] : []);
         const source = group(block.id);
         // The editor hides scripts that are scrolled out of view.
-        for (const node of [source, ...source.querySelectorAll('g')]) if (node.style.display === 'none') node.style.display = '';
+        for (const node of [source, ...source.querySelectorAll('g')]) {
+            node.classList.remove('blocklyCulled');
+            if (node.style.display === 'none') node.style.display = '';
+        }
         const box = source.getBBox();
         if (skip.size) {
             const next = group(block.next).getBBox(), m = group(block.next).transform.baseVal.consolidate()?.matrix;

@@ -1,0 +1,156 @@
+# 第8単元　命令のまとまりを作る の英訳。lines は会話、strings は練習作品と解説ページ、resultLabels は画面の図の言葉です。
+# 原文を直したら、訳を見直してから ja も同じ文に直します（それまでビルドが止まります）。
+strings:
+  - ja: 第8単元　命令のまとまりを作る
+    en: "Unit 8: Make a macro"
+  - ja: プラの登場とセリフを一つのまとまりにして、昼と夜で違う言葉を渡します。
+    en: Turn Pura's entrance and line into one macro, and give it different words for day and night.
+  - ja: 空を見てね！
+    en: Look at the sky!
+  - ja: 星が光ったよ！
+    en: A star is shining!
+  - ja: 一番星だよ！
+    en: It's the first star!
+  - ja: 第7単元では夜の場面を分けました。今度は、昼にも夜にも出てくる「登場して話す」という手順を一つのまとまりにし、言葉を入れ替えて使います。
+    en: In unit 7 you split off the night scene. This time, you gather steps that appear both by day and by night, "come on and speak", into one macro, and use it with different words.
+  - ja: call の中身を決める → 昼と夜で使う
+    en: Decide what call does → use it by day and by night
+  - ja: 紫の「紙芝居 4.0」のすぐ下の「命令のまとまり call」で中身を決めます。greet と find の「命令のまとまり call を使う」が使う場所です。
+    en: '"macro call", right under the purple "kamishibai 4.0", decides what the steps are. "include macro call" in greet and find is where they are used.'
+  - ja: 昼と夜で違うセリフが出るのを見ます。いったん止め、find の「命令のまとまり call を使う」の引数欄を選びます。
+    en: Watch the different lines by day and by night. Then stop it, and select the arguments slot of "include macro call" in find.
+  - ja: 下の「夜の引数」を欄全体に入れます。再生して、夜だけ「一番星だよ！」になったことを確認します。
+    en: Paste "Arguments for the night" below over the whole slot. Play it, and check that only the night says "It's the first star!".
+  - ja: 次は、上の「命令のまとまり call」の seconds を 3 から 5 にします。昼も夜も5秒になれば成功です。
+    en: Next, change seconds in "macro call" at the top from 3 to 5. It worked if both day and night last 5 seconds.
+  - ja: 夜の引数（find の「命令のまとまり call を使う」の白い欄）
+    en: Arguments for the night (the white slot of "include macro call" in find)
+  - ja: 中身の例（シーンの外の「命令のまとまり call」の白い欄）
+    en: Example contents (the white slot of "macro call", outside the scenes)
+  - ja: 新しく作るときは「進行」の「命令のまとまり」に名前 call と中身を入れます。params で受け取る名前と型を決め、actions に動かす順に命令を並べます。param は差し込み先です。昼と夜で同じ名前を使い、引数の line にそれぞれ違う言葉を入れます。
+    en: To make a new one, take "macro" from "Story flow" and fill in the name call and the contents. params sets the names and types of what it receives, and actions lists the commands in the order they run. param marks where a value goes. Use the same name by day and by night, and pass different words as line.
+  - ja: 昼と夜で異なる言葉を渡し、同じ「命令のまとまり」が使われることを確かめる。
+    en: Pass different words by day and by night, and check that both use the same macro.
+lines:
+  motivation-1:
+    ja: プラを出す、話してもらう。昼も夜も同じブロックを並べるの？
+    en: Pura comes on, then Pura speaks. Do I line up the same blocks for day and for night?
+  motivation-2:
+    ja: 同じ手順に名前を付けておくと、必要なところで何度でも使えるよ。これが「命令のまとまり」だよ。
+    en:
+      - If you give those steps a name, you can use them wherever you need them, as many times as you like. That's a "
+      - span:
+          text: macro
+          style: keyword
+      - '".'
+  motivation-3:
+    ja: 夜だけ言葉を変えたいな。どうやって使い分けるの？
+    en: I want different words at night, though. How do I do that?
+  feature-1:
+    ja: 練習作品の上にあるオレンジ色の「命令のまとまり call」で中身を決めているよ。call は今回付けた名前だよ。
+    en: The orange "macro call" near the top of the practice project decides what the steps are. "call" is just the name we gave it this time.
+    figure:
+      alt:
+        ja: 台本の上の方に、オレンジ色の「命令のまとまり call」があり、白い欄に params と actions の JSON が入っている。その下のシーン greet と find に「命令のまとまり call を使う」が一つずつある。
+        en: Near the top of the script is an orange "macro call", with JSON for params and actions in its white slot. The scenes greet and find below each have one "include macro call".
+      caption:
+        ja: 命令のまとまり call の定義（赤い枠）
+        en: The definition of the macro call (red outline)
+  feature-2:
+    ja: 白い欄には、項目の名前と中身を組にした JSON が入っているよ。params は受け取るものの一覧。line は言葉を入れる場所、string は文字を受け取るという意味だよ。
+    en: "The white slot holds JSON: names paired with what they contain. params lists what the macro receives. line is the place for the words, and string means it receives text."
+  feature-3:
+    ja: actions の中に Pura.show と Pura.say が並んでる。登場してから話すんだね。
+    en: Inside actions, Pura.show and Pura.say are side by side. So Pura comes on, then speaks.
+  feature-4:
+    ja: 渡す言葉が「引数」だよ。セリフの中の param が line を指しているね。使うときに渡した言葉が、ここに入るよ。
+    en:
+      - The words you pass in are an "
+      - span:
+          text: argument
+          style: keyword
+      - '". See how param points to line inside the speech? The words you pass go there.'
+  feature-5:
+    ja: 渡すものを「引数」と言うんだね。greet と find に「命令のまとまり call を使う」が一つずつある！
+    en: So what you pass is called an argument. And there's one "include macro call" in greet and one in find!
+    figure:
+      alt:
+        ja: 登場と話すを一つのまとまりcallにし、昼と夜で違う言葉を渡して使う。
+        en: Coming on and speaking are gathered in one macro, call. Day and night use it with different words.
+      caption:
+        ja: 手順に名前を付けて、何度も使う
+        en: Give the steps a name and use them again and again
+  practice-1:
+    ja: 「コード」の場所を確認しよう。操作するのは練習作品のほうだよ。練習作品を一度再生して止めよう。今度は find の中の「命令のまとまり call を使う」にある白い引数欄を開いてね。
+    en: Check where "Code" is. You'll be working in the practice project. Play it once, then stop it. Now, in find, open the white arguments slot of "include macro call".
+    figure:
+      alt:
+        ja: シーン find。背景を Night にしたあと、「命令のまとまり call を使う」の引数欄に line が「星が光ったよ！」と入っている。
+        en: The scene find. After the backdrop is set to Night, the arguments slot of "include macro call" has line with "A star is shining!".
+      caption:
+        ja: find の中の「使う」（赤い枠）
+        en: '"include macro" inside find (red outline)'
+  practice-2:
+    ja: line の値「星が光ったよ！」だけを「一番星だよ！」にするね。昼の方は変えないよ。
+    en: I'll change only the value of line, from "A star is shining!" to "It's the first star!". The day one stays as it is.
+    figure:
+      alt:
+        ja: 「シーン find」の「命令のまとまり call を使う」の欄が {"line":"一番星だよ！"} になり、赤い枠で囲まれている。
+        en: In "scene find", the slot of "include macro call" is now {"line":"It's the first star!"}. It is outlined in red.
+      caption:
+        ja: find の引数だけを書き替えた後
+        en: Only the arguments in find were changed
+  practice-3:
+    ja: 再生して比べよう。夜だけ変わったかな？　今度は上の「命令のまとまり call」の actions で Pura.say の seconds を 3 から 5 にしよう。
+    en: Play it and compare. Did only the night change? Now, in actions of "macro call" at the top, change seconds in Pura.say from 3 to 5.
+  practice-4:
+    ja: 昼も夜も5秒になった！　同じまとまりを使っているから、両方に効くんだね。
+    en: Now both day and night last 5 seconds! They use the same macro, so one change works for both.
+    figure:
+      alt:
+        ja: 上は昼の背景でプラが「空を見てね！」、下は夜の背景で「一番星だよ！」と言っている。
+        en: At the top, Pura says "Look at the sky!" by day. At the bottom, "It's the first star!" at night.
+      caption:
+        ja: 昼と夜で言葉は違い、待つ時間はどちらも5秒
+        en: Different words by day and by night, but both last 5 seconds
+  practice-5:
+    ja: 作るときは「進行」の「命令のまとまり」をシーンの外に置き、名前と中身を決めるよ。ページの「中身の例」を使ってね。
+    en: To make your own, take "macro" from "Story flow", put it outside the scenes, and decide its name and contents. Use "Example contents" on the page.
+  practice-6:
+    ja: シーンの内側に「命令のまとまり … を使う」を入れ、名前をそろえて引数を渡そう。昼は「移る」より前だよ。
+    en: Inside a scene, put "include macro", match the name, and pass the arguments. By day, it goes before "go to scene".
+  more-1:
+    ja: 夕方だけ「夕焼けだ！」にしたい。中身を決めるブロックと使うブロック、どちらに言葉を入れる？
+    en: You want "What a sunset!" only in the evening. Do those words go in the block that defines the macro, or in the block that uses it?
+  more-2:
+    ja: 夕方のシーンで call を使うブロックの引数だよ。中身はほかの場面と同じものを使うよ。
+    en: In the arguments of the block that uses call, in the evening scene. The contents are the same as in the other scenes.
+  more-3:
+    ja: うまく動かないときは call のつづりと、params・param・引数の三か所にある line が同じか確かめよう。
+    en: "If it doesn't work, check the spelling of call, and that line is the same in all three places: params, param and the arguments."
+  more-4:
+    ja: 同じ動きは一つにまとめて、違うところだけ渡すんだね。
+    en: So I put the same steps in one place, and pass in only what's different.
+figures:
+  figures/macro.svg:
+    - ja: 手順に名前を付けて、何度も使う
+      en: Name the steps, use them again
+    - ja: 命令のまとまり call
+      en: macro call
+    - ja: 登場する
+      en: Come on
+    - ja: ［言葉］を話す
+      en: Say (words)
+    - ja: 空を見てね！
+      en: Look up!
+    - ja: 星が光ったよ
+      en: A star!
+    - ja: 渡す言葉だけを変えよう
+      en: Change only the words you pass
+resultLabels:
+  - ja: 一番星だよ
+    en: It's the first
+  - ja: 昼
+    en: Day
+  - ja: 5秒後、夜
+    en: 5 seconds later, night

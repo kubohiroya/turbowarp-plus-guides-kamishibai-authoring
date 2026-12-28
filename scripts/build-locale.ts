@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: MPL-2.0
-// The translated side of units 1-6: the practice projects, the course page and the glossary.
-// Units 7-25 are still in Japanese, so the English pages link to them as Japanese pages.
-import {Catalog, current, localizeSprite} from '@kubohiroya/turbowarp-plus-guides-template/src/i18n.mjs';
+// The translated practice projects of units 1-6, the course page and the glossary.
+// Units 7-25 are in block-locale.ts. Links to units that are not translated yet open their Japanese pages.
+import {Catalog, current} from '@kubohiroya/turbowarp-plus-guides-template/src/i18n.mjs';
 import assert from 'node:assert/strict';
 import {copyFile, mkdir, readFile, rm, writeFile} from 'node:fs/promises';
 import path from 'node:path';
-import {strFromU8, strToU8, unzipSync, zipSync} from 'fflate';
 import YAML from 'yaml';
+import {localizeProject, writeBlockPages} from './block-locale.ts';
 import {readBlockLessons} from './block-lessons.ts';
-import {editorWorkspace} from './editor-workspace.ts';
 import {escape, findTerms, lineAnchor, places, targetStyle} from './glossary.ts';
 import {speechFigures} from './lesson-dsl.ts';
+import {localeWords} from './locale-words.mjs';
 import {projectHref} from './project-links.ts';
 
 const JAPANESE = 'hreflang="ja" lang="ja"';
@@ -23,34 +23,13 @@ async function buildProjects(root: string, locale: string, folder: string) {
     const common = (await read(path.join(folder, 'common.yml'))).strings;
     const example = (await read(path.join(folder, 'practice/guide-example.yml'))).strings;
     const catalog: any = new Catalog(locale + '/projects', common, example);
-    // Fields such as the title screen hold JSON; translate the text inside it.
-    // Argument IDs are named after the Japanese block and are never shown.
-    const words = {text: (value: string) => {
-        if (/^(\[")?kamishibai-authoring-[\w-]+-argument-/.test(value)) return value;
-        if (!value.startsWith('{"')) return catalog.text(value);
-        const inside = (v: any): any => typeof v === 'string' ? catalog.text(v) :
-            Object.fromEntries(Object.entries(v).map(([key, child]) => [key, inside(child)]));
-        return JSON.stringify(inside(JSON.parse(value)));
-    }};
-    for (const name of localeProjects) {
-        const files = unzipSync(await readFile(path.join(root, 'docs/work', name)));
-        const project = JSON.parse(strFromU8(files['project.json']!));
-        // The pose category's own names are data of the pinned runtime, not wording of this course.
-        project.targets = project.targets.map((target: any) => {
-            const {variables, lists, ...rest} = target;
-            return name === 'guide-example.sb3' ? localizeSprite(target, words) : {...target, ...localizeSprite(rest, words)};
-        });
-        const saved = JSON.parse(strFromU8(files['tw-plus/workspace.json']!)).slices.workspace;
-        const panel = saved.panels['lesson-practice'];
-        if (!panel.stage) panel.name = words.text(panel.name);
-        files['project.json'] = strToU8(JSON.stringify(project));
-        files['tw-plus/workspace.json'] = strToU8(JSON.stringify(editorWorkspace(project, {'lesson-practice': panel}, 'drawer')));
-        await writeFile(path.join(root, 'docs', locale, 'work', name), zipSync(files, {mtime: new Date(1980, 0, 1)}));
-    }
+    const words = localeWords(catalog);
+    for (const name of localeProjects) await writeFile(path.join(root, 'docs', locale, 'work', name),
+        localizeProject(await readFile(path.join(root, 'docs/work', name)), words, {variables: name === 'guide-example.sb3'}));
     assert.deepEqual(catalog.unused(example), [], `${locale}: unused translations`);
 }
 
-export async function buildLocale(root: string, translation: any, original: any[], course: any) {
+export async function buildLocale(root: string, translation: any, original: any[], course: any, blockLessons: any[]) {
     const {locale, lessons, storyRoot} = translation;
     const folder = path.join(root, 'story/locales', locale), docs = path.join(root, 'docs', locale);
     await buildProjects(root, locale, folder);
@@ -61,7 +40,8 @@ export async function buildLocale(root: string, translation: any, original: any[
     const same = (where: string, actual: object, expected: string[]) =>
         assert.deepEqual(Object.keys(actual).sort(), [...expected].sort(), `${locale}: ${where}: missing or extra translations`);
     same('units', words.units, all.map(l => l.entry.id));
-    const units = all.map(({entry, manifest}, i) => ({id: entry.id as string, number: i + 1, lesson: lessons[i],
+    const units = all.map(({entry, manifest}, i) => ({id: entry.id as string, number: i + 1, lesson: lessons[i] ?? blockLessons.find(l => 'block-' + l.id === entry.id),
+        page: i < lessons.length ? 'index.html' : (blockLessons.some(l => 'block-' + l.id === entry.id) ? 'blocks/' : '../blocks/') + entry.id.slice(6) + '.html',
         chapter: 'chapter-' + String(i + 1).padStart(2, '0'),
         title: current(entry.id + ': title', words.units[entry.id].title, manifest.title).replace(/^.*?: /, '') as string,
         summary: current(entry.id + ': summary', words.units[entry.id].summary, manifest.summary) as string}));
@@ -92,11 +72,11 @@ export async function buildLocale(root: string, translation: any, original: any[
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(heading)}</title>
-<link rel="stylesheet" href="../guide.css">
+${name.includes('/') ? '<link rel="stylesheet" href="../../guide.css"><link rel="stylesheet" href="../../blocks/blocks.css">' : '<link rel="stylesheet" href="../guide.css">'}
 <style>${targetStyle}nav ol{columns:1}article{padding:clamp(15px,3vw,28px);margin:0 0 18px;background:var(--card);border:1px solid var(--line);border-radius:14px;scroll-margin:16px}li:target{color:#242e49}.terms{color:var(--muted);display:block}h3{margin-bottom:.2em}figure img{max-width:100%;height:auto}</style>
 </head>
 <body><main>
-<p><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html" hreflang="ja">All courses (Japanese)</a> · <a href="${other}" ${JAPANESE}>日本語</a></p>
+<p><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html" hreflang="ja">All courses (Japanese)</a> · ${name.includes('/') ? `<a href="../index.html">${escape(course.title)}</a> · ` : ''}<a href="${other}" ${JAPANESE}>日本語</a></p>
 ${body}
 </main></body>
 </html>
@@ -136,7 +116,10 @@ ${conversation}
     });
     const editor = (mode = '') => `https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=${locale}${mode && '&amp;mode=' + mode}`;
     const combined = course.legacyName + '-4.0.sb3';
-    const later = units.slice(lessons.length);
+    const later = units.slice(lessons.length), ready = later.filter(u => u.lesson), waiting = later.filter(u => !u.lesson);
+    const row = (u: typeof later[number]) => `<li value="${u.number}"><a href="${u.page}"${u.lesson ? '' : ' hreflang="ja"'}>${escape(u.title)}</a>: ${escape(u.summary)}</li>`;
+    await writeBlockPages(root, locale, storyRoot, blockLessons, {course, shell: page, terms: anchor => termsAt.get(anchor)!,
+        pages: units.map(u => ({id: u.id, number: u.number, title: u.title, href: u.page, translated: !!u.lesson}))});
     await page('index.html', course.title, '../index.html', `<header><h1>${escape(course.title)}</h1><p>${escape(course.summary)}</p>
 <p>A kamishibai is a Japanese picture story: a storyteller shows pictures one at a time and speaks for the characters.</p>
 <p><a href="glossary.html">Glossary (${terms.length} terms)</a></p></header>
@@ -153,7 +136,7 @@ ${conversation}
 <ul><li>${project('guide-example.sb3', 'view', 'Open the search example')}, used in unit 5</li><li>${project('starter-4.0.sb3', 'view', 'Open the finished example')}</li></ul>
 <p>You can run these while looking at the code. To change one, choose "Edit a copy".</p>
 <details><summary>Open SB3 files yourself</summary><p>Download <a href="work/${units[0]!.id}-4.0.sb3" download>unit 1</a> and <a href="work/first-story.sb3" download>the practice project</a>. Open conversations in <a href="${editor('play')}">play-only mode</a> and examples in <a href="${editor('view')}">view-only mode</a>. For the practice project, use "File", then "Open SB3 File…" in <a href="${editor()}">Plus Editor</a>. Check what each extension is and who made it, and turn it on only if you trust it.</p></details></article>
-<nav aria-label="Units"><ol>${units.slice(0, lessons.length).map(u => `<li><a href="#${u.chapter}">${escape(u.title)}</a></li>`).join('')}</ol><p><a href="#later">Units ${later[0]!.number}–${later.at(-1)!.number} (Japanese only)</a></p></nav>
+<nav aria-label="Units"><ol>${units.slice(0, lessons.length).map(u => `<li><a href="#${u.chapter}">${escape(u.title)}</a></li>`).join('')}</ol><p><a href="#more">Units ${later[0]!.number}–${later.at(-1)!.number}: More with script blocks</a></p></nav>
 <p>Unit 5 is an extra. To save your story first, go from unit 4 to unit 6.</p>
 ${articles.join('\n')}
 <article id="sample"><h2>The finished example</h2>
@@ -162,8 +145,10 @@ ${articles.join('\n')}
 <ul><li><code>kamishibaiConfig</code>: the pictures, the cover, the title and Pura</li><li><code>scene greet</code>: the Day backdrop, Pura's entrance, the hint, and <code>go to scene find</code></li><li><code>scene find</code>: the Night backdrop, Pura's entrance, and the answer</li></ul>
 <figure><img src="../images/starter-day.png" width="360" height="270" loading="lazy" alt="The day scene. Pura draws attention to the sky at the right."><figcaption>greet: the day scene</figcaption></figure>
 <figure><img src="../images/starter-night.png" width="360" height="270" loading="lazy" alt="The night scene. A star appears at the top right."><figcaption>find: the night scene</figcaption></figure></article>
-<article id="later"><h2>Units ${later[0]!.number}–${later.at(-1)!.number}: More with script blocks</h2><p>These units aren't translated yet. The links open the Japanese pages.</p>
-<ol start="${later[0]!.number}">${later.map(u => `<li><a href="../blocks/${u.id.slice(6)}.html" hreflang="ja">${escape(u.title)}</a>: ${escape(u.summary)}</li>`).join('')}</ol></article>`);
+<article id="more"><h2>Units ${later[0]!.number}–${later.at(-1)!.number}: More with script blocks</h2>
+<p>These units use "Find the star" to organize scripts and to let readers take part. Each has its own practice project, so you can start with the one you like. If you're new to kamishibai, start with <a href="#start">unit 1</a>.</p>
+${ready.length ? `<ol start="${ready[0]!.number}">${ready.map(row).join('')}</ol>` : ''}
+${waiting.length ? `<h3 id="japanese">Units not translated yet</h3><p>These links open the Japanese pages.</p>\n<ol start="${waiting[0]!.number}">${waiting.map(row).join('')}</ol>` : ''}</article>`);
 
     const sorted = [...terms].sort((a, b) => a.name.localeCompare(b.name, locale));
     const entries = sorted.map(term => {
@@ -171,11 +156,10 @@ ${articles.join('\n')}
         const rows = units.flatMap(unit => {
             const uses = term.uses.filter((p: any) => p.unit === unit.id);
             if (!uses.length) return [];
-            const file = unit.lesson ? 'index.html' : `../blocks/${unit.id.slice(6)}.html`;
             const names: Record<string, string> = {motivation: 'Motivation', feature: 'What it does', practice: 'Try it', more: 'More'};
             const links = uses.map((p: any) => {
                 const quote = unit.lesson?.manifest.sections.find((s: any) => s.id === p.scene).steps.find((s: any) => s.id === p.line).text;
-                return `<a href="${file}#${lineAnchor(p.unit, p.line)}"${quote ? ` title="${escape(quote)}"` : ' hreflang="ja"'}>${names[p.scene]} ${p.step}${p === term.uses[0] ? ' (explained here)' : ''}</a>`;
+                return `<a href="${unit.page}#${lineAnchor(p.unit, p.line)}"${quote ? ` title="${escape(quote)}"` : ' hreflang="ja"'}>${names[p.scene]} ${p.step}${p === term.uses[0] ? ' (explained here)' : ''}</a>`;
             });
             return [`<li>Unit ${unit.number}, "${escape(unit.title)}"${unit.lesson ? '' : ' (in Japanese)'}: ${links.join(', ')}</li>`];
         });
@@ -183,7 +167,7 @@ ${articles.join('\n')}
 <p>Where it appears (${term.uses.length}):</p><ul>${rows.join('\n')}</ul></article>`;
     });
     await page('glossary.html', `Glossary — ${course.title}`, '../glossary.html', `<header><h1>Glossary</h1><p><a href="index.html">${escape(course.title)}</a></p>
-<p>The ${terms.length} terms used in this course, in alphabetical order, each with the Japanese term beside it. The links open the line of the conversation where the term appears. Units ${later[0]!.number}–${later.at(-1)!.number} aren't translated yet, so those links open in Japanese.</p></header>
+<p>The ${terms.length} terms used in this course, in alphabetical order, each with the Japanese term beside it. The links open the line of the conversation where the term appears. ${waiting.length ? 'Links marked "in Japanese" open units that are not translated yet.' : ''}</p></header>
 <nav aria-label="Terms">${sorted.map(t => `<a href="#term-${t.id}">${escape(t.name)}</a>`).join(' · ')}</nav>
 ${entries.join('\n')}`);
 }

@@ -6,6 +6,7 @@ import {chromium, type Frame} from 'playwright';
 import {readLocales} from '@kubohiroya/turbowarp-plus-guides-template/src/i18n.mjs';
 import {projectRoot} from './app-dependency.ts';
 import {blockUnits} from './block-lessons.ts';
+import {translatedBlocks} from './block-locale.ts';
 import {catalogURL} from './check-runtimes.ts';
 
 const courseURL = 'https://kubohiroya.github.io/turbowarp-plus-guides-kamishibai-authoring/';
@@ -24,9 +25,12 @@ const launches: Launch[] = [
         exercise: 'blocks/' + (id === 'pose' ? 'manual' : id) + '.sb3', talk: 'blocks/' + id + '-talk-4.0.sb3'
     }))
 ];
-const japanese = launches.filter(item => item.talk.startsWith('work/'));
-for (const locale of await readLocales(projectRoot)) for (const {unit, exercise, talk} of japanese)
-    launches.push({locale, unit: locale + ' ' + unit, file: locale + '/index.html', exercise: exercise && locale + '/' + exercise, talk: locale + '/' + talk});
+const japanese = [...launches];
+for (const locale of await readLocales(projectRoot)) {
+  const blocks = await translatedBlocks(projectRoot, locale);
+  for (const {unit, file, exercise, talk} of japanese) if (talk.startsWith('work/') || blocks.some(id => talk === `blocks/${id}-talk-4.0.sb3`))
+    launches.push({locale, unit: locale + ' ' + unit, file: locale + '/' + (talk.startsWith('work/') ? 'index.html' : file), exercise: exercise && locale + '/' + exercise, talk: locale + '/' + talk});
+}
 assert.equal(course.lessons.length, 6);
 assert.equal(blockUnits.length, 19);
 assert.equal(new Set(launches.filter(item => !item.locale).map(item => item.talk)).size, 26);
