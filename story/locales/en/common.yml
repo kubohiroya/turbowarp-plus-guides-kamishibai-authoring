@@ -1,0 +1,65 @@
+# 全単元に共通する英訳。ja は原文と一致しなければならず、違えばビルドが止まります。
+# 操作の見本（starter、first-story）の言葉と、図を描くときに押すボタンの名前も含みます。
+strings:
+  - ja: プラとモコ
+    en: Pura and Moko
+  - ja: プラ
+    en: Pura
+  - ja: モコ
+    en: Moko
+  - ja: 動機
+    en: Motivation
+  - ja: 機能
+    en: What it does
+  - ja: 使い方
+    en: Try it
+  - ja: 補足
+    en: More
+  - ja: ステージをクリックして進む　Space で一時停止・再生
+    en: Click the stage to continue. Press Space to pause or play.
+  - ja: やりたいことを考えるモコ
+    en: Moko thinking about what to do
+  - ja: 確認するポイントを整理したモコ
+    en: Moko with the points to check worked out
+  - ja: この単元の詳しい操作と確認事項
+    en: Detailed steps for this unit (Japanese)
+  - ja: 完成見本のブロックと昼・夜の画面
+    en: "The finished example: blocks, day and night"
+  - ja: 練習作品の入口へ
+    en: Where to open the practice project
+  - ja: 機能ガイド：Editor Guide
+    en: "Feature guide: Editor Guide"
+  - ja: 機能ガイド：保存
+    en: "Feature guide: Save"
+  - ja: 完成見本
+    en: Finished example
+  - ja: 練習作品
+    en: Practice project
+  - ja: 第1〜6単元　昼と夜の紙芝居を作る
+    en: "Units 1–6: Make a day and night kamishibai"
+  - ja: 日が暮れたら、空の右を見てね。何が見えるかな？
+    en: When it gets dark, look to the right of the sky. What can you see?
+  - ja: 星を見つけた！ 緑の旗を押すと、最初から見られるよ。
+    en: You found the star! Click the green flag to watch from the beginning.
+  - ja: ここにセリフを書く
+    en: Write a line here
+  - ja: すべて有効にして実行
+    en: Enable all and run
+  - ja: 紙芝居を始める
+    en: Start Kamishibai
+  - ja: 実行
+    en: Go
+  - ja: この作品は機能拡張を使います
+    en: This project wants to run extensions
+  - ja: 背景画像
+    en: Backdrops
+  - ja: 自由配置
+    en: Free layout
+  - ja: 塗りつぶし
+    en: Fill
+  - ja: 紙芝居の設定
+    en: kamishibaiConfig
+  - ja: 夜になったら、空の右上を見てね！
+    en: At night, look at the top right of the sky!
+  - ja: 右上にピンクの星、見つけた！
+    en: I found a pink star at the top right!

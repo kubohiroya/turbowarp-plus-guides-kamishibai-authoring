@@ -1,0 +1,1669 @@
+# Units 1-6 in one script, generated from the translated units.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+variables:
+  title: Make a kamishibai with Pura and Moko
+  summary: 'Make "Find the star": a picture story in two scenes. Pura gives a hint by day, and a star appears at night.'
+  kamishibai-authoring-plan__motivation_title: "Unit 1: Plan two scenes: Motivation"
+  kamishibai-authoring-plan__feature_title: "Unit 1: Plan two scenes: What it does"
+  kamishibai-authoring-plan__practice_title: "Unit 1: Plan two scenes: Try it"
+  kamishibai-authoring-plan__more_title: "Unit 1: Plan two scenes: More"
+  kamishibai-authoring-scene__motivation_title: "Unit 2: Set the stage and write a line: Motivation"
+  kamishibai-authoring-scene__feature_title: "Unit 2: Set the stage and write a line: What it does"
+  kamishibai-authoring-scene__practice_title: "Unit 2: Set the stage and write a line: Try it"
+  kamishibai-authoring-scene__more_title: "Unit 2: Set the stage and write a line: More"
+  kamishibai-authoring-assets__motivation_title: "Unit 3: Choose the pictures: Motivation"
+  kamishibai-authoring-assets__feature_title: "Unit 3: Choose the pictures: What it does"
+  kamishibai-authoring-assets__practice_title: "Unit 3: Choose the pictures: Try it"
+  kamishibai-authoring-assets__more_title: "Unit 3: Choose the pictures: More"
+  kamishibai-authoring-navigate__motivation_title: "Unit 4: Join the scenes: Motivation"
+  kamishibai-authoring-navigate__feature_title: "Unit 4: Join the scenes: What it does"
+  kamishibai-authoring-navigate__practice_title: "Unit 4: Join the scenes: Try it"
+  kamishibai-authoring-navigate__more_title: "Unit 4: Join the scenes: More"
+  kamishibai-authoring-guide__motivation_title: "Unit 5: Guide people around the editor: Motivation"
+  kamishibai-authoring-guide__feature_title: "Unit 5: Guide people around the editor: What it does"
+  kamishibai-authoring-guide__practice_title: "Unit 5: Guide people around the editor: Try it"
+  kamishibai-authoring-guide__more_title: "Unit 5: Guide people around the editor: More"
+  kamishibai-authoring-finish__motivation_title: "Unit 6: Save it and open it again: Motivation"
+  kamishibai-authoring-finish__feature_title: "Unit 6: Save it and open it again: What it does"
+  kamishibai-authoring-finish__practice_title: "Unit 6: Save it and open it again: Try it"
+  kamishibai-authoring-finish__more_title: "Unit 6: Save it and open it again: More"
+scenes:
+  kamishibai-authoring-plan__motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Make a kamishibai: Plan two scenes
+          1 Motivation
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-plan__want
+        text: I've never made a kamishibai before. Can I do it?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-plan__clarify
+        text: Sure! You tell a story while showing pictures one at a time. What do you want to show at the end?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-plan__answer
+        text: A star in the night sky! During the day, I want to give a hint about where to look.
+        waitFor: advance
+    - goto: kamishibai-authoring-plan__feature
+  kamishibai-authoring-plan__feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Make a kamishibai: Plan two scenes
+          2 What it does
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-plan__capability
+        text: Make a picture story that gives a hint about a star by day and shows the answer at night. First, open the practice script.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-plan__feature-0
+        text: So the story is split where the picture changes from day to night.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-plan__feature-1
+        text:
+          - Right. One part of the story is called a "
+          - span:
+              text: scene
+              style: keyword
+          - "\". Let's name the day scene "
+          - span:
+              text: greet
+              style: keyword
+          - " and the night scene "
+          - span:
+              text: find
+              style: keyword
+          - .
+        figure:
+          asset: figure_kamishibai_authoring_plan
+          alt: In the day scene Pura says "Look at the top right". In the night scene that follows, the star is found.
+          caption: A kamishibai shows the picture for each scene in turn
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-plan__feature-2
+        text: Which picture do you show, and who says what? Put those in order and you have a script.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-plan__how
+        text: By day, Pura says "Look at the top right". At night, "I found the star!". Where do I write that?
+        waitFor: advance
+    - goto: kamishibai-authoring-plan__practice
+  kamishibai-authoring-plan__practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Make a kamishibai: Plan two scenes
+          3 Try it
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-plan__prepare
+        point: panel.code
+        text: This is where "Code" is. Keep this conversation open. Before you open another project, save anything you're still working on.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-plan__practice-0
+        text: "Look at the screen. There are two things: our conversation, and the practice project with its blocks. If you can't see the practice project, click \"Open the practice project\" on the course page."
+        figure:
+          asset: figure_kamishibai_authoring_screen
+          alt: A computer screen. The large area is the practice project, where you move blocks. The narrow area at the side is the conversation with Pura and Moko.
+          caption: Listen to the conversation, build in the practice project
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-plan__practice-1
+        text: So this is my workspace. The next units use the same practice project, so I'll leave it open.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-plan__trust
+        text: If you're asked about extensions, check the name and who made it. Turn it on only if you trust it.
+        figure:
+          asset: result_plan_trust
+          alt: The "This project wants to run extensions" screen. The extension's name and creator are outlined in red. Below are the buttons "Do not run", "Review each extension" and "Enable all and run".
+          caption: "The extension check: look at the name and creator before you decide"
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-plan__practice-2
+        text: Look at "Code" for the "Stage". The kamishibaiConfig script at the top is ready for you. Below it, if you can see the blue "set stage backdrop Day" inside the purple "scene greet", you're all set!
+        figure:
+          asset: result_plan_practice_2
+          alt: The kamishibaiConfig script at the top, and the purple "scene greet" below it. The blue "set stage backdrop Day" inside is outlined in red.
+          caption: 'Ready to go: "set stage backdrop Day" is inside "scene greet"'
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-plan__practice-3
+        text: There are some loose blocks further down too. Next, I'll join them up so Pura can talk by day.
+        waitFor: advance
+    - goto: kamishibai-authoring-plan__more
+  kamishibai-authoring-plan__more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Make a kamishibai: Plan two scenes
+          4 More
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-plan__question
+        text: |-
+          What do you edit first?
+          A: The Stage in the practice project
+          B: Moko's code in the lesson
+          Decide on your answer, then continue.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-plan__explanation
+        text: A. Your story is on the "Stage" of the practice project.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-plan__caution-0
+        text: If the code area is empty, open "Stage" in the list on the left. It's near the bottom.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-plan__caution-1
+        text: The conversation is where I listen to the story. The practice project is where I make things.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-plan__why-script
+        text: I thought Pura's moves would go in Pura's code. Why put them all in one script?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-plan__why-script-answer
+        text: Because then you can read the whole story in order, in one place. If you want another line, just slip it in where you want it.
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-plan__takeaway
+        text: A hint by day, the answer at night. I'll leave the practice project open. In unit 2, Pura gets to talk!
+        waitFor: advance
+    - goto: kamishibai-authoring-scene__motivation
+  kamishibai-authoring-scene__motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Make a kamishibai: Set the stage and write a line
+          1 Motivation
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-scene__want
+        text: The daytime sky is ready. Pura, can you talk yet? I'm not sure I'm ready myself.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-scene__clarify
+        text: First, put me in the picture. Then we'll add the line.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-scene__answer
+        text: I see. Backdrop, entrance, then the line!
+        waitFor: advance
+    - goto: kamishibai-authoring-scene__feature
+  kamishibai-authoring-scene__feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Make a kamishibai: Set the stage and write a line
+          2 What it does
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-scene__capability
+        text: Bring Pura into the day scene, and write a hint for finding the star in your own words.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-scene__feature-0
+        text: There are two green blocks. What's the Pura in the longer one?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-scene__feature-1
+        text:
+          - "That's my name. "
+          - span:
+              text: PuraIdle
+              style: keyword
+          - " is the name of the picture of me standing."
+        figure:
+          asset: figure_kamishibai_authoring_scene
+          alt: "Three blocks in order: backdrop, entrance, line. On the stage at the right, Pura is speaking."
+          caption: A script runs from top to bottom
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-scene__feature-2
+        text: In the white slot of the shorter one, you write what I say. The last number is how many seconds it stays up.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-scene__feature-3
+        text: So the long one brings Pura on, and the short one makes Pura talk.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-scene__how
+        text: Where do I join them so Pura talks in the day scene?
+        waitFor: advance
+    - goto: kamishibai-authoring-scene__practice
+  kamishibai-authoring-scene__practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Make a kamishibai: Set the stage and write a line
+          3 Try it
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-scene__prepare
+        point: panel.code
+        text: Check where "Code" is. You'll be working in the practice project, so go back to the one you opened in unit 1. In "Code" for the "Stage", look for greet.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-scene__practice-0
+        text: Grab the long block by the words "show actor" (you can't grab it by the icon on the left). Bring it inside the purple frame, right under the blue Day block, and let go.
+        figure:
+          asset: result_scene_practice_0
+          alt: Inside the purple "scene greet" frame, "show actor Pura" is joined right under "set stage backdrop Day" and outlined in red.
+          caption: "Joined right under Day: the purple frame gets bigger"
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-scene__practice-1
+        text: Next, I'll fit the block with "Write a line here" under the entrance block I just joined.
+        figure:
+          asset: result_scene_practice_1
+          alt: "Inside the purple frame, three blocks are joined in a column: backdrop, entrance and line. The line block is outlined in red."
+          caption: "With the line joined too: backdrop, entrance, line"
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-scene__practice-2
+        text: Click the white text slot and write something like "At night, look at the top right of the sky!"
+        figure:
+          asset: result_scene_practice_2
+          alt: The white slot of the line block now shows the beginning of "At night, look at the top right of the sky!". It is outlined in red.
+          caption: "After writing: a long line is cut short inside the block"
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-scene__play
+        text: Click the green flag, then "Start Kamishibai" on the title screen. For now, we're only trying the day scene.
+        figure:
+          asset: result_scene_play
+          alt: The run view. The green flag at the top left and "Start Kamishibai" under the title are outlined in red.
+          caption: Click the green flag, then "Start Kamishibai"
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-scene__practice-3
+        text: Pura appeared in the daytime sky and said my hint! If it's too quick, I could change 5 seconds to 7.
+        figure:
+          asset: result_scene_practice_3
+          alt: Pura stands in front of the day backdrop and says "At night, look at the top right of the sky!".
+          caption: "The result: Pura gives the hint in the daytime sky"
+        waitFor: advance
+    - goto: kamishibai-authoring-scene__more
+  kamishibai-authoring-scene__more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Make a kamishibai: Set the stage and write a line
+          4 More
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-scene__question
+        text: |-
+          What goes right before Pura speaks?
+          A: The block that moves to the night
+          B: The block that shows Pura
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-scene__explanation
+        text: B. Pura comes on first, and then the words appear.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-scene__caution-0
+        text: If the block won't move, avoid the icon at the left end and grab the green part. If you only see the backdrop, check the joins inside greet.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-scene__caution-1
+        text: If I just drop it below the frame, it isn't part of the day scene.
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-scene__takeaway
+        text: My first scene is done! Next, I'll paint a star in my own color in the night sky.
+        waitFor: advance
+    - goto: kamishibai-authoring-assets__motivation
+  kamishibai-authoring-assets__motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Make a kamishibai: Choose the pictures
+          1 Motivation
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-assets__want
+        text: I want the night star to be pink. Do I open Pura's picture? If I paint on it without asking, I might get in trouble...
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-assets__clarify
+        text: Let's find out which picture the star is drawn in.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-assets__answer
+        text: You can't see it by day, so maybe it's in the night sky picture.
+        waitFor: advance
+    - goto: kamishibai-authoring-assets__feature
+  kamishibai-authoring-assets__feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Make a kamishibai: Choose the pictures
+          2 What it does
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-assets__capability
+        text: Open the night backdrop and change the star's color. Also find out where the backdrops and Pura's picture are kept.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-assets__feature-0
+        text: Where are the backdrops kept?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-assets__feature-1
+        text:
+          - "On the Stage. "
+          - span:
+              text: Day
+              style: keyword
+          - " is the daytime backdrop, and "
+          - span:
+              text: Night
+              style: keyword
+          - " is the nighttime one. The script picks a picture by its name."
+        figure:
+          asset: figure_kamishibai_authoring_assets
+          alt: The block that sets the backdrop to Night is linked to the night picture, which has a tag saying Night.
+          caption: The picture with the same name appears
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-assets__feature-2
+        text: The picture of Pura standing is PuraIdle, in Pura's "Costumes".
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-assets__how
+        text: So to change the star, I choose the Stage.
+        waitFor: advance
+    - goto: kamishibai-authoring-assets__practice
+  kamishibai-authoring-assets__practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Make a kamishibai: Choose the pictures
+          3 Try it
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-assets__prepare
+        point: editor.stage
+        text: In the practice project, look at the Stage, here. In the tab where you wrote the day line, click the red stop button. For the "Stage", open "Backdrops", the picture icon on the left.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-assets__practice-0
+        text: Choose Night in the list of backdrops. Is there a yellow star at the top right?
+        figure:
+          asset: result_assets_practice_0
+          alt: Night is selected in the list of backdrops and outlined in red. The picture on the right is a night sky with a yellow star at the top right.
+          caption: 'Night selected in "Backdrops": a yellow star at the top right'
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-assets__practice-1
+        text: There it is! I'll click the star with the Select arrow, then pick the color I like with "Fill".
+        figure:
+          asset: result_assets_practice_1
+          alt: The "Fill" color is now pink and outlined in red. The star in the picture on the right is pink too.
+          caption: After clicking the star and changing the color with "Fill"
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-assets__practice-2
+        text: Keep the name Night. Choose Day and Night in turn, and check that you only see the star at night.
+        figure:
+          asset: result_assets_practice_2
+          alt: "At the top, Day is selected: the sun in a daytime sky. At the bottom, Night is selected: a pink star in the night sky."
+          caption: "Comparing Day and Night: only the night has a star"
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-assets__practice-3
+        text: Done! Back in "Code", find is still on its own. Next, I want to play through to the night.
+        waitFor: advance
+    - goto: kamishibai-authoring-assets__more
+  kamishibai-authoring-assets__more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Make a kamishibai: Choose the pictures
+          4 More
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-assets__question
+        text: |-
+          Where do you change the star's color?
+          A: The Stage's backdrop, Night
+          B: Pura's costume, PuraIdle
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-assets__explanation
+        text: A. The star is in the same picture as the night sky.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-assets__caution-0
+        text: If you selected the whole picture, click an empty spot once, then click the middle of the star again.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-assets__caution-1
+        text: If I change the colors too much, I can start over with Undo.
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-assets__takeaway
+        text: Backdrops belong to the Stage, and the standing picture belongs to the actor. Each one has its own name.
+        waitFor: advance
+    - goto: kamishibai-authoring-navigate__motivation
+  kamishibai-authoring-navigate__motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Make a kamishibai: Join the scenes
+          1 Motivation
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-navigate__want
+        text: I painted the night sky, but the story still stops at daytime. At this rate it'll be a kamishibai about a very long nap.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-navigate__clarify
+        text: Let's join the night scene to the script. Then we'll decide when to move to the night.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-navigate__answer
+        text: I want to show the star right after they've read the hint!
+        waitFor: advance
+    - goto: kamishibai-authoring-navigate__feature
+  kamishibai-authoring-navigate__feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Make a kamishibai: Join the scenes
+          2 What it does
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-navigate__capability
+        text: Join the night scene to the script, so the star and the answer appear after the daytime hint.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-navigate__feature-0
+        text: There's a purple find and an orange find. Do I use both?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-navigate__feature-1
+        text:
+          - Yes. The purple "
+          - span:
+              text: scene find
+              style: keyword
+          - '" is a frame that holds what you show at night.'
+        figure:
+          asset: figure_kamishibai_authoring_navigate
+          alt: The day script ends with a block that goes to scene find, and an arrow leads to the night script.
+          caption: '"go to scene" leads to the next scene'
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-navigate__feature-2
+        text: 'The orange "go to scene find" is the signal that says: go on to the night from here.'
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-navigate__how
+        text: Purple is the place to go, and orange is the signal. Which do I join first?
+        waitFor: advance
+    - goto: kamishibai-authoring-navigate__practice
+  kamishibai-authoring-navigate__practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Make a kamishibai: Join the scenes
+          3 Try it
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-navigate__prepare
+        point: panel.code
+        text: Check where "Code" is. You'll be working in the practice project. Open "Code" for its "Stage", scroll down, and look for the purple "scene find".
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-navigate__practice-2
+        text: First, fit the orange "go to scene find" inside the greet frame, right under the day line. Grab it by its words.
+        figure:
+          asset: result_navigate_practice_2
+          alt: Inside the "scene greet" frame, the orange "go to scene find" is joined right under the line block and outlined in red.
+          caption: '"go to scene find" goes at the very bottom, inside the greet frame'
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-navigate__practice-0
+        text: Next, grab the words "scene find" and move the whole night scene. Join it outside the greet frame, right under its bottom edge.
+        figure:
+          asset: result_navigate_practice_0
+          alt: The "scene find" frame is joined under the purple "scene greet" frame, and their left edges line up. The find frame is outlined in red.
+          caption: "After joining: the left edges of the two purple frames line up"
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-navigate__practice-1
+        text: Two purple frames, one above the other! Inside find, it goes Night, Pura's entrance, then the line.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-navigate__edit-night-line
+        text: Now the night line. Inside find, click the white slot that starts with "You found the star!".
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-navigate__night-line
+        text: The "Edit text" screen opened. I'll delete the old line and write "I found a pink star at the top right!". I'll match the color to my own star.
+        figure:
+          asset: result_navigate_night_line
+          alt: The "Edit text" screen. The text box says "I found a pink star at the top right!". "Save" at the bottom right is outlined in red.
+          caption: The line rewritten on the "Edit text" screen
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-navigate__save-night-line
+        text: Click "Save" at the bottom right. Did the screen close, and are your new words in the white slot? This only sets the line. You'll save the whole project in unit 6.
+        figure:
+          asset: result_navigate_save_night_line
+          alt: The slot for the line inside "scene find" now shows the beginning of "I found a pink star at the top right!". It is outlined in red.
+          caption: "After saving: the new words show in the white slot"
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-navigate__replay
+        text: Click the green flag, then "Start Kamishibai". Wait for the day line to finish, without pressing any keys.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-navigate__practice-3
+        text: After the daytime hint, it turned to night! There's the star in the color I chose, and the line with the answer.
+        figure:
+          asset: result_navigate_practice_3
+          alt: 'At the top, the day scene: Pura gives the hint. At the bottom, the night scene: a pink star at the top right, and Pura says "I found a pink star at the top right!".'
+          caption: After the daytime hint, night comes with the star you painted
+        waitFor: advance
+    - goto: kamishibai-authoring-navigate__more
+  kamishibai-authoring-navigate__more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Make a kamishibai: Join the scenes
+          4 More
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-navigate__question
+        text: |-
+          Where do you put the signal to move to the night?
+          A: Before the day line
+          B: After the day line
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-navigate__explanation
+        text: B. Show the hint first, then go on to the night.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-navigate__caution-0
+        text: If it doesn't turn to night, check that the purple frames are joined, and that the orange block goes to find.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-navigate__caution-1
+        text: I'll try it again from the green flag. If it starts by day, I've got it!
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-navigate__takeaway
+        text: Unit 5 is an extra, where you try a guide for the search box. To save first, go on to unit 6.
+        waitFor: advance
+    - goto: kamishibai-authoring-guide__motivation
+  kamishibai-authoring-guide__motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Make a kamishibai: Guide people around the editor
+          1 Motivation
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-guide__want
+        text: I could say in words where the star is. Can I point at the editor's search box too? If only I had a pointer stick.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-guide__clarify
+        text: You can. Let's look at the place it points to, and the signal to go on.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-guide__answer
+        text: Do I add something to my star story too?
+        waitFor: advance
+    - goto: kamishibai-authoring-guide__feature
+  kamishibai-authoring-guide__feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Make a kamishibai: Guide people around the editor
+          2 What it does
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-guide__capability
+        text: This unit is an extra. In the search example, work out which action the guide waits for. Your star story stays as it is.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-guide__feature-0
+        text: What do we use for this?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-guide__feature-1
+        text:
+          - span:
+              text: Editor Guide
+              style: keyword
+          - ". You call it with "
+          - span:
+              text: the name of the place you want to point to
+              style: keyword
+          - .
+        figure:
+          asset: figure_kamishibai_authoring_guide
+          alt: On the left, Pura speaks on the project's stage. On the right, a guide outlines the search box in the editor.
+          caption: There are two places to guide people
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-guide__feature-2
+        text: For example, project.search points to the search box. You can make the story wait until someone clicks it.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-guide__how
+        text: I want to see a guide actually appear.
+        waitFor: advance
+    - goto: kamishibai-authoring-guide__practice
+  kamishibai-authoring-guide__practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Make a kamishibai: Guide people around the editor
+          3 Try it
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-guide__prepare
+        point: tutorial.references
+        text: You can find the lesson's references here. Leave the practice project with your star story open, and open "the search example" from the course page. You only need to read it.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-guide__practice-0
+        text: In the star sprite, look for "when a key pressed". Where does it point, and which action does it wait for?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-guide__practice-1
+        text: project.search is the search box, and click means a click. What happened goes into the variable "guide result".
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-guide__practice-2
+        text: To really try it, click "Edit a copy" in the example. In the copy, click the a script, and a guide appears at the search box.
+        figure:
+          asset: result_guide_practice_2
+          alt: The search box at the top is outlined, and just below it a guide says "Click the search box at the top of the editor, which searches the whole project."
+          caption: "After clicking the a script: a guide points to the search box"
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-guide__practice-3
+        text: The guide closes when you click the search box. You can also go on after just reading the example, without making a copy.
+        waitFor: advance
+    - goto: kamishibai-authoring-guide__more
+  kamishibai-authoring-guide__more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Make a kamishibai: Guide people around the editor
+          4 More
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-guide__question
+        text: |-
+          What is the guide waiting for?
+          A: A click on the search box
+          B: The right search result
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-guide__explanation
+        text: A. The guide closes once you click the search box.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-guide__caution-0
+        text: The search box is at the top of the editor, once you've opened a copy. It doesn't appear in the conversation or in view-only mode.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-guide__caution-1
+        text: Even if they clicked it, whether they found the block they wanted is something to check for yourself.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-guide__caution-2
+        text: If you share a project that uses Guide, check that a Plus Editor that supports it, and the place it points to, are available.
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-guide__takeaway
+        text: Back to the tab with my star story, to save it!
+        waitFor: advance
+    - goto: kamishibai-authoring-finish__motivation
+  kamishibai-authoring-finish__motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Make a kamishibai: Save it and open it again
+          1 Motivation
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-finish__want
+        text: It's done! I want to show my friends too. Which file do I give them? I can't just hand over my whole lunch box.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-finish__clarify
+        text: Give the kamishibai you made a name, and save it.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-finish__answer
+        text: So I can tell it apart from the practice project I opened first.
+        waitFor: advance
+    - goto: kamishibai-authoring-finish__feature
+  kamishibai-authoring-finish__feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Make a kamishibai: Save it and open it again
+          2 What it does
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-finish__capability
+        text: Save your kamishibai as an SB3 file. Open it again and check the lines, the star's color and the order of the scenes.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-finish__feature-0
+        text: What's in an SB3?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-finish__feature-1
+        text:
+          - "For this project, it's one file that holds "
+          - span:
+              text: the script blocks, the day and night backdrops, and Pura's picture
+              style: keyword
+          - .
+        figure:
+          asset: figure_kamishibai_authoring_finish
+          alt: "Three steps: save the project as an SB3 file, open it again, and play it with the green flag."
+          caption: Save it, then open it again to check
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-finish__feature-2
+        text: Open it again, and check that the hint you wrote appears and that the star is your color.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-finish__how
+        text: Which tab do I save from?
+        waitFor: advance
+    - goto: kamishibai-authoring-finish__practice
+  kamishibai-authoring-finish__practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Make a kamishibai: Save it and open it again
+          3 Try it
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-finish__prepare
+        point: panel.code
+        text: Check where "Code" is. You'll be working in the practice project, so go back to the tab where you built your story. In the Stage's code, are greet and find one above the other?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-finish__practice-0
+        text: In "File", choose "Save Project". When you see the box for the name, write "My star".
+        figure:
+          asset: result_finish_practice_0
+          alt: The "Save Project" screen. The name box says "My star" and is outlined in red. "SB3 file" is selected as the place to save.
+          caption: 'Saving: "My star" as the name, "SB3 file" as the place'
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-finish__practice-1
+        text: I choose "SB3 file" as the place to save, and save it. I'll remember the folder and the file name too.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-finish__practice-2
+        text: Open Plus Editor in a new tab. Choose "File", then "Open SB3 File…", and pick the "My star.sb3" you just saved.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-finish__opened-tab
+        text: If the first screen hasn't changed but another tab has opened, I should look there.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-finish__confirm-project
+        text: If you're asked about extensions, check what they are and who made them, and turn them on only if you trust them. Is your project's name at the top left?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-finish__missing-flag
+        text: It says "My star"! But I can't find the green flag.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-finish__open-run-view
+        text: Click the ▾ at the right end of "Open run view" at the top, and choose "Show in the drawer". The run view opens on the right. If another window opens instead, the green flag is at its top left.
+        figure:
+          asset: result_finish_open_run_view
+          alt: The ▾ at the right end of "Open run view" and "Show in the drawer" in the menu are outlined in red.
+          caption: 'The menu under ▾: choose "Show in the drawer"'
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-finish__practice-3
+        text: Green flag, then "Start Kamishibai". My hint appeared by day! The star's color and the answer at night are right too.
+        waitFor: advance
+    - goto: kamishibai-authoring-finish__more
+  kamishibai-authoring-finish__more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Make a kamishibai: Save it and open it again
+          4 More
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-finish__question
+        text: |-
+          Before you give it to a friend, what do you open and try?
+          A: The practice project you started with
+          B: The SB3 file you saved
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-finish__explanation
+        text: B. Open the file you're going to give, and play it to the end yourself.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: kamishibai-authoring-finish__caution-0
+        text: If you see an old line, check the name of the file you opened and when it was saved. Keep the tab you edited open until you've finished checking.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-finish__caution-1
+        text: "I'll tell my friends too: \"Open the project in Plus Editor. If you don't see the flag, click the ▾ at the right end of 'Open run view' and choose 'Show in the drawer'. Then click the green flag, and Start Kamishibai.\""
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: kamishibai-authoring-finish__takeaway
+        text: All done! Next, I'll repaint the star as a moon, and change the hint and the answer too.
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+  result_plan_practice_2:
+    kind: image
+    file: lessons/figures/results/plan-practice-2.svg
+    delivery: embedded
+  result_plan_trust:
+    kind: image
+    file: lessons/figures/results/plan-trust.svg
+    delivery: embedded
+  figure_kamishibai_authoring_plan:
+    kind: image
+    file: lessons/figures/plan.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_kamishibai_authoring_screen:
+    kind: image
+    file: lessons/figures/screen.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  result_scene_practice_3:
+    kind: image
+    file: lessons/figures/results/scene-practice-3.svg
+    delivery: embedded
+  result_scene_play:
+    kind: image
+    file: lessons/figures/results/scene-play.svg
+    delivery: embedded
+  result_scene_practice_2:
+    kind: image
+    file: lessons/figures/results/scene-practice-2.svg
+    delivery: embedded
+  result_scene_practice_1:
+    kind: image
+    file: lessons/figures/results/scene-practice-1.svg
+    delivery: embedded
+  result_scene_practice_0:
+    kind: image
+    file: lessons/figures/results/scene-practice-0.svg
+    delivery: embedded
+  figure_kamishibai_authoring_scene:
+    kind: image
+    file: lessons/figures/scene.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  result_assets_practice_2:
+    kind: image
+    file: lessons/figures/results/assets-practice-2.svg
+    delivery: embedded
+  result_assets_practice_1:
+    kind: image
+    file: lessons/figures/results/assets-practice-1.svg
+    delivery: embedded
+  result_assets_practice_0:
+    kind: image
+    file: lessons/figures/results/assets-practice-0.svg
+    delivery: embedded
+  figure_kamishibai_authoring_assets:
+    kind: image
+    file: lessons/figures/assets.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  result_navigate_practice_3:
+    kind: image
+    file: lessons/figures/results/navigate-practice-3.svg
+    delivery: embedded
+  result_navigate_save_night_line:
+    kind: image
+    file: lessons/figures/results/navigate-save-night-line.svg
+    delivery: embedded
+  result_navigate_night_line:
+    kind: image
+    file: lessons/figures/results/navigate-night-line.svg
+    delivery: embedded
+  result_navigate_practice_2:
+    kind: image
+    file: lessons/figures/results/navigate-practice-2.svg
+    delivery: embedded
+  result_navigate_practice_0:
+    kind: image
+    file: lessons/figures/results/navigate-practice-0.svg
+    delivery: embedded
+  figure_kamishibai_authoring_navigate:
+    kind: image
+    file: lessons/figures/navigate.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  result_guide_practice_2:
+    kind: image
+    file: lessons/figures/results/guide-practice-2.svg
+    delivery: embedded
+  figure_kamishibai_authoring_guide:
+    kind: image
+    file: lessons/figures/guide.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  result_finish_open_run_view:
+    kind: image
+    file: lessons/figures/results/finish-open-run-view.svg
+    delivery: embedded
+  result_finish_practice_0:
+    kind: image
+    file: lessons/figures/results/finish-practice-0.svg
+    delivery: embedded
+  figure_kamishibai_authoring_finish:
+    kind: image
+    file: lessons/figures/finish.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

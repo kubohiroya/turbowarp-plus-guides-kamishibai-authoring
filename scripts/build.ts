@@ -6,5 +6,5 @@ await buildIllustrations(new URL('../', import.meta.url).pathname);
 // The first-story exercise is derived from the starter, including its pinned runtime reference.
 await import('./build-starter.ts');
 await import('./build-talk-lessons.ts');
-const {buildDslLessons} = await import('./build-dsl-lessons.ts');
-await buildDslLessons();
+const {buildAll} = await import('./build-dsl-lessons.ts');
+await buildAll();

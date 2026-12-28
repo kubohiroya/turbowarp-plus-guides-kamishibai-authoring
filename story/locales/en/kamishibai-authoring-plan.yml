@@ -1,0 +1,162 @@
+# kamishibai-authoring-plan の英訳。lines は台本の anchor、ja は原文です。
+# 原文を直したら、訳を見直してから ja も同じ文に直します（それまでビルドが止まります）。
+strings:
+  - ja: 紙芝居をつくる：場面を二つ考える
+    en: "Make a kamishibai: Plan two scenes"
+  - ja: 昼に星のヒントを出し、夜に答えを見せる紙芝居を作ります。まず練習用の台本を開きましょう。
+    en: Make a picture story that gives a hint about a star by day and shows the answer at night. First, open the practice script.
+  - ja: 練習作品をダウンロード
+    en: Download the practice project
+lines:
+  want:
+    ja: 紙芝居を作るのは初めて。ぼくにもできるかな？
+    en: I've never made a kamishibai before. Can I do it?
+  clarify:
+    ja: うん！　絵を一枚ずつ見せながら、お話をするんだ。最後に何を見せたい？
+    en: Sure! You tell a story while showing pictures one at a time. What do you want to show at the end?
+  answer:
+    ja: 夜空の星！　昼のうちにどこを見ればいいか、ヒントを出したいな。
+    en: A star in the night sky! During the day, I want to give a hint about where to look.
+  capability:
+    ja: 昼に星のヒントを出し、夜に答えを見せる紙芝居を作ります。まず練習用の台本を開きましょう。
+    en: Make a picture story that gives a hint about a star by day and shows the answer at night. First, open the practice script.
+  feature-0:
+    ja: 絵が昼から夜に変わるところで、お話を区切るんだね。
+    en: So the story is split where the picture changes from day to night.
+  feature-1:
+    ja: そう。一つの場面を「シーン」と呼ぶよ。昼の名前は greet、夜の名前は find にしよう。
+    en:
+      - Right. One part of the story is called a "
+      - span:
+          text: scene
+          style: keyword
+      - "\". Let's name the day scene "
+      - span:
+          text: greet
+          style: keyword
+      - " and the night scene "
+      - span:
+          text: find
+          style: keyword
+      - .
+    figure:
+      alt:
+        ja: 昼の場面でプラが右上を見てねと話し、次の夜の場面で星が見つかる。
+        en: In the day scene Pura says "Look at the top right". In the night scene that follows, the star is found.
+      caption:
+        ja: 紙芝居は場面の絵を順番に見せる
+        en: A kamishibai shows the picture for each scene in turn
+  feature-2:
+    ja: どんな絵を見せて、だれが何を言うか。これを順番に並べたものが台本だよ。
+    en: Which picture do you show, and who says what? Put those in order and you have a script.
+  how:
+    ja: 昼はプラが「右上を見てね」。夜は「星を見つけた！」。どこに書けばいい？
+    en: By day, Pura says "Look at the top right". At night, "I found the star!". Where do I write that?
+  prepare:
+    ja: ここが「コード」の場所だよ。この会話の画面は残しておこう。別の作品を開く前に、作りかけのものは保存してね。
+    en: This is where "Code" is. Keep this conversation open. Before you open another project, save anything you're still working on.
+  practice-0:
+    ja: 画面を見てみよう。ぼくたちの会話と、ブロックが並ぶ「練習作品」の二つがあるよ。練習作品が見えないときは、講座のページで「練習作品を開く」を押してね。
+    en: "Look at the screen. There are two things: our conversation, and the practice project with its blocks. If you can't see the practice project, click \"Open the practice project\" on the course page."
+    figure:
+      alt:
+        ja: パソコンの画面の図。広いところがブロックを動かす練習作品、横の細いところがプラとモコの会話。
+        en: A computer screen. The large area is the practice project, where you move blocks. The narrow area at the side is the conversation with Pura and Moko.
+      caption:
+        ja: 会話を聞いて、練習作品で作る
+        en: Listen to the conversation, build in the practice project
+  practice-1:
+    ja: ここがぼくの作業場所だね。次の単元でも同じ練習作品を使うから、開いたままにしておくよ。
+    en: So this is my workspace. The next units use the same practice project, so I'll leave it open.
+  trust:
+    ja: 拡張の確認が出たら、名前と作った人を確かめてね。信頼できるときだけ有効にしよう。
+    en: If you're asked about extensions, check the name and who made it. Turn it on only if you trust it.
+    figure:
+      alt:
+        ja: "「確認: この作品は機能拡張を使います」の画面。拡張の名前と製作者が赤い枠で囲まれ、下に「実行しない」「機能拡張を個別に確認」「すべて有効にして実行」のボタンがある。"
+        en: The "This project wants to run extensions" screen. The extension's name and creator are outlined in red. Below are the buttons "Do not run", "Review each extension" and "Enable all and run".
+      caption:
+        ja: 拡張の確認：名前・製作者を見てから決める
+        en: "The extension check: look at the name and creator before you decide"
+  practice-2:
+    ja: 「ステージ」の「コード」を見よう。一番上の「紙芝居の設定」は用意してあるよ。その下、紫の「シーン greet」の中に青い「背景を Day にする」があれば準備完了！
+    en: Look at "Code" for the "Stage". The kamishibaiConfig script at the top is ready for you. Below it, if you can see the blue "set stage backdrop Day" inside the purple "scene greet", you're all set!
+    figure:
+      alt:
+        ja: 上に「紙芝居の設定」のかたまり、下に紫の「シーン greet」。その中の青い「背景を Day にする」が赤い枠で囲まれている。
+        en: The kamishibaiConfig script at the top, and the purple "scene greet" below it. The blue "set stage backdrop Day" inside is outlined in red.
+      caption:
+        ja: 準備ができた画面：「シーン greet」の中に「背景を Day にする」
+        en: 'Ready to go: "set stage backdrop Day" is inside "scene greet"'
+  practice-3:
+    ja: 下に離れたブロックもあるよ。次はこれをつないで、昼のプラに話してもらおう。
+    en: There are some loose blocks further down too. Next, I'll join them up so Pura can talk by day.
+  question:
+    ja: |-
+      最初にどこを編集する？
+      A　練習作品のステージ
+      B　講座のモコのコード
+      答えを考えてから次へ進もう。
+    en: |-
+      What do you edit first?
+      A: The Stage in the practice project
+      B: Moko's code in the lesson
+      Decide on your answer, then continue.
+  explanation:
+    ja: A。自分の物語は、練習作品の「ステージ」にあるよ。
+    en: A. Your story is on the "Stage" of the practice project.
+  caution-0:
+    ja: コードが空なら、左の一覧で「ステージ」を開こう。下の方にあるよ。
+    en: If the code area is empty, open "Stage" in the list on the left. It's near the bottom.
+  caution-1:
+    ja: 会話はお話を聞くところ。練習作品は自分で作るところだね。
+    en: The conversation is where I listen to the story. The practice project is where I make things.
+  why-script:
+    ja: プラの動きは、プラのところに書くと思ってた。どうして台本にまとめるの？
+    en: I thought Pura's moves would go in Pura's code. Why put them all in one script?
+  why-script-answer:
+    ja: お話の順番を、一か所で上から読めるからだよ。セリフを足したいときも、入れたい所にはさむだけなんだ。
+    en: Because then you can read the whole story in order, in one place. If you want another line, just slip it in where you want it.
+  takeaway:
+    ja: 昼はヒント、夜は答え。練習作品は開いたままで、第2単元ではプラに話してもらおう！
+    en: A hint by day, the answer at night. I'll leave the practice project open. In unit 2, Pura gets to talk!
+figures:
+  figures/plan.svg:
+    - ja: 紙芝居は場面の絵を順番に見せる
+      en: One picture for each scene
+    - ja: 昼　greet
+      en: "Day: greet"
+    - ja: 右上を見てね
+      en: Look top right
+    - ja: 夜　find
+      en: "Night: find"
+    - ja: 見つけた！
+      en: Found it!
+    - ja: ヒントを出す
+      en: Give a hint
+    - ja: 答えを見せる
+      en: Show the answer
+    - ja: 一つの場面を「シーン」と呼ぶ
+      en: Each part of the story is a "scene"
+  figures/screen.svg:
+    - ja: 会話を聞いて、練習作品で作る
+      en: Listen here, build there
+    - ja: 練習作品
+      en: Practice project
+    - ja: シーン greet
+      en: scene greet
+    - ja: 背景を昼に
+      en: backdrop Day
+    - ja: プラが話す
+      en: Pura speaks
+    - ja: 会話
+      en: Lesson
+    - ja: 自分で作るところ
+      en: Where you build
+    - ja: お話を聞くところ
+      en: Where you listen
+    - ja: 緑の旗と赤い停止ボタンは、練習作品を動かす
+      en: The green flag plays the practice project
+resultLabels:
+  - ja: 製作者
+    en: Creator

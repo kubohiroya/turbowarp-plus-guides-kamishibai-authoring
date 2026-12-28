@@ -106,7 +106,8 @@ function resolveText(node: any, variables: Record<string, any>): string {
 }
 
 /** Combine units for existing course URLs without creating menu/helper sprites. */
-export function combineCourse(course: any, lessons: any[]) {
+export function combineCourse(course: any, lessons: any[], heading = (unit: number, title: string, section: string) =>
+    `第${unit}単元　${title.split('：').at(-1)}　${section}`) {
     const first = lessons[0].document;
     const sharedAssets = (document: any) => Object.fromEntries(Object.entries(document.assets).filter(([, a]: any) => a.kind !== 'image'));
     const assets: Record<string, any> = structuredClone(sharedAssets(first));
@@ -134,7 +135,7 @@ export function combineCourse(course: any, lessons: any[]) {
         for (const [id, actions] of Object.entries(lesson.document.scenes) as any) {
             // The chat player looks up the section by its combined scene ID.
             const {title, ...sections} = lesson.document.variables;
-            variables[prefix + id + '_title'] = `第${index + 1}単元　${title.split('：').at(-1)}　${sections[id + '_title']}`;
+            variables[prefix + id + '_title'] = heading(index + 1, title, sections[id + '_title']);
             scenes[prefix + id] = actions.map((action: any) => {
                 const copy = structuredClone(action);
                 // The whole course stays under the YAML node limit by fixing each heading to its text.

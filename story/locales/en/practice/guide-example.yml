@@ -1,0 +1,30 @@
+# 第5単元「検索の見本」（exercises/talk/practice.ts）の英訳。
+strings:
+  - ja: 場面
+    en: scene
+  - ja: 案内結果
+    en: guide result
+  - ja: 未実行
+    en: not run
+  - ja: 場面を見せる %s %s
+    en: show scene %s %s
+  - ja: '["名前","セリフ"]'
+    en: '["name","line"]'
+  - ja: 名前
+    en: name
+  - ja: セリフ
+    en: line
+  - ja: '["greet","こんにちは"]'
+    en: '["greet","Hello"]'
+  - ja: こんにちは。次の場面で星を探そう。
+    en: Hello. Let's look for the star in the next scene.
+  - ja: 星を見つけたね。Gのかたまりで最初へ戻れるよ。
+    en: You found the star. Run the G script to go back to the start.
+  - ja: エディタ上部の作品全体からのキーワード検索欄をクリックしてください。
+    en: Click the search box at the top of the editor, which searches the whole project.
+  - ja: GとHは場面・セリフ・戻り方を試す標準ブロックの実行例です。Aは実際のGuideブロックです。星の紙芝居は、講座一覧の「練習作品を開く」から別のタブで作ります。
+    en: 'G and H are examples in standard blocks: scenes, lines and going back. A is a real Guide block. You make the star story in a separate tab, opened with "Open the practice project" on the course page.'
+  - ja: 星
+    en: star
+  - ja: 夜空
+    en: night sky

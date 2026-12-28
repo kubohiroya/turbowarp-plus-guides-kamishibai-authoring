@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "course": "kamishibai-authoring",
+  "app": {
+    "version": "4.0.124",
+    "baseSha256": "b10bc849b7f7c385a184e1eebc3ce777e1de787803cd106f836cb05bb681f4f6",
+    "runtimeSha256": "9fbb0695c5d720e959317eaf4503e23dc340f892d2afb3e986679f59c334c3f3",
+    "runtimeUrl": "https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-kamishibai-app@4.0.124/dist/builder/generated/dsl4-playback-runtime-extension.js",
+    "requiredCapability": "direct-story-start-v1"
+  },
+  "artifacts": [
+    {
+      "filename": "kamishibai-authoring-plan-4.0.sb3",
+      "bytes": 150938,
+      "sha256": "fbe08cb16e7e06b43f481f8a1bea5300647ebfcf76c8fe2d1cf80015ec672183",
+      "source": "docs/en/work/kamishibai-authoring-plan.k4.yml",
+      "sourceSha256": "0640592d11ed32eee0309cd920b681237214e48641c6a954a2b7b59819fbe28e",
+      "sections": 4,
+      "speeches": 21,
+      "targets": [
+        "Stage",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "kamishibai-authoring-scene-4.0.sb3",
+      "bytes": 176020,
+      "sha256": "6620e12617e55809e068f7a513cd8e20231140b65ced90c8d1c2921c2b2e261b",
+      "source": "docs/en/work/kamishibai-authoring-scene.k4.yml",
+      "sourceSha256": "2d0973f4db3b781879bebe1aac7ebd271656a746a5bed668552bb057ae9daa36",
+      "sections": 4,
+      "speeches": 20,
+      "targets": [
+        "Stage",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "kamishibai-authoring-assets-4.0.sb3",
+      "bytes": 131112,
+      "sha256": "04a444a899f8e8f352180b807b0ad44636217162f692afba8ca9bfde5b694c4c",
+      "source": "docs/en/work/kamishibai-authoring-assets.k4.yml",
+      "sourceSha256": "9f255eba0a169390248a0f6efa9aa651aeaaef8abc55278f83ad720eb0f91246",
+      "sections": 4,
+      "speeches": 18,
+      "targets": [
+        "Stage",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "kamishibai-authoring-navigate-4.0.sb3",
+      "bytes": 223016,
+      "sha256": "281478eeb863bcccd8ab56e8bcbf1e9d8f405f1690db4f598d1df1ef04586b57",
+      "source": "docs/en/work/kamishibai-authoring-navigate.k4.yml",
+      "sourceSha256": "2bed62780ec2340a4ea52774a69f035619c9bd2a3011a2dda914732c164134a9",
+      "sections": 4,
+      "speeches": 22,
+      "targets": [
+        "Stage",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "kamishibai-authoring-guide-4.0.sb3",
+      "bytes": 118415,
+      "sha256": "b7fbf6fd277b66d2325e8747423af894483e0f7e23cdf73f728bffa6e2fc1170",
+      "source": "docs/en/work/kamishibai-authoring-guide.k4.yml",
+      "sourceSha256": "4ed52f466ee78de815af613fa729dd4d0c6a1eee261c9077d5fdba6ffc192dfb",
+      "sections": 4,
+      "speeches": 19,
+      "targets": [
+        "Stage",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "kamishibai-authoring-finish-4.0.sb3",
+      "bytes": 103900,
+      "sha256": "b3356b78afdc5b4b5cb73bdb99576f4600fdfa64154aa2c3a7b17824d9110ba9",
+      "source": "docs/en/work/kamishibai-authoring-finish.k4.yml",
+      "sourceSha256": "6936466e9904b1f7b914c8b8220c7486ae233e5c1c977afa66b9c4d5e02756b8",
+      "sections": 4,
+      "speeches": 22,
+      "targets": [
+        "Stage",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "kamishibai-authoring-4.0.sb3",
+      "bytes": 508753,
+      "sha256": "d4cff6fdec196fd9aedc6ae24034000b972e96fdf1900da7a8ecd3c19a9541c3",
+      "source": "docs/en/work/kamishibai-authoring.k4.yml",
+      "sourceSha256": "09b63c8581c9a8e6ddd062a01516af86e682c42156d663acc2b406087346ed6b",
+      "sections": 24,
+      "speeches": 122,
+      "targets": [
+        "Stage",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    }
+  ]
+}

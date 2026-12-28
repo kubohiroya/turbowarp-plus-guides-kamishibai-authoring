@@ -5,6 +5,7 @@ import {readFile, readdir} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {strFromU8, unzipSync} from 'fflate';
+import {readLocales} from '@kubohiroya/turbowarp-plus-guides-template/src/i18n.mjs';
 import {projectRoot, readAppRelease} from './app-dependency.ts';
 import {blockUnits} from './block-lessons.ts';
 import {runtimeReference} from './kamishibai-loader.ts';
@@ -79,6 +80,9 @@ async function verifyCourse() {
         expected.set('blocks/' + id + '.sb3', authoring);
         expected.set('blocks/' + id + '-talk-4.0.sb3', playback);
     }
+    // Units 1-6 are translated; units 7-25 are Japanese only.
+    const translated = [...expected].filter(([name]) => name.startsWith('work/'));
+    for (const locale of await readLocales(projectRoot)) for (const [name, spec] of translated) expected.set(locale + '/' + name, spec);
     const docs = path.join(projectRoot, 'docs');
     const files = (await readdir(docs, {recursive: true})).filter(name => /\.sb3$/i.test(name));
     assert.deepEqual(files.map(name => name.split(path.sep).join('/')).sort(), [...expected.keys()].sort());

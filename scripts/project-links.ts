@@ -3,10 +3,10 @@ export type ProjectMode = 'play' | 'view' | 'edit';
 
 const labels = {play: '再生専用', view: '閲覧専用', edit: '編集可能'};
 
-export function projectHref(root: string, file: string, mode: ProjectMode, tutorial?: string) {
+export function projectHref(root: string, file: string, mode: ProjectMode, tutorial?: string, lang = 'ja') {
     const url = new URL('https://kubohiroya.github.io/turbowarp-plus-editor/editor.html');
     const set = (key: string, value: string) => url.searchParams.set(key, value);
-    set('lang', 'ja');
+    set('lang', lang);
     set('mode', mode);
     if (mode === 'edit') set('screen', 'editor');
     if (mode === 'play') {

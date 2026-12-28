@@ -1,0 +1,360 @@
+# Make a kamishibai: Save it and open it again
+# Generated from the Japanese source story/lessons/kamishibai-authoring-finish.k4.yml and story/locales/en/kamishibai-authoring-finish.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: "Make a kamishibai: Save it and open it again"
+  summary: Save your kamishibai as an SB3 file. Open it again and check the lines, the star's color and the order of the scenes.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Try it
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: It's done! I want to show my friends too. Which file do I give them? I can't just hand over my whole lunch box.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: Give the kamishibai you made a name, and save it.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: So I can tell it apart from the practice project I opened first.
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text: Save your kamishibai as an SB3 file. Open it again and check the lines, the star's color and the order of the scenes.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: feature-0
+        text: What's in an SB3?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-1
+        text:
+          - "For this project, it's one file that holds "
+          - span:
+              text: the script blocks, the day and night backdrops, and Pura's picture
+              style: keyword
+          - .
+        figure:
+          asset: figure_kamishibai_authoring_finish
+          alt: "Three steps: save the project as an SB3 file, open it again, and play it with the green flag."
+          caption: Save it, then open it again to check
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-2
+        text: Open it again, and check that the hint you wrote appears and that the star is your color.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: Which tab do I save from?
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point: panel.code
+        text: Check where "Code" is. You'll be working in the practice project, so go back to the tab where you built your story. In the Stage's code, are greet and find one above the other?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-0
+        text: In "File", choose "Save Project". When you see the box for the name, write "My star".
+        figure:
+          asset: result_finish_practice_0
+          alt: The "Save Project" screen. The name box says "My star" and is outlined in red. "SB3 file" is selected as the place to save.
+          caption: 'Saving: "My star" as the name, "SB3 file" as the place'
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-1
+        text: I choose "SB3 file" as the place to save, and save it. I'll remember the folder and the file name too.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-2
+        text: Open Plus Editor in a new tab. Choose "File", then "Open SB3 File…", and pick the "My star.sb3" you just saved.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: opened-tab
+        text: If the first screen hasn't changed but another tab has opened, I should look there.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: confirm-project
+        text: If you're asked about extensions, check what they are and who made them, and turn them on only if you trust them. Is your project's name at the top left?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: missing-flag
+        text: It says "My star"! But I can't find the green flag.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: open-run-view
+        text: Click the ▾ at the right end of "Open run view" at the top, and choose "Show in the drawer". The run view opens on the right. If another window opens instead, the green flag is at its top left.
+        figure:
+          asset: result_finish_open_run_view
+          alt: The ▾ at the right end of "Open run view" and "Show in the drawer" in the menu are outlined in red.
+          caption: 'The menu under ▾: choose "Show in the drawer"'
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-3
+        text: Green flag, then "Start Kamishibai". My hint appeared by day! The star's color and the answer at night are right too.
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: question
+        text: |-
+          Before you give it to a friend, what do you open and try?
+          A: The practice project you started with
+          B: The SB3 file you saved
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: explanation
+        text: B. Open the file you're going to give, and play it to the end yourself.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: caution-0
+        text: If you see an old line, check the name of the file you opened and when it was saved. Keep the tab you edited open until you've finished checking.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: caution-1
+        text: "I'll tell my friends too: \"Open the project in Plus Editor. If you don't see the flag, click the ▾ at the right end of 'Open run view' and choose 'Show in the drawer'. Then click the green flag, and Start Kamishibai.\""
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: takeaway
+        text: All done! Next, I'll repaint the star as a moon, and change the hint and the answer too.
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_finish_open_run_view:
+    kind: image
+    file: figures/results/finish-open-run-view.svg
+    delivery: embedded
+  result_finish_practice_0:
+    kind: image
+    file: figures/results/finish-practice-0.svg
+    delivery: embedded
+  figure_kamishibai_authoring_finish:
+    kind: image
+    file: figures/finish.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

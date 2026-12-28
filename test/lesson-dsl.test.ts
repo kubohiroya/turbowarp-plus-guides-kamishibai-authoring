@@ -332,14 +332,14 @@ test('every Kamishibai SB3 references the pinned App release without carrying it
             filter: entry => entry.name === 'project.json'
         });
         const project = JSON.parse(strFromU8(archive['project.json']));
-        if (name === 'work/guide-example.sb3') {
+        if (name.endsWith('work/guide-example.sb3')) {
             assert.deepEqual(project.extensions, ['kubohiroyaeditorguide']);
             continue;
         }
         assert.equal(project.extensionURLs?.kubohiroyakamishibai4, undefined);
         const spec = project.turboWarpPlus.extensions.find((entry: any) => entry.id === 'kubohiroyakamishibai4');
         assert.equal(spec.source.type, 'remote-cacheable');
-        if (!name.endsWith('-4.0.sb3') || name === 'work/starter-4.0.sb3') {
+        if (!name.endsWith('-4.0.sb3') || name.endsWith('work/starter-4.0.sb3')) {
             assert.equal(spec.sha256, sha(authored), name);
             assert.ok(spec.source.url.endsWith('/dist/extensions/kubohiroyakamishibai4/authored.js'));
         }

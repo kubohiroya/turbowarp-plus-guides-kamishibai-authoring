@@ -36,6 +36,7 @@ jobs:
         run: |
           npm run check:talk
           npm run check:dsl
+          npm run check:locales
           npm run test:runtimes
       - name: Verify the checked-in SB3 and generated sources
         run: |
