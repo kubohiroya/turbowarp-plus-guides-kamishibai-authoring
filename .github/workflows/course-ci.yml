@@ -16,6 +16,8 @@ concurrency:
 
 jobs:
   verify-course:
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact_id }}
     name: Verify generated course
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -50,21 +52,19 @@ jobs:
       - name: Check headings after following expanded chapter links
         run: npm run check:chapter-scroll
       - run: npm run check:launch
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        id: upload
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: docs
 
   deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: verify-course
-    runs-on: ubuntu-24.04
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     permissions:
       pages: write
       id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/deploy-pages@v5
-        id: deployment
+    uses: kubohiroya/turbowarp-plus-guides-template/.github/workflows/pages-deploy.yml@2aff183e03012c068f50f647764d8f50053919fe
+    with:
+      artifact_id: ${{ needs.verify-course.outputs.artifact_id }}
