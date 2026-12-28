@@ -18,6 +18,7 @@
 <details><summary>Open SB3 files yourself</summary><p>Download <a href="macro-talk-4.0.sb3" download>the conversation</a> and <a href="macro.sb3" download>the practice project</a>. Open the conversation in <a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;mode=play">play-only mode</a>. For the practice project, use "File", then "Open SB3 File…" in <a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en">Plus Editor</a>. If a new tab opens, go to that tab.</p></details>
 <p><a href="#try">Steps for the practice project</a> · <a href="#check">Answers and hints</a></p></article>
 <section><h2>How does it work?</h2><p>In unit 7 you split off the night scene. This time, you gather steps that appear both by day and by night, &quot;come on and speak&quot;, into one macro, and use it with different words.</p>
+
 <div class="line moko" id="block-macro--motivation-1"><img width="54" height="50" alt="Moko" src="../../talk-lessons/assets/moko-think.svg"><p>Pura comes on, then Pura speaks. Do I line up the same blocks for day and for night?<small class="terms">Glossary: <a href="../glossary.html#term-block">block</a></small></p></div>
 <div class="line pura" id="block-macro--motivation-2"><img width="54" height="50" alt="Pura" src="../../talk-lessons/assets/pura-explain.svg"><p>If you give those steps a name, you can use them wherever you need them, as many times as you like. That's a &quot;macro&quot;.<small class="terms">Glossary: <a href="../glossary.html#term-macro">macro</a></small></p></div>
 <div class="line moko" id="block-macro--motivation-3"><img width="54" height="50" alt="Moko" src="../../talk-lessons/assets/moko-think.svg"><p>I want different words at night, though. How do I do that?</p></div>
@@ -33,6 +34,8 @@
 <p>JSON is a way to write names paired with what they contain. In <code>{"title":"Star hill"}</code>, title is the name and Star hill is what it contains. When you use an example, copy the brackets and the straight double quotes too.</p>
 
 <ol><li>Watch the different lines by day and by night. Then stop it, and select the arguments slot of &quot;include macro call&quot; in find.</li><li>Paste &quot;Arguments for the night&quot; below over the whole slot. Play it, and check that only the night says &quot;It's the first star!&quot;.</li><li>Next, change seconds in &quot;macro call&quot; at the top from 3 to 5. It worked if both day and night last 5 seconds.</li></ol>
+
+
 <div class="example"><h3 id="sample-0">Arguments for the night (the white slot of &quot;include macro call&quot; in find)</h3><pre><code>{&quot;line&quot;:&quot;It's the first star!&quot;}</code></pre></div>
 <div class="example"><h3 id="sample-1">Example contents (the white slot of &quot;macro call&quot;, outside the scenes)</h3><pre><code>{&quot;params&quot;:{&quot;line&quot;:&quot;string&quot;},&quot;actions&quot;:[{&quot;Pura.show&quot;:{&quot;skin&quot;:&quot;PuraIdle&quot;,&quot;x&quot;:-100,&quot;y&quot;:-85,&quot;scale&quot;:15}},{&quot;Pura.say&quot;:{&quot;text&quot;:{&quot;param&quot;:&quot;line&quot;},&quot;seconds&quot;:5}}]}</code></pre></div>
 

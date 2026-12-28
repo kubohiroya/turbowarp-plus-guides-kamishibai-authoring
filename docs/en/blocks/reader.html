@@ -18,6 +18,7 @@
 <details><summary>Open SB3 files yourself</summary><p>Download <a href="reader-talk-4.0.sb3" download>the conversation</a> and <a href="reader.sb3" download>the practice project</a>. Open the conversation in <a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;mode=play">play-only mode</a>. For the practice project, use "File", then "Open SB3 File…" in <a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en">Plus Editor</a>. If a new tab opens, go to that tab.</p></details>
 <p><a href="#try">Steps for the practice project</a> · <a href="#check">Answers and hints</a></p></article>
 <section><h2>How does it work?</h2><p>The buttons in unit 14 decided where to go. Here, a click is a signal that says &quot;I've read it&quot;. The story stays on the same path.</p>
+
 <div class="line moko" id="block-reader--motivation-1"><img width="54" height="50" alt="Moko" src="../../talk-lessons/assets/moko-think.svg"><p>The next scene came before I'd finished reading the hint. I want to read slowly.</p></div>
 <div class="line pura" id="block-reader--motivation-2"><img width="54" height="50" alt="Pura" src="../../talk-lessons/assets/pura-explain.svg"><p>Let's stop for a moment at an important line. Pura waits until the reader gives the signal to go on.</p></div>
 <figure><a href="figures/blocks-page-reader.svg"><img src="figures/blocks-page-reader.svg" width="899" height="1117" loading="lazy" alt="In greet, compare &quot;say spec&quot; with the block below it that speaks for 2 seconds. The first white slot says how to go on."></a><figcaption>In greet, compare &quot;say spec&quot; with the block below it that speaks for 2 seconds. The first white slot says how to go on. Click the picture to enlarge it.</figcaption></figure>
@@ -30,6 +31,8 @@
 <p>JSON is a way to write names paired with what they contain. In <code>{"title":"Star hill"}</code>, title is the name and Star hill is what it contains. When you use an example, copy the brackets and the straight double quotes too.</p>
 
 <ol><li>In the practice project, look at the stage, here. Start the practice project. When &quot;Go on when you're ready&quot; appears, wait 5 seconds without clicking anything.</li><li>If the words are still there after 5 seconds, click the sky in the run view just once, and let go. &quot;Look at the night sky&quot; appears, and about 2 seconds later it's night. Then stop it.</li><li>Put &quot;A line that waits&quot; from the unit's page into the first &quot;say spec&quot;, and change the 2 seconds in the block below it to 5.</li><li>Start again, and check that it waits with the new words. Click the sky once. It worked if you can read the hint for 5 seconds this time.</li></ol>
+
+
 <div class="example"><h3 id="sample-0">A line that waits</h3><pre><code>{&quot;text&quot;:&quot;Click the sky when you're ready&quot;,&quot;waitFor&quot;:&quot;advance&quot;}</code></pre></div>
 
 
