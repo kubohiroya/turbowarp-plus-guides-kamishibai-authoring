@@ -370,7 +370,7 @@ scenes:
         styles:
           - moko
         anchor: kamishibai-authoring-scene__feature-0
-        text: 緑色のブロックが二つあるね。長い方の Pura って？
+        text: 緑色のブロックが二つあるね。縦に長い方の Pura って？
         waitFor: advance
     - Pura.say:
         styles:
@@ -397,7 +397,7 @@ scenes:
         styles:
           - moko
         anchor: kamishibai-authoring-scene__feature-3
-        text: 長い方でプラを出して、短い方でしゃべらせるんだ。
+        text: 縦に長い方でプラを出して、もう一つでしゃべらせるんだ。
         waitFor: advance
     - Moko.say:
         styles:
@@ -439,7 +439,7 @@ scenes:
         styles:
           - pura
         anchor: kamishibai-authoring-scene__practice-0
-        text: 長い「登場人物 Pura を…」の文字の所をつかんで（左の絵の所ではつかめないよ）、紫の枠の内側、青い Day のすぐ下に重ねて離そう。
+        text: 縦に長い「登場人物 Pura を…」の文字の所をつかんで（左の絵の所ではつかめないよ）、紫の枠の内側、青い Day のすぐ下に重ねて離そう。
         figure:
           asset: result_scene_practice_0
           alt: 紫の「シーン greet」の枠の内側で、「背景を Day にする」のすぐ下に「登場人物 Pura を…」がつながり、赤い枠で囲まれている。

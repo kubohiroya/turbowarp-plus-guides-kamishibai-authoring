@@ -20,7 +20,7 @@ export function splitLastScene(blocks: Record<string, any>, name: string) {
     blocks[blocks[scene].parent].next = null;
     blocks[scene].parent = 'splitHat';
     const label = [1, [10, name]];
-    blocks.splitHat = {...structuredClone(night), next: scene, inputs: {...structuredClone(night.inputs), LABEL: label}, y: night.y + 57 + 460};
+    blocks.splitHat = {...structuredClone(night), next: scene, inputs: {...structuredClone(night.inputs), LABEL: label}, y: night.y + 57 + 670};
     night.y += 57;
     const first = blocks[day.next];
     assert.ok(first.opcode.endsWith('__includeBlocks'));
