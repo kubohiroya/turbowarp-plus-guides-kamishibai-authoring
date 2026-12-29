@@ -19,8 +19,8 @@ lines:
     ja: 昼の場面にプラを登場させて、星を探すヒントを自分の言葉で書きます。
     en: Bring Pura into the day scene, and write a hint for finding the star in your own words.
   feature-0:
-    ja: 緑色のブロックが二つあるね。長い方の Pura って？
-    en: There are two green blocks. What's the Pura in the longer one?
+    ja: 緑色のブロックが二つあるね。縦に長い方の Pura って？
+    en: There are two green blocks. What's the Pura in the taller one?
   feature-1:
     ja: ぼくの名前だよ。PuraIdle は、ぼくの立ち姿の絵の名前なんだ。
     en:
@@ -40,8 +40,8 @@ lines:
     ja: 短い方の白い欄に、ぼくが言う言葉を書くよ。最後の数字は見せる秒数だよ。
     en: In the white slot of the shorter one, you write what I say. The last number is how many seconds it stays up.
   feature-3:
-    ja: 長い方でプラを出して、短い方でしゃべらせるんだ。
-    en: So the long one brings Pura on, and the short one makes Pura talk.
+    ja: 縦に長い方でプラを出して、もう一つでしゃべらせるんだ。
+    en: So the tall one brings Pura on, and the other one makes Pura talk.
   how:
     ja: どこにくっつけたら、昼の場面で話せるの？
     en: Where do I join them so Pura talks in the day scene?
@@ -49,8 +49,8 @@ lines:
     ja: 「コード」の場所を確認しよう。操作するのは練習作品のほうだよ。第1単元で開いた練習作品に戻ろう。「ステージ」の「コード」で greet を探してね。
     en: Check where "Code" is. You'll be working in the practice project, so go back to the one you opened in unit 1. In "Code" for the "Stage", look for greet.
   practice-0:
-    ja: 長い「登場人物 Pura を…」の文字の所をつかんで（左の絵の所ではつかめないよ）、紫の枠の内側、青い Day のすぐ下に重ねて離そう。
-    en: Grab the long block by the words "show actor" (you can't grab it by the icon on the left). Bring it inside the purple frame, right under the blue Day block, and let go.
+    ja: 縦に長い「登場人物 Pura を…」の文字の所をつかんで（左の絵の所ではつかめないよ）、紫の枠の内側、青い Day のすぐ下に重ねて離そう。
+    en: Grab the tall block by the words "show actor" (you can't grab it by the icon on the left). Bring it inside the purple frame, right under the blue Day block, and let go.
     figure:
       alt:
         ja: 紫の「シーン greet」の枠の内側で、「背景を Day にする」のすぐ下に「登場人物 Pura を…」がつながり、赤い枠で囲まれている。

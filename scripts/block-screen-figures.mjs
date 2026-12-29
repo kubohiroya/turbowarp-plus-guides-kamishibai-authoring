@@ -12,13 +12,15 @@ const whole=(p,id)=>p.evaluate(id=>{const r=document.querySelector(`.blocklyBloc
 const input=(p,id,name)=>p.evaluate(([id,name])=>vm.editingTarget.blocks._blocks[id].inputs[name].block,[id,name]);
 const value=(p,id)=>p.evaluate(id=>Object.values(vm.editingTarget.blocks._blocks[id].fields)[0].value,id);
 const away=async p=>{await p.mouse.move(1500,860);await pause(p,500)};
+/** ブロックの上端の高さ。遠くにあって描画が省かれているときも分かるように、コードエリアの座標から求める。 */
+const topOf=(p,id)=>p.evaluate(id=>{const ws=(window.Blockly||window.ScratchBlocks).getMainWorkspace(),m=ws.getCanvas().getScreenCTM();return m.f+m.d*ws.getBlockById(id).getRelativeToSurfaceXY().y},id);
 /** ブロックが見える高さ（既定は画面の中ほど）まで、コードを動かす。 */
-const reach=async(p,id,y=420)=>{for(let i=0;i<14;i++){const r=await box(p,id),d=r.y-y;if(Math.abs(d)<60)break;await p.mouse.move(900,700);await p.mouse.wheel(0,Math.max(-500,Math.min(500,d)));await pause(p,450)}await away(p)};
+const reach=async(p,id,y=420)=>{for(let i=0;i<14;i++){const d=await topOf(p,id)-y;if(Math.abs(d)<60)break;await p.mouse.move(900,700);await p.mouse.wheel(0,Math.max(-500,Math.min(500,d)));await pause(p,450)}await away(p)};
 /** 白い欄を書き替える。長い文の欄は「テキストを編集」の画面で直す。 */
 const edit=async(p,id,name,ja)=>{const text=t(ja),field=await input(p,id,name),r=await box(p,field);await p.mouse.click(r.x+Math.min(r.width/2,120),r.y+r.height/2);await pause(p,900);
  const d=p.locator('.ReactModal__Content:visible,dialog[open]').last();
  if(await d.count()&&await d.locator('textarea').count()){await d.locator('textarea').first().fill(text);await d.getByRole('button',{name:t('保存')}).last().click()}
- else{await p.keyboard.press('Control+A');await p.keyboard.type(text);await p.keyboard.press('Enter')}
+ else{await p.keyboard.press('ControlOrMeta+A');await p.keyboard.type(text);await p.keyboard.press('Enter')}
  await pause(p,900);assert.equal(await value(p,field),text);await away(p)};
 // 公式の一覧にある拡張には確認の画面が出ないので、出たときだけ答える。
 const start=async p=>{const b=p.getByText(t('すべて有効にして実行'));if(await b.count())await b.click();await pause(p,5000)};

@@ -4,8 +4,8 @@
   "practice": [
     {
       "id": "include",
-      "sha256": "2f8445a75ce801b18d563de9384bd5c19897f292aeb5096ca761d29f9bbf3d9c",
-      "bytes": 28638
+      "sha256": "0d0c878eca58cf4b3ad6c7bfc229e4542f905d697c883e921dc37f8a14dc53b8",
+      "bytes": 28639
     },
     {
       "id": "macro",
@@ -104,7 +104,7 @@
     },
     {
       "id": "split",
-      "sha256": "8e01991b8ad1c34e5c5cd712f01651c0ea3f00fb9ab1b93a8692f084d38abb92",
+      "sha256": "39774b93f3494d7725f9409d1732af50f7bf3df18e6114f4121f27c06890b9c2",
       "bytes": 28686
     }
   ],
@@ -114,7 +114,7 @@
       "filename": "include-talk-4.0.sb3",
       "source": "blocks/include.k4.yml",
       "sourceSha256": "a028b8d886e9b8582ae4fe75bf6c2aa78566826083799eae355bb88c5fe8e314",
-      "sha256": "c997a44fc91d97ac664b6f582f4ff8f90c02f0345389877a42aefa8e019fa397"
+      "sha256": "ac90b749fe471f8188df9f69e0f4715b538a1651da1a8aa0c83ffaa2d166bf02"
     },
     {
       "id": "macro",

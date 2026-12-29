@@ -11,8 +11,8 @@
   "artifacts": [
     {
       "filename": "kamishibai-authoring-plan-4.0.sb3",
-      "bytes": 150938,
-      "sha256": "ee10601f13fa79fbf920acc0a9cd5dfdf400df17f13c57a6e16f664ff3e98480",
+      "bytes": 152037,
+      "sha256": "83f7648af76c1613cc1ae11290d890b2f9ff211b7cf9b47ac33e9d402d0dc90b",
       "source": "docs/en/work/kamishibai-authoring-plan.k4.yml",
       "sourceSha256": "0640592d11ed32eee0309cd920b681237214e48641c6a954a2b7b59819fbe28e",
       "sections": 4,
@@ -27,10 +27,10 @@
     },
     {
       "filename": "kamishibai-authoring-scene-4.0.sb3",
-      "bytes": 176020,
-      "sha256": "f935459f5e7f930ad0f7dbc5d71246949fdae11a621a17140552bfbe863c422f",
+      "bytes": 179283,
+      "sha256": "9f7fc09aae5cca010dc538995df0cb0e30f35064d2691262cc9cc8908f985676",
       "source": "docs/en/work/kamishibai-authoring-scene.k4.yml",
-      "sourceSha256": "2d0973f4db3b781879bebe1aac7ebd271656a746a5bed668552bb057ae9daa36",
+      "sourceSha256": "89deb2a2fe2417f6cd2693227f98630415fa7a14ed8fb7487d55673c96c9892f",
       "sections": 4,
       "speeches": 20,
       "targets": [
@@ -59,8 +59,8 @@
     },
     {
       "filename": "kamishibai-authoring-navigate-4.0.sb3",
-      "bytes": 223016,
-      "sha256": "6649df3ef93e0693606637d11b5430f4836e89cb3895cfbe420cf42fb3b3d635",
+      "bytes": 230008,
+      "sha256": "25c9d15e7cfdac2146f2be0767de23d4a4f36412079b01429dc8cd0411a12b96",
       "source": "docs/en/work/kamishibai-authoring-navigate.k4.yml",
       "sourceSha256": "2bed62780ec2340a4ea52774a69f035619c9bd2a3011a2dda914732c164134a9",
       "sections": 4,
@@ -107,10 +107,10 @@
     },
     {
       "filename": "kamishibai-authoring-4.0.sb3",
-      "bytes": 508752,
-      "sha256": "4c337d3d04d5de9550fdf2151ca3a26e5423909c4f74db7721f73c4eaf51fac2",
+      "bytes": 519430,
+      "sha256": "cfb8654cb9fd4409151836904058e3eeebc1d8ee2e0ee87793f51a3b2922e659",
       "source": "docs/en/work/kamishibai-authoring.k4.yml",
-      "sourceSha256": "09b63c8581c9a8e6ddd062a01516af86e682c42156d663acc2b406087346ed6b",
+      "sourceSha256": "98a78b14828f0b46485b4a897e06646299fe9fcf1cbd71f522c56390eba78216",
       "sections": 24,
       "speeches": 122,
       "targets": [

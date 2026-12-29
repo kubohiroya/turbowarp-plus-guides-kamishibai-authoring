@@ -57,7 +57,7 @@ export async function buildBlockPractice(units: string[]) {
             const blocks = project.targets[0].blocks;
             const y = settingsFirst(blocks);
             Object.assign(blocks.dsl4SourceHat, {x: 0, y});
-            if (id === 'include' || id === 'split') Object.assign(blocks.dsl4SourceHat1, {x: 0, y: y + 490});
+            if (id === 'include' || id === 'split') Object.assign(blocks.dsl4SourceHat1, {x: 0, y: y + 780});
             if (id === 'split') splitLastScene(blocks, 'end.k4.yml');
             blocks.titleFlag.x = blocks.titleStageClick.x = 2400;
             const official = await readFile(path.join(app, 'dist/extensions/kubohiroyakamishibai4/authored.js'));

@@ -28,11 +28,13 @@ export async function buildFirstStory(root: string) {
         Object.assign(block, {parent: null, topLevel: true, x: 0, y});
         return block;
     };
-    const show = detach(blocks[greet.inputs.SUBSTACK[1]], 'show', top + 210);
-    const say = detach(show, 'sayText', top + 285);
+    // The editor shows the arguments of `show` on lines of their own. Each loose stack stays clear of the greet
+    // frame while it grows with the stacks above.
+    const show = detach(blocks[greet.inputs.SUBSTACK[1]], 'show', top + 241);
+    const say = detach(show, 'sayText', top + 611);
     say.inputs.TEXT[1][1] = 'ここにセリフを書く';
-    detach(greet, 'scene', top + 435);
-    detach(say, 'goto', top + 360);
+    detach(greet, 'scene', top + 766);
+    detach(say, 'goto', top + 686);
     files['project.json'] = strToU8(JSON.stringify(project));
     await writeFile(path.join(work, 'first-story.sb3'), zipSync(files, {mtime: new Date(1980, 0, 1)}));
 }

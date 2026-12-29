@@ -370,7 +370,7 @@ scenes:
         styles:
           - moko
         anchor: kamishibai-authoring-scene__feature-0
-        text: There are two green blocks. What's the Pura in the longer one?
+        text: There are two green blocks. What's the Pura in the taller one?
         waitFor: advance
     - Pura.say:
         styles:
@@ -397,7 +397,7 @@ scenes:
         styles:
           - moko
         anchor: kamishibai-authoring-scene__feature-3
-        text: So the long one brings Pura on, and the short one makes Pura talk.
+        text: So the tall one brings Pura on, and the other one makes Pura talk.
         waitFor: advance
     - Moko.say:
         styles:
@@ -439,7 +439,7 @@ scenes:
         styles:
           - pura
         anchor: kamishibai-authoring-scene__practice-0
-        text: Grab the long block by the words "show actor" (you can't grab it by the icon on the left). Bring it inside the purple frame, right under the blue Day block, and let go.
+        text: Grab the tall block by the words "show actor" (you can't grab it by the icon on the left). Bring it inside the purple frame, right under the blue Day block, and let go.
         figure:
           asset: result_scene_practice_0
           alt: Inside the purple "scene greet" frame, "show actor Pura" is joined right under "set stage backdrop Day" and outlined in red.
