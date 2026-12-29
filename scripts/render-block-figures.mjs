@@ -233,8 +233,16 @@ async function render(figure) {
             const matrix = source.getCTM().inverse().multiply(path.getCTM());
             const a = new DOMPoint(shape.x, shape.y).matrixTransform(matrix), b = new DOMPoint(shape.x + shape.width, shape.y + shape.height).matrixTransform(matrix);
             const isC = Object.keys(hit.inputs ?? {}).some(n => n.startsWith('SUBSTACK'));
-            const h = isC ? Math.min(b.y - a.y, 48) : b.y - a.y;
-            marks.push({x: a.x - box.x - 4, y: offset + a.y - box.y - 4, width: b.x - a.x + 8, height: h + 8,
+            let right = b.x, bottom = isC ? Math.min(b.y, a.y + 48) : b.y;
+            // Arguments can be drawn to the right of the block, outside its own shape.
+            for (const [name, input] of Object.entries(hit.inputs ?? {})) {
+                const argument = !name.startsWith('SUBSTACK') && group(input.block);
+                if (!argument) continue;
+                const own = [...argument.children].find(c => c.localName === 'path'), r = own.getBBox();
+                const end = new DOMPoint(r.x + r.width, r.y + r.height).matrixTransform(source.getCTM().inverse().multiply(own.getCTM()));
+                right = Math.max(right, end.x); bottom = Math.max(bottom, end.y);
+            }
+            marks.push({x: a.x - box.x - 4, y: offset + a.y - box.y - 4, width: right - a.x + 8, height: bottom - a.y + 8,
                 text: node.textContent.replace(/\s+/g, ' ').trim()});
         }
         offset += box.height + gap;
