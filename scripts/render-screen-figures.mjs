@@ -12,7 +12,7 @@ import {Catalog,readLocales,readUnit} from '@kubohiroya/turbowarp-plus-guides-te
 import {unitWords} from './locale-words.mjs';
 import {screen} from './ui-svg.mjs';
 import {unzipSync,zipSync,strToU8,strFromU8} from 'fflate';
-import {publish} from './attach-figure.mjs';
+import {publish} from '@kubohiroya/turbowarp-plus-guides-template/src/attach-figure.mjs';
 const {screens}=await import('./screen-figures.mjs');
 // 台本のブロック編など、定義を分けた講座では block-screen-figures.mjs も読む。
 let setWords=()=>{};
