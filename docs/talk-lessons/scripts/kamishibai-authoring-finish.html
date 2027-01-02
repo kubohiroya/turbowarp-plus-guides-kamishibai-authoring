@@ -40,12 +40,12 @@
 </div><div class="action" id="clarify"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-finish--clarify">会話で読む</a><span class="ln" id="L40">40</span>    - Pura.say:
 <span class="ln" id="L41">41</span>        styles: [pura]
 <span class="ln" id="L42">42</span>        anchor: clarify
-<span class="ln" id="L43">43</span>        text: いま作った紙芝居に名前を付けて保存しよう。
+<span class="ln" id="L43">43</span>        text: &quot;完成おめでとうございます！ では、いま作った紙芝居に名前を付けて保存しましょう。&quot;
 <span class="ln" id="L44">44</span>        waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-finish--answer">会話で読む</a><span class="ln" id="L45">45</span>    - Moko.say:
 <span class="ln" id="L46">46</span>        styles: [moko]
 <span class="ln" id="L47">47</span>        anchor: answer
-<span class="ln" id="L48">48</span>        text: 最初に開いた練習作品と、見分けられるようにするんだね。
+<span class="ln" id="L48">48</span>        text: &quot;名前を付けとけば、最初に開いた練習作品とごっちゃにならないね。&quot;
 <span class="ln" id="L49">49</span>        waitFor: advance
 </div><span class="ln" id="L50">50</span>    - goto: feature
 <span class="ln" id="L51">51</span><span id="scene-feature"></span>  feature:
@@ -58,12 +58,12 @@
 <div class="action" id="capability"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-finish--capability">会話で読む</a><span class="ln" id="L58">58</span>    - Pura.say:
 <span class="ln" id="L59">59</span>        styles: [pura]
 <span class="ln" id="L60">60</span>        anchor: capability
-<span class="ln" id="L61">61</span>        text: 自分の紙芝居をSB3ファイルに保存します。開き直して、セリフ、星の色、場面の順を確かめます。
+<span class="ln" id="L61">61</span>        text: &quot;はい。自分の紙芝居をSB3ファイルに保存します。念のため、開き直して、セリフ、星の色、場面の順も確かめましょう。&quot;
 <span class="ln" id="L62">62</span>        waitFor: advance
 </div><div class="action" id="feature-0"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-finish--feature-0">会話で読む</a><span class="ln" id="L63">63</span>    - Moko.say:
 <span class="ln" id="L64">64</span>        styles: [moko]
 <span class="ln" id="L65">65</span>        anchor: feature-0
-<span class="ln" id="L66">66</span>        text: SB3って、何が入っているの？
+<span class="ln" id="L66">66</span>        text: &quot;SB3って、中に何が入ってるの？ 開けて見たい。&quot;
 <span class="ln" id="L67">67</span>        waitFor: advance
 </div><div class="action" id="feature-1"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-finish--feature-1">会話で読む</a><span class="ln" id="L68">68</span>    - Pura.say:
 <span class="ln" id="L69">69</span>        styles: [pura]
@@ -71,7 +71,7 @@
 <span class="ln" id="L71">71</span>        text:
 <span class="ln" id="L72">72</span>          - &quot;この作品では、&quot;
 <span class="ln" id="L73">73</span>          - span: {text: &quot;台本のブロック、昼と夜の背景、プラの絵&quot;, style: keyword}
-<span class="ln" id="L74">74</span>          - &quot;を一つにまとめたファイルだよ。&quot;
+<span class="ln" id="L74">74</span>          - &quot;を一つにまとめたファイルです。実は正体はZIPファイルで……あ、いまは開けなくて大丈夫ですよ。&quot;
 <span class="ln" id="L75">75</span>        figure:
 <span class="ln" id="L76">76</span>          asset: figure_kamishibai_authoring_finish
 <span class="ln" id="L77">77</span>          alt: &quot;作品をSB3ファイルに保存し、開き直して緑の旗で再生する三つの手順。&quot;
@@ -80,12 +80,12 @@
 </div><div class="action" id="feature-2"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-finish--feature-2">会話で読む</a><span class="ln" id="L80">80</span>    - Pura.say:
 <span class="ln" id="L81">81</span>        styles: [pura]
 <span class="ln" id="L82">82</span>        anchor: feature-2
-<span class="ln" id="L83">83</span>        text: 開き直して、書いたヒントが出るか、星が自分の色かを確かめよう。
+<span class="ln" id="L83">83</span>        text: &quot;保存したら開き直して、書いたヒントが出るか、星が自分の色かを確かめてくださいね。&quot;
 <span class="ln" id="L84">84</span>        waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-finish--how">会話で読む</a><span class="ln" id="L85">85</span>    - Moko.say:
 <span class="ln" id="L86">86</span>        styles: [moko]
 <span class="ln" id="L87">87</span>        anchor: how
-<span class="ln" id="L88">88</span>        text: どのタブで保存すればいい？
+<span class="ln" id="L88">88</span>        text: &quot;タブがいっぱいあるんだけど、どれで保存すればいいの？&quot;
 <span class="ln" id="L89">89</span>        waitFor: advance
 </div><span class="ln" id="L90">90</span>    - goto: practice
 <span class="ln" id="L91">91</span><span id="scene-practice"></span>  practice:
@@ -99,12 +99,12 @@
 <span class="ln" id="L99">99</span>        styles: [pura]
 <span class="ln" id="L100">100</span>        anchor: prepare
 <span class="ln" id="L101">101</span>        point: panel.code
-<span class="ln" id="L102">102</span>        text: &quot;「コード」の場所を確認しよう。操作するのは練習作品のほうだよ。自分で組み立てたタブに戻ろう。ステージのコードに greet と find が縦に並んでいるかな？&quot;
+<span class="ln" id="L102">102</span>        text: &quot;「コード」の場所を確認しましょう。操作するのは練習作品のほうです。自分で組み立てたタブに戻ってください。ステージのコードに greet と find が縦に並んでいますか？&quot;
 <span class="ln" id="L103">103</span>        waitFor: advance
 </div><div class="action" id="practice-0"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-finish--practice-0">会話で読む</a><span class="ln" id="L104">104</span>    - Pura.say:
 <span class="ln" id="L105">105</span>        styles: [pura]
 <span class="ln" id="L106">106</span>        anchor: practice-0
-<span class="ln" id="L107">107</span>        text: 「ファイル」から「プロジェクトを保存」を選ぼう。名前の欄が出たら「ぼくの星」と書いてね。
+<span class="ln" id="L107">107</span>        text: &quot;並んでいたら、「ファイル」から「プロジェクトを保存」を選んでください。名前の欄が出たら「ぼくの星」と書きましょう。&quot;
 <span class="ln" id="L108">108</span>        figure:
 <span class="ln" id="L109">109</span>          asset: result_finish_practice_0
 <span class="ln" id="L110">110</span>          alt: &quot;「プロジェクトを保存」の画面。名前の欄に「ぼくの星」と入り、赤い枠で囲まれている。保存先は「SB3 ファイル」が選ばれている。&quot;
@@ -113,32 +113,32 @@
 </div><div class="action" id="practice-1"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-finish--practice-1">会話で読む</a><span class="ln" id="L113">113</span>    - Moko.say:
 <span class="ln" id="L114">114</span>        styles: [moko]
 <span class="ln" id="L115">115</span>        anchor: practice-1
-<span class="ln" id="L116">116</span>        text: 保存先に「SB3 ファイル」を選んで保存するよ。保存したフォルダーとファイル名も覚えておくね。
+<span class="ln" id="L116">116</span>        text: &quot;保存先は「SB3 ファイル」を選んで、保存！ フォルダーとファイル名も覚えとくね。おやつのかくし場所みたいに。&quot;
 <span class="ln" id="L117">117</span>        waitFor: advance
 </div><div class="action" id="practice-2"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-finish--practice-2">会話で読む</a><span class="ln" id="L118">118</span>    - Pura.say:
 <span class="ln" id="L119">119</span>        styles: [pura]
 <span class="ln" id="L120">120</span>        anchor: practice-2
-<span class="ln" id="L121">121</span>        text: 新しいタブで Plus Editor を開こう。「ファイル」→「SB3ファイルを開く」で、さっき保存した「ぼくの星.sb3」を選んでね。
+<span class="ln" id="L121">121</span>        text: &quot;次は、新しいタブで Plus Editor を開いてください。「ファイル」→「SB3ファイルを開く」で、さっき保存した「ぼくの星.sb3」を選びましょう。&quot;
 <span class="ln" id="L122">122</span>        waitFor: advance
 </div><div class="action" id="opened-tab"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-finish--opened-tab">会話で読む</a><span class="ln" id="L123">123</span>    - Moko.say:
 <span class="ln" id="L124">124</span>        styles: [moko]
 <span class="ln" id="L125">125</span>        anchor: opened-tab
-<span class="ln" id="L126">126</span>        text: 元の画面がそのままでも、別のタブが開いていたら、そっちを見ればいいんだね。
+<span class="ln" id="L126">126</span>        text: &quot;あれ、画面がそのまま……あ、別のタブが開いてる。そっちを見ればいいんだ。&quot;
 <span class="ln" id="L127">127</span>        waitFor: advance
 </div><div class="action" id="confirm-project"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-finish--confirm-project">会話で読む</a><span class="ln" id="L128">128</span>    - Pura.say:
 <span class="ln" id="L129">129</span>        styles: [pura]
 <span class="ln" id="L130">130</span>        anchor: confirm-project
-<span class="ln" id="L131">131</span>        text: 拡張の確認が出たら、内容と作った人を確かめて、信頼できるときだけ有効にしよう。左上に自分の作品名が出たかな？
+<span class="ln" id="L131">131</span>        text: &quot;拡張の確認が出たら、内容と作った人を確かめて、信頼できるときだけ有効にしてください。左上に自分の作品名は出ましたか？&quot;
 <span class="ln" id="L132">132</span>        waitFor: advance
 </div><div class="action" id="missing-flag"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-finish--missing-flag">会話で読む</a><span class="ln" id="L133">133</span>    - Moko.say:
 <span class="ln" id="L134">134</span>        styles: [moko]
 <span class="ln" id="L135">135</span>        anchor: missing-flag
-<span class="ln" id="L136">136</span>        text: 「ぼくの星」って出てる！　でも、緑の旗が見つからないよ。
+<span class="ln" id="L136">136</span>        text: &quot;「ぼくの星」って出てる！　でも、緑の旗がないよ。どこ行った？&quot;
 <span class="ln" id="L137">137</span>        waitFor: advance
 </div><div class="action" id="open-run-view"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-finish--open-run-view">会話で読む</a><span class="ln" id="L138">138</span>    - Pura.say:
 <span class="ln" id="L139">139</span>        styles: [pura]
 <span class="ln" id="L140">140</span>        anchor: open-run-view
-<span class="ln" id="L141">141</span>        text: 画面の上にある「実行画面を開く」の右端の「▾」を押して、「引出しで表示」を選ぼう。右側に実行画面が開くよ。別のウィンドウが開いたら、そちらの左上に緑の旗があるよ。
+<span class="ln" id="L141">141</span>        text: &quot;画面の上にある「実行画面を開く」の右端の「▾」を押して、「引出しで表示」を選んでください。右側に実行画面が開きます。別のウィンドウが開いたら、そちらの左上に緑の旗がありますよ。&quot;
 <span class="ln" id="L142">142</span>        figure:
 <span class="ln" id="L143">143</span>          asset: result_finish_open_run_view
 <span class="ln" id="L144">144</span>          alt: &quot;「実行画面を開く」の右端の「▾」と、メニューの「引出しで表示」が赤い枠で囲まれている。&quot;
@@ -147,7 +147,7 @@
 </div><div class="action" id="practice-3"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-finish--practice-3">会話で読む</a><span class="ln" id="L147">147</span>    - Moko.say:
 <span class="ln" id="L148">148</span>        styles: [moko]
 <span class="ln" id="L149">149</span>        anchor: practice-3
-<span class="ln" id="L150">150</span>        text: 緑の旗を押して「紙芝居を始める」。昼にぼくのヒントが出た！　夜の星の色も、答えも合ってるよ。
+<span class="ln" id="L150">150</span>        text: &quot;緑の旗を押して「紙芝居を始める」。昼にぼくのヒントが出た！　夜になって……星の色も、答えも合ってる！&quot;
 <span class="ln" id="L151">151</span>        waitFor: advance
 </div><span class="ln" id="L152">152</span>    - goto: more
 <span class="ln" id="L153">153</span><span id="scene-more"></span>  more:
@@ -161,30 +161,30 @@
 <span class="ln" id="L161">161</span>        styles: [pura]
 <span class="ln" id="L162">162</span>        anchor: question
 <span class="ln" id="L163">163</span>        text: |-
-<span class="ln" id="L164">164</span>          友だちに渡す前に、何を開いて試す？
+<span class="ln" id="L164">164</span>          友だちに渡す前に開いて試すのは、どちらでしょうか？
 <span class="ln" id="L165">165</span>          A　最初の練習作品
 <span class="ln" id="L166">166</span>          B　自分が保存したSB3ファイル
 <span class="ln" id="L167">167</span>        waitFor: advance
 </div><div class="action" id="explanation"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-finish--explanation">会話で読む</a><span class="ln" id="L168">168</span>    - Pura.say:
 <span class="ln" id="L169">169</span>        styles: [pura]
 <span class="ln" id="L170">170</span>        anchor: explanation
-<span class="ln" id="L171">171</span>        text: B。渡すファイルを自分で開いて、最後まで再生してみよう。
+<span class="ln" id="L171">171</span>        text: &quot;答えはBです。渡すファイルを自分で開いて、最後まで再生してみましょう。&quot;
 <span class="ln" id="L172">172</span>        waitFor: advance
 </div><div class="action" id="caution-0"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-finish--caution-0">会話で読む</a><span class="ln" id="L173">173</span>    - Pura.say:
 <span class="ln" id="L174">174</span>        styles: [pura]
 <span class="ln" id="L175">175</span>        anchor: caution-0
-<span class="ln" id="L176">176</span>        text: 古いセリフが出たら、開いたファイル名と保存した時刻を確かめよう。編集したタブは確認が終わるまで残してね。
+<span class="ln" id="L176">176</span>        text: &quot;古いセリフが出たら、開いたファイル名と保存した時刻を確かめてください。大事なことなので、もう一つ。編集したタブは、確認が終わるまで残しておきましょう。&quot;
 <span class="ln" id="L177">177</span>        waitFor: advance
 </div><div class="action" id="caution-1"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-finish--caution-1">会話で読む</a><span class="ln" id="L178">178</span>    - Moko.say:
 <span class="ln" id="L179">179</span>        styles: [moko]
 <span class="ln" id="L180">180</span>        anchor: caution-1
-<span class="ln" id="L181">181</span>        text: 友だちにも「Plus Editor で作品を開いて、旗が見えなければ『実行画面を開く』の右端の『▾』から『引出しで表示』を選んでね。緑の旗、紙芝居を始めるの順だよ」って伝えるね。
+<span class="ln" id="L181">181</span>        text: &quot;友だちにはこう言うね。「Plus Editor で作品を開いて、旗が見えなければ『実行画面を開く』の右端の『▾』から『引出しで表示』を選んでね。緑の旗、紙芝居を始めるの順だよ」。&quot;
 <span class="ln" id="L182">182</span>        waitFor: advance
 </div><span class="ln" id="L183">183</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="takeaway"><a class="say" href="../../talk-lessons/index.html#kamishibai-authoring-finish--takeaway">会話で読む</a><span class="ln" id="L184">184</span>    - Moko.say:
 <span class="ln" id="L185">185</span>        styles: [moko]
 <span class="ln" id="L186">186</span>        anchor: takeaway
-<span class="ln" id="L187">187</span>        text: これで完成！　次は星を月に描き替えて、ヒントと答えも変えてみよう。
+<span class="ln" id="L187">187</span>        text: &quot;これで完成！　おやつ食べたら、次は星を月に描き替えて、ヒントと答えも変えてみよっと。&quot;
 <span class="ln" id="L188">188</span>        waitFor: advance
 </div><span class="ln" id="L189">189</span>bubbleStyles:
 <span class="ln" id="L190">190</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

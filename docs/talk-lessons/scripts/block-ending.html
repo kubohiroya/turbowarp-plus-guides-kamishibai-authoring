@@ -31,15 +31,15 @@
 <div class="action" id="motivation-1"><a class="say" href="../../blocks/ending.html#block-ending--motivation-1">会話で読む</a><span class="ln" id="L31">31</span>    - Moko.say:
 <span class="ln" id="L32">32</span>        styles: [moko]
 <span class="ln" id="L33">33</span>        anchor: motivation-1
-<span class="ln" id="L34">34</span>        text: &quot;友だちに見せるなら、最初に題名、最後に「読んでくれてありがとう」って出したい！&quot;
+<span class="ln" id="L34">34</span>        text: &quot;友だちに見せるなら、最初に題名、最後に「読んでくれてありがとう」って、どーんと出したい！&quot;
 <span class="ln" id="L35">35</span>        waitFor: advance
 </div><div class="action" id="motivation-2"><a class="say" href="../../blocks/ending.html#block-ending--motivation-2">会話で読む</a><span class="ln" id="L36">36</span>    - Pura.say:
 <span class="ln" id="L37">37</span>        styles: [pura]
 <span class="ln" id="L38">38</span>        anchor: motivation-2
 <span class="ln" id="L39">39</span>        text:
-<span class="ln" id="L40">40</span>          - &quot;表紙と&quot;
-<span class="ln" id="L41">41</span>          - { span: { text: &quot;終わりのカード&quot;, style: keyword } }
-<span class="ln" id="L42">42</span>          - &quot;を付けよう。読み終わったら表紙に戻って、何度でも始められるよ。&quot;
+<span class="ln" id="L40">40</span>          - &quot;すてきですね。表紙と&quot;
+<span class="ln" id="L41">41</span>          - span: {text: &quot;終わりのカード&quot;, style: keyword}
+<span class="ln" id="L42">42</span>          - &quot;を付けましょう。読み終わったら表紙に戻って、何度でも始められますよ。&quot;
 <span class="ln" id="L43">43</span>        waitFor: advance
 </div><span class="ln" id="L44">44</span>    - goto: feature
 <span class="ln" id="L45">45</span><span id="scene-feature"></span>  feature:
@@ -51,7 +51,7 @@
 <div class="action" id="feature-1"><a class="say" href="../../blocks/ending.html#block-ending--feature-1">会話で読む</a><span class="ln" id="L51">51</span>    - Pura.say:
 <span class="ln" id="L52">52</span>        styles: [pura]
 <span class="ln" id="L53">53</span>        anchor: feature-1
-<span class="ln" id="L54">54</span>        text: &quot;練習作品の「コード」の一番上を見よう。第7単元で使った「紙芝居の設定」だよ。表紙と終わりのカードも、始めに決めることだからここに置くよ。&quot;
+<span class="ln" id="L54">54</span>        text: &quot;練習作品の「コード」の一番上を見てください。第7単元で使った「紙芝居の設定」です。表紙と終わりのカードも、始めに決めることなのでここに置きます。&quot;
 <span class="ln" id="L55">55</span>        figure:
 <span class="ln" id="L56">56</span>          asset: blocks_ending_config
 <span class="ln" id="L57">57</span>          alt: &quot;「紙芝居の設定」のまとまり。素材、「表紙」、「表紙に出す題名と作者」、「台本の終わりに到達したときの設定」、登場人物の順に並ぶ。&quot;
@@ -60,7 +60,7 @@
 </div><div class="action" id="feature-2"><a class="say" href="../../blocks/ending.html#block-ending--feature-2">会話で読む</a><span class="ln" id="L60">60</span>    - Moko.say:
 <span class="ln" id="L61">61</span>        styles: [moko]
 <span class="ln" id="L62">62</span>        anchor: feature-2
-<span class="ln" id="L63">63</span>        text: &quot;「表紙に出す題名と作者」の title が題名、subtitle がその下の小さな文字だね。「台本の終わりに到達したとき」って、いつ？&quot;
+<span class="ln" id="L63">63</span>        text: &quot;「表紙に出す題名と作者」の title が題名で、subtitle がその下のちっちゃい文字。「台本の終わりに到達したとき」って、いつ？&quot;
 <span class="ln" id="L64">64</span>        figure:
 <span class="ln" id="L65">65</span>          asset: blocks_ending_title
 <span class="ln" id="L66">66</span>          alt: &quot;「紙芝居の設定」の中の「表紙に出す題名と作者」が赤い枠で囲まれている。title と subtitle が入っている。&quot;
@@ -71,8 +71,8 @@
 <span class="ln" id="L71">71</span>        anchor: feature-3
 <span class="ln" id="L72">72</span>        text:
 <span class="ln" id="L73">73</span>          - &quot;台本を&quot;
-<span class="ln" id="L74">74</span>          - { span: { text: &quot;最後まで読み終えたとき&quot;, style: keyword } }
-<span class="ln" id="L75">75</span>          - &quot;だよ。card の title は最後の一言で、seconds は表示する秒数。returnToTitle が true なら表紙に戻るよ。&quot;
+<span class="ln" id="L74">74</span>          - span: {text: &quot;最後まで読み終えたとき&quot;, style: keyword}
+<span class="ln" id="L75">75</span>          - &quot;です。card の title は最後の一言で、seconds は表示する秒数です。念のため、returnToTitle が true なら表紙に戻りますよ。&quot;
 <span class="ln" id="L76">76</span>        figure:
 <span class="ln" id="L77">77</span>          asset: figure_ending
 <span class="ln" id="L78">78</span>          alt: &quot;表紙、お話、おしまいのカードの順に進み、また表紙に戻る。&quot;
@@ -89,7 +89,7 @@
 <span class="ln" id="L89">89</span>        styles: [pura]
 <span class="ln" id="L90">90</span>        anchor: practice-1
 <span class="ln" id="L91">91</span>        point: editor.stage
-<span class="ln" id="L92">92</span>        text: &quot;練習作品では、ステージのここに注目してね。練習作品の緑の旗を押そう。表紙に「練習作品」と出たら、その下の「紙芝居を始める」を押そう。「星を見つけた！」の後は何も押さず、「おしまい」から表紙に戻るのを待とう。&quot;
+<span class="ln" id="L92">92</span>        text: &quot;練習作品では、ステージのここに注目してください。練習作品の緑の旗を押し、表紙に「練習作品」と出たら、その下の「紙芝居を始める」を押しましょう。「星を見つけた！」の後は何も押さず、「おしまい」から表紙に戻るのを待ってください。&quot;
 <span class="ln" id="L93">93</span>        figure:
 <span class="ln" id="L94">94</span>          asset: result_ending_practice_1
 <span class="ln" id="L95">95</span>          alt: &quot;上は題名「練習作品」の表紙、下は「おしまい」のカードが出た画面。&quot;
@@ -98,7 +98,7 @@
 </div><div class="action" id="practice-2"><a class="say" href="../../blocks/ending.html#block-ending--practice-2">会話で読む</a><span class="ln" id="L98">98</span>    - Pura.say:
 <span class="ln" id="L99">99</span>        styles: [pura]
 <span class="ln" id="L100">100</span>        anchor: practice-2
-<span class="ln" id="L101">101</span>        text: &quot;止めて、一番上の「紙芝居の設定」に戻ろう。「表紙に出す題名と作者」に単元ページの「新しい題名」を入れて、「練習作品」を自分の題名に変えよう。&quot;
+<span class="ln" id="L101">101</span>        text: &quot;止めて、一番上の「紙芝居の設定」に戻ってください。「表紙に出す題名と作者」に単元ページの「新しい題名」を入れて、「練習作品」を自分の題名に変えましょう。&quot;
 <span class="ln" id="L102">102</span>        figure:
 <span class="ln" id="L103">103</span>          asset: blocks_ending_title
 <span class="ln" id="L104">104</span>          alt: &quot;「紙芝居の設定」の中の「表紙に出す題名と作者」が赤い枠で囲まれている。title と subtitle が入っている。&quot;
@@ -107,7 +107,7 @@
 </div><div class="action" id="practice-3"><a class="say" href="../../blocks/ending.html#block-ending--practice-3">会話で読む</a><span class="ln" id="L107">107</span>    - Moko.say:
 <span class="ln" id="L108">108</span>        styles: [moko]
 <span class="ln" id="L109">109</span>        anchor: practice-3
-<span class="ln" id="L110">110</span>        text: &quot;背景の Day が入った「表紙」はそのままにするんだね。&quot;
+<span class="ln" id="L110">110</span>        text: &quot;背景の Day が入ってる「表紙」は、そのままでいいんだね。助かる。&quot;
 <span class="ln" id="L111">111</span>        figure:
 <span class="ln" id="L112">112</span>          asset: result_ending_practice_3
 <span class="ln" id="L113">113</span>          alt: &quot;「表紙に出す題名と作者」の欄が {\&quot;title\&quot;:\&quot;プラと星の丘\&quot;} になり、赤い枠で囲まれている。すぐ上の「表紙」は Day のまま。&quot;
@@ -116,7 +116,7 @@
 </div><div class="action" id="practice-4"><a class="say" href="../../blocks/ending.html#block-ending--practice-4">会話で読む</a><span class="ln" id="L116">116</span>    - Pura.say:
 <span class="ln" id="L117">117</span>        styles: [pura]
 <span class="ln" id="L118">118</span>        anchor: practice-4
-<span class="ln" id="L119">119</span>        text: &quot;その下の「台本の終わりに到達したときの設定」に「最後のカード」の例を入れよう。題名の白い欄に新しい題名が入ったら、緑の旗から始めよう。&quot;
+<span class="ln" id="L119">119</span>        text: &quot;その下の「台本の終わりに到達したときの設定」に「最後のカード」の例を入れてください。題名の白い欄に新しい題名が入ったら、緑の旗から始めましょう。&quot;
 <span class="ln" id="L120">120</span>        figure:
 <span class="ln" id="L121">121</span>          asset: blocks_ending_card
 <span class="ln" id="L122">122</span>          alt: &quot;「紙芝居の設定」の中の「台本の終わりに到達したときの設定」が赤い枠で囲まれている。card の title、seconds、returnToTitle が入っている。&quot;
@@ -125,7 +125,7 @@
 </div><div class="action" id="practice-5"><a class="say" href="../../blocks/ending.html#block-ending--practice-5">会話で読む</a><span class="ln" id="L125">125</span>    - Pura.say:
 <span class="ln" id="L126">126</span>        styles: [pura]
 <span class="ln" id="L127">127</span>        anchor: practice-5
-<span class="ln" id="L128">128</span>        text: &quot;最後の一言が約5秒見えて最初の画面に戻ったら、同じ方法でもう一度始めよう。最初のセリフを読めたら完成だよ。&quot;
+<span class="ln" id="L128">128</span>        text: &quot;最後の一言が約5秒見えて最初の画面に戻ったら、同じ方法でもう一度始めてください。最初のセリフを読めたら完成です。&quot;
 <span class="ln" id="L129">129</span>        figure:
 <span class="ln" id="L130">130</span>          asset: result_ending_practice_5
 <span class="ln" id="L131">131</span>          alt: &quot;上は題名「プラと星の丘」の表紙、下は「また会おうね」のカードが出た画面。&quot;
@@ -141,23 +141,23 @@
 <div class="action" id="more-1"><a class="say" href="../../blocks/ending.html#block-ending--more-1">会話で読む</a><span class="ln" id="L141">141</span>    - Pura.say:
 <span class="ln" id="L142">142</span>        styles: [pura]
 <span class="ln" id="L143">143</span>        anchor: more-1
-<span class="ln" id="L144">144</span>        text: &quot;カードを待っても出ないとき、どうやって終わったか思い出そう。&quot;
+<span class="ln" id="L144">144</span>        text: &quot;カードを待っても出ないときは、どうやって終わったかを思い出してみてください。&quot;
 <span class="ln" id="L145">145</span>        waitFor: advance
 </div><div class="action" id="more-2"><a class="say" href="../../blocks/ending.html#block-ending--more-2">会話で読む</a><span class="ln" id="L146">146</span>    - Moko.say:
 <span class="ln" id="L147">147</span>        styles: [moko]
 <span class="ln" id="L148">148</span>        anchor: more-2
-<span class="ln" id="L149">149</span>        text: &quot;赤い停止ボタンで途中で止めていたよ。最後のセリフが終わるまで待つんだね。&quot;
+<span class="ln" id="L149">149</span>        text: &quot;あっ、赤い停止ボタンで途中で止めてた。最後のセリフが終わるまで、待たなきゃダメなんだ。デザートは最後だもんね。&quot;
 <span class="ln" id="L150">150</span>        waitFor: advance
 </div><div class="action" id="more-3"><a class="say" href="../../blocks/ending.html#block-ending--more-3">会話で読む</a><span class="ln" id="L151">151</span>    - Pura.say:
 <span class="ln" id="L152">152</span>        styles: [pura]
 <span class="ln" id="L153">153</span>        anchor: more-3
-<span class="ln" id="L154">154</span>        text: &quot;「次へ」を押すと早く進めるよ。時間を測るときは押さずに見よう。&quot;
+<span class="ln" id="L154">154</span>        text: &quot;そうなんです。ちなみに「次へ」を押すと早く進めます。時間を測るときは、押さずに見ていてくださいね。&quot;
 <span class="ln" id="L155">155</span>        waitFor: advance
 </div><span class="ln" id="L156">156</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="more-4"><a class="say" href="../../blocks/ending.html#block-ending--more-4">会話で読む</a><span class="ln" id="L157">157</span>    - Moko.say:
 <span class="ln" id="L158">158</span>        styles: [moko]
 <span class="ln" id="L159">159</span>        anchor: more-4
-<span class="ln" id="L160">160</span>        text: &quot;読んだ後にもう一度始められたよ！&quot;
+<span class="ln" id="L160">160</span>        text: &quot;読み終わったら、また最初から始められた！ これなら友だちが何回でも読めるね。&quot;
 <span class="ln" id="L161">161</span>        waitFor: advance
 </div><span class="ln" id="L162">162</span>bubbleStyles:
 <span class="ln" id="L163">163</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

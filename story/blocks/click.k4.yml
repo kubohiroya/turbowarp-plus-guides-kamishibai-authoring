@@ -31,17 +31,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: motivation-1
-        text: "すぐ星を探すか、先にヒントを聞くか。読む人が決められるようにしたいな。"
+        text: "すぐ星を探すか、先にヒントを聞くか。ぼくが決めるのめんどくさいから、読む人に決めてもらいたいな。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: motivation-2
-        text: "練習作品では左にプラ、右にモコが出るよ。案内が消えるまで待って、どちらか一人をクリックしてみて。"
+        text: "よい考えですね。練習作品では左にわたし、右にモコが出ます。案内が消えるまで待って、どちらか一人をクリックしてみてください。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: motivation-3
-        text: "左を押したらすぐ夜になったよ。右ならどうなるかな？"
+        text: "左を押したら、すぐ夜になった！ 右だとどうなるの？"
         waitFor: advance
     - goto: feature
   feature:
@@ -55,8 +55,8 @@ scenes:
         anchor: feature-1
         text:
           - "紫の choose の最後にある「"
-          - { span: { text: "登場人物へのタッチで移る", style: keyword } }
-          - "」を見よう。これはマウスのクリックにも反応するよ。"
+          - span: {text: "登場人物へのタッチで移る", style: keyword}
+          - "」を見てください。「タッチ」とありますが、マウスのクリックにも反応しますよ。"
         figure:
           asset: blocks_click_choose
           alt: "シーン choose。二人を表示し、案内のセリフのあとに「登場人物へのタッチで移る」がある。白い欄は Pura が find、Moko が hint。"
@@ -65,15 +65,15 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: feature-2
-        text: "白い欄に Pura と find、Moko と hint が対になってるね。"
+        text: "白い欄で、Pura と find、Moko と hint がペアになってる。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: feature-3
         text:
           - "左側が押す登場人物、右側が行き先の"
-          - { span: { text: "シーン名", style: keyword } }
-          - "。絵だけの背景を押しても、この二人のどちらも選んだことにならないよ。"
+          - span: {text: "シーン名", style: keyword}
+          - "です。絵だけの背景を押しても、わたしたちのどちらも選んだことになりませんよ。"
         figure:
           asset: figure_click
           alt: "プラを押すとすぐ夜へ、モコを押すとヒントを聞いてから夜へ進む。"
@@ -82,7 +82,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: feature-4
-        text: "hint に行くとモコが話すね。その下の「シーン find へ移る」があるから、こっちも夜になるのか！"
+        text: "hint に行くと、ぼくがしゃべる。その下に「シーン find へ移る」がある。あ、こっちも夜になるのか！"
         figure:
           asset: blocks_click_hint
           alt: "シーン hint。モコを表示し「夜空の右上を見てね！」と言ったあと、赤い枠の「シーン find へ移る」がある。"
@@ -91,7 +91,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: feature-5
-        text: "そう。各シーンで、話す人を先に表示しているところにも注目してね。"
+        text: "はい。ちなみに、どのシーンでも、話す人を先に表示しています。そこにも注目してくださいね。"
         waitFor: advance
     - goto: practice
   practice:
@@ -104,12 +104,12 @@ scenes:
         styles: [pura]
         anchor: practice-1
         point: editor.stage
-        text: "練習作品では、ステージのここに注目してね。最初から再生し直して、今度は案内が消えてから右のモコをクリックしてね。"
+        text: "練習作品では、ステージのここに注目してください。最初から再生し直して、今度は案内が消えてから、右のモコをクリックしましょう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-2
-        text: "「夜空の右上を見てね！」と聞いてから星が出た！　次は左右の行き先を交換したいな。"
+        text: "「夜空の右上を見てね！」って聞いてから、星が出た！　次は左右の行き先を交換してみたい。"
         figure:
           asset: result_click_practice_2
           alt: "上はモコが「夜空の右上を見てね！」、下は夜の背景でプラが「星が見えた！」と言っている。"
@@ -118,7 +118,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-3
-        text: "練習作品を止めて、choose の「登場人物へのタッチで移る」の白い欄を開こう。ページの「入れ替えた例」を欄全体に入れてね。"
+        text: "練習作品を止めて、choose の「登場人物へのタッチで移る」の白い欄を開いてください。ページの「入れ替えた例」を欄全体に入れましょう。"
         figure:
           asset: blocks_click_choose
           alt: "シーン choose。二人を表示し、案内のセリフのあとに「登場人物へのタッチで移る」がある。白い欄は Pura が find、Moko が hint。"
@@ -127,7 +127,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: practice-4
-        text: "Pura の右を hint、Moko の右を find に直したよ。登場人物やシーンの名前そのものは変えないんだね。"
+        text: "Pura の右が hint、Moko の右が find になった。登場人物やシーンの名前は、変えなくていいんだね。"
         figure:
           asset: result_click_practice_4
           alt: "「登場人物へのタッチで移る」の欄が {\"Pura\":\"hint\",\"Moko\":\"find\"} になり、赤い枠で囲まれている。"
@@ -136,7 +136,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-5
-        text: "今度は左でヒント、右ですぐ夜になるかな？　緑の旗から2回始めて一方ずつ試そう。"
+        text: "今度は左でヒント、右ですぐ夜になるでしょうか？　緑の旗から2回始めて、一方ずつ試してください。"
         figure:
           asset: result_click_practice_5
           alt: "上はプラを押した場合で、モコのヒントが出る。下はモコを押した場合で、すぐに夜になり「星が見えた！」と出る。"
@@ -145,7 +145,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-6
-        text: "自分で作るなら、二人の表示の下に「進行」からこの分岐を置こう。行き先のシーンを別々に作るのも忘れずに。"
+        text: "自分で作るなら、二人の表示の下に「進行」からこの分岐を置きましょう。行き先のシーンを別々に作るのも、忘れないでくださいね。"
         waitFor: advance
     - goto: more
   more:
@@ -157,23 +157,23 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: more-1
-        text: "プラを押したのに動かない。何を確かめる？"
+        text: "プラを押したのに動きません。さて、何を確かめますか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: more-2
-        text: "案内が消えて入力待ちになったか、実行画面のプラの絵を押したか、Pura の大文字が合っているかを見るよ。"
+        text: "案内が消えて入力待ちになった？ 実行画面のプラの絵を押した？ Pura の大文字は合ってる？ この三つ！"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: more-3
-        text: "分岐して背景だけ出るなら、行き先で「登場人物を表示する」がセリフの前にあるか見てね。"
+        text: "完璧です。コンピューターにとって大文字と小文字はまったく別の文字で、番号も違っていて……あ、分岐して背景だけ出るなら、行き先で「登場人物を表示する」がセリフの前にあるか見てください。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: more-4
-        text: "最後は二つの道が合流するから、星を見つける場面は一つでいいんだね。"
+        text: "道は二つでも、最後は合流する。だから星を見つける場面は、一つ作ればいいんだ。得した！"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

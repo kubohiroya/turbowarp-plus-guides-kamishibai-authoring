@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "まずぼくを絵の中に出してね。それからセリフをつなごう。",
+          "text": "わたしは準備万端です。でも、まずわたしを絵の中に出してください。それからセリフをつなぎましょう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "そっか。背景、登場、セリフの順だね！",
+          "text": "そっか、いない人はしゃべれないもんね。背景、登場、セリフの順！",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "昼の場面にプラを登場させて、星を探すヒントを自分の言葉で書きます。",
+          "text": "そのとおりです。昼の場面にわたしを登場させて、星を探すヒントを自分の言葉で書いてみましょう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -95,7 +95,7 @@
         {
           "id": "feature-0",
           "actor": "moko",
-          "text": "緑色のブロックが二つあるね。縦に長い方の Pura って？",
+          "text": "緑色のブロック、二つあるよ。縦に長いほうに書いてある Pura って？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -110,7 +110,7 @@
         {
           "id": "feature-1",
           "actor": "pura",
-          "text": "ぼくの名前だよ。PuraIdle は、ぼくの立ち姿の絵の名前なんだ。",
+          "text": "わたしの名前です。PuraIdle は、わたしの立ち姿の絵の名前ですよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -125,7 +125,7 @@
         {
           "id": "feature-2",
           "actor": "pura",
-          "text": "短い方の白い欄に、ぼくが言う言葉を書くよ。最後の数字は見せる秒数だよ。",
+          "text": "短い方の白い欄には、わたしが言う言葉を書きます。ちなみに、最後の数字は見せる秒数です。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -140,7 +140,7 @@
         {
           "id": "feature-3",
           "actor": "moko",
-          "text": "縦に長い方でプラを出して、もう一つでしゃべらせるんだ。",
+          "text": "長いほうがプラを出して、短いほうがしゃべらせる。一個で両方やってくれたら楽なのに。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -155,7 +155,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "どこにくっつけたら、昼の場面で話せるの？",
+          "text": "まあいいや。どこにくっつけたら、昼の場面でしゃべるの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -176,7 +176,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "「コード」の場所を確認しよう。操作するのは練習作品のほうだよ。第1単元で開いた練習作品に戻ろう。「ステージ」の「コード」で greet を探してね。",
+          "text": "「コード」の場所を確認しましょう。操作するのは練習作品のほうです。第1単元で開いた練習作品に戻って、「ステージ」の「コード」で greet を探してください。",
           "point": "panel.code",
           "placement": {
             "pura": {
@@ -210,7 +210,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "縦に長い「登場人物 Pura を…」の文字の所をつかんで（左の絵の所ではつかめないよ）、紫の枠の内側、青い Day のすぐ下に重ねて離そう。",
+          "text": "縦に長い「登場人物 Pura を…」の文字の所をつかんでください（左の絵の所ではつかめません）。紫の枠の内側、青い Day のすぐ下に重ねて離しましょう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -231,7 +231,7 @@
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "次は「ここにセリフを書く」を含むブロックを、今つないだ登場ブロックの下にはめるよ。",
+          "text": "次は「ここにセリフを書く」って入ってるブロックを、今つないだ登場ブロックの下に……はまった！",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -246,7 +246,7 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "白い文の欄をクリックして、例えば「夜になったら、空の右上を見てね！」と書いてみよう。",
+          "text": "お上手です。白い文の欄をクリックして、例えば「夜になったら、空の右上を見てね！」と書いてみてください。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -261,7 +261,7 @@
         {
           "id": "play",
           "actor": "pura",
-          "text": "緑の旗を押して、タイトルの「紙芝居を始める」を押そう。まず昼の場面だけを試すよ。",
+          "text": "緑の旗を押して、タイトルの「紙芝居を始める」を押してください。まず昼の場面だけを試しますよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -276,7 +276,7 @@
         {
           "id": "practice-3",
           "actor": "moko",
-          "text": "昼の空にプラが出て、書いたヒントを言ったよ。短すぎたら、5秒を7秒にしてみよう。",
+          "text": "昼の空にプラが出た！ ぼくの書いたヒント、言ってる！　短すぎたら、5秒を7秒にしてみようかな。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -297,7 +297,7 @@
         {
           "id": "question",
           "actor": "pura",
-          "text": "プラが話す直前に置くのは？\nA　夜へ移るブロック\nB　プラを表示するブロック",
+          "text": "プラが話す直前に置くのは、どちらでしょうか？\nA　夜へ移るブロック\nB　プラを表示するブロック",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -312,7 +312,7 @@
         {
           "id": "explanation",
           "actor": "pura",
-          "text": "B。プラが登場してから、言葉が出るよ。",
+          "text": "答えはBです。わたしが登場してから、言葉が出ます。コンピューターは上から一つずつ、実に律儀に順番を守って……あ、つい夢中に。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -327,7 +327,7 @@
         {
           "id": "caution-0",
           "actor": "pura",
-          "text": "動かせないときは左端の絵を避けて、緑の部分をつかもう。背景しか見えないときは greet の中のつなぎ目を見てね。",
+          "text": "ブロックを動かせないときは、左端の絵を避けて、緑の部分をつかんでください。背景しか見えないときは、greet の中のつなぎ目を見ましょう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -342,7 +342,7 @@
         {
           "id": "caution-1",
           "actor": "moko",
-          "text": "枠の下に置いただけだと、昼のセリフにならないんだね。",
+          "text": "枠の下にぽんと置いただけじゃ、昼のセリフにならないんだ。お皿にのせないと、ごはんにならないもんね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -357,7 +357,7 @@
         {
           "id": "takeaway",
           "actor": "moko",
-          "text": "最初の一場面ができた！　次は夜空に自分の色の星を描こう。",
+          "text": "最初の一場面、できた！　次は夜空に、ぼくの色の星を描くぞ。",
           "placement": {
             "pura": {
               "target": "code.workspace",

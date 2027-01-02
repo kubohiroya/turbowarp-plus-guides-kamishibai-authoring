@@ -31,20 +31,20 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: motivation-1
-        text: "プラを出す、話してもらう。昼も夜も同じブロックを並べるの？"
+        text: "プラを出す、話してもらう。で、夜も同じブロックをまた並べるの？ えー、さっきやったのに。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: motivation-2
         text:
-          - "同じ手順に名前を付けておくと、必要なところで何度でも使えるよ。これが「"
-          - { span: { text: "命令のまとまり", style: keyword } }
-          - "」だよ。"
+          - "その「えー」が大切なんです。同じ手順に名前を付けておくと、必要なところで何度でも使えます。これが「"
+          - span: {text: "命令のまとまり", style: keyword}
+          - "」です。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: motivation-3
-        text: "夜だけ言葉を変えたいな。どうやって使い分けるの？"
+        text: "でも夜だけは言葉を変えたいんだよね。同じまとまりなのに、できるの？"
         waitFor: advance
     - goto: feature
   feature:
@@ -56,7 +56,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: feature-1
-        text: "練習作品の上にあるオレンジ色の「命令のまとまり call」で中身を決めているよ。call は今回付けた名前だよ。"
+        text: "できますよ。練習作品の上にあるオレンジ色の「命令のまとまり call」で、中身を決めています。call は今回付けた名前です。"
         figure:
           asset: blocks_macro_script
           alt: "台本の上の方に、オレンジ色の「命令のまとまり call」があり、白い欄に params と actions の JSON が入っている。その下のシーン greet と find に「命令のまとまり call を使う」が一つずつある。"
@@ -65,25 +65,25 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: feature-2
-        text: "白い欄には、項目の名前と中身を組にした JSON が入っているよ。params は受け取るものの一覧。line は言葉を入れる場所、string は文字を受け取るという意味だよ。"
+        text: "白い欄には、項目の名前と中身を組にした JSON が入っています。params は受け取るものの一覧です。line は言葉を入れる場所、string は文字を受け取るという意味ですよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: feature-3
-        text: "actions の中に Pura.show と Pura.say が並んでる。登場してから話すんだね。"
+        text: "actions の中に Pura.show と Pura.say が並んでる。出てきてから、しゃべるんだ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: feature-4
         text:
-          - "渡す言葉が「"
-          - { span: { text: "引数", style: keyword } }
-          - "」だよ。セリフの中の param が line を指しているね。使うときに渡した言葉が、ここに入るよ。"
+          - "はい。渡す言葉を「"
+          - span: {text: "引数", style: keyword}
+          - "」といいます。セリフの中の param が line を指していますね。使うときに渡した言葉が、ここに入ります。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: feature-5
-        text: "渡すものを「引数」と言うんだね。greet と find に「命令のまとまり call を使う」が一つずつある！"
+        text: "渡すものが「引数」ね。たい焼きの型は同じで、あんこだけ変える感じ？ あ、greet と find に「命令のまとまり call を使う」が一つずつある！"
         figure:
           asset: figure_macro
           alt: "登場と話すを一つのまとまりcallにし、昼と夜で違う言葉を渡して使う。"
@@ -100,7 +100,7 @@ scenes:
         styles: [pura]
         anchor: practice-1
         point: panel.code
-        text: "「コード」の場所を確認しよう。操作するのは練習作品のほうだよ。練習作品を一度再生して止めよう。今度は find の中の「命令のまとまり call を使う」にある白い引数欄を開いてね。"
+        text: "「コード」の場所を確認しましょう。操作するのは練習作品のほうです。練習作品を一度再生して止めてください。今度は find の中の「命令のまとまり call を使う」にある白い引数欄を開きましょう。"
         figure:
           asset: blocks_macro_find
           alt: "シーン find。背景を Night にしたあと、「命令のまとまり call を使う」の引数欄に line が「星が光ったよ！」と入っている。"
@@ -109,7 +109,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: practice-2
-        text: "line の値「星が光ったよ！」だけを「一番星だよ！」にするね。昼の方は変えないよ。"
+        text: "line の値「星が光ったよ！」だけ「一番星だよ！」に変えた。昼のほうは触ってないよ。"
         figure:
           asset: result_macro_practice_2
           alt: "「シーン find」の「命令のまとまり call を使う」の欄が {\"line\":\"一番星だよ！\"} になり、赤い枠で囲まれている。"
@@ -118,12 +118,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-3
-        text: "再生して比べよう。夜だけ変わったかな？　今度は上の「命令のまとまり call」の actions で Pura.say の seconds を 3 から 5 にしよう。"
+        text: "再生して比べてみてください。夜だけ変わりましたか？　今度は上の「命令のまとまり call」の actions で Pura.say の seconds を 3 から 5 にしましょう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-4
-        text: "昼も夜も5秒になった！　同じまとまりを使っているから、両方に効くんだね。"
+        text: "えっ、昼も夜も5秒になった！　一か所直しただけなのに。同じまとまりを使ってるから、両方に効くんだ！"
         figure:
           asset: result_macro_practice_4
           alt: "上は昼の背景でプラが「空を見てね！」、下は夜の背景で「一番星だよ！」と言っている。"
@@ -132,12 +132,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-5
-        text: "作るときは「進行」の「命令のまとまり」をシーンの外に置き、名前と中身を決めるよ。ページの「中身の例」を使ってね。"
+        text: "自分で作るときは、「進行」の「命令のまとまり」をシーンの外に置き、名前と中身を決めてください。ページの「中身の例」を使いましょう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-6
-        text: "シーンの内側に「命令のまとまり … を使う」を入れ、名前をそろえて引数を渡そう。昼は「移る」より前だよ。"
+        text: "シーンの内側に「命令のまとまり … を使う」を入れ、名前をそろえて引数を渡しましょう。念のため、昼は「移る」より前に入れてくださいね。"
         waitFor: advance
     - goto: more
   more:
@@ -149,23 +149,23 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: more-1
-        text: "夕方だけ「夕焼けだ！」にしたい。中身を決めるブロックと使うブロック、どちらに言葉を入れる？"
+        text: "夕方だけ「夕焼けだ！」にしたいとします。中身を決めるブロックと使うブロック、どちらに言葉を入れますか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: more-2
-        text: "夕方のシーンで call を使うブロックの引数だよ。中身はほかの場面と同じものを使うよ。"
+        text: "夕方のシーンで、call を使うほうのブロックの引数！ 中身は、ほかの場面と同じのを使い回す。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: more-3
-        text: "うまく動かないときは call のつづりと、params・param・引数の三か所にある line が同じか確かめよう。"
+        text: "正解です。うまく動かないときは、call のつづりと、params・param・引数の三か所にある line が同じか確かめてください。JSON は JavaScript から生まれた書き方で……はい、ここまでにします。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: more-4
-        text: "同じ動きは一つにまとめて、違うところだけ渡すんだね。"
+        text: "同じとこは一回だけ作って、違うとこだけ渡す。めんどくさがりにぴったりだ！"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

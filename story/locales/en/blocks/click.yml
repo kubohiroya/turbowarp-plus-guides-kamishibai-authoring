@@ -31,22 +31,22 @@ strings:
     en: Take both paths, Pura's and Moko's, and check that they go different ways and reach the same ending.
 lines:
   motivation-1:
-    ja: すぐ星を探すか、先にヒントを聞くか。読む人が決められるようにしたいな。
-    en: Look for the star right away, or hear a hint first? I want the reader to decide.
+    ja: すぐ星を探すか、先にヒントを聞くか。ぼくが決めるのめんどくさいから、読む人に決めてもらいたいな。
+    en: Look for the star right away, or hear a hint first? I can't be bothered to decide, so I want the reader to do it.
   motivation-2:
-    ja: 練習作品では左にプラ、右にモコが出るよ。案内が消えるまで待って、どちらか一人をクリックしてみて。
-    en: In the practice project, I'm on the left, and you're on the right. Wait until the message goes away, then click one of them.
+    ja: よい考えですね。練習作品では左にわたし、右にモコが出ます。案内が消えるまで待って、どちらか一人をクリックしてみてください。
+    en: That is a good idea. In the practice project, I am on the left, and you are on the right. Please wait until the message goes away, then click one of us.
   motivation-3:
-    ja: 左を押したらすぐ夜になったよ。右ならどうなるかな？
-    en: I clicked the left one, and it turned to night right away. What happens on the right?
+    ja: 左を押したら、すぐ夜になった！ 右だとどうなるの？
+    en: I clicked the left one, and it turned to night right away! What happens on the right?
   feature-1:
-    ja: 紫の choose の最後にある「登場人物へのタッチで移る」を見よう。これはマウスのクリックにも反応するよ。
+    ja: 紫の choose の最後にある「登場人物へのタッチで移る」を見てください。「タッチ」とありますが、マウスのクリックにも反応しますよ。
     en:
-      - Look at "
+      - Please look at "
       - span:
           text: wait for actor touch
           style: keyword
-      - '" at the end of the purple choose. It works with mouse clicks too.'
+      - '" at the end of the purple choose. It says "touch", but it works with mouse clicks too.'
     figure:
       alt:
         ja: シーン choose。二人を表示し、案内のセリフのあとに「登場人物へのタッチで移る」がある。白い欄は Pura が find、Moko が hint。
@@ -55,16 +55,16 @@ lines:
         ja: 「登場人物へのタッチで移る」（赤い枠）
         en: '"wait for actor touch" (red outline)'
   feature-2:
-    ja: 白い欄に Pura と find、Moko と hint が対になってるね。
+    ja: 白い欄で、Pura と find、Moko と hint がペアになってる。
     en: In the white slot, Pura is paired with find, and Moko with hint.
   feature-3:
-    ja: 左側が押す登場人物、右側が行き先のシーン名。絵だけの背景を押しても、この二人のどちらも選んだことにならないよ。
+    ja: 左側が押す登場人物、右側が行き先のシーン名です。絵だけの背景を押しても、わたしたちのどちらも選んだことになりませんよ。
     en:
       - "The left side is the actor you click, and the right side is the "
       - span:
           text: scene name
           style: keyword
-      - " to go to. Clicking the backdrop doesn't count as choosing either of them."
+      - " to go to. Clicking the backdrop does not count as choosing either of us."
     figure:
       alt:
         ja: プラを押すとすぐ夜へ、モコを押すとヒントを聞いてから夜へ進む。
@@ -73,8 +73,8 @@ lines:
         ja: 押した相手で、道が変わる
         en: The path depends on who you click
   feature-4:
-    ja: hint に行くとモコが話すね。その下の「シーン find へ移る」があるから、こっちも夜になるのか！
-    en: If you go to hint, Moko speaks. And below that is "go to scene find", so this way leads to the night too!
+    ja: hint に行くと、ぼくがしゃべる。その下に「シーン find へ移る」がある。あ、こっちも夜になるのか！
+    en: If you go to hint, I speak. And below that is "go to scene find". Oh, so this way leads to the night too!
     figure:
       alt:
         ja: シーン hint。モコを表示し「夜空の右上を見てね！」と言ったあと、赤い枠の「シーン find へ移る」がある。
@@ -83,13 +83,13 @@ lines:
         ja: hint の最後は find へ移る
         en: hint ends by going to find
   feature-5:
-    ja: そう。各シーンで、話す人を先に表示しているところにも注目してね。
-    en: Right. Notice also that each scene shows the actor before the actor speaks.
+    ja: はい。ちなみに、どのシーンでも、話す人を先に表示しています。そこにも注目してくださいね。
+    en: Yes. By the way, each scene shows the actor before the actor speaks. Please notice that too.
   practice-1:
-    ja: 練習作品では、ステージのここに注目してね。最初から再生し直して、今度は案内が消えてから右のモコをクリックしてね。
-    en: In the practice project, look at the stage, here. Play it again from the start. This time, wait until the message goes away, then click Moko on the right.
+    ja: 練習作品では、ステージのここに注目してください。最初から再生し直して、今度は案内が消えてから、右のモコをクリックしましょう。
+    en: In the practice project, please look at the stage, here. Play it again from the start. This time, wait until the message goes away, then click Moko on the right.
   practice-2:
-    ja: 「夜空の右上を見てね！」と聞いてから星が出た！　次は左右の行き先を交換したいな。
+    ja: 「夜空の右上を見てね！」って聞いてから、星が出た！　次は左右の行き先を交換してみたい。
     en: I heard "Look at the top right of the night sky!", and then the star came out! Next I want to swap where left and right lead.
     figure:
       alt:
@@ -99,8 +99,8 @@ lines:
         ja: モコをクリックした結果：ヒントを聞いてから夜になる
         en: "After clicking Moko: a hint, then the night"
   practice-3:
-    ja: 練習作品を止めて、choose の「登場人物へのタッチで移る」の白い欄を開こう。ページの「入れ替えた例」を欄全体に入れてね。
-    en: Stop the practice project, and open the white slot of "wait for actor touch" in choose. Paste "Swapped example" from the page over the whole slot.
+    ja: 練習作品を止めて、choose の「登場人物へのタッチで移る」の白い欄を開いてください。ページの「入れ替えた例」を欄全体に入れましょう。
+    en: Please stop the practice project, and open the white slot of "wait for actor touch" in choose. Paste "Swapped example" from the page over the whole slot.
     figure:
       alt:
         ja: シーン choose。二人を表示し、案内のセリフのあとに「登場人物へのタッチで移る」がある。白い欄は Pura が find、Moko が hint。
@@ -109,8 +109,8 @@ lines:
         ja: 「登場人物へのタッチで移る」（赤い枠）
         en: '"wait for actor touch" (red outline)'
   practice-4:
-    ja: Pura の右を hint、Moko の右を find に直したよ。登場人物やシーンの名前そのものは変えないんだね。
-    en: Now Pura leads to hint, and Moko leads to find. The names of the actors and the scenes themselves don't change.
+    ja: Pura の右が hint、Moko の右が find になった。登場人物やシーンの名前は、変えなくていいんだね。
+    en: Now Pura leads to hint, and Moko leads to find. And I don't have to change the names of the actors or the scenes.
     figure:
       alt:
         ja: 「登場人物へのタッチで移る」の欄が {"Pura":"hint","Moko":"find"} になり、赤い枠で囲まれている。
@@ -119,8 +119,8 @@ lines:
         ja: 行き先を入れ替えた後
         en: After swapping where they lead
   practice-5:
-    ja: 今度は左でヒント、右ですぐ夜になるかな？　緑の旗から2回始めて一方ずつ試そう。
-    en: Is it a hint on the left now, and night right away on the right? Start from the green flag twice and try them one at a time.
+    ja: 今度は左でヒント、右ですぐ夜になるでしょうか？　緑の旗から2回始めて、一方ずつ試してください。
+    en: Is it a hint on the left now, and night right away on the right? Please start from the green flag twice and try them one at a time.
     figure:
       alt:
         ja: 上はプラを押した場合で、モコのヒントが出る。下はモコを押した場合で、すぐに夜になり「星が見えた！」と出る。
@@ -129,20 +129,20 @@ lines:
         ja: 入れ替えた結果：プラならヒント、モコならすぐ夜
         en: "After the swap: Pura gives the hint, Moko goes straight to the night"
   practice-6:
-    ja: 自分で作るなら、二人の表示の下に「進行」からこの分岐を置こう。行き先のシーンを別々に作るのも忘れずに。
-    en: To build your own, take this block from "Story flow" and put it below the blocks that show the two actors. Don't forget to make a scene for each place it leads to.
+    ja: 自分で作るなら、二人の表示の下に「進行」からこの分岐を置きましょう。行き先のシーンを別々に作るのも、忘れないでくださいね。
+    en: To build your own, take this block from "Story flow" and put it below the blocks that show the two actors. Please do not forget to make a scene for each place it leads to.
   more-1:
-    ja: プラを押したのに動かない。何を確かめる？
-    en: You clicked Pura, but nothing happens. What do you check?
+    ja: プラを押したのに動きません。さて、何を確かめますか？
+    en: You clicked Pura, but nothing happens. Now, what do you check?
   more-2:
-    ja: 案内が消えて入力待ちになったか、実行画面のプラの絵を押したか、Pura の大文字が合っているかを見るよ。
-    en: Has the message gone, so it's waiting for me? Did I click the picture of Pura in the run view? Does Pura have its capital letter?
+    ja: 案内が消えて入力待ちになった？ 実行画面のプラの絵を押した？ Pura の大文字は合ってる？ この三つ！
+    en: Has the message gone, so it's waiting for me? Did I click the picture of Pura in the run view? Does Pura have its capital letter? Those three!
   more-3:
-    ja: 分岐して背景だけ出るなら、行き先で「登場人物を表示する」がセリフの前にあるか見てね。
-    en: If it branches but you only see the backdrop, check that "show actor" comes before the line in the scene it goes to.
+    ja: 完璧です。コンピューターにとって大文字と小文字はまったく別の文字で、番号も違っていて……あ、分岐して背景だけ出るなら、行き先で「登場人物を表示する」がセリフの前にあるか見てください。
+    en: Perfect. To a computer, capital and small letters are quite different, with different numbers, and... oh. If it branches but you only see the backdrop, please check that "show actor" comes before the line in the scene it goes to.
   more-4:
-    ja: 最後は二つの道が合流するから、星を見つける場面は一つでいいんだね。
-    en: The two paths meet at the end, so I only need one scene for finding the star.
+    ja: 道は二つでも、最後は合流する。だから星を見つける場面は、一つ作ればいいんだ。得した！
+    en: Two paths, but they meet at the end. So I only have to make one scene for finding the star. Bargain!
 figures:
   figures/click.svg:
     - ja: 押した相手で、道が変わる

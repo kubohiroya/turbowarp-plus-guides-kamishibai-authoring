@@ -31,19 +31,24 @@ strings:
     en: Add one pair to the list of stars, and check that it is also read name first, then hint.
 lines:
   motivation-1:
-    ja: 一番星、二番星、三番星……星が増えるたびに、話すブロックを増やすの？
-    en: The first star, the second star, the third star... Do I add more speaking blocks every time there's another star?
+    ja: 一番星、二番星、三番星……星が増えるたびに、話すブロックも増やすの？ めんどくさい！
+    en: The first star, the second star, the third star... Do I add more speaking blocks every time there's another star? What a pain!
   motivation-2:
-    ja: 第10単元では回数を決めたね。今回は一覧の中の組を、先頭から一つずつ使うよ。
+    ja: 増やさなくて大丈夫です。第10単元では回数を決めましたね。今回は一覧の中の組を、先頭から一つずつ使いますよ。
     en:
-      - "In unit 10, we set a number of times. This time, we use the pairs in a "
+      - "You do not have to. In unit 10, we set a number of times. This time, we use the pairs in a "
       - span:
           text: list
           style: keyword
       - ", one at a time from the top."
   feature-1:
-    ja: 一組は { } で囲まれているよ。star が名前、clue がヒント。二つを一緒に入れておくと、取り違えにくいね。
-    en: Each pair is inside { }. star is the name, and clue is the hint. Keeping them together makes it harder to mix them up.
+    ja: 一組は   で囲まれています。star が名前、clue がヒントです。二つを一緒に入れておくと、取り違えにくくなりますよ。
+    en:
+      - "Each pair is inside "
+      - span:
+          text: " "
+          style: keyword
+      - . star is the name, and clue is the hint. Keeping them together makes it harder to mix them up.
     figure:
       alt:
         ja: シーン find。赤い枠の茶色の枠に、star と clue の組を並べた一覧と、呼び名 hint がある。口の中に hint.star と hint.clue を言う二つのセリフがある。
@@ -52,12 +57,12 @@ lines:
         ja: 一覧を順に読む枠（赤い枠）
         en: The frame that reads a list in order (red outline)
   feature-2:
-    ja: 茶色の枠にある hint は何？
-    en: What's hint, in the brown frame?
+    ja: じゃあ、茶色の枠にある hint って何？
+    en: Then what's hint, in the brown frame?
   feature-3:
-    ja: 今手に取っている一組の呼び名だよ。上のセリフは hint.star で名前を、下は hint.clue でヒントを読むよ。
+    ja: 今手に取っている一組の呼び名です。上のセリフは hint.star で名前を、下は hint.clue でヒントを読みます。
     en:
-      - "It's what we call "
+      - "It is what we call "
       - span:
           text: the pair in your hand right now
           style: keyword
@@ -70,11 +75,11 @@ lines:
         ja: 一覧を、上から一つずつ読む
         en: Read the list one by one, from the top
   feature-4:
-    ja: 一組を読み終えたら次の組に持ち替えるんだ。だから同じ二つのブロックでいいんだね。
-    en: When it finishes one pair, it picks up the next. So the same two blocks are enough.
+    ja: 一組読んだら、次の組に持ち替えるのか。回転ずしのお皿みたい！ だから同じ二つのブロックで足りるんだ。
+    en: It reads one pair, then picks up the next. Like plates at a sushi bar! So the same two blocks are enough.
   practice-1:
-    ja: 練習作品では、ステージのここに注目してね。練習作品を再生し、「一番星」→「右上を見てね」→「二番星」→「丘の上だよ」と出るのを見よう。
-    en: In the practice project, look at the stage, here. Play the practice project, and watch for "The first star", "Look at the top right", "The second star" and "Over the hill", in that order.
+    ja: 練習作品では、ステージのここに注目してください。練習作品を再生し、「一番星」→「右上を見てね」→「二番星」→「丘の上だよ」と出るのを見ましょう。
+    en: In the practice project, please look at the stage, here. Play the practice project, and watch for "The first star", "Look at the top right", "The second star" and "Over the hill", in that order.
     figure:
       alt:
         ja: 上でプラが「一番星」、下で「右上を見てね」と言っている。
@@ -83,8 +88,8 @@ lines:
         ja: 最初の一組：名前の次にヒント
         en: "The first pair: the name, then the hint"
   practice-2:
-    ja: 止めて、find の茶色い「一覧」のすぐ右を開こう。単元ページの「三組の一覧」を角かっこごと入れてね。
-    en: Stop it, and open the slot after "in list" in the brown block of find. Put in "List of three pairs" from the unit's page, square brackets and all.
+    ja: 止めて、find の茶色い「一覧」のすぐ右を開いてください。単元ページの「三組の一覧」を角かっこごと入れましょう。
+    en: Please stop it, and open the slot after "in list" in the brown block of find. Put in "List of three pairs" from the unit's page, square brackets and all.
     figure:
       alt:
         ja: シーン find。赤い枠の茶色の枠に、star と clue の組を並べた一覧と、呼び名 hint がある。口の中に hint.star と hint.clue を言う二つのセリフがある。
@@ -93,11 +98,11 @@ lines:
         ja: 一覧を順に読む枠（赤い枠）
         en: The frame that reads a list in order (red outline)
   practice-3:
-    ja: 枠の中の二つのセリフはそのままだね。
-    en: The two lines inside the frame stay the same.
+    ja: 枠の中の二つのセリフは、そのまま。触らなくていいの、うれしい。
+    en: The two lines inside the frame stay the same. Nothing to touch. Lovely.
   practice-4:
-    ja: 確定して最初から再生しよう。三番星のヒントまで、名前とヒントが交互に合計6回出たら成功だよ。
-    en: Press Enter or Save, and play it from the start. It worked if names and hints take turns, 6 lines in all, up to the hint for the third star.
+    ja: 確定して最初から再生してください。三番星のヒントまで、名前とヒントが交互に合計6回出たら成功です。
+    en: Press Enter or Save, and please play it from the start. It worked if names and hints take turns, 6 lines in all, up to the hint for the third star.
     figure:
       alt:
         ja: 上でプラが「三番星」、下で「左を見てね」と言っている。
@@ -106,20 +111,20 @@ lines:
         ja: 三組にした結果：三番星のヒントまで読む
         en: "With three pairs: it reads up to the third star's hint"
   practice-5:
-    ja: 慣れたら「左を見てね」だけ自分のヒントに替えて、最後だけ変わるか試してね。
-    en: When you're used to it, change only "Look to the left" to a hint of your own, and see if only the last line changes.
+    ja: 慣れたら「左を見てね」だけ自分のヒントに替えて、最後だけ変わるか試してください。
+    en: When you are used to it, please change only "Look to the left" to a hint of your own, and see if only the last line changes.
   more-1:
-    ja: 三番星のヒントだけが読めない。どこを見直そう？
-    en: Only the third star's hint is missing. What do you check?
+    ja: 三番星のヒントだけが読めません。どこを見直しましょうか？
+    en: Only the third star's hint is missing. What should we check?
   more-2:
-    ja: 三組目にも clue と書いたか、つづりと二重引用符を見るよ。
-    en: Whether the third pair has clue too, and I check the spelling and the double quotes.
+    ja: 三組目にも clue って書いたか。あと、つづりと二重引用符も見る！
+    en: Did I write clue in the third pair too? And I look at the spelling and the double quotes!
   more-3:
-    ja: 全部読めなければ、一覧の外側の [ ] と組の間のコンマを確かめよう。入力例をもう一度貼ってもいいよ。
-    en: If none of them can be read, check the [ ] around the list and the commas between the pairs. You can also paste the example again.
+    ja: はい。全部読めなければ、一覧の外側の [ ] と組の間のコンマを確かめてください。コンピューターは記号一つで止まるほど几帳面で……あ、入力例をもう一度貼っても構いませんよ。
+    en: Yes. If none of them can be read, please check the [ ] around the list and the commas between the pairs. Computers are so strict that a single sign can stop them, and... oh, you can also paste the example again.
   more-4:
-    ja: 次は登場人物の名前とあいさつを組にしてみたいな！
-    en: Next I want to make pairs of characters' names and greetings!
+    ja: 次は、登場人物の名前とあいさつを組にしてみたい。組を足すだけで、みんながしゃべる！
+    en: Next I want to make pairs of characters' names and greetings. Just add a pair, and everyone talks!
 figures:
   figures/list.svg:
     - ja: 一覧を、上から一つずつ読む

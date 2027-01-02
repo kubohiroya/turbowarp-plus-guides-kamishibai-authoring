@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I could say in words where the star is. Can I point at the editor's search box too? If only I had a pointer stick.
+        text: I could say in words where the star is. Can't I just point at the editor's search box too? Explaining in words is a pain.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: You can. Let's look at the place it points to, and the signal to go on.
+        text: Yes, you can. Let us look together at the place it points to, and the signal to go on.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: Do I add something to my star story too?
+        text: So do I add something to my star story too?
         waitFor: advance
     - goto: feature
   feature:
@@ -110,19 +110,20 @@ scenes:
         styles:
           - pura
         anchor: capability
-        text: This unit is an extra. In the search example, work out which action the guide waits for. Your star story stays as it is.
+        text: No, this unit is an extra. In the search example, we will work out which action the guide waits for. Please leave your star story as it is.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: feature-0
-        text: What do we use for this?
+        text: How does the pointing work? Is there someone in there?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: feature-1
         text:
+          - "No, there is nobody. It is a feature called "
           - span:
               text: Editor Guide
               style: keyword
@@ -140,13 +141,13 @@ scenes:
         styles:
           - pura
         anchor: feature-2
-        text: For example, project.search points to the search box. You can make the story wait until someone clicks it.
+        text: For example, project.search points to the search box. By the way, you can also make the story wait until someone clicks it.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: I want to see a guide actually appear.
+        text: It waits for you! I want to see a guide actually appear!
         waitFor: advance
     - goto: practice
   practice:
@@ -182,25 +183,25 @@ scenes:
           - pura
         anchor: prepare
         point: tutorial.references
-        text: You can find the lesson's references here. Leave the practice project with your star story open, and open "the search example" from the course page. You only need to read it.
+        text: You can find the lesson's references here. Please leave the practice project with your star story open, and open "the search example" from the course page. You only need to read it.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-0
-        text: In the star sprite, look for "when a key pressed". Where does it point, and which action does it wait for?
+        text: In the star sprite, please look for "when a key pressed". Where does it point, and which action does it wait for?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: practice-1
-        text: project.search is the search box, and click means a click. What happened goes into the variable "guide result".
+        text: project.search is the search box, and click is a click. And what happened goes into the variable "guide result".
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-2
-        text: To really try it, click "Edit a copy" in the example. In the copy, click the a script, and a guide appears at the search box.
+        text: You read it well. To really try it, please click "Edit a copy" in the example. In the copy, click the a script, and a guide appears at the search box.
         figure:
           asset: result_guide_practice_2
           alt: The search box at the top is outlined, and just below it a guide says "Click the search box at the top of the editor, which searches the whole project."
@@ -210,7 +211,7 @@ scenes:
         styles:
           - moko
         anchor: practice-3
-        text: The guide closes when you click the search box. You can also go on after just reading the example, without making a copy.
+        text: I clicked the search box, and the guide closed! Wait, I can also go on after just reading, without making a copy? Easy.
         waitFor: advance
     - goto: more
   more:
@@ -254,32 +255,32 @@ scenes:
         styles:
           - pura
         anchor: explanation
-        text: A. The guide closes once you click the search box.
+        text: The answer is A. The guide closes once you click the search box. All it watches for is the event of a click, and... yes, it does not look at the search itself.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: caution-0
-        text: The search box is at the top of the editor, once you've opened a copy. It doesn't appear in the conversation or in view-only mode.
+        text: Please note that the search box is at the top of the editor, once you have opened a copy. It does not appear in the conversation or in view-only mode.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: caution-1
-        text: Even if they clicked it, whether they found the block they wanted is something to check for yourself.
+        text: So it notices the click, but it won't tell you if you found the block you wanted. You have to check that yourself.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: caution-2
-        text: If you share a project that uses Guide, check that a Plus Editor that supports it, and the place it points to, are available.
+        text: If you share a project that uses Guide, please first check that a Plus Editor that supports it, and the place it points to, are available.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: takeaway
-        text: Back to the tab with my star story, to save it!
+        text: Right, back to the tab with my star story, to save it! I'd cry if I lost it.
         waitFor: advance
 bubbleStyles:
   pura:

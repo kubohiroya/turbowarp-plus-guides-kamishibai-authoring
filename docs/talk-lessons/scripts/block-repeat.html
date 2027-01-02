@@ -31,20 +31,20 @@
 <div class="action" id="motivation-1"><a class="say" href="../../blocks/repeat.html#block-repeat--motivation-1">会話で読む</a><span class="ln" id="L31">31</span>    - Moko.say:
 <span class="ln" id="L32">32</span>        styles: [moko]
 <span class="ln" id="L33">33</span>        anchor: motivation-1
-<span class="ln" id="L34">34</span>        text: &quot;「きらり！」を3回言うには、同じ命令を3組つなぐの？&quot;
+<span class="ln" id="L34">34</span>        text: &quot;「きらり！」を3回言うには、同じ命令を3組つなぐの？ 100回だったら日が暮れちゃうよ。&quot;
 <span class="ln" id="L35">35</span>        waitFor: advance
 </div><div class="action" id="motivation-2"><a class="say" href="../../blocks/repeat.html#block-repeat--motivation-2">会話で読む</a><span class="ln" id="L36">36</span>    - Pura.say:
 <span class="ln" id="L37">37</span>        styles: [pura]
 <span class="ln" id="L38">38</span>        anchor: motivation-2
 <span class="ln" id="L39">39</span>        text:
-<span class="ln" id="L40">40</span>          - &quot;オレンジ色の「&quot;
-<span class="ln" id="L41">41</span>          - { span: { text: &quot;回くりかえす&quot;, style: keyword } }
-<span class="ln" id="L42">42</span>          - &quot;」を使おう。1回分の手順を書けば、回数を変えるだけで試せるよ。&quot;
+<span class="ln" id="L40">40</span>          - &quot;日が暮れる前に、オレンジ色の「&quot;
+<span class="ln" id="L41">41</span>          - span: {text: &quot;回くりかえす&quot;, style: keyword}
+<span class="ln" id="L42">42</span>          - &quot;」を使いましょう。1回分の手順を書けば、回数を変えるだけで試せますよ。&quot;
 <span class="ln" id="L43">43</span>        waitFor: advance
 </div><div class="action" id="motivation-3"><a class="say" href="../../blocks/repeat.html#block-repeat--motivation-3">会話で読む</a><span class="ln" id="L44">44</span>    - Moko.say:
 <span class="ln" id="L45">45</span>        styles: [moko]
 <span class="ln" id="L46">46</span>        anchor: motivation-3
-<span class="ln" id="L47">47</span>        text: &quot;1回分は「点を増やす」と「点を言う」の二つだね。&quot;
+<span class="ln" id="L47">47</span>        text: &quot;やった、楽できる！ 1回分は「点を増やす」と「点を言う」。この二つだね。&quot;
 <span class="ln" id="L48">48</span>        waitFor: advance
 </div><span class="ln" id="L49">49</span>    - goto: feature
 <span class="ln" id="L50">50</span><span id="scene-feature"></span>  feature:
@@ -57,9 +57,9 @@
 <span class="ln" id="L57">57</span>        styles: [pura]
 <span class="ln" id="L58">58</span>        anchor: feature-1
 <span class="ln" id="L59">59</span>        text:
-<span class="ln" id="L60">60</span>          - &quot;練習作品の count を上から読んでいこう。「0 にする」は繰り返しの上にあるね。ここで点を&quot;
-<span class="ln" id="L61">61</span>          - { span: { text: &quot;一度だけリセット&quot;, style: keyword } }
-<span class="ln" id="L62">62</span>          - &quot;するよ。&quot;
+<span class="ln" id="L60">60</span>          - &quot;はい。練習作品の count を上から読んでいきましょう。「0 にする」は繰り返しの上にありますね。ここで点を&quot;
+<span class="ln" id="L61">61</span>          - span: {text: &quot;一度だけリセット&quot;, style: keyword}
+<span class="ln" id="L62">62</span>          - &quot;します。&quot;
 <span class="ln" id="L63">63</span>        figure:
 <span class="ln" id="L64">64</span>          asset: blocks_repeat_scene
 <span class="ln" id="L65">65</span>          alt: &quot;シーン count。赤い枠の「stars を 0 にする」の下に「3 回くりかえす」があり、口の中に「1 ずつ変える」とセリフ、口の下に合計のセリフがある。&quot;
@@ -68,7 +68,7 @@
 </div><div class="action" id="feature-2"><a class="say" href="../../blocks/repeat.html#block-repeat--feature-2">会話で読む</a><span class="ln" id="L68">68</span>    - Moko.say:
 <span class="ln" id="L69">69</span>        styles: [moko]
 <span class="ln" id="L70">70</span>        anchor: feature-2
-<span class="ln" id="L71">71</span>        text: &quot;「3 回くりかえす」の口の中には「1 ずつ変える」と「きらり！」。二つとも毎回動くんだね。&quot;
+<span class="ln" id="L71">71</span>        text: &quot;「3 回くりかえす」の口の中に「1 ずつ変える」と「きらり！」が入ってる。二つとも、毎回もぐもぐされるんだ。&quot;
 <span class="ln" id="L72">72</span>        figure:
 <span class="ln" id="L73">73</span>          asset: figure_repeat
 <span class="ln" id="L74">74</span>          alt: &quot;0にしてから枠の中を三回くり返し、枠の外で合計を一回話す。&quot;
@@ -77,12 +77,12 @@
 </div><div class="action" id="feature-3"><a class="say" href="../../blocks/repeat.html#block-repeat--feature-3">会話で読む</a><span class="ln" id="L77">77</span>    - Pura.say:
 <span class="ln" id="L78">78</span>        styles: [pura]
 <span class="ln" id="L79">79</span>        anchor: feature-3
-<span class="ln" id="L80">80</span>        text: &quot;そう。「何回目かを入れる名前」の turn は何回目かを指す名前だよ。ここでは点数の stars を使うから turn の欄はそのままでいいよ。&quot;
+<span class="ln" id="L80">80</span>        text: &quot;そのとおりです。ちなみに「何回目かを入れる名前」の turn は、何回目かを指す名前です。ここでは点数の stars を使うので、turn の欄はそのままで大丈夫ですよ。&quot;
 <span class="ln" id="L81">81</span>        waitFor: advance
 </div><div class="action" id="feature-4"><a class="say" href="../../blocks/repeat.html#block-repeat--feature-4">会話で読む</a><span class="ln" id="L82">82</span>    - Moko.say:
 <span class="ln" id="L83">83</span>        styles: [moko]
 <span class="ln" id="L84">84</span>        anchor: feature-4
-<span class="ln" id="L85">85</span>        text: &quot;「合計」は口の下、でも紫の count の中だ。ここまで来るのは最後の1回だけだね。&quot;
+<span class="ln" id="L85">85</span>        text: &quot;「合計」は口の下だけど、紫の count の中だよ。じゃあ、ここに来るのは最後の1回だけ？&quot;
 <span class="ln" id="L86">86</span>        waitFor: advance
 </div><span class="ln" id="L87">87</span>    - goto: practice
 <span class="ln" id="L88">88</span><span id="scene-practice"></span>  practice:
@@ -95,12 +95,12 @@
 <span class="ln" id="L95">95</span>        styles: [pura]
 <span class="ln" id="L96">96</span>        anchor: practice-1
 <span class="ln" id="L97">97</span>        point: panel.variables
-<span class="ln" id="L98">98</span>        text: &quot;練習作品で変数を探す場所はここだよ。緑の旗から始めよう。1点、2点、3点のあと、合計が1回だけ出るのを確かめたら止めてね。&quot;
+<span class="ln" id="L98">98</span>        text: &quot;はい、1回だけです。練習作品で変数を探す場所はここです。緑の旗から始めてください。1点、2点、3点のあと、合計が1回だけ出るのを確かめたら止めましょう。&quot;
 <span class="ln" id="L99">99</span>        waitFor: advance
 </div><div class="action" id="practice-2"><a class="say" href="../../blocks/repeat.html#block-repeat--practice-2">会話で読む</a><span class="ln" id="L100">100</span>    - Moko.say:
 <span class="ln" id="L101">101</span>        styles: [moko]
 <span class="ln" id="L102">102</span>        anchor: practice-2
-<span class="ln" id="L103">103</span>        text: &quot;「進行」の「回くりかえす」が目印だね。練習作品で白い回数の 3 だけを 2 に変えるよ。&quot;
+<span class="ln" id="L103">103</span>        text: &quot;「進行」の「回くりかえす」が目印だね。練習作品で、白い回数の 3 だけを 2 に変えたよ。&quot;
 <span class="ln" id="L104">104</span>        figure:
 <span class="ln" id="L105">105</span>          asset: blocks_repeat_times
 <span class="ln" id="L106">106</span>          alt: &quot;シーン count。赤い枠は「3 回くりかえす」。回数の白い欄に 3 が入っている。&quot;
@@ -109,7 +109,7 @@
 </div><div class="action" id="practice-3"><a class="say" href="../../blocks/repeat.html#block-repeat--practice-3">会話で読む</a><span class="ln" id="L109">109</span>    - Pura.say:
 <span class="ln" id="L110">110</span>        styles: [pura]
 <span class="ln" id="L111">111</span>        anchor: practice-3
-<span class="ln" id="L112">112</span>        text: &quot;もう一度始めよう。きらりが2回で、合計は2点になったかな？&quot;
+<span class="ln" id="L112">112</span>        text: &quot;もう一度始めてください。きらりが2回で、合計は2点になりましたか？&quot;
 <span class="ln" id="L113">113</span>        figure:
 <span class="ln" id="L114">114</span>          asset: result_repeat_practice_3
 <span class="ln" id="L115">115</span>          alt: &quot;上から順に、「きらり！ 1 点！」「きらり！ 2 点！」「合計 2 点！」とプラが言っている。&quot;
@@ -118,7 +118,7 @@
 </div><div class="action" id="practice-4"><a class="say" href="../../blocks/repeat.html#block-repeat--practice-4">会話で読む</a><span class="ln" id="L118">118</span>    - Moko.say:
 <span class="ln" id="L119">119</span>        styles: [moko]
 <span class="ln" id="L120">120</span>        anchor: practice-4
-<span class="ln" id="L121">121</span>        text: &quot;今度は中の「1 ずつ変える」を 2 に変えてみるね。2点、4点、合計4点だ！&quot;
+<span class="ln" id="L121">121</span>        text: &quot;なった！ 今度は中の「1 ずつ変える」を 2 に変えてみるね。2点、4点……合計4点だ！&quot;
 <span class="ln" id="L122">122</span>        figure:
 <span class="ln" id="L123">123</span>          asset: blocks_repeat_change
 <span class="ln" id="L124">124</span>          alt: &quot;シーン count。「回くりかえす」の口の中にある「stars を 1 ずつ変える」が赤い枠で囲まれている。&quot;
@@ -127,7 +127,7 @@
 </div><div class="action" id="practice-5"><a class="say" href="../../blocks/repeat.html#block-repeat--practice-5">会話で読む</a><span class="ln" id="L127">127</span>    - Pura.say:
 <span class="ln" id="L128">128</span>        styles: [pura]
 <span class="ln" id="L129">129</span>        anchor: practice-5
-<span class="ln" id="L130">130</span>        text: &quot;自分で組むときは「進行」から繰り返しを出し、「変える」とセリフを内側に入れよう。合計のセリフは枠の外につないでね。&quot;
+<span class="ln" id="L130">130</span>        text: &quot;自分で組むときは「進行」から繰り返しを出し、「変える」とセリフを内側に入れてください。合計のセリフは、枠の外につなぎましょう。&quot;
 <span class="ln" id="L131">131</span>        waitFor: advance
 </div><span class="ln" id="L132">132</span>    - goto: more
 <span class="ln" id="L133">133</span><span id="scene-more"></span>  more:
@@ -139,23 +139,23 @@
 <div class="action" id="more-1"><a class="say" href="../../blocks/repeat.html#block-repeat--more-1">会話で読む</a><span class="ln" id="L139">139</span>    - Pura.say:
 <span class="ln" id="L140">140</span>        styles: [pura]
 <span class="ln" id="L141">141</span>        anchor: more-1
-<span class="ln" id="L142">142</span>        text: &quot;毎回1点のままなら、どの命令が内側に入っていそう？&quot;
+<span class="ln" id="L142">142</span>        text: &quot;毎回1点のままなら、どの命令が内側に入っていそうでしょうか？&quot;
 <span class="ln" id="L143">143</span>        waitFor: advance
 </div><div class="action" id="more-2"><a class="say" href="../../blocks/repeat.html#block-repeat--more-2">会話で読む</a><span class="ln" id="L144">144</span>    - Moko.say:
 <span class="ln" id="L145">145</span>        styles: [moko]
 <span class="ln" id="L146">146</span>        anchor: more-2
-<span class="ln" id="L147">147</span>        text: &quot;「0 にする」かな。毎回0に戻してから1を足すと、ずっと1になるね。&quot;
+<span class="ln" id="L147">147</span>        text: &quot;「0 にする」かな。毎回0に戻してから1を足したら、ずーっと1だ。貯金が毎回からっぽ！&quot;
 <span class="ln" id="L148">148</span>        waitFor: advance
 </div><div class="action" id="more-3"><a class="say" href="../../blocks/repeat.html#block-repeat--more-3">会話で読む</a><span class="ln" id="L149">149</span>    - Pura.say:
 <span class="ln" id="L150">150</span>        styles: [pura]
 <span class="ln" id="L151">151</span>        anchor: more-3
-<span class="ln" id="L152">152</span>        text: &quot;正解。最後に同じ点を何度も言うときは、合計のセリフまで口の中に入っていないか確かめよう。&quot;
+<span class="ln" id="L152">152</span>        text: &quot;正解です。最後に同じ点を何度も言うときは、合計のセリフまで口の中に入っていないか確かめてください。何億回でも文句を言わずに繰り返すのが、コンピューターの……はい、以上です。&quot;
 <span class="ln" id="L153">153</span>        waitFor: advance
 </div><span class="ln" id="L154">154</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="more-4"><a class="say" href="../../blocks/repeat.html#block-repeat--more-4">会話で読む</a><span class="ln" id="L155">155</span>    - Moko.say:
 <span class="ln" id="L156">156</span>        styles: [moko]
 <span class="ln" id="L157">157</span>        anchor: more-4
-<span class="ln" id="L158">158</span>        text: &quot;繰り返すところと、最初と最後の1回だけのところを分ければいいんだね。&quot;
+<span class="ln" id="L158">158</span>        text: &quot;繰り返すとこは中。最初と最後に1回だけのやつは外。分けるだけで、こんなに楽になるんだ！&quot;
 <span class="ln" id="L159">159</span>        waitFor: advance
 </div><span class="ln" id="L160">160</span>bubbleStyles:
 <span class="ln" id="L161">161</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

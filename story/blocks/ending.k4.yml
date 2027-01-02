@@ -31,15 +31,15 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: motivation-1
-        text: "友だちに見せるなら、最初に題名、最後に「読んでくれてありがとう」って出したい！"
+        text: "友だちに見せるなら、最初に題名、最後に「読んでくれてありがとう」って、どーんと出したい！"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: motivation-2
         text:
-          - "表紙と"
-          - { span: { text: "終わりのカード", style: keyword } }
-          - "を付けよう。読み終わったら表紙に戻って、何度でも始められるよ。"
+          - "すてきですね。表紙と"
+          - span: {text: "終わりのカード", style: keyword}
+          - "を付けましょう。読み終わったら表紙に戻って、何度でも始められますよ。"
         waitFor: advance
     - goto: feature
   feature:
@@ -51,7 +51,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: feature-1
-        text: "練習作品の「コード」の一番上を見よう。第7単元で使った「紙芝居の設定」だよ。表紙と終わりのカードも、始めに決めることだからここに置くよ。"
+        text: "練習作品の「コード」の一番上を見てください。第7単元で使った「紙芝居の設定」です。表紙と終わりのカードも、始めに決めることなのでここに置きます。"
         figure:
           asset: blocks_ending_config
           alt: "「紙芝居の設定」のまとまり。素材、「表紙」、「表紙に出す題名と作者」、「台本の終わりに到達したときの設定」、登場人物の順に並ぶ。"
@@ -60,7 +60,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: feature-2
-        text: "「表紙に出す題名と作者」の title が題名、subtitle がその下の小さな文字だね。「台本の終わりに到達したとき」って、いつ？"
+        text: "「表紙に出す題名と作者」の title が題名で、subtitle がその下のちっちゃい文字。「台本の終わりに到達したとき」って、いつ？"
         figure:
           asset: blocks_ending_title
           alt: "「紙芝居の設定」の中の「表紙に出す題名と作者」が赤い枠で囲まれている。title と subtitle が入っている。"
@@ -71,8 +71,8 @@ scenes:
         anchor: feature-3
         text:
           - "台本を"
-          - { span: { text: "最後まで読み終えたとき", style: keyword } }
-          - "だよ。card の title は最後の一言で、seconds は表示する秒数。returnToTitle が true なら表紙に戻るよ。"
+          - span: {text: "最後まで読み終えたとき", style: keyword}
+          - "です。card の title は最後の一言で、seconds は表示する秒数です。念のため、returnToTitle が true なら表紙に戻りますよ。"
         figure:
           asset: figure_ending
           alt: "表紙、お話、おしまいのカードの順に進み、また表紙に戻る。"
@@ -89,7 +89,7 @@ scenes:
         styles: [pura]
         anchor: practice-1
         point: editor.stage
-        text: "練習作品では、ステージのここに注目してね。練習作品の緑の旗を押そう。表紙に「練習作品」と出たら、その下の「紙芝居を始める」を押そう。「星を見つけた！」の後は何も押さず、「おしまい」から表紙に戻るのを待とう。"
+        text: "練習作品では、ステージのここに注目してください。練習作品の緑の旗を押し、表紙に「練習作品」と出たら、その下の「紙芝居を始める」を押しましょう。「星を見つけた！」の後は何も押さず、「おしまい」から表紙に戻るのを待ってください。"
         figure:
           asset: result_ending_practice_1
           alt: "上は題名「練習作品」の表紙、下は「おしまい」のカードが出た画面。"
@@ -98,7 +98,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-2
-        text: "止めて、一番上の「紙芝居の設定」に戻ろう。「表紙に出す題名と作者」に単元ページの「新しい題名」を入れて、「練習作品」を自分の題名に変えよう。"
+        text: "止めて、一番上の「紙芝居の設定」に戻ってください。「表紙に出す題名と作者」に単元ページの「新しい題名」を入れて、「練習作品」を自分の題名に変えましょう。"
         figure:
           asset: blocks_ending_title
           alt: "「紙芝居の設定」の中の「表紙に出す題名と作者」が赤い枠で囲まれている。title と subtitle が入っている。"
@@ -107,7 +107,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: practice-3
-        text: "背景の Day が入った「表紙」はそのままにするんだね。"
+        text: "背景の Day が入ってる「表紙」は、そのままでいいんだね。助かる。"
         figure:
           asset: result_ending_practice_3
           alt: "「表紙に出す題名と作者」の欄が {\"title\":\"プラと星の丘\"} になり、赤い枠で囲まれている。すぐ上の「表紙」は Day のまま。"
@@ -116,7 +116,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-4
-        text: "その下の「台本の終わりに到達したときの設定」に「最後のカード」の例を入れよう。題名の白い欄に新しい題名が入ったら、緑の旗から始めよう。"
+        text: "その下の「台本の終わりに到達したときの設定」に「最後のカード」の例を入れてください。題名の白い欄に新しい題名が入ったら、緑の旗から始めましょう。"
         figure:
           asset: blocks_ending_card
           alt: "「紙芝居の設定」の中の「台本の終わりに到達したときの設定」が赤い枠で囲まれている。card の title、seconds、returnToTitle が入っている。"
@@ -125,7 +125,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-5
-        text: "最後の一言が約5秒見えて最初の画面に戻ったら、同じ方法でもう一度始めよう。最初のセリフを読めたら完成だよ。"
+        text: "最後の一言が約5秒見えて最初の画面に戻ったら、同じ方法でもう一度始めてください。最初のセリフを読めたら完成です。"
         figure:
           asset: result_ending_practice_5
           alt: "上は題名「プラと星の丘」の表紙、下は「また会おうね」のカードが出た画面。"
@@ -141,23 +141,23 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: more-1
-        text: "カードを待っても出ないとき、どうやって終わったか思い出そう。"
+        text: "カードを待っても出ないときは、どうやって終わったかを思い出してみてください。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: more-2
-        text: "赤い停止ボタンで途中で止めていたよ。最後のセリフが終わるまで待つんだね。"
+        text: "あっ、赤い停止ボタンで途中で止めてた。最後のセリフが終わるまで、待たなきゃダメなんだ。デザートは最後だもんね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: more-3
-        text: "「次へ」を押すと早く進めるよ。時間を測るときは押さずに見よう。"
+        text: "そうなんです。ちなみに「次へ」を押すと早く進めます。時間を測るときは、押さずに見ていてくださいね。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: more-4
-        text: "読んだ後にもう一度始められたよ！"
+        text: "読み終わったら、また最初から始められた！ これなら友だちが何回でも読めるね。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

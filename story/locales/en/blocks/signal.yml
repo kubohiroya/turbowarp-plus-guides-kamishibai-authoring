@@ -57,19 +57,19 @@ strings:
     en: Change the signal and compare the jump with the step sideways. Check when the story goes on.
 lines:
   motivation-1:
-    ja: プラが合図したら、ぼくがジャンプするよ。着地するまで次の言葉を待っていてね。
-    en: When Pura gives the signal, I'll jump. Wait until I land before you say the next line.
+    ja: プラが合図したら、ぼくがジャンプするよ！ 着地するまで、次の言葉は待っててね。
+    en: When you give the signal, Pura, I'll jump! Wait until I land before you say the next line.
   motivation-2:
-    ja: 左の一覧にある Moko が、モコの絵と動きをまとめた「スプライト」だよ。台本からモコに合図を送ろう。この合図をメッセージと呼ぶよ。
+    ja: ちゃんと待っていますよ。左の一覧にある Moko が、モコの絵と動きをまとめた「スプライト」です。台本からモコに合図を送りましょう。この合図をメッセージと呼びます。
     en:
-      - "Moko, in the list on the left, is a \"sprite\": Moko's pictures and moves together. Let's send Moko a signal from the script. This kind of signal is called a "
+      - "I will be sure to wait. Moko, in the list on the left, is a \"sprite\": Moko's pictures and moves together. Let us send Moko a signal from the script. This kind of signal is called a "
       - span:
           text: message
           style: keyword
       - .
   feature-1:
-    ja: プラが「モコ、お願い！」と言った下に、jump を送って待つブロックがあるよ。これは読む人には聞こえない合図だよ。
-    en: Below Pura's "Go ahead, Moko!" is a block that sends jump and waits. Readers don't hear this signal.
+    ja: わたしが「モコ、お願い！」と言った下に、jump を送って待つブロックがあります。これは、読む人には聞こえない合図ですよ。
+    en: Below my line "Go ahead, Moko!" is a block that sends jump and waits. Readers do not hear this signal.
     figure:
       alt:
         ja: シーン find。「モコ、お願い！」と言ったあと、赤い枠の「jump を送って待つ」があり、その下に「もどってきたね！」と言うブロックがある。
@@ -78,8 +78,8 @@ lines:
         ja: 合図を送って待つ（赤い枠）
         en: Send a signal and wait (red outline)
   feature-2:
-    ja: ぼくのスプライトには jump を受け取ったときに上へ、step なら左へ動くブロックがあるんだ。どちらも元の位置に戻るよ。
-    en: My sprite has blocks that move me up when I receive jump, and left for step. Both bring me back to where I was.
+    ja: ぼくのスプライトに、jump が来たら上へ、step が来たら左へ動くブロックがある！ どっちも、元の場所に戻ってくるよ。
+    en: My sprite has blocks that move me up when jump comes, and left when step comes! Both bring me back to where I was.
     figure:
       alt:
         ja: モコのコード。jump を受け取ったときは上へ動いて戻り、step を受け取ったときは左へ動いて戻る。
@@ -88,9 +88,9 @@ lines:
         ja: モコのスプライトのコード
         en: The code of the sprite Moko
   feature-3:
-    ja: 「送って待つ」だから、動きが終わってから「もどってきたね！」と話すよ。
+    ja: 「送って待つ」なので、動きが終わってから「もどってきたね！」と話します。
     en:
-      - It's "
+      - It is "
       - span:
           text: broadcast and wait
           style: keyword
@@ -103,8 +103,8 @@ lines:
         ja: 合図を送って、終わるまで待つ
         en: Send a signal, and wait until it is done
   practice-1:
-    ja: 練習作品では、ステージのここに注目してね。練習作品を再生し、右のモコが上に動いて戻ってから、次の言葉が出るか見よう。
-    en: In the practice project, look at the stage, here. Play the practice project. Does the next line come after Moko, on the right, has moved up and come back?
+    ja: 練習作品では、ステージのここに注目してください。練習作品を再生し、右のモコが上に動いて戻ってから、次の言葉が出るか見ましょう。
+    en: In the practice project, please look at the stage, here. Play the practice project. Does the next line come after Moko, on the right, has moved up and come back?
     figure:
       alt:
         ja: 上はモコが上へ動いた画面、下は元の位置に戻り、プラが「もどってきたね！」と言っている画面。
@@ -113,8 +113,8 @@ lines:
         ja: jump の結果：モコが上に動いて戻り、次の言葉が出る
         en: "With jump: Moko goes up and comes back, then the next line appears"
   practice-2:
-    ja: 止めて、ステージの find の中で「を送って待つ」の jump を半角小文字の step に替えよう。
-    en: Stop it. In find on the Stage, change jump in "broadcast and wait" to step, in small letters.
+    ja: 止めて、ステージの find の中で「を送って待つ」の jump を、半角小文字の step に替えてください。
+    en: Please stop it. In find on the Stage, change jump in "broadcast and wait" to step, in small letters.
     figure:
       alt:
         ja: シーン find。「モコ、お願い！」と言ったあと、赤い枠の「jump を送って待つ」があり、その下に「もどってきたね！」と言うブロックがある。
@@ -123,11 +123,11 @@ lines:
         ja: 合図を送って待つ（赤い枠）
         en: Send a signal and wait (red outline)
   practice-3:
-    ja: セリフの「モコ、お願い！」は変えなくていいんだね。
-    en: And the line "Go ahead, Moko!" can stay as it is.
+    ja: セリフの「モコ、お願い！」は、そのままでいいの？ よし、ジャンプより疲れないやつだ。
+    en: And the line "Go ahead, Moko!" can stay as it is? Good. This move is less tiring than jumping.
   practice-4:
-    ja: 再生し、モコが左に寄って元の位置に戻れば成功だよ。最後のセリフが出る時も見てね。
-    en: Play it. It worked if Moko moves to the left and comes back. Watch when the last line appears, too.
+    ja: 再生してください。モコが左に寄って元の位置に戻れば成功です。最後のセリフが出る時も見てくださいね。
+    en: Please play it. It worked if Moko moves to the left and comes back. Watch when the last line appears, too.
     figure:
       alt:
         ja: 上はモコが左へ寄った画面、下は元の位置に戻り、プラが「もどってきたね！」と言っている画面。
@@ -136,8 +136,8 @@ lines:
         ja: step にした結果：モコが左へ動いて戻る
         en: "With step: Moko moves left and comes back"
   practice-5:
-    ja: 赤い停止ボタンを押し、左の一覧の Moko をダブルクリックしよう。右側のコードで jump と step を受け取る二つのまとまりを探そう。
-    en: Click the red stop button, and double-click Moko in the list on the left. In the code on the right, look for the two scripts that receive jump and step.
+    ja: 赤い停止ボタンを押し、左の一覧の Moko をダブルクリックしてください。右側のコードで jump と step を受け取る二つのまとまりを探しましょう。
+    en: Please click the red stop button, and double-click Moko in the list on the left. In the code on the right, look for the two scripts that receive jump and step.
     figure:
       alt:
         ja: 上は、左の一覧で Moko が赤い枠で囲まれ、コードに jump と step を受け取る二つのまとまりがある画面。下は実行画面で、緑の旗が赤い枠で囲まれている。
@@ -146,26 +146,26 @@ lines:
         ja: Moko をダブルクリックした後：コードと実行画面が並ぶ
         en: "After double-clicking Moko: the code and the run view, side by side"
   practice-return:
-    ja: ぼくのコードに変わっても、実行画面と緑の旗は見えたままだね。
-    en: Even though it's my code now, I can still see the run view and the green flag.
+    ja: ぼくのコードに変わったよ。でも実行画面と緑の旗は、まだ見えてる。
+    en: Now it's my code. But I can still see the run view and the green flag.
   practice-replay:
-    ja: コードを開いたまま、実行画面の緑の旗を押そう。もう一度始めて、モコが左に動くか見よう。
-    en: Leave the code open, and click the green flag in the run view. Start it once more, and see if Moko moves to the left.
+    ja: コードを開いたまま、実行画面の緑の旗を押してください。もう一度始めて、モコが左に動くか見ましょう。
+    en: Leave the code open, and please click the green flag in the run view. Start it once more, and see if Moko moves to the left.
   more-1:
-    ja: モコが動かずすぐ次の言葉が出たよ。まずどこを見る？
-    en: Moko didn't move, and the next line came right away. Where do you look first?
+    ja: モコが動かず、すぐ次の言葉が出ました。まずどこを見ますか？
+    en: Moko did not move, and the next line came right away. Where do you look first?
   more-2:
-    ja: 送った step と受け取る step が同じか見るよ。大文字や余分な空白にも気をつけるね。
-    en: I check that the step we send and the step I receive are the same. I watch out for capital letters and extra spaces, too.
+    ja: サボったわけじゃないよ！ 送った step と、受け取る step が同じか見る。大文字とか、余分な空白とかもね。
+    en: I wasn't slacking off! I check that the step we send and the step I receive are the same. Capital letters and extra spaces, too.
   more-3:
-    ja: モコのコードを見た後、台本を直すときはステージのコードに戻ろう。
-    en: After you look at Moko's code, go back to the code of the Stage to edit the script.
+    ja: 疑っていませんよ。念のため、モコのコードを見た後、台本を直すときはステージのコードに戻ってくださいね。
+    en: "I never doubted you. Just in case: after you look at Moko's code, please go back to the code of the Stage to edit the script."
   why-ask:
-    ja: ねえプラ。合図だけでも、お話は作れるよね。どうして台本も使うの？
-    en: Hey, Pura. You can make a story with signals alone, right? Why do we use a script too?
+    ja: ねえプラ。合図だけでも、お話は作れるよね。なんで台本もいるの？
+    en: Hey, Pura. You can make a story with signals alone, right? Why do we need a script too?
   why-relay:
-    ja: いい質問！　もし合図だけで作ったらどうなるかな。この図で、お話の順番を指でたどってみて。
-    en: Good question! What if we made it with signals alone? Follow the order of the story in this picture with your finger.
+    ja: いい質問ですね！　もし合図だけで作ったら、どうなるでしょうか。この図で、お話の順番を指でたどってみてください。
+    en: That is a good question! What if we made it with signals alone? Please follow the order of the story in this picture with your finger.
     figure:
       alt:
         ja: プラ、モコ、背景がそれぞれ別のコードを持ち、合図の矢印があちこちに伸びる。
@@ -174,12 +174,12 @@ lines:
         ja: 合図だけでつなぐと…
         en: With signals alone…
   why-lost:
-    ja: プラを見て、ぼくを見て、背景を見て、またプラ……。あれ、今どこだっけ？
-    en: Look at Pura, look at me, look at the backdrop, back to Pura... Wait, where was I?
+    ja: プラを見て、ぼくを見て、背景を見て、またプラ……。あれ、今どこだっけ？ 目が回る！
+    en: Look at Pura, look at me, look at the backdrop, back to Pura... Wait, where was I? I'm getting dizzy!
   why-script:
-    ja: 同じお話を台本に書くと、こうなるよ。上から読むだけ！
+    ja: お疲れさまです。同じお話を台本に書くと、こうなります。上から読むだけですよ！
     en:
-      - "Write the same story as a script, and it looks like this. "
+      - "Well done. Write the same story as a script, and it looks like this. "
       - span:
           text: Just read from the top
           style: keyword
@@ -192,23 +192,23 @@ lines:
         ja: 台本なら、上から読むだけ
         en: With a script, just read from the top
   why-insert:
-    ja: これなら迷わない！　セリフを一つ足したいときは？
-    en: I won't get lost in this one! What if I want to add a line?
+    ja: これなら迷わない！　セリフを一つ足したいときは、どうするの？
+    en: I won't get lost in this one! And what if I want to add a line?
   why-insert-answer:
-    ja: 台本なら、間にはさむだけ。合図だけだと、送る側と受け取る側の両方を直すことになるんだ。
+    ja: 台本なら、間にはさむだけです。合図だけだと、送る側と受け取る側の両方を直すことになります。
     en:
       - "In a script, "
       - span:
           text: just put it in between
           style: keyword
-      - . With signals alone, you'd have to change both the sender and the receiver.
+      - . With signals alone, you would have to change both the sender and the receiver.
   why-remove:
-    ja: じゃあ、もう合図はいらないの？
-    en: So we don't need signals anymore?
+    ja: 両方直すの、めんどくさっ。じゃあ、もう合図はいらない？
+    en: Changing both? What a pain. So we don't need signals anymore?
   why-roles:
-    ja: ううん、大事な仲間だよ。台本は順番を決める監督、モコは自分の動きを知っている役者。合図は「モコ、出番だよ！」の声かけなんだ。
+    ja: いいえ、大事な仲間です。台本は順番を決める監督、モコは自分の動きを知っている役者。合図は「モコ、出番だよ！」の声かけなんですよ。
     en:
-      - "No, they're good teammates. The script is the "
+      - "No, they are good teammates. The script is the "
       - span:
           text: director
           style: keyword
@@ -229,31 +229,31 @@ lines:
         ja: 台本とメッセージは仲間
         en: Scripts and messages work together
   why-mine:
-    ja: 跳び方は、ぼくにまかせてってことだね！
-    en: So how to jump is up to me!
+    ja: 監督は出番を教えるだけ。どう跳ぶかは、ぼくにまかせてってことだね！
+    en: The director just says when. How to jump is up to me!
   why-games:
-    ja: そう！　たくさんのキャラクターが同時に動き回るゲームなら、合図を中心に作るのがぴったりだよ。
+    ja: 頼りにしています。ちなみに、たくさんのキャラクターが同時に動き回るゲームなら、合図を中心に作るのがぴったりですよ。
     en:
-      - "Right! And for a "
+      - "I am counting on you. By the way, for a "
       - span:
           text: game where many characters move at once
           style: keyword
       - ", building it around signals is a great fit."
   why-rule:
-    ja: 順番に進むお話は台本。みんなが自由に動くなら合図。両方を組み合わせてもいいんだね！
+    ja: 順番に進むお話は台本。みんなが好きに動くなら合図。両方いっしょに使うのもアリなんだ！
     en:
       - "For a story that goes in order, a "
       - span:
           text: script
           style: keyword
-      - ". When everyone moves freely, "
+      - ". When everyone moves as they like, "
       - span:
           text: signals
           style: keyword
-      - . And you can use both together!
+      - . And using both together is fine too!
   more-4:
-    ja: 合図の名前を変えるだけで別の動きを頼めたよ！
-    en: Just by changing the name of the signal, you asked me for a different move!
+    ja: 合図の名前を変えるだけで、別の動きになったよ。次は「おやつ」って合図も作って！
+    en: Just change the name of the signal, and I make a different move. Next, make a signal called "snack"!
 figures:
   figures/signal.svg:
     - ja: 合図を送って、終わるまで待つ

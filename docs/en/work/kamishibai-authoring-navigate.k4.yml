@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I painted the night sky, but the story still stops at daytime. At this rate it'll be a kamishibai about a very long nap.
+        text: I painted the night sky, but the story still stops at daytime. At this rate it'll be a kamishibai about a very long nap. Which sounds nice, but still.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: Let's join the night scene to the script. Then we'll decide when to move to the night.
+        text: Let us save the nap for another day. We will join the night scene to the script. Then we will decide when to move to the night.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: I want to show the star right after they've read the hint!
+        text: Right after they've read the hint, I want to go "ta-da!" and show the star!
         waitFor: advance
     - goto: feature
   feature:
@@ -110,20 +110,20 @@ scenes:
         styles:
           - pura
         anchor: capability
-        text: Join the night scene to the script, so the star and the answer appear after the daytime hint.
+        text: That is a lovely idea. Let us join the night scene to the script, so the star and the answer appear after the daytime hint.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: feature-0
-        text: There's a purple find and an orange find. Do I use both?
+        text: There are two finds. A purple one and an orange one. Do I need both? Won't one do?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: feature-1
         text:
-          - Yes. The purple "
+          - You do need both. The purple "
           - span:
               text: scene find
               style: keyword
@@ -137,13 +137,13 @@ scenes:
         styles:
           - pura
         anchor: feature-2
-        text: 'The orange "go to scene find" is the signal that says: go on to the night from here.'
+        text: 'The orange "go to scene find" is the signal that says: please go on to the night from here.'
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: Purple is the place to go, and orange is the signal. Which do I join first?
+        text: So purple is the shop, and orange is the sign that says "shop this way". Which do I join first?
         waitFor: advance
     - goto: practice
   practice:
@@ -179,13 +179,13 @@ scenes:
           - pura
         anchor: prepare
         point: panel.code
-        text: Check where "Code" is. You'll be working in the practice project. Open "Code" for its "Stage", scroll down, and look for the purple "scene find".
+        text: Let us check where "Code" is. You will be working in the practice project. Please open "Code" for its "Stage", scroll down, and look for the purple "scene find".
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-2
-        text: First, fit the orange "go to scene find" inside the greet frame, right under the day line. Grab it by its words.
+        text: Orange goes first. Please fit "go to scene find" inside the greet frame, right under the day line. Grab it by its words.
         figure:
           asset: result_navigate_practice_2
           alt: Inside the "scene greet" frame, the orange "go to scene find" is joined right under the line block and outlined in red.
@@ -195,7 +195,7 @@ scenes:
         styles:
           - pura
         anchor: practice-0
-        text: Next, grab the words "scene find" and move the whole night scene. Join it outside the greet frame, right under its bottom edge.
+        text: Next, please grab the words "scene find" and move the whole night scene. Join it outside the greet frame, right under its bottom edge.
         figure:
           asset: result_navigate_practice_0
           alt: The "scene find" frame is joined under the purple "scene greet" frame, and their left edges line up. The find frame is outlined in red.
@@ -205,19 +205,19 @@ scenes:
         styles:
           - moko
         anchor: practice-1
-        text: Two purple frames, one above the other! Inside find, it goes Night, Pura's entrance, then the line.
+        text: Two purple frames, one above the other! Inside find, it goes... Night, Pura's entrance, then the line.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: edit-night-line
-        text: Now the night line. Inside find, click the white slot that starts with "You found the star!".
+        text: They are joined neatly. Now the night line. Inside find, please click the white slot that starts with "You found the star!".
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: night-line
-        text: The "Edit text" screen opened. I'll delete the old line and write "I found a pink star at the top right!". I'll match the color to my own star.
+        text: The "Edit text" screen opened. I delete the old line and write "I found a pink star at the top right!". The color matches my own star.
         figure:
           asset: result_navigate_night_line
           alt: The "Edit text" screen. The text box says "I found a pink star at the top right!". "Save" at the bottom right is outlined in red.
@@ -227,7 +227,7 @@ scenes:
         styles:
           - pura
         anchor: save-night-line
-        text: Click "Save" at the bottom right. Did the screen close, and are your new words in the white slot? This only sets the line. You'll save the whole project in unit 6.
+        text: Please click "Save" at the bottom right. Did the screen close, and are your new words in the white slot? This only sets the line. You will save the whole project in unit 6.
         figure:
           asset: result_navigate_save_night_line
           alt: The slot for the line inside "scene find" now shows the beginning of "I found a pink star at the top right!". It is outlined in red.
@@ -237,13 +237,13 @@ scenes:
         styles:
           - pura
         anchor: replay
-        text: Click the green flag, then "Start Kamishibai". Wait for the day line to finish, without pressing any keys.
+        text: Now please click the green flag, then "Start Kamishibai". Wait for the day line to finish, without pressing any keys.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: practice-3
-        text: After the daytime hint, it turned to night! There's the star in the color I chose, and the line with the answer.
+        text: Waiting... waiting... Oh, after the hint, it turned to night! There's the star in the color I chose, and the line with the answer!
         figure:
           asset: result_navigate_practice_3
           alt: 'At the top, the day scene: Pura gives the hint. At the bottom, the night scene: a pink star at the top right, and Pura says "I found a pink star at the top right!".'
@@ -291,26 +291,26 @@ scenes:
         styles:
           - pura
         anchor: explanation
-        text: B. Show the hint first, then go on to the night.
+        text: The answer is B. Show the hint first, then go on to the night. The script is read from top to bottom, so a place becomes a time, and... is that not lovely? Yes, moving on.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: caution-0
-        text: If it doesn't turn to night, check that the purple frames are joined, and that the orange block goes to find.
+        text: If it does not turn to night, please check that the purple frames are joined, and that the orange block goes to find.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: caution-1
-        text: I'll try it again from the green flag. If it starts by day, I've got it!
+        text: Once more from the green flag. ...It starts by day, just like it should! I did it!
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: takeaway
-        text: Unit 5 is an extra, where you try a guide for the search box. To save first, go on to unit 6.
+        text: Unit 5 is an extra, where you try a guide for the search box. Want to save first? Go on to unit 6!
         waitFor: advance
 bubbleStyles:
   pura:

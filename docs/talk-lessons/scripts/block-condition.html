@@ -31,17 +31,17 @@
 <div class="action" id="motivation-1"><a class="say" href="../../blocks/condition.html#block-condition--motivation-1">会話で読む</a><span class="ln" id="L31">31</span>    - Moko.say:
 <span class="ln" id="L32">32</span>        styles: [moko]
 <span class="ln" id="L33">33</span>        anchor: motivation-1
-<span class="ln" id="L34">34</span>        text: &quot;星を集めた数に合わせて、プラに違う言葉を言ってほしいな。&quot;
+<span class="ln" id="L34">34</span>        text: &quot;星をいっぱい集めたら、プラにほめてほしい。集めた数で、言うことを変えられる？&quot;
 <span class="ln" id="L35">35</span>        waitFor: advance
 </div><div class="action" id="motivation-2"><a class="say" href="../../blocks/condition.html#block-condition--motivation-2">会話で読む</a><span class="ln" id="L36">36</span>    - Pura.say:
 <span class="ln" id="L37">37</span>        styles: [pura]
 <span class="ln" id="L38">38</span>        anchor: motivation-2
-<span class="ln" id="L39">39</span>        text: &quot;第9単元の変数を使おう。stars は星の数をしまう箱だよ。今回は星を数え終わったところから始めるよ。&quot;
+<span class="ln" id="L39">39</span>        text: &quot;いくらでもほめますよ。第9単元の変数を使いましょう。stars は星の数をしまう箱です。今回は、星を数え終わったところから始めますね。&quot;
 <span class="ln" id="L40">40</span>        waitFor: advance
 </div><div class="action" id="motivation-3"><a class="say" href="../../blocks/condition.html#block-condition--motivation-3">会話で読む</a><span class="ln" id="L41">41</span>    - Moko.say:
 <span class="ln" id="L42">42</span>        styles: [moko]
 <span class="ln" id="L43">43</span>        anchor: motivation-3
-<span class="ln" id="L44">44</span>        text: &quot;星がちょうど3つなら、もう成功にしよう！&quot;
+<span class="ln" id="L44">44</span>        text: &quot;じゃあ、星がちょうど3つで成功！ 4つ目を探すの、めんどくさいし。&quot;
 <span class="ln" id="L45">45</span>        waitFor: advance
 </div><span class="ln" id="L46">46</span>    - goto: feature
 <span class="ln" id="L47">47</span><span id="scene-feature"></span>  feature:
@@ -54,9 +54,9 @@
 <span class="ln" id="L54">54</span>        styles: [pura]
 <span class="ln" id="L55">55</span>        anchor: feature-1
 <span class="ln" id="L56">56</span>        text:
-<span class="ln" id="L57">57</span>          - &quot;「もし」の後ろに置く約束が&quot;
-<span class="ln" id="L58">58</span>          - { span: { text: &quot;条件&quot;, style: keyword } }
-<span class="ln" id="L59">59</span>          - &quot;だよ。stars &gt;= 3 は「星の数が3以上」。同じ3も入るよ。&quot;
+<span class="ln" id="L57">57</span>          - &quot;「もし」の後ろに置く約束を&quot;
+<span class="ln" id="L58">58</span>          - span: {text: &quot;条件&quot;, style: keyword}
+<span class="ln" id="L59">59</span>          - &quot;といいます。stars &gt;= 3 は「星の数が3以上」です。≧を二つの記号で書いていて……あ、ちょうど3も入りますよ。&quot;
 <span class="ln" id="L60">60</span>        figure:
 <span class="ln" id="L61">61</span>          asset: blocks_condition_if
 <span class="ln" id="L62">62</span>          alt: &quot;シーン find。赤い枠の「もし」に条件 stars &gt;= 3 があり、上の口に「やった！」、下の口に「もう少し」のセリフが入っている。&quot;
@@ -65,7 +65,7 @@
 </div><div class="action" id="feature-2"><a class="say" href="../../blocks/condition.html#block-condition--feature-2">会話で読む</a><span class="ln" id="L65">65</span>    - Moko.say:
 <span class="ln" id="L66">66</span>        styles: [moko]
 <span class="ln" id="L67">67</span>        anchor: feature-2
-<span class="ln" id="L68">68</span>        text: &quot;条件に合ったら上の「やった！」、合わなかったら下の「もう少し」か。&quot;
+<span class="ln" id="L68">68</span>        text: &quot;条件に合ったら、上の「やった！」。合わなかったら、下の「もう少し」か。&quot;
 <span class="ln" id="L69">69</span>        figure:
 <span class="ln" id="L70">70</span>          asset: figure_condition
 <span class="ln" id="L71">71</span>          alt: &quot;星が3以上ならやった、3より少なければもう少しと話す分かれ道。&quot;
@@ -75,9 +75,9 @@
 <span class="ln" id="L75">75</span>        styles: [pura]
 <span class="ln" id="L76">76</span>        anchor: feature-3
 <span class="ln" id="L77">77</span>        text:
-<span class="ln" id="L78">78</span>          - &quot;そう。一度に読むのは&quot;
-<span class="ln" id="L79">79</span>          - { span: { text: &quot;片方だけ&quot;, style: keyword } }
-<span class="ln" id="L80">80</span>          - &quot;。枠の外につなぐと、どちらの後でも読むセリフになるよ。&quot;
+<span class="ln" id="L78">78</span>          - &quot;はい。一度に読むのは&quot;
+<span class="ln" id="L79">79</span>          - span: {text: &quot;片方だけ&quot;, style: keyword}
+<span class="ln" id="L80">80</span>          - &quot;です。ちなみに、枠の外につなぐと、どちらの後でも読むセリフになりますよ。&quot;
 <span class="ln" id="L81">81</span>        waitFor: advance
 </div><span class="ln" id="L82">82</span>    - goto: practice
 <span class="ln" id="L83">83</span><span id="scene-practice"></span>  practice:
@@ -90,12 +90,12 @@
 <span class="ln" id="L90">90</span>        styles: [pura]
 <span class="ln" id="L91">91</span>        anchor: practice-1
 <span class="ln" id="L92">92</span>        point: panel.variables
-<span class="ln" id="L93">93</span>        text: &quot;練習作品で変数を探す場所はここだよ。練習作品で緑の旗から始めよう。「星の数は 2」の後の言葉を覚えてね。&quot;
+<span class="ln" id="L93">93</span>        text: &quot;練習作品で変数を探す場所はここです。練習作品で緑の旗から始めて、「星の数は 2」の後の言葉を覚えてください。&quot;
 <span class="ln" id="L94">94</span>        waitFor: advance
 </div><div class="action" id="practice-2"><a class="say" href="../../blocks/condition.html#block-condition--practice-2">会話で読む</a><span class="ln" id="L95">95</span>    - Moko.say:
 <span class="ln" id="L96">96</span>        styles: [moko]
 <span class="ln" id="L97">97</span>        anchor: practice-2
-<span class="ln" id="L98">98</span>        text: &quot;「もう少し」だったよ。あと一つ集めたことにしてみたい！&quot;
+<span class="ln" id="L98">98</span>        text: &quot;「もう少し」だって。くやしい！ あと一つ集めたことにしちゃいたい！&quot;
 <span class="ln" id="L99">99</span>        figure:
 <span class="ln" id="L100">100</span>          asset: result_condition_practice_2
 <span class="ln" id="L101">101</span>          alt: &quot;上でプラが「星の数は 2」、下で「もう少し」と言っている。&quot;
@@ -104,7 +104,7 @@
 </div><div class="action" id="practice-3"><a class="say" href="../../blocks/condition.html#block-condition--practice-3">会話で読む</a><span class="ln" id="L104">104</span>    - Pura.say:
 <span class="ln" id="L105">105</span>        styles: [pura]
 <span class="ln" id="L106">106</span>        anchor: practice-3
-<span class="ln" id="L107">107</span>        text: &quot;赤い停止ボタンを押そう。シーン find の中で、プラを表示したすぐ下の stars の 2 を 3 に変えよう。&quot;
+<span class="ln" id="L107">107</span>        text: &quot;赤い停止ボタンを押してください。シーン find の中で、プラを表示したすぐ下の stars の 2 を 3 に変えてください。&quot;
 <span class="ln" id="L108">108</span>        figure:
 <span class="ln" id="L109">109</span>          asset: blocks_condition_set
 <span class="ln" id="L110">110</span>          alt: &quot;シーン find。プラを表示したすぐ下の「台本の変数 stars を 2 にする」が赤い枠で囲まれている。&quot;
@@ -113,7 +113,7 @@
 </div><div class="action" id="practice-4"><a class="say" href="../../blocks/condition.html#block-condition--practice-4">会話で読む</a><span class="ln" id="L113">113</span>    - Pura.say:
 <span class="ln" id="L114">114</span>        styles: [pura]
 <span class="ln" id="L115">115</span>        anchor: practice-4
-<span class="ln" id="L116">116</span>        text: &quot;Enter キーで決め、緑の旗からもう一度。「星の数は 3」の次に「やった！」だけが出れば成功だよ。&quot;
+<span class="ln" id="L116">116</span>        text: &quot;Enter キーで決め、緑の旗からもう一度始めてください。「星の数は 3」の次に「やった！」だけが出れば成功です。&quot;
 <span class="ln" id="L117">117</span>        figure:
 <span class="ln" id="L118">118</span>          asset: result_condition_practice_4
 <span class="ln" id="L119">119</span>          alt: &quot;上でプラが「星の数は 3」、下で「やった！」と言っている。&quot;
@@ -122,12 +122,12 @@
 </div><div class="action" id="practice-5"><a class="say" href="../../blocks/condition.html#block-condition--practice-5">会話で読む</a><span class="ln" id="L122">122</span>    - Moko.say:
 <span class="ln" id="L123">123</span>        styles: [moko]
 <span class="ln" id="L124">124</span>        anchor: practice-5
-<span class="ln" id="L125">125</span>        text: &quot;4ならどうかな？&quot;
+<span class="ln" id="L125">125</span>        text: &quot;4ならどう？ 食べすぎたら、成功じゃなくなる？&quot;
 <span class="ln" id="L126">126</span>        waitFor: advance
 </div><div class="action" id="practice-6"><a class="say" href="../../blocks/condition.html#block-condition--practice-6">会話で読む</a><span class="ln" id="L127">127</span>    - Pura.say:
 <span class="ln" id="L128">128</span>        styles: [pura]
 <span class="ln" id="L129">129</span>        anchor: practice-6
-<span class="ln" id="L130">130</span>        text: &quot;同じ場所を 4 にして再生しよう。比べる側の 3 はそのままにしてね。&quot;
+<span class="ln" id="L130">130</span>        text: &quot;同じ場所を 4 にして再生してみてください。比べる側の 3 は、そのままにしておきましょう。&quot;
 <span class="ln" id="L131">131</span>        waitFor: advance
 </div><span class="ln" id="L132">132</span>    - goto: more
 <span class="ln" id="L133">133</span><span id="scene-more"></span>  more:
@@ -139,23 +139,23 @@
 <div class="action" id="more-1"><a class="say" href="../../blocks/condition.html#block-condition--more-1">会話で読む</a><span class="ln" id="L139">139</span>    - Pura.say:
 <span class="ln" id="L140">140</span>        styles: [pura]
 <span class="ln" id="L141">141</span>        anchor: more-1
-<span class="ln" id="L142">142</span>        text: &quot;4個で成功した？　3に変えたはずなのに2個と表示されたら、どこを見る？&quot;
+<span class="ln" id="L142">142</span>        text: &quot;4個で成功しましたか？　それから、3に変えたはずなのに2個と表示されたら、どこを見ましょうか？&quot;
 <span class="ln" id="L143">143</span>        waitFor: advance
 </div><div class="action" id="more-2"><a class="say" href="../../blocks/condition.html#block-condition--more-2">会話で読む</a><span class="ln" id="L144">144</span>    - Moko.say:
 <span class="ln" id="L145">145</span>        styles: [moko]
 <span class="ln" id="L146">146</span>        anchor: more-2
-<span class="ln" id="L147">147</span>        text: &quot;4個でも成功！　上の変数の初期値を変えても、find の中で 2 を入れ直すんだね。&quot;
+<span class="ln" id="L147">147</span>        text: &quot;4個でも成功！　あと、上の変数の初期値だけ変えてもダメなんだ。find の中で、また 2 を入れ直してるもん。&quot;
 <span class="ln" id="L148">148</span>        waitFor: advance
 </div><div class="action" id="more-3"><a class="say" href="../../blocks/condition.html#block-condition--more-3">会話で読む</a><span class="ln" id="L149">149</span>    - Pura.say:
 <span class="ln" id="L150">150</span>        styles: [pura]
 <span class="ln" id="L151">151</span>        anchor: more-3
-<span class="ln" id="L152">152</span>        text: &quot;数が合っていたら、条件の右側が 3 か、記号が &gt;= かを確認しよう。&quot;
+<span class="ln" id="L152">152</span>        text: &quot;よく見つけました。数が合っていたら、条件の右側が 3 か、記号が &gt;= かを確認してくださいね。&quot;
 <span class="ln" id="L153">153</span>        waitFor: advance
 </div><span class="ln" id="L154">154</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="more-4"><a class="say" href="../../blocks/condition.html#block-condition--more-4">会話で読む</a><span class="ln" id="L155">155</span>    - Moko.say:
 <span class="ln" id="L156">156</span>        styles: [moko]
 <span class="ln" id="L157">157</span>        anchor: more-4
-<span class="ln" id="L158">158</span>        text: &quot;2、3、4で試すと、約束どおりに動くか分かるね！&quot;
+<span class="ln" id="L158">158</span>        text: &quot;2、3、4って試したら、ほんとに約束どおり動いてるか分かった！&quot;
 <span class="ln" id="L159">159</span>        waitFor: advance
 </div><span class="ln" id="L160">160</span>bubbleStyles:
 <span class="ln" id="L161">161</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

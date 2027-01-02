@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: The daytime sky is ready. Pura, can you talk yet? I'm not sure I'm ready myself.
+        text: The daytime sky is ready. Pura, can you talk yet? I'm not ready myself, though.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: First, put me in the picture. Then we'll add the line.
+        text: I am all ready. But first, please put me in the picture. Then we will add the line.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: I see. Backdrop, entrance, then the line!
+        text: Oh, right, you can't talk if you're not there. Backdrop, entrance, then the line!
         waitFor: advance
     - goto: feature
   feature:
@@ -110,7 +110,7 @@ scenes:
         styles:
           - pura
         anchor: capability
-        text: Bring Pura into the day scene, and write a hint for finding the star in your own words.
+        text: That is right. Let us bring me into the day scene, and write a hint for finding the star in your own words.
         waitFor: advance
     - Moko.say:
         styles:
@@ -123,7 +123,7 @@ scenes:
           - pura
         anchor: feature-1
         text:
-          - "That's my name. "
+          - "That is my name. "
           - span:
               text: PuraIdle
               style: keyword
@@ -137,19 +137,19 @@ scenes:
         styles:
           - pura
         anchor: feature-2
-        text: In the white slot of the shorter one, you write what I say. The last number is how many seconds it stays up.
+        text: In the white slot of the shorter one, you write what I say. By the way, the last number is how many seconds it stays up.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: feature-3
-        text: So the tall one brings Pura on, and the other one makes Pura talk.
+        text: The tall one brings Pura on, and the short one makes Pura talk. I wish one block did both.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: Where do I join them so Pura talks in the day scene?
+        text: Oh well. Where do I join them so Pura talks in the day scene?
         waitFor: advance
     - goto: practice
   practice:
@@ -185,13 +185,13 @@ scenes:
           - pura
         anchor: prepare
         point: panel.code
-        text: Check where "Code" is. You'll be working in the practice project, so go back to the one you opened in unit 1. In "Code" for the "Stage", look for greet.
+        text: Let us check where "Code" is. You will be working in the practice project, so please go back to the one you opened in unit 1. In "Code" for the "Stage", look for greet.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-0
-        text: Grab the tall block by the words "show actor" (you can't grab it by the icon on the left). Bring it inside the purple frame, right under the blue Day block, and let go.
+        text: Please grab the tall block by the words "show actor" (you cannot grab it by the icon on the left). Bring it inside the purple frame, right under the blue Day block, and let go.
         figure:
           asset: result_scene_practice_0
           alt: Inside the purple "scene greet" frame, "show actor Pura" is joined right under "set stage backdrop Day" and outlined in red.
@@ -201,7 +201,7 @@ scenes:
         styles:
           - moko
         anchor: practice-1
-        text: Next, I'll fit the block with "Write a line here" under the entrance block I just joined.
+        text: Next, the block with "Write a line here" goes under the entrance block I just joined... It fits!
         figure:
           asset: result_scene_practice_1
           alt: "Inside the purple frame, three blocks are joined in a column: backdrop, entrance and line. The line block is outlined in red."
@@ -211,7 +211,7 @@ scenes:
         styles:
           - pura
         anchor: practice-2
-        text: Click the white text slot and write something like "At night, look at the top right of the sky!"
+        text: Well done. Please click the white text slot and write something like "At night, look at the top right of the sky!"
         figure:
           asset: result_scene_practice_2
           alt: The white slot of the line block now shows the beginning of "At night, look at the top right of the sky!". It is outlined in red.
@@ -221,7 +221,7 @@ scenes:
         styles:
           - pura
         anchor: play
-        text: Click the green flag, then "Start Kamishibai" on the title screen. For now, we're only trying the day scene.
+        text: Please click the green flag, then "Start Kamishibai" on the title screen. For now, we are only trying the day scene.
         figure:
           asset: result_scene_play
           alt: The run view. The green flag at the top left and "Start Kamishibai" under the title are outlined in red.
@@ -231,7 +231,7 @@ scenes:
         styles:
           - moko
         anchor: practice-3
-        text: Pura appeared in the daytime sky and said my hint! If it's too quick, I could change 5 seconds to 7.
+        text: Pura appeared in the daytime sky! And said my hint! If it's too quick, I could change 5 seconds to 7.
         figure:
           asset: result_scene_practice_3
           alt: Pura stands in front of the day backdrop and says "At night, look at the top right of the sky!".
@@ -279,19 +279,19 @@ scenes:
         styles:
           - pura
         anchor: explanation
-        text: B. Pura comes on first, and then the words appear.
+        text: The answer is B. I come on first, and then the words appear. A computer goes from the top, one by one, and keeps the order so faithfully, and... oh, I got carried away.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: caution-0
-        text: If the block won't move, avoid the icon at the left end and grab the green part. If you only see the backdrop, check the joins inside greet.
+        text: If the block will not move, please avoid the icon at the left end and grab the green part. If you only see the backdrop, check the joins inside greet.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: caution-1
-        text: If I just drop it below the frame, it isn't part of the day scene.
+        text: Just dropping it below the frame doesn't make it part of the day scene. Same as food that isn't on the plate.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:

@@ -21,18 +21,18 @@ strings:
     en: Tell what the music does from what the sound effect does. Check that the effect plays once, at the moment you chose.
 lines:
   motivation-1:
-    ja: 目を閉じても、星を見つけた瞬間が分かるといいね。
-    en: I'd like to know the moment the star is found, even with my eyes closed.
+    ja: 星を見つけた瞬間、目をつぶってても分かるようにしたい！ ごはんの匂いみたいに。
+    en: I want to know the moment the star is found, even with my eyes closed! Like the smell of dinner.
   motivation-2:
-    ja: お話の後ろで流れる音楽を BGM、発見を知らせる短い音を効果音にしよう。二つの音はもう練習作品に入っているよ。
+    ja: では、音で知らせましょう。お話の後ろで流れる音楽を BGM、発見を知らせる短い音を効果音といいます。二つの音は、もう練習作品に入っていますよ。
     en:
-      - "Music behind the story is called BGM. For the short sound that announces the star, let's use a "
+      - "Then let us use sound. Music behind the story is called BGM, and the short sound that announces the star is a "
       - span:
           text: sound effect
           style: keyword
       - . Both sounds are already in the practice project.
   feature-1:
-    ja: Walk は繰り返し流れる曲だよ。その上にある追加設定の loop が繰り返し、volume が曲の音量だよ。
+    ja: Walk は繰り返し流れる曲です。その上にある追加設定の loop が繰り返し、volume が曲の音量ですよ。
     en: Walk is music that plays again and again. In the options above it, loop makes it repeat, and volume is how loud it is.
     figure:
       alt:
@@ -42,10 +42,10 @@ lines:
         ja: 曲の追加設定（赤い枠）
         en: Options for the music (red outline)
   feature-2:
-    ja: プラが話している間も、曲は続くんだね。Bell はいつ鳴るの？
-    en: So the music goes on while Pura is speaking. When does Bell play?
+    ja: プラがしゃべってる間も、曲は続いてるね。じゃあ、Bell はいつ鳴るの？
+    en: The music goes on even while Pura is speaking. So when does Bell play?
   feature-3:
-    ja: 「星はどこかな？」の後だよ。「終わるまで音」とあるから、ベルが鳴り終わってから次のセリフが始まるんだ。
+    ja: 「星はどこかな？」の後です。「終わるまで音」とあるので、ベルが鳴り終わってから次のセリフが始まります。
     en:
       - 'After "Where is the star?". The block says "until done", so the next line starts '
       - span:
@@ -60,14 +60,14 @@ lines:
         ja: 流れ続ける曲と、一度だけの音
         en: Music that goes on, and a sound that plays once
   practice-1:
-    ja: 練習作品では、ステージのここに注目してね。練習作品は音が出るよ。小さめの音量で始めよう。曲の途中で、短い高い音がどの言葉の前に鳴るか聞いてね。
-    en: In the practice project, look at the stage, here. It makes sounds, so start with the volume low. While the music plays, listen for a short, high sound. Which words come right after it?
+    ja: 練習作品では、ステージのここに注目してください。練習作品は音が出ますので、小さめの音量で始めましょう。曲の途中で、短い高い音がどの言葉の前に鳴るか聞いてください。
+    en: In the practice project, please look at the stage, here. It makes sounds, so please start with the volume low. While the music plays, listen for a short, high sound. Which words come right after it?
   practice-2:
-    ja: 「星を見つけた！」の直前だね。次は最初のセリフの前に鳴らしたいな。
-    en: It's right before "You found the star!". Next, I want it before the first line.
+    ja: 「星を見つけた！」のすぐ前だ！ 次は、最初のセリフの前に鳴らしてみたいな。
+    en: It's right before "You found the star!"! Next, I want it before the first line.
   practice-3:
-    ja: 止めて、まず「星を見つけた！」から下をまとめて横に外そう。残った青い Bell を横に外すと、一つだけ動かせるよ。
-    en: Stop it. First, drag "You found the star!" and everything below it off to the side. Then drag the blue Bell block to the side. Now you can move it on its own.
+    ja: 止めて、まず「星を見つけた！」から下をまとめて横に外してください。残った青い Bell を横に外すと、一つだけ動かせますよ。
+    en: Please stop it. First, drag "You found the star!" and everything below it off to the side. Then drag the blue Bell block to the side. Now you can move it on its own.
     figure:
       alt:
         ja: シーン find。「星はどこかな？」と「星を見つけた！」の間にある、音 Bell を鳴らすブロックが赤い枠で囲まれている。
@@ -76,8 +76,8 @@ lines:
         ja: 動かす Bell（赤い枠）
         en: The Bell to move (red outline)
   practice-4:
-    ja: 「星を見つけた！」から下を「星はどこかな？」の下につなぎ直そう。Bell を紫の枠のすぐ下と最初のセリフの間へ差し込もう。
-    en: Join "You found the star!" and the blocks below it under "Where is the star?". Then put Bell between the bottom of the purple frame and the first line.
+    ja: 「星を見つけた！」から下を「星はどこかな？」の下につなぎ直してください。次に Bell を、紫の枠のすぐ下と最初のセリフの間へ差し込みましょう。
+    en: Please join "You found the star!" and the blocks below it under "Where is the star?". Then put Bell between the bottom of the purple frame and the first line.
     figure:
       alt:
         ja: 「シーン find」の中で、曲の枠のすぐ下に「終わるまで音 Bell を鳴らす」があり、赤い枠で囲まれている。その下に「星はどこかな？」「星を見つけた！」「BGM を止める」が続く。
@@ -86,20 +86,20 @@ lines:
         ja: つなぎ直した後：Bell は最初のセリフのすぐ上
         en: "After joining them again: Bell is right above the first line"
   practice-5:
-    ja: 再生し、最初にベル、その後に質問と発見の順になれば成功だよ。最後は曲も止まるか聞いてみよう。
-    en: Play it. It worked if the bell comes first, then the question, then the discovery. Listen for the music to stop at the end, too.
+    ja: 再生して、最初にベル、その後に質問と発見の順になれば成功です。最後は曲も止まるか聞いてみてください。
+    en: Play it. It worked if the bell comes first, then the question, then the discovery. Please listen for the music to stop at the end, too.
   more-1:
-    ja: ベルの後にセリフが出なくなったら、何を確かめる？
+    ja: ベルの後にセリフが出なくなったら、何を確かめますか？
     en: If no lines appear after the bell, what do you check?
   more-2:
-    ja: 外したセリフが find の枠の中につながったか見るよ。末尾の「BGM を止める」も一緒にね。
-    en: Whether the lines I took off are joined inside the find frame again. And "stop BGM" at the end, too.
+    ja: 外したセリフが、ちゃんと find の枠の中に戻ってるか。最後の「BGM を止める」も一緒にね！
+    en: Did the lines I took off get back inside the find frame? And "stop BGM" at the end, too!
   more-3:
-    ja: 音だけ聞こえないときは、タブや実行画面の消音表示と Walk、Bell の名前を確認しよう。
-    en: If only the sounds are missing, check whether the tab or the run view is muted, and check the names Walk and Bell.
+    ja: そのとおりです。音だけ聞こえないときは、タブや実行画面の消音表示と Walk、Bell の名前を確認してください。ちなみに高い音ほど空気が速くふるえていて……あ、もう単元の終わりですね。
+    en: That is right. If only the sounds are missing, please check whether the tab or the run view is muted, and check the names Walk and Bell. By the way, the higher the sound, the faster the air shakes, and... oh, we are at the end of the unit.
   more-4:
-    ja: 同じ音でも置く場所を変えると、発見の合図が始まりの合図になったよ！
-    en: The same sound in a different place turned from "found it" into "here we go"!
+    ja: 同じ音なのに、置く場所を変えたら「見つけた！」が「始まるよ！」になった。おもしろーい！
+    en: Same sound, different place, and "found it!" turned into "here we go!". Cool!
 figures:
   figures/sound.svg:
     - ja: 流れ続ける曲と、一度だけの音

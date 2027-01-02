@@ -31,15 +31,15 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: motivation-1
-        text: "一番星、二番星、三番星……星が増えるたびに、話すブロックを増やすの？"
+        text: "一番星、二番星、三番星……星が増えるたびに、話すブロックも増やすの？ めんどくさい！"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: motivation-2
         text:
-          - "第10単元では回数を決めたね。今回は"
-          - { span: { text: "一覧", style: keyword } }
-          - "の中の組を、先頭から一つずつ使うよ。"
+          - "増やさなくて大丈夫です。第10単元では回数を決めましたね。今回は"
+          - span: {text: "一覧", style: keyword}
+          - "の中の組を、先頭から一つずつ使いますよ。"
         waitFor: advance
     - goto: feature
   feature:
@@ -51,7 +51,10 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: feature-1
-        text: "一組は { } で囲まれているよ。star が名前、clue がヒント。二つを一緒に入れておくと、取り違えにくいね。"
+        text:
+          - "一組は "
+          - span: {text: " ", style: keyword}
+          - " で囲まれています。star が名前、clue がヒントです。二つを一緒に入れておくと、取り違えにくくなりますよ。"
         figure:
           asset: blocks_list_foreach
           alt: "シーン find。赤い枠の茶色の枠に、star と clue の組を並べた一覧と、呼び名 hint がある。口の中に hint.star と hint.clue を言う二つのセリフがある。"
@@ -60,14 +63,14 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: feature-2
-        text: "茶色の枠にある hint は何？"
+        text: "じゃあ、茶色の枠にある hint って何？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: feature-3
         text:
-          - { span: { text: "今手に取っている一組", style: keyword } }
-          - "の呼び名だよ。上のセリフは hint.star で名前を、下は hint.clue でヒントを読むよ。"
+          - span: {text: "今手に取っている一組", style: keyword}
+          - "の呼び名です。上のセリフは hint.star で名前を、下は hint.clue でヒントを読みます。"
         figure:
           asset: figure_list
           alt: "星の名前とヒントの組が三つ並び、hintが今読む一組を指す。"
@@ -76,7 +79,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: feature-4
-        text: "一組を読み終えたら次の組に持ち替えるんだ。だから同じ二つのブロックでいいんだね。"
+        text: "一組読んだら、次の組に持ち替えるのか。回転ずしのお皿みたい！ だから同じ二つのブロックで足りるんだ。"
         waitFor: advance
     - goto: practice
   practice:
@@ -89,7 +92,7 @@ scenes:
         styles: [pura]
         anchor: practice-1
         point: editor.stage
-        text: "練習作品では、ステージのここに注目してね。練習作品を再生し、「一番星」→「右上を見てね」→「二番星」→「丘の上だよ」と出るのを見よう。"
+        text: "練習作品では、ステージのここに注目してください。練習作品を再生し、「一番星」→「右上を見てね」→「二番星」→「丘の上だよ」と出るのを見ましょう。"
         figure:
           asset: result_list_practice_1
           alt: "上でプラが「一番星」、下で「右上を見てね」と言っている。"
@@ -98,7 +101,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-2
-        text: "止めて、find の茶色い「一覧」のすぐ右を開こう。単元ページの「三組の一覧」を角かっこごと入れてね。"
+        text: "止めて、find の茶色い「一覧」のすぐ右を開いてください。単元ページの「三組の一覧」を角かっこごと入れましょう。"
         figure:
           asset: blocks_list_foreach
           alt: "シーン find。赤い枠の茶色の枠に、star と clue の組を並べた一覧と、呼び名 hint がある。口の中に hint.star と hint.clue を言う二つのセリフがある。"
@@ -107,12 +110,12 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: practice-3
-        text: "枠の中の二つのセリフはそのままだね。"
+        text: "枠の中の二つのセリフは、そのまま。触らなくていいの、うれしい。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-4
-        text: "確定して最初から再生しよう。三番星のヒントまで、名前とヒントが交互に合計6回出たら成功だよ。"
+        text: "確定して最初から再生してください。三番星のヒントまで、名前とヒントが交互に合計6回出たら成功です。"
         figure:
           asset: result_list_practice_4
           alt: "上でプラが「三番星」、下で「左を見てね」と言っている。"
@@ -121,7 +124,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-5
-        text: "慣れたら「左を見てね」だけ自分のヒントに替えて、最後だけ変わるか試してね。"
+        text: "慣れたら「左を見てね」だけ自分のヒントに替えて、最後だけ変わるか試してください。"
         waitFor: advance
     - goto: more
   more:
@@ -133,23 +136,23 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: more-1
-        text: "三番星のヒントだけが読めない。どこを見直そう？"
+        text: "三番星のヒントだけが読めません。どこを見直しましょうか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: more-2
-        text: "三組目にも clue と書いたか、つづりと二重引用符を見るよ。"
+        text: "三組目にも clue って書いたか。あと、つづりと二重引用符も見る！"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: more-3
-        text: "全部読めなければ、一覧の外側の [ ] と組の間のコンマを確かめよう。入力例をもう一度貼ってもいいよ。"
+        text: "はい。全部読めなければ、一覧の外側の [ ] と組の間のコンマを確かめてください。コンピューターは記号一つで止まるほど几帳面で……あ、入力例をもう一度貼っても構いませんよ。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: more-4
-        text: "次は登場人物の名前とあいさつを組にしてみたいな！"
+        text: "次は、登場人物の名前とあいさつを組にしてみたい。組を足すだけで、みんながしゃべる！"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

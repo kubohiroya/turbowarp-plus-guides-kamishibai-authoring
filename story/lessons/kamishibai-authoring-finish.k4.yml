@@ -40,12 +40,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: いま作った紙芝居に名前を付けて保存しよう。
+        text: "完成おめでとうございます！ では、いま作った紙芝居に名前を付けて保存しましょう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: 最初に開いた練習作品と、見分けられるようにするんだね。
+        text: "名前を付けとけば、最初に開いた練習作品とごっちゃにならないね。"
         waitFor: advance
     - goto: feature
   feature:
@@ -58,12 +58,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: capability
-        text: 自分の紙芝居をSB3ファイルに保存します。開き直して、セリフ、星の色、場面の順を確かめます。
+        text: "はい。自分の紙芝居をSB3ファイルに保存します。念のため、開き直して、セリフ、星の色、場面の順も確かめましょう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: feature-0
-        text: SB3って、何が入っているの？
+        text: "SB3って、中に何が入ってるの？ 開けて見たい。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -71,7 +71,7 @@ scenes:
         text:
           - "この作品では、"
           - span: {text: "台本のブロック、昼と夜の背景、プラの絵", style: keyword}
-          - "を一つにまとめたファイルだよ。"
+          - "を一つにまとめたファイルです。実は正体はZIPファイルで……あ、いまは開けなくて大丈夫ですよ。"
         figure:
           asset: figure_kamishibai_authoring_finish
           alt: "作品をSB3ファイルに保存し、開き直して緑の旗で再生する三つの手順。"
@@ -80,12 +80,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: feature-2
-        text: 開き直して、書いたヒントが出るか、星が自分の色かを確かめよう。
+        text: "保存したら開き直して、書いたヒントが出るか、星が自分の色かを確かめてくださいね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: どのタブで保存すればいい？
+        text: "タブがいっぱいあるんだけど、どれで保存すればいいの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -99,12 +99,12 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: panel.code
-        text: "「コード」の場所を確認しよう。操作するのは練習作品のほうだよ。自分で組み立てたタブに戻ろう。ステージのコードに greet と find が縦に並んでいるかな？"
+        text: "「コード」の場所を確認しましょう。操作するのは練習作品のほうです。自分で組み立てたタブに戻ってください。ステージのコードに greet と find が縦に並んでいますか？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-0
-        text: 「ファイル」から「プロジェクトを保存」を選ぼう。名前の欄が出たら「ぼくの星」と書いてね。
+        text: "並んでいたら、「ファイル」から「プロジェクトを保存」を選んでください。名前の欄が出たら「ぼくの星」と書きましょう。"
         figure:
           asset: result_finish_practice_0
           alt: "「プロジェクトを保存」の画面。名前の欄に「ぼくの星」と入り、赤い枠で囲まれている。保存先は「SB3 ファイル」が選ばれている。"
@@ -113,32 +113,32 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: practice-1
-        text: 保存先に「SB3 ファイル」を選んで保存するよ。保存したフォルダーとファイル名も覚えておくね。
+        text: "保存先は「SB3 ファイル」を選んで、保存！ フォルダーとファイル名も覚えとくね。おやつのかくし場所みたいに。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-2
-        text: 新しいタブで Plus Editor を開こう。「ファイル」→「SB3ファイルを開く」で、さっき保存した「ぼくの星.sb3」を選んでね。
+        text: "次は、新しいタブで Plus Editor を開いてください。「ファイル」→「SB3ファイルを開く」で、さっき保存した「ぼくの星.sb3」を選びましょう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: opened-tab
-        text: 元の画面がそのままでも、別のタブが開いていたら、そっちを見ればいいんだね。
+        text: "あれ、画面がそのまま……あ、別のタブが開いてる。そっちを見ればいいんだ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: confirm-project
-        text: 拡張の確認が出たら、内容と作った人を確かめて、信頼できるときだけ有効にしよう。左上に自分の作品名が出たかな？
+        text: "拡張の確認が出たら、内容と作った人を確かめて、信頼できるときだけ有効にしてください。左上に自分の作品名は出ましたか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: missing-flag
-        text: 「ぼくの星」って出てる！　でも、緑の旗が見つからないよ。
+        text: "「ぼくの星」って出てる！　でも、緑の旗がないよ。どこ行った？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: open-run-view
-        text: 画面の上にある「実行画面を開く」の右端の「▾」を押して、「引出しで表示」を選ぼう。右側に実行画面が開くよ。別のウィンドウが開いたら、そちらの左上に緑の旗があるよ。
+        text: "画面の上にある「実行画面を開く」の右端の「▾」を押して、「引出しで表示」を選んでください。右側に実行画面が開きます。別のウィンドウが開いたら、そちらの左上に緑の旗がありますよ。"
         figure:
           asset: result_finish_open_run_view
           alt: "「実行画面を開く」の右端の「▾」と、メニューの「引出しで表示」が赤い枠で囲まれている。"
@@ -147,7 +147,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: practice-3
-        text: 緑の旗を押して「紙芝居を始める」。昼にぼくのヒントが出た！　夜の星の色も、答えも合ってるよ。
+        text: "緑の旗を押して「紙芝居を始める」。昼にぼくのヒントが出た！　夜になって……星の色も、答えも合ってる！"
         waitFor: advance
     - goto: more
   more:
@@ -161,30 +161,30 @@ scenes:
         styles: [pura]
         anchor: question
         text: |-
-          友だちに渡す前に、何を開いて試す？
+          友だちに渡す前に開いて試すのは、どちらでしょうか？
           A　最初の練習作品
           B　自分が保存したSB3ファイル
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: explanation
-        text: B。渡すファイルを自分で開いて、最後まで再生してみよう。
+        text: "答えはBです。渡すファイルを自分で開いて、最後まで再生してみましょう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: caution-0
-        text: 古いセリフが出たら、開いたファイル名と保存した時刻を確かめよう。編集したタブは確認が終わるまで残してね。
+        text: "古いセリフが出たら、開いたファイル名と保存した時刻を確かめてください。大事なことなので、もう一つ。編集したタブは、確認が終わるまで残しておきましょう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: caution-1
-        text: 友だちにも「Plus Editor で作品を開いて、旗が見えなければ『実行画面を開く』の右端の『▾』から『引出しで表示』を選んでね。緑の旗、紙芝居を始めるの順だよ」って伝えるね。
+        text: "友だちにはこう言うね。「Plus Editor で作品を開いて、旗が見えなければ『実行画面を開く』の右端の『▾』から『引出しで表示』を選んでね。緑の旗、紙芝居を始めるの順だよ」。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: takeaway
-        text: これで完成！　次は星を月に描き替えて、ヒントと答えも変えてみよう。
+        text: "これで完成！　おやつ食べたら、次は星を月に描き替えて、ヒントと答えも変えてみよっと。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

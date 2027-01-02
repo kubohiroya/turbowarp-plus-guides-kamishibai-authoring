@@ -31,16 +31,16 @@ strings:
     en: Compare the score shown in the lines before and after the star is found.
 lines:
   motivation-1:
-    ja: 星を見つけたら点をもらえる紙芝居にしたいよ。どうやって点を覚えるの？
-    en: I want a kamishibai where you get points for finding a star. How does it remember the points?
+    ja: 星を見つけたら、点がもらえる紙芝居にしたい！ でも点って、誰が覚えとくの？ ぼくはやだよ。
+    en: I want a kamishibai where you get points for finding a star! But who remembers the points? Not me.
   motivation-2:
-    ja: 「台本の変数」を使おう。今回は stars という名前の箱に点数を一つ入れておくよ。
+    ja: お話に覚えてもらいましょう。「台本の変数」を使います。今回は stars という名前の箱に、点数を一つ入れておきますよ。
     en:
-      - Use a "
+      - Let us have the story remember them. We use a "
       - span:
           text: story variable
           style: keyword
-      - "\". This time we'll keep one number, the score, in a box named stars."
+      - '". This time we will keep one number, the score, in a box named stars.'
     figure:
       alt:
         ja: starsの箱の0に1を足すと1になり、プラが1点と話す。
@@ -49,15 +49,15 @@ lines:
         ja: 変数は、数をしまっておく箱
         en: A variable is a box that keeps a number
   motivation-3:
-    ja: まず練習作品で再生してみるね。「いまは 0 点。」が「星を見つけた！ 1 点！」に変わった！
-    en: "I'll play the practice project first. \"Score: 0.\" changed to \"You found a star! Score: 1!\""
+    ja: まず練習作品で再生してみるね。「いまは 0 点。」が……「星を見つけた！ 1 点！」に変わった！
+    en: "I'll play the practice project first. \"Score: 0.\" ...changed to \"You found a star! Score: 1!\""
   feature-1:
-    ja: 「素材と設定」の「変数」で stars に最初の数 0 を用意してあるよ。再生中の点を扱うのは「変数と状態」の台本用ブロックだよ。
+    ja: 「素材と設定」の「変数」で、stars に最初の数 0 を用意してあります。再生中の点を扱うのは、「変数と状態」の台本用ブロックですよ。
     en: stars already starts at 0, set with "variable" in "Assets and settings". The blocks that change the score while the story plays are the story blocks in "Variables and status".
   feature-2:
-    ja: count の最初に「台本の変数 stars を 0 にする」があるよ。入れるものの種類を「型」と呼ぶんだね。点を足すから「数値」だ！
+    ja: count の最初に「台本の変数 stars を 0 にする」がある。入れるものの種類は「型」って呼ぶの？ 点は足し算するから……「数値」だ！
     en:
-      - "At the start of count, there's \"set story variable stars to 0\". The kind of thing you put in is called its \"type\". We're adding points, so it's a "
+      - "At the start of count, there's \"set story variable stars to 0\". So the kind of thing you put in is called its \"type\"? We add up points, so... it's a "
       - span:
           text: number
           style: keyword
@@ -70,20 +70,20 @@ lines:
         ja: 最初に 0 にする（赤い枠）
         en: Set it to 0 at the start (red outline)
   feature-3:
-    ja: ここを通るたびに0に戻すんだ。「1 ずつ変える」は今の点に1を足す。今が5なら6になるよ。
-    en: It goes back to 0 every time the story passes here. "change by 1" adds 1 to the score you have now. If it's 5 now, it becomes 6.
+    ja: 正解です。ここを通るたびに0に戻します。「1 ずつ変える」は今の点に1を足します。今が5なら6になりますよ。
+    en: Correct. It goes back to 0 every time the story passes here. "change by 1" adds 1 to the score you have now. If it is 5 now, it becomes 6.
   feature-4:
-    ja: 同じ5から「1 にする」なら、答えは1だね！
-    en: If it's 5 and I "set to 1" instead, the answer is 1!
+    ja: じゃあ、5のときに「1 にする」だと……1だ！ 減っちゃった！
+    en: Then if it's 5 and I "set to 1"... it's 1! I lost points!
   feature-5:
-    ja: セリフの丸い「台本の変数 stars」はその時の点を読むよ。「演算」の「〜と〜」で前後の言葉とつないでいるんだ。
-    en: The round "story variable stars" in the line reads the score at that moment. "join" from "Operators" connects it to the words before and after.
+    ja: よい実験ですね。ちなみに、セリフの丸い「台本の変数 stars」はその時の点を読みます。「演算」の「〜と〜」で、前後の言葉とつないでいるんですよ。
+    en: That is a good experiment. By the way, the round "story variable stars" in the line reads the score at that moment. "join" from "Operators" connects it to the words before and after.
   practice-1:
-    ja: 練習作品で変数を探す場所はここだよ。練習作品を止めて「ステージ」の count を開こう。最初の「0 にする」はそのままにしてね。
-    en: This is where to find the variables in the practice project. Stop the practice project, and open count on the "Stage". Leave the "set to 0" at the start as it is.
+    ja: 練習作品で変数を探す場所はここです。練習作品を止めて「ステージ」の count を開いてください。最初の「0 にする」はそのままにしておきましょう。
+    en: This is where to find the variables in the practice project. Please stop the practice project, and open count on the "Stage". Leave the "set to 0" at the start as it is.
   practice-2:
-    ja: 二つのセリフの間に「1 ずつ変える」があったよ。白い数字の 1 を 2 に変えるね。
-    en: I found "change by 1" between the two lines. I'll change the white number 1 to 2.
+    ja: 二つのセリフの間に「1 ずつ変える」があった！ 白い数字の 1 を 2 に変えるね。点は多いほうがうれしい。
+    en: I found "change by 1" between the two lines! I'll change the white number 1 to 2. More points, more fun.
     figure:
       alt:
         ja: シーン count。二つのセリフの間にある「台本の変数 stars を 1 ずつ変える」が赤い枠で囲まれている。
@@ -92,10 +92,10 @@ lines:
         ja: 直す「1 ずつ変える」（赤い枠）
         en: The "change by 1" to edit (red outline)
   practice-3:
-    ja: 再生する前に予想しよう。最初は何点？　星を見つけたら何点？
-    en: Before you play it, make a guess. What's the score at first? And after you find the star?
+    ja: 再生する前に、予想してみましょう。最初は何点ですか？　星を見つけたら何点でしょうか？
+    en: Before you play it, let us make a guess. What is the score at first? And after you find the star?
   practice-4:
-    ja: 0点から2点になったよ。緑の旗でもう一度始めても、最初は0点だ。
+    ja: 0点から2点になったよ。緑の旗でもう一回始めても、最初はちゃんと0点だ。
     en: It went from 0 to 2. When I start again with the green flag, it's back to 0 at first.
     figure:
       alt:
@@ -105,8 +105,8 @@ lines:
         ja: 足す数を 2 にした結果：0点 → 2点
         en: "Adding 2 instead: from 0 to 2"
   practice-5:
-    ja: 今度は最初の「0 にする」を 5 に変えてみよう。5から7になったら、代入と足し算を使い分けられたね。
-    en: Now change the "set to 0" at the start to 5. If it goes from 5 to 7, you can tell setting from adding.
+    ja: 今度は最初の「0 にする」を 5 に変えてみてください。5から7になったら、代入と足し算を使い分けられましたね。
+    en: Now please change the "set to 0" at the start to 5. If it goes from 5 to 7, you can tell setting from adding.
     figure:
       alt:
         ja: 上でプラが「いまは 5 点。」、下で「星を見つけた！ 7 点！」と言っている。
@@ -115,17 +115,17 @@ lines:
         ja: 最初の数を 5 にした結果：5点 → 7点
         en: "Starting from 5 instead: from 5 to 7"
   more-1:
-    ja: セリフに stars とそのまま表示されたよ。どこを直す？
-    en: The line shows the word stars itself. What do you fix?
+    ja: では問題です。セリフに stars とそのまま表示されました。どこを直しますか？
+    en: Now a question. The line shows the word stars itself. What do you fix?
   more-2:
-    ja: 文字で stars と書く代わりに、丸い「台本の変数 stars」を「〜と〜」の入力欄にはめるよ。
-    en: Instead of typing the letters stars, I put the round "story variable stars" into a slot of "join".
+    ja: 「お寿司」って書いた紙は食べられないのと同じだ。文字の stars じゃなくて、丸い「台本の変数 stars」を「〜と〜」の入力欄にはめる！
+    en: You can't eat the word "sushi" either. Instead of the letters stars, I put the round "story variable stars" into a slot of "join"!
   more-3:
-    ja: そう。数字が変わらないときは、点を増やす命令が二つ目のセリフより前にあるか見てね。
-    en: Right. If the number doesn't change, check that the block that adds points comes before the second line.
+    ja: 名前と中身は別、ということですね。とても深い話で……あ、数字が変わらないときは、点を増やす命令が二つ目のセリフより前にあるか見てください。
+    en: So a name and what is inside it are two different things. That is a very deep subject, and... oh, if the number does not change, please check that the block that adds points comes before the second line.
   more-4:
-    ja: 第10単元では、点を増やすところを何度も使ってみたいな。
-    en: In unit 10, I want to use the part that adds points again and again.
+    ja: 第10単元では、点を増やすとこを何回も使っちゃおう。大量得点だ！
+    en: In unit 10, I'll use the part that adds points again and again. A huge score!
 figures:
   figures/variable.svg:
     - ja: 変数は、数をしまっておく箱

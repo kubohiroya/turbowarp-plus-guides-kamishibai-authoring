@@ -31,15 +31,15 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: motivation-1
-        text: "目を閉じても、星を見つけた瞬間が分かるといいね。"
+        text: "星を見つけた瞬間、目をつぶってても分かるようにしたい！ ごはんの匂いみたいに。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: motivation-2
         text:
-          - "お話の後ろで流れる音楽を BGM、発見を知らせる短い音を"
-          - { span: { text: "効果音", style: keyword } }
-          - "にしよう。二つの音はもう練習作品に入っているよ。"
+          - "では、音で知らせましょう。お話の後ろで流れる音楽を BGM、発見を知らせる短い音を"
+          - span: {text: "効果音", style: keyword}
+          - "といいます。二つの音は、もう練習作品に入っていますよ。"
         waitFor: advance
     - goto: feature
   feature:
@@ -51,7 +51,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: feature-1
-        text: "Walk は繰り返し流れる曲だよ。その上にある追加設定の loop が繰り返し、volume が曲の音量だよ。"
+        text: "Walk は繰り返し流れる曲です。その上にある追加設定の loop が繰り返し、volume が曲の音量ですよ。"
         figure:
           asset: blocks_sound_bgm
           alt: "シーン find。赤い枠の追加設定に loop が true、volume が 35 と入り、内側で曲 Walk を流す。その下にセリフ、Bell の音、セリフ、曲を止めるブロックが続く。"
@@ -60,15 +60,15 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: feature-2
-        text: "プラが話している間も、曲は続くんだね。Bell はいつ鳴るの？"
+        text: "プラがしゃべってる間も、曲は続いてるね。じゃあ、Bell はいつ鳴るの？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: feature-3
         text:
-          - "「星はどこかな？」の後だよ。「終わるまで音」とあるから、ベルが"
-          - { span: { text: "鳴り終わってから", style: keyword } }
-          - "次のセリフが始まるんだ。"
+          - "「星はどこかな？」の後です。「終わるまで音」とあるので、ベルが"
+          - span: {text: "鳴り終わってから", style: keyword}
+          - "次のセリフが始まります。"
         figure:
           asset: figure_sound
           alt: "下の段でBGMが流れ続け、上の段ではセリフ、ベル、次のセリフの順に進む。"
@@ -85,17 +85,17 @@ scenes:
         styles: [pura]
         anchor: practice-1
         point: editor.stage
-        text: "練習作品では、ステージのここに注目してね。練習作品は音が出るよ。小さめの音量で始めよう。曲の途中で、短い高い音がどの言葉の前に鳴るか聞いてね。"
+        text: "練習作品では、ステージのここに注目してください。練習作品は音が出ますので、小さめの音量で始めましょう。曲の途中で、短い高い音がどの言葉の前に鳴るか聞いてください。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-2
-        text: "「星を見つけた！」の直前だね。次は最初のセリフの前に鳴らしたいな。"
+        text: "「星を見つけた！」のすぐ前だ！ 次は、最初のセリフの前に鳴らしてみたいな。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-3
-        text: "止めて、まず「星を見つけた！」から下をまとめて横に外そう。残った青い Bell を横に外すと、一つだけ動かせるよ。"
+        text: "止めて、まず「星を見つけた！」から下をまとめて横に外してください。残った青い Bell を横に外すと、一つだけ動かせますよ。"
         figure:
           asset: blocks_sound_bell
           alt: "シーン find。「星はどこかな？」と「星を見つけた！」の間にある、音 Bell を鳴らすブロックが赤い枠で囲まれている。"
@@ -104,7 +104,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-4
-        text: "「星を見つけた！」から下を「星はどこかな？」の下につなぎ直そう。Bell を紫の枠のすぐ下と最初のセリフの間へ差し込もう。"
+        text: "「星を見つけた！」から下を「星はどこかな？」の下につなぎ直してください。次に Bell を、紫の枠のすぐ下と最初のセリフの間へ差し込みましょう。"
         figure:
           asset: result_sound_practice_4
           alt: "「シーン find」の中で、曲の枠のすぐ下に「終わるまで音 Bell を鳴らす」があり、赤い枠で囲まれている。その下に「星はどこかな？」「星を見つけた！」「BGM を止める」が続く。"
@@ -113,7 +113,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-5
-        text: "再生し、最初にベル、その後に質問と発見の順になれば成功だよ。最後は曲も止まるか聞いてみよう。"
+        text: "再生して、最初にベル、その後に質問と発見の順になれば成功です。最後は曲も止まるか聞いてみてください。"
         waitFor: advance
     - goto: more
   more:
@@ -125,23 +125,23 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: more-1
-        text: "ベルの後にセリフが出なくなったら、何を確かめる？"
+        text: "ベルの後にセリフが出なくなったら、何を確かめますか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: more-2
-        text: "外したセリフが find の枠の中につながったか見るよ。末尾の「BGM を止める」も一緒にね。"
+        text: "外したセリフが、ちゃんと find の枠の中に戻ってるか。最後の「BGM を止める」も一緒にね！"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: more-3
-        text: "音だけ聞こえないときは、タブや実行画面の消音表示と Walk、Bell の名前を確認しよう。"
+        text: "そのとおりです。音だけ聞こえないときは、タブや実行画面の消音表示と Walk、Bell の名前を確認してください。ちなみに高い音ほど空気が速くふるえていて……あ、もう単元の終わりですね。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: more-4
-        text: "同じ音でも置く場所を変えると、発見の合図が始まりの合図になったよ！"
+        text: "同じ音なのに、置く場所を変えたら「見つけた！」が「始まるよ！」になった。おもしろーい！"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

@@ -31,12 +31,12 @@
 <div class="action" id="motivation-1"><a class="say" href="../../blocks/language.html#block-language--motivation-1">会話で読む</a><span class="ln" id="L31">31</span>    - Moko.say:
 <span class="ln" id="L32">32</span>        styles: [moko]
 <span class="ln" id="L33">33</span>        anchor: motivation-1
-<span class="ln" id="L34">34</span>        text: &quot;英語で読む友だちにも、星を見つけるお話を届けたいな。&quot;
+<span class="ln" id="L34">34</span>        text: &quot;英語で読む友だちにも、星を見つけるお話を届けたいな。ぼく、英語の勉強は苦手だけど。&quot;
 <span class="ln" id="L35">35</span>        waitFor: advance
 </div><div class="action" id="motivation-2"><a class="say" href="../../blocks/language.html#block-language--motivation-2">会話で読む</a><span class="ln" id="L36">36</span>    - Pura.say:
 <span class="ln" id="L37">37</span>        styles: [pura]
 <span class="ln" id="L38">38</span>        anchor: motivation-2
-<span class="ln" id="L39">39</span>        text: &quot;第14単元の選択肢を使って、読む人が最初に言葉を選べるようにしよう。&quot;
+<span class="ln" id="L39">39</span>        text: &quot;すてきな気持ちです。第14単元の選択肢を使って、読む人が最初に言葉を選べるようにしましょう。&quot;
 <span class="ln" id="L40">40</span>        waitFor: advance
 </div><span class="ln" id="L41">41</span>    - goto: feature
 <span class="ln" id="L42">42</span><span id="scene-feature"></span>  feature:
@@ -50,8 +50,8 @@
 <span class="ln" id="L50">50</span>        anchor: feature-1
 <span class="ln" id="L51">51</span>        text:
 <span class="ln" id="L52">52</span>          - &quot;最初のシーン &quot;
-<span class="ln" id="L53">53</span>          - { span: { text: &quot;language&quot;, style: keyword } }
-<span class="ln" id="L54">54</span>          - &quot; には「日本語」と「English」のボタンがあるよ。選んだ方の場面へ進むよ。&quot;
+<span class="ln" id="L53">53</span>          - span: {text: &quot;language&quot;, style: keyword}
+<span class="ln" id="L54">54</span>          - &quot; には「日本語」と「English」のボタンがあります。選んだ方の場面へ進みますよ。&quot;
 <span class="ln" id="L55">55</span>        figure:
 <span class="ln" id="L56">56</span>          asset: blocks_language_choice
 <span class="ln" id="L57">57</span>          alt: &quot;シーン language。赤い枠の選択肢に、日本語と English の二つのボタンが入っている。&quot;
@@ -60,15 +60,15 @@
 </div><div class="action" id="feature-2"><a class="say" href="../../blocks/language.html#block-language--feature-2">会話で読む</a><span class="ln" id="L60">60</span>    - Moko.say:
 <span class="ln" id="L61">61</span>        styles: [moko]
 <span class="ln" id="L62">62</span>        anchor: feature-2
-<span class="ln" id="L63">63</span>        text: &quot;背景もプラの場所も同じだね。英語の方には I found a star! と書いてあるよ。&quot;
+<span class="ln" id="L63">63</span>        text: &quot;背景もプラの場所も同じだね。で、英語のほうには I found a star! って書いてある。&quot;
 <span class="ln" id="L64">64</span>        waitFor: advance
 </div><div class="action" id="feature-3"><a class="say" href="../../blocks/language.html#block-language--feature-3">会話で読む</a><span class="ln" id="L65">65</span>    - Pura.say:
 <span class="ln" id="L66">66</span>        styles: [pura]
 <span class="ln" id="L67">67</span>        anchor: feature-3
 <span class="ln" id="L68">68</span>        text:
-<span class="ln" id="L69">69</span>          - &quot;二つのセリフは自分で書き分けるんだ。どちらも最後に finish に移るから、&quot;
-<span class="ln" id="L70">70</span>          - { span: { text: &quot;選んだ方だけ&quot;, style: keyword } }
-<span class="ln" id="L71">71</span>          - &quot;読めるよ。&quot;
+<span class="ln" id="L69">69</span>          - &quot;自動で訳してくれるわけではないので、二つのセリフは自分で書き分けます。どちらも最後に finish に移るので、&quot;
+<span class="ln" id="L70">70</span>          - span: {text: &quot;選んだ方だけ&quot;, style: keyword}
+<span class="ln" id="L71">71</span>          - &quot;読めますよ。&quot;
 <span class="ln" id="L72">72</span>        figure:
 <span class="ln" id="L73">73</span>          asset: figure_language
 <span class="ln" id="L74">74</span>          alt: &quot;日本語とEnglishのボタンから、同じ夜の場面を選んだ言葉で読む。&quot;
@@ -85,7 +85,7 @@
 <span class="ln" id="L85">85</span>        styles: [pura]
 <span class="ln" id="L86">86</span>        anchor: practice-1
 <span class="ln" id="L87">87</span>        point: editor.stage
-<span class="ln" id="L88">88</span>        text: &quot;練習作品では、ステージのここに注目してね。練習作品で「日本語」を選び、次は緑の旗から始め直して「English」を選ぼう。どちらも星を一つ見つけるお話だよ。&quot;
+<span class="ln" id="L88">88</span>        text: &quot;練習作品では、ステージのここに注目してください。練習作品で「日本語」を選び、次は緑の旗から始め直して「English」を選びましょう。どちらも星を一つ見つけるお話です。&quot;
 <span class="ln" id="L89">89</span>        figure:
 <span class="ln" id="L90">90</span>          asset: result_language_practice_1
 <span class="ln" id="L91">91</span>          alt: &quot;昼の背景に「日本語」と「English」のボタンが出ている。&quot;
@@ -94,7 +94,7 @@
 </div><div class="action" id="practice-2"><a class="say" href="../../blocks/language.html#block-language--practice-2">会話で読む</a><span class="ln" id="L94">94</span>    - Pura.say:
 <span class="ln" id="L95">95</span>        styles: [pura]
 <span class="ln" id="L96">96</span>        anchor: practice-2
-<span class="ln" id="L97">97</span>        text: &quot;止めて、japanese のプラのセリフを「一番星だ！」に替えよう。かぎかっこは入れないよ。&quot;
+<span class="ln" id="L97">97</span>        text: &quot;止めて、japanese のプラのセリフを「一番星だ！」に替えてください。かぎかっこは入れませんよ。&quot;
 <span class="ln" id="L98">98</span>        figure:
 <span class="ln" id="L99">99</span>          asset: blocks_language_japanese
 <span class="ln" id="L100">100</span>          alt: &quot;シーン japanese。赤い枠は「星を見つけた！」と4秒言うブロック。&quot;
@@ -103,7 +103,7 @@
 </div><div class="action" id="practice-3"><a class="say" href="../../blocks/language.html#block-language--practice-3">会話で読む</a><span class="ln" id="L103">103</span>    - Moko.say:
 <span class="ln" id="L104">104</span>        styles: [moko]
 <span class="ln" id="L105">105</span>        anchor: practice-3
-<span class="ln" id="L106">106</span>        text: &quot;もう片方にも同じ発見を書きたいな。英語で何と言うの？&quot;
+<span class="ln" id="L106">106</span>        text: &quot;もう片方にも、同じ発見を書きたい！ 英語でなんて言うの？ 教えてプラ！&quot;
 <span class="ln" id="L107">107</span>        figure:
 <span class="ln" id="L108">108</span>          asset: result_language_practice_3
 <span class="ln" id="L109">109</span>          alt: &quot;夜の背景でプラが「一番星だ！」と言っている。&quot;
@@ -112,7 +112,7 @@
 </div><div class="action" id="practice-4"><a class="say" href="../../blocks/language.html#block-language--practice-4">会話で読む</a><span class="ln" id="L112">112</span>    - Pura.say:
 <span class="ln" id="L113">113</span>        styles: [pura]
 <span class="ln" id="L114">114</span>        anchor: practice-4
-<span class="ln" id="L115">115</span>        text: &quot;english の I found a star! を The first star! に替えよう。4秒で短ければ、英語の横の 4 を 6 にしよう。&quot;
+<span class="ln" id="L115">115</span>        text: &quot;english の I found a star! を The first star! に替えてください。4秒で短ければ、英語の横の 4 を 6 にしましょう。&quot;
 <span class="ln" id="L116">116</span>        figure:
 <span class="ln" id="L117">117</span>          asset: blocks_language_english
 <span class="ln" id="L118">118</span>          alt: &quot;シーン english。赤い枠は「I found a star!」と4秒言うブロック。&quot;
@@ -121,7 +121,7 @@
 </div><div class="action" id="practice-5"><a class="say" href="../../blocks/language.html#block-language--practice-5">会話で読む</a><span class="ln" id="L121">121</span>    - Pura.say:
 <span class="ln" id="L122">122</span>        styles: [pura]
 <span class="ln" id="L123">123</span>        anchor: practice-5
-<span class="ln" id="L124">124</span>        text: &quot;最初から一方ずつ選び、選んだ言葉だけ出れば成功。別名で保存して、開き直してから両方を読んでみよう。&quot;
+<span class="ln" id="L124">124</span>        text: &quot;最初から一方ずつ選び、選んだ言葉だけ出れば成功です。別名で保存して、開き直してから両方を読んでみましょう。&quot;
 <span class="ln" id="L125">125</span>        figure:
 <span class="ln" id="L126">126</span>          asset: result_language_practice_5
 <span class="ln" id="L127">127</span>          alt: &quot;夜の背景でプラが「The first star!」と言っている。&quot;
@@ -137,23 +137,23 @@
 <div class="action" id="more-1"><a class="say" href="../../blocks/language.html#block-language--more-1">会話で読む</a><span class="ln" id="L137">137</span>    - Pura.say:
 <span class="ln" id="L138">138</span>        styles: [pura]
 <span class="ln" id="L139">139</span>        anchor: more-1
-<span class="ln" id="L140">140</span>        text: &quot;日本語を選んだ後に英語まで出てきたら？&quot;
+<span class="ln" id="L140">140</span>        text: &quot;では、日本語を選んだ後に英語まで出てきたら、どうしますか？&quot;
 <span class="ln" id="L141">141</span>        waitFor: advance
 </div><div class="action" id="more-2"><a class="say" href="../../blocks/language.html#block-language--more-2">会話で読む</a><span class="ln" id="L142">142</span>    - Moko.say:
 <span class="ln" id="L143">143</span>        styles: [moko]
 <span class="ln" id="L144">144</span>        anchor: more-2
-<span class="ln" id="L145">145</span>        text: &quot;japanese の最後に「シーン finish へ移る」があるか調べるよ。&quot;
+<span class="ln" id="L145">145</span>        text: &quot;japanese の最後に「シーン finish へ移る」があるか見る。それがないと、次の場面まで行っちゃうんだよね。&quot;
 <span class="ln" id="L146">146</span>        waitFor: advance
 </div><div class="action" id="more-3"><a class="say" href="../../blocks/language.html#block-language--more-3">会話で読む</a><span class="ln" id="L147">147</span>    - Pura.say:
 <span class="ln" id="L148">148</span>        styles: [pura]
 <span class="ln" id="L149">149</span>        anchor: more-3
-<span class="ln" id="L150">150</span>        text: &quot;その通り。次は好きな作品のコピーで、読み手に選んでほしいことを一つだけ足してみよう。&quot;
+<span class="ln" id="L150">150</span>        text: &quot;そのとおりです。次は好きな作品のコピーで、読み手に選んでほしいことを一つだけ足してみてください。&quot;
 <span class="ln" id="L151">151</span>        waitFor: advance
 </div><span class="ln" id="L152">152</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="more-4"><a class="say" href="../../blocks/language.html#block-language--more-4">会話で読む</a><span class="ln" id="L153">153</span>    - Moko.say:
 <span class="ln" id="L154">154</span>        styles: [moko]
 <span class="ln" id="L155">155</span>        anchor: more-4
-<span class="ln" id="L156">156</span>        text: &quot;完成！　ぼくは第15単元の二つの結末を、両方の言葉で読めるようにしてみるよ。&quot;
+<span class="ln" id="L156">156</span>        text: &quot;完成！　第15単元の二つの結末も、両方の言葉で読めるようにしちゃおう。友だち、びっくりするぞ！&quot;
 <span class="ln" id="L157">157</span>        waitFor: advance
 </div><span class="ln" id="L158">158</span>bubbleStyles:
 <span class="ln" id="L159">159</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

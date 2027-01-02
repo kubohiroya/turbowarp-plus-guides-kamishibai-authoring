@@ -29,23 +29,23 @@ strings:
     en: Check that the total at the end matches the number of rounds, and that it appears only once.
 lines:
   motivation-1:
-    ja: 「きらり！」を3回言うには、同じ命令を3組つなぐの？
-    en: To say "Twinkle!" three times, do I join three sets of the same blocks?
+    ja: 「きらり！」を3回言うには、同じ命令を3組つなぐの？ 100回だったら日が暮れちゃうよ。
+    en: To say "Twinkle!" three times, do I join three sets of the same blocks? For 100 times, it'd take me all day.
   motivation-2:
-    ja: オレンジ色の「回くりかえす」を使おう。1回分の手順を書けば、回数を変えるだけで試せるよ。
+    ja: 日が暮れる前に、オレンジ色の「回くりかえす」を使いましょう。1回分の手順を書けば、回数を変えるだけで試せますよ。
     en:
-      - Use the orange "
+      - Before it gets dark, let us use the orange "
       - span:
           text: repeat
           style: keyword
       - '". Write the steps for one round, and then you only change the number of times.'
   motivation-3:
-    ja: 1回分は「点を増やす」と「点を言う」の二つだね。
-    en: "One round has two steps: add a point, and say the score."
+    ja: やった、楽できる！ 1回分は「点を増やす」と「点を言う」。この二つだね。
+    en: "Yes, less work! One round is: add a point, and say the score. Just those two."
   feature-1:
-    ja: 練習作品の count を上から読んでいこう。「0 にする」は繰り返しの上にあるね。ここで点を一度だけリセットするよ。
+    ja: はい。練習作品の count を上から読んでいきましょう。「0 にする」は繰り返しの上にありますね。ここで点を一度だけリセットします。
     en:
-      - "Let's read count in the practice project from the top. \"set to 0\" is above the repeat. The score is "
+      - 'Yes. Let us read count in the practice project from the top. "set to 0" is above the repeat. The score is '
       - span:
           text: reset only once
           style: keyword
@@ -58,8 +58,8 @@ lines:
         ja: 繰り返しの上で一度だけ 0 にする
         en: Set it to 0 just once, above the repeat
   feature-2:
-    ja: 「3 回くりかえす」の口の中には「1 ずつ変える」と「きらり！」。二つとも毎回動くんだね。
-    en: Inside the mouth of "repeat 3 times" are "change by 1" and "Twinkle!". Both of them run every time.
+    ja: 「3 回くりかえす」の口の中に「1 ずつ変える」と「きらり！」が入ってる。二つとも、毎回もぐもぐされるんだ。
+    en: Inside the mouth of "repeat 3 times" are "change by 1" and "Twinkle!". It chews on both of them every time.
     figure:
       alt:
         ja: 0にしてから枠の中を三回くり返し、枠の外で合計を一回話す。
@@ -68,17 +68,17 @@ lines:
         ja: 枠の中だけを、3回くり返す
         en: Only the inside of the frame repeats 3 times
   feature-3:
-    ja: そう。「何回目かを入れる名前」の turn は何回目かを指す名前だよ。ここでは点数の stars を使うから turn の欄はそのままでいいよ。
-    en: Right. turn, after "naming each round", is a name for which round it is. We use stars for the score here, so you can leave turn as it is.
+    ja: そのとおりです。ちなみに「何回目かを入れる名前」の turn は、何回目かを指す名前です。ここでは点数の stars を使うので、turn の欄はそのままで大丈夫ですよ。
+    en: That is right. By the way, turn, after "naming each round", is a name for which round it is. We use stars for the score here, so you can leave turn as it is.
   feature-4:
-    ja: 「合計」は口の下、でも紫の count の中だ。ここまで来るのは最後の1回だけだね。
-    en: "\"Total\" is below the mouth, but still inside the purple count. So it's reached just once, at the end."
+    ja: 「合計」は口の下だけど、紫の count の中だよ。じゃあ、ここに来るのは最後の1回だけ？
+    en: "\"Total\" is below the mouth, but still inside the purple count. So it's reached just once, at the end?"
   practice-1:
-    ja: 練習作品で変数を探す場所はここだよ。緑の旗から始めよう。1点、2点、3点のあと、合計が1回だけ出るのを確かめたら止めてね。
-    en: This is where to find the variables in the practice project. Start from the green flag. After 1, 2 and 3, check that the total appears only once, then stop it.
+    ja: はい、1回だけです。練習作品で変数を探す場所はここです。緑の旗から始めてください。1点、2点、3点のあと、合計が1回だけ出るのを確かめたら止めましょう。
+    en: Yes, just once. This is where to find the variables in the practice project. Please start from the green flag. After 1, 2 and 3, check that the total appears only once, then stop it.
   practice-2:
-    ja: 「進行」の「回くりかえす」が目印だね。練習作品で白い回数の 3 だけを 2 に変えるよ。
-    en: "\"repeat\" from \"Story flow\" is what I look for. In the practice project, I'll change only the white number, from 3 to 2."
+    ja: 「進行」の「回くりかえす」が目印だね。練習作品で、白い回数の 3 だけを 2 に変えたよ。
+    en: '"repeat" from "Story flow" is what I look for. In the practice project, I changed only the white number, from 3 to 2.'
     figure:
       alt:
         ja: シーン count。赤い枠は「3 回くりかえす」。回数の白い欄に 3 が入っている。
@@ -87,8 +87,8 @@ lines:
         ja: 回数を直す「回くりかえす」（赤い枠）
         en: The "repeat" whose number you change (red outline)
   practice-3:
-    ja: もう一度始めよう。きらりが2回で、合計は2点になったかな？
-    en: Start it again. Was there "Twinkle!" twice, and a total of 2?
+    ja: もう一度始めてください。きらりが2回で、合計は2点になりましたか？
+    en: Please start it again. Was there "Twinkle!" twice, and a total of 2?
     figure:
       alt:
         ja: 上から順に、「きらり！ 1 点！」「きらり！ 2 点！」「合計 2 点！」とプラが言っている。
@@ -97,8 +97,8 @@ lines:
         ja: 2回にした結果：きらりが2回、合計は1回
         en: 'With 2 rounds: "Twinkle!" twice, and the total once'
   practice-4:
-    ja: 今度は中の「1 ずつ変える」を 2 に変えてみるね。2点、4点、合計4点だ！
-    en: Now I'll change "change by 1" inside it to 2. It's 2, then 4, and the total is 4!
+    ja: なった！ 今度は中の「1 ずつ変える」を 2 に変えてみるね。2点、4点……合計4点だ！
+    en: Yep! Now I change "change by 1" inside it to 2. It's 2, then 4... and the total is 4!
     figure:
       alt:
         ja: シーン count。「回くりかえす」の口の中にある「stars を 1 ずつ変える」が赤い枠で囲まれている。
@@ -107,20 +107,20 @@ lines:
         ja: 口の中の「1 ずつ変える」（赤い枠）
         en: '"change by 1" inside the mouth (red outline)'
   practice-5:
-    ja: 自分で組むときは「進行」から繰り返しを出し、「変える」とセリフを内側に入れよう。合計のセリフは枠の外につないでね。
-    en: To build your own, drag the repeat out of "Story flow", and put "change" and the line inside. Join the line for the total outside the frame.
+    ja: 自分で組むときは「進行」から繰り返しを出し、「変える」とセリフを内側に入れてください。合計のセリフは、枠の外につなぎましょう。
+    en: To build your own, please drag the repeat out of "Story flow", and put "change" and the line inside. Join the line for the total outside the frame.
   more-1:
-    ja: 毎回1点のままなら、どの命令が内側に入っていそう？
+    ja: 毎回1点のままなら、どの命令が内側に入っていそうでしょうか？
     en: If the score is 1 every time, which block do you think is inside?
   more-2:
-    ja: 「0 にする」かな。毎回0に戻してから1を足すと、ずっと1になるね。
-    en: "\"set to 0\", I guess. If it goes back to 0 every time and then adds 1, it's always 1."
+    ja: 「0 にする」かな。毎回0に戻してから1を足したら、ずーっと1だ。貯金が毎回からっぽ！
+    en: "\"set to 0\", I guess. If it goes back to 0 every time and then adds 1, it's 1 forever. An empty piggy bank every time!"
   more-3:
-    ja: 正解。最後に同じ点を何度も言うときは、合計のセリフまで口の中に入っていないか確かめよう。
-    en: Correct. If the same score is said again and again at the end, check whether the line for the total is inside the mouth too.
+    ja: 正解です。最後に同じ点を何度も言うときは、合計のセリフまで口の中に入っていないか確かめてください。何億回でも文句を言わずに繰り返すのが、コンピューターの……はい、以上です。
+    en: Correct. If the same score is said again and again at the end, please check whether the line for the total is inside the mouth too. A computer will repeat things hundreds of millions of times without a complaint, and... yes, that is all.
   more-4:
-    ja: 繰り返すところと、最初と最後の1回だけのところを分ければいいんだね。
-    en: So I keep the part that repeats apart from the things that happen once, at the start and at the end.
+    ja: 繰り返すとこは中。最初と最後に1回だけのやつは外。分けるだけで、こんなに楽になるんだ！
+    en: The part that repeats goes inside. Things that happen once, at the start and the end, go outside. So much easier!
 figures:
   figures/repeat.svg:
     - ja: 枠の中だけを、3回くり返す

@@ -31,20 +31,20 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: motivation-1
-        text: "「きらり！」を3回言うには、同じ命令を3組つなぐの？"
+        text: "「きらり！」を3回言うには、同じ命令を3組つなぐの？ 100回だったら日が暮れちゃうよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: motivation-2
         text:
-          - "オレンジ色の「"
-          - { span: { text: "回くりかえす", style: keyword } }
-          - "」を使おう。1回分の手順を書けば、回数を変えるだけで試せるよ。"
+          - "日が暮れる前に、オレンジ色の「"
+          - span: {text: "回くりかえす", style: keyword}
+          - "」を使いましょう。1回分の手順を書けば、回数を変えるだけで試せますよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: motivation-3
-        text: "1回分は「点を増やす」と「点を言う」の二つだね。"
+        text: "やった、楽できる！ 1回分は「点を増やす」と「点を言う」。この二つだね。"
         waitFor: advance
     - goto: feature
   feature:
@@ -57,9 +57,9 @@ scenes:
         styles: [pura]
         anchor: feature-1
         text:
-          - "練習作品の count を上から読んでいこう。「0 にする」は繰り返しの上にあるね。ここで点を"
-          - { span: { text: "一度だけリセット", style: keyword } }
-          - "するよ。"
+          - "はい。練習作品の count を上から読んでいきましょう。「0 にする」は繰り返しの上にありますね。ここで点を"
+          - span: {text: "一度だけリセット", style: keyword}
+          - "します。"
         figure:
           asset: blocks_repeat_scene
           alt: "シーン count。赤い枠の「stars を 0 にする」の下に「3 回くりかえす」があり、口の中に「1 ずつ変える」とセリフ、口の下に合計のセリフがある。"
@@ -68,7 +68,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: feature-2
-        text: "「3 回くりかえす」の口の中には「1 ずつ変える」と「きらり！」。二つとも毎回動くんだね。"
+        text: "「3 回くりかえす」の口の中に「1 ずつ変える」と「きらり！」が入ってる。二つとも、毎回もぐもぐされるんだ。"
         figure:
           asset: figure_repeat
           alt: "0にしてから枠の中を三回くり返し、枠の外で合計を一回話す。"
@@ -77,12 +77,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: feature-3
-        text: "そう。「何回目かを入れる名前」の turn は何回目かを指す名前だよ。ここでは点数の stars を使うから turn の欄はそのままでいいよ。"
+        text: "そのとおりです。ちなみに「何回目かを入れる名前」の turn は、何回目かを指す名前です。ここでは点数の stars を使うので、turn の欄はそのままで大丈夫ですよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: feature-4
-        text: "「合計」は口の下、でも紫の count の中だ。ここまで来るのは最後の1回だけだね。"
+        text: "「合計」は口の下だけど、紫の count の中だよ。じゃあ、ここに来るのは最後の1回だけ？"
         waitFor: advance
     - goto: practice
   practice:
@@ -95,12 +95,12 @@ scenes:
         styles: [pura]
         anchor: practice-1
         point: panel.variables
-        text: "練習作品で変数を探す場所はここだよ。緑の旗から始めよう。1点、2点、3点のあと、合計が1回だけ出るのを確かめたら止めてね。"
+        text: "はい、1回だけです。練習作品で変数を探す場所はここです。緑の旗から始めてください。1点、2点、3点のあと、合計が1回だけ出るのを確かめたら止めましょう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-2
-        text: "「進行」の「回くりかえす」が目印だね。練習作品で白い回数の 3 だけを 2 に変えるよ。"
+        text: "「進行」の「回くりかえす」が目印だね。練習作品で、白い回数の 3 だけを 2 に変えたよ。"
         figure:
           asset: blocks_repeat_times
           alt: "シーン count。赤い枠は「3 回くりかえす」。回数の白い欄に 3 が入っている。"
@@ -109,7 +109,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-3
-        text: "もう一度始めよう。きらりが2回で、合計は2点になったかな？"
+        text: "もう一度始めてください。きらりが2回で、合計は2点になりましたか？"
         figure:
           asset: result_repeat_practice_3
           alt: "上から順に、「きらり！ 1 点！」「きらり！ 2 点！」「合計 2 点！」とプラが言っている。"
@@ -118,7 +118,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: practice-4
-        text: "今度は中の「1 ずつ変える」を 2 に変えてみるね。2点、4点、合計4点だ！"
+        text: "なった！ 今度は中の「1 ずつ変える」を 2 に変えてみるね。2点、4点……合計4点だ！"
         figure:
           asset: blocks_repeat_change
           alt: "シーン count。「回くりかえす」の口の中にある「stars を 1 ずつ変える」が赤い枠で囲まれている。"
@@ -127,7 +127,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-5
-        text: "自分で組むときは「進行」から繰り返しを出し、「変える」とセリフを内側に入れよう。合計のセリフは枠の外につないでね。"
+        text: "自分で組むときは「進行」から繰り返しを出し、「変える」とセリフを内側に入れてください。合計のセリフは、枠の外につなぎましょう。"
         waitFor: advance
     - goto: more
   more:
@@ -139,23 +139,23 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: more-1
-        text: "毎回1点のままなら、どの命令が内側に入っていそう？"
+        text: "毎回1点のままなら、どの命令が内側に入っていそうでしょうか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: more-2
-        text: "「0 にする」かな。毎回0に戻してから1を足すと、ずっと1になるね。"
+        text: "「0 にする」かな。毎回0に戻してから1を足したら、ずーっと1だ。貯金が毎回からっぽ！"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: more-3
-        text: "正解。最後に同じ点を何度も言うときは、合計のセリフまで口の中に入っていないか確かめよう。"
+        text: "正解です。最後に同じ点を何度も言うときは、合計のセリフまで口の中に入っていないか確かめてください。何億回でも文句を言わずに繰り返すのが、コンピューターの……はい、以上です。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: more-4
-        text: "繰り返すところと、最初と最後の1回だけのところを分ければいいんだね。"
+        text: "繰り返すとこは中。最初と最後に1回だけのやつは外。分けるだけで、こんなに楽になるんだ！"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

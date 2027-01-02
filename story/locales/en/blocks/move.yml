@@ -19,22 +19,22 @@ strings:
     en: "Play it, and watch the order: the move up the hill, the dark screen, and the change of backdrop."
 lines:
   motivation-1:
-    ja: 星を探しに行く途中も見せたいな。丘の上までプラが歩いていくようにできる？
-    en: I want to show the way to the star, too. Can we make Pura walk to the top of the hill?
+    ja: 星を探しに行く途中も見せたいな。丘の上まで、プラがてくてく歩いていくの。できる？
+    en: I want to show the way to the star, too. Pura walking up to the top of the hill. Can we do it?
   motivation-2:
-    ja: まず、どこからどこまで何秒で動くかを決めよう。それから日が暮れる様子を足すよ。
-    en: First, let's decide where Pura starts, where Pura stops, and how many seconds it takes. Then we'll add nightfall.
+    ja: わたし、がんばって歩きます。まず、どこからどこまで何秒で動くかを決めましょう。それから、日が暮れる様子を足しますよ。
+    en: I will do my best to walk. First, let us decide where I start, where I stop, and how many seconds it takes. Then we will add nightfall.
   feature-1:
-    ja: 画面の真ん中は x も y も 0。x が大きいほど右へ、y が大きいほど上へ行くよ。
+    ja: 画面の真ん中は x も y も 0 です。x が大きいほど右へ、y が大きいほど上へ行きます。画面によっては y が逆向きのことも多くて……あ、ここでは上ですよ。
     en:
       - "The middle of the screen is 0 for both "
       - span:
           text: x
           style: keyword
-      - " and y. A bigger x is further right, and a bigger y is higher up."
+      - " and y. A bigger x is further right, and a bigger y is higher up. On many other screens, y goes the other way, and... oh, here it is up."
   feature-2:
-    ja: 左の x が -110 の場所から 60 へ。高さも -65 から -25 に上がるんだね。
-    en: From x -110, on the left, to 60. And up from -65 to -25.
+    ja: 左の x が -110 のとこから 60 まで。高さも -65 から -25 へ。ほんとに坂を登るんだ！
+    en: From x -110, on the left, to 60. And up from -65 to -25. It's a real climb!
     figure:
       alt:
         ja: シーン walk。赤い枠の「登場人物 Pura を x 60 y -25 へ 3 秒で動かす」のあと、フェードアウト、背景 Night、フェードアップ、プラの表示、セリフが続く。
@@ -43,9 +43,9 @@ lines:
         ja: 「へ動かす」（赤い枠）
         en: '"move actor" (red outline)'
   feature-3:
-    ja: 着いたらフェードアウトで暗くするよ。暗いうちに背景を Night にして、フェードアップで少しずつ見せるんだ。
+    ja: 着いたらフェードアウトで暗くします。暗いうちに背景を Night にして、フェードアップで少しずつ見せるんです。
     en:
-      - "When Pura gets there, fadeOut makes the screen dark. "
+      - "When I get there, fadeOut makes the screen dark. "
       - span:
           text: While it's dark
           style: keyword
@@ -58,8 +58,8 @@ lines:
         ja: 動く→暗くする→夜を見せる
         en: Move, go dark, show the night
   practice-1:
-    ja: 練習作品では、ステージのここに注目してね。練習作品を再生しよう。プラが右へ動く間にゆっくり3まで数えて、その後に背景が切り替わるところを見よう。
-    en: In the practice project, look at the stage, here. Play the practice project. Count slowly to 3 while Pura moves right, then watch the backdrop change.
+    ja: 練習作品では、ステージのここに注目してください。練習作品を再生しましょう。プラが右へ動く間にゆっくり3まで数えて、その後に背景が切り替わるところを見てください。
+    en: In the practice project, please look at the stage, here. Play the practice project. Count slowly to 3 while Pura moves right, then watch the backdrop change.
     figure:
       alt:
         ja: 上から順に、丘を登り始めたプラ、丘の上へ動いたプラ、夜の背景で「星を見つけた！」と言うプラ。
@@ -68,8 +68,8 @@ lines:
         ja: 丘を登って、夜になる
         en: Up the hill and into the night
   practice-2:
-    ja: 止めて、walk の「へ動かす」の 3 秒を 1 秒にしよう。すぐ下の青いブロックの 1 秒は残してね。
-    en: Stop it, and change 3 seconds to 1 in "move actor" in walk. Leave the 1 second in the blue block right below it.
+    ja: 止めて、walk の「へ動かす」の 3 秒を 1 秒にしてください。すぐ下の青いブロックの 1 秒は残しておきましょう。
+    en: Please stop it, and change 3 seconds to 1 in "move actor" in walk. Leave the 1 second in the blue block right below it.
     figure:
       alt:
         ja: シーン walk。赤い枠の「登場人物 Pura を x 60 y -25 へ 3 秒で動かす」のあと、フェードアウト、背景 Night、フェードアップ、プラの表示、セリフが続く。
@@ -78,11 +78,11 @@ lines:
         ja: 「へ動かす」（赤い枠）
         en: '"move actor" (red outline)'
   practice-3:
-    ja: 早く登れた！　星にもう少し近づけたいな。
-    en: That was a quick climb! I want to get a little closer to the star.
+    ja: プラ、はやっ！ 丘の上におやつでもあるの？　もうちょっと星の近くまで行ってほしいな。
+    en: That was fast, Pura! Is there a snack up there? I want you to go a little closer to the star.
   practice-4:
-    ja: もう一度止め、移動先の x を 60 から 95 にしよう。下の Night の後にあるプラの表示も x を 95 にそろえよう。
-    en: Stop it again, and change the x to move to from 60 to 95. Change x to 95 in the block that shows Pura after Night, too.
+    ja: もう一度止め、移動先の x を 60 から 95 にしてください。下の Night の後にあるプラの表示も、x を 95 にそろえましょう。
+    en: Please stop it again, and change the x to move to from 60 to 95. Change x to 95 in the block that shows Pura after Night, too.
     figure:
       alt:
         ja: シーン walk。赤い枠は「へ動かす」と、背景を Night にしたあとのプラの表示。どちらも x が 60。
@@ -91,8 +91,8 @@ lines:
         ja: x をそろえる二つのブロック（赤い枠）
         en: The two blocks whose x must match (red outlines)
   practice-5:
-    ja: 再生し、夜になってもプラが同じ位置にいれば成功だよ。
-    en: Play it. It worked if Pura is still in the same place when it turns to night.
+    ja: 再生してください。夜になってもプラが同じ位置にいれば成功です。
+    en: Please play it. It worked if Pura is still in the same place when it turns to night.
     figure:
       alt:
         ja: 上は昼で右の丘の上に着いたプラ、下は夜で同じ位置のプラが「星を見つけた！」と言っている。
@@ -101,17 +101,17 @@ lines:
         ja: x を二つとも 95 にした結果：夜になっても同じ位置
         en: "With both x values at 95: the same place, even at night"
   more-1:
-    ja: 夜になった瞬間にプラが左へ戻ったよ。どうして？
-    en: Pura jumped back to the left the moment it turned to night. Why?
+    ja: では問題です。夜になった瞬間に、プラが左へ戻ってしまいました。どうしてでしょうか？
+    en: Now a question. Pura jumped back to the left the moment it turned to night. Why?
   more-2:
-    ja: 動かす先だけを 95 にしたからだ。夜に表示し直す方も 95 にするよ。
-    en: Because only the place to move to was changed to 95. The block that shows Pura again at night needs 95 too.
+    ja: 動かす先だけ 95 にしたから！ 夜に表示し直すほうも 95 にしないと、歩いた分が無駄になっちゃう。
+    en: Because only the place to move to was changed to 95! The block that shows Pura again at night needs 95 too, or all that walking is wasted.
   more-3:
-    ja: 暗いままなら Night の下にフェードアップがあるかも確かめてね。
-    en: If it stays dark, check that there's a fadeUp below Night.
+    ja: 正解です。念のため、暗いままなら Night の下にフェードアップがあるかも確かめてくださいね。
+    en: "Correct. Just in case: if it stays dark, please check that there is a fadeUp below Night."
   more-4:
-    ja: 場所と秒数を変えると、急いだりゆっくり登ったりできるね！
-    en: By changing the place and the seconds, Pura can hurry, or climb slowly!
+    ja: 場所と秒数を変えるだけで、急いだり、のんびり登ったりできる！ ぼくなら、のんびりがいいな。
+    en: Just change the place and the seconds, and you can hurry, or take it slow! I'd take it slow.
 figures:
   figures/move.svg:
     - ja: 動く→暗くする→夜を見せる

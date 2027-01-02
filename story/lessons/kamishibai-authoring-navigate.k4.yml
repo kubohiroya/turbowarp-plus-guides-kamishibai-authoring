@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: "夜空を描いたのに、お話はまだ昼だけだよ。このままだと、ずっとお昼寝の紙芝居になっちゃう。"
+        text: "夜空を描いたのに、お話がまだ昼だけだよ。このままだと、ずっとお昼寝の紙芝居になっちゃう。それもいいけど。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 夜のシーンを台本につなごう。それから、いつ夜へ移るかを決めるよ。
+        text: "お昼寝はまたの機会に。夜のシーンを台本につなぎましょう。それから、いつ夜へ移るかを決めますよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: ヒントを読み終わったところで、星を見せたい！
+        text: "ヒントを読み終わったとこで、じゃーんって星を見せたい！"
         waitFor: advance
     - goto: feature
   feature:
@@ -58,20 +58,20 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: capability
-        text: 夜の場面を台本につなぎ、昼のヒントのあとで星と答えが出るようにします。
+        text: "すてきな演出です。夜の場面を台本につなぎ、昼のヒントのあとで星と答えが出るようにしましょう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: feature-0
-        text: 紫の find と、オレンジの find があるよ。両方使うの？
+        text: "find が二つあるよ。紫のと、オレンジの。両方いるの？ 一つで済まない？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: feature-1
         text:
-          - "うん。紫の「"
+          - "両方必要なんです。紫の「"
           - span: {text: "シーン find", style: keyword}
-          - "」は夜に見せるものを入れた枠だよ。"
+          - "」は、夜に見せるものを入れた枠ですよ。"
         figure:
           asset: figure_kamishibai_authoring_navigate
           alt: "昼の台本の最後にシーンfindへ移るブロックがあり、夜の台本へ矢印が伸びる。"
@@ -80,12 +80,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: feature-2
-        text: オレンジの「シーン find へ移る」は、ここから夜に進んでね、という合図だよ。
+        text: "オレンジの「シーン find へ移る」は、ここから夜に進んでください、という合図です。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 紫は行き先、オレンジは合図。どちらを先につなぐの？
+        text: "紫がお店で、オレンジは「お店はこちら」の看板か。で、どっちを先につなぐの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -99,12 +99,12 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: panel.code
-        text: "「コード」の場所を確認しよう。操作するのは練習作品のほうだよ。練習作品の「ステージ」の「コード」を開こう。下へスクロールして、紫の「シーン find」を探してね。"
+        text: "「コード」の場所を確認しましょう。操作するのは練習作品のほうです。練習作品の「ステージ」の「コード」を開き、下へスクロールして、紫の「シーン find」を探してください。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-2
-        text: 先にオレンジの「シーン find へ移る」を、greet の枠の中、昼のセリフのすぐ下にはめよう。つかむのは文字の所だよ。
+        text: "先につなぐのはオレンジです。「シーン find へ移る」を、greet の枠の中、昼のセリフのすぐ下にはめてください。つかむのは文字の所ですよ。"
         figure:
           asset: result_navigate_practice_2
           alt: "「シーン greet」の枠の中で、セリフのブロックのすぐ下にオレンジの「シーン find へ移る」がつながり、赤い枠で囲まれている。"
@@ -113,7 +113,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-0
-        text: 次は「シーン find」の文字の所をつかんで、夜の場面を丸ごと動かそう。greet の枠の外側、底のすぐ下につなぐよ。
+        text: "次は「シーン find」の文字の所をつかんで、夜の場面を丸ごと動かします。greet の枠の外側、底のすぐ下につないでください。"
         figure:
           asset: result_navigate_practice_0
           alt: "紫の「シーン greet」の枠の下に、「シーン find」の枠が縦につながり、左端がそろっている。find の枠が赤い枠で囲まれている。"
@@ -122,17 +122,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: practice-1
-        text: 紫の枠が縦に二つ並んだ！　find の中は Night、プラの登場、セリフの順だね。
+        text: "紫の枠が縦に二つ並んだ！　find の中は……Night、プラの登場、セリフの順だ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: edit-night-line
-        text: 次は夜のセリフだよ。find の中で「星を見つけた！」から始まる白い欄をクリックしよう。
+        text: "きれいにつながりましたね。次は夜のセリフです。find の中で「星を見つけた！」から始まる白い欄をクリックしてください。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: night-line
-        text: 「テキストを編集」が開いたよ。元の文を消して「右上にピンクの星、見つけた！」と書くね。色は自分の星に合わせるよ。
+        text: "「テキストを編集」が開いたよ。元の文を消して「右上にピンクの星、見つけた！」っと。色は自分の星に合わせるね。"
         figure:
           asset: result_navigate_night_line
           alt: "「テキストを編集」の画面。文の欄に「右上にピンクの星、見つけた！」と書かれている。右下の「保存」が赤い枠で囲まれている。"
@@ -141,7 +141,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: save-night-line
-        text: 右下の「保存」を押そう。画面が閉じて、白い欄に新しい言葉が見えたかな？　ここで決まるのはセリフだけ。作品全体は第6単元で保存するよ。
+        text: "右下の「保存」を押してください。画面が閉じて、白い欄に新しい言葉が見えますか？　ここで決まるのはセリフだけです。作品全体は第6単元で保存しますよ。"
         figure:
           asset: result_navigate_save_night_line
           alt: "「シーン find」の中のセリフの欄が「右上にピンクの星、見つけ…」に変わり、赤い枠で囲まれている。"
@@ -150,12 +150,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: replay
-        text: 緑の旗を押して「紙芝居を始める」を選ぼう。キーを押さずに昼のセリフが終わるのを待ってね。
+        text: "では、緑の旗を押して「紙芝居を始める」を選びましょう。キーを押さずに、昼のセリフが終わるのを待ってくださいね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-3
-        text: 昼のヒントのあとで夜になった！　ぼくが選んだ色の星と、答えのセリフが出たよ。
+        text: "待つ……待つ……あっ、ヒントのあとで夜になった！　ぼくが選んだ色の星と、答えのセリフも出たよ！"
         figure:
           asset: result_navigate_practice_3
           alt: "上は昼の場面で、プラがヒントを言う。下は夜の場面で、右上にピンクの星があり、プラが「右上にピンクの星、見つけた！」と言う。"
@@ -173,30 +173,30 @@ scenes:
         styles: [pura]
         anchor: question
         text: |-
-          夜へ移る合図はどこに入れる？
+          夜へ移る合図を入れるのは、どちらでしょうか？
           A　昼のセリフの前
           B　昼のセリフの後
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: explanation
-        text: B。ヒントを見せてから夜に進むよ。
+        text: "答えはBです。ヒントを見せてから夜に進みます。台本は上から順に読まれるので、置く場所がそのまま時間になって……すてきでしょう？ はい、次へ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: caution-0
-        text: 夜にならなければ、紫の枠同士がつながっているか、オレンジの行き先が find かを見直そう。
+        text: "夜にならないときは、紫の枠同士がつながっているか、オレンジの行き先が find かを見直してください。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: caution-1
-        text: もう一度、緑の旗から試すよ。昼から始まれば大成功！
+        text: "もう一回、緑の旗から。……ちゃんと昼から始まった！ 大成功！"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: takeaway
-        text: 第5単元は検索の案内を試すおまけだよ。先に保存するなら第6単元へ進もう。
+        text: "第5単元は、検索の案内を試すおまけなんだって。先に保存しちゃいたい人は、第6単元へどうぞ！"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

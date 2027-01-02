@@ -31,17 +31,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: motivation-1
-        text: "星を集めた数に合わせて、プラに違う言葉を言ってほしいな。"
+        text: "星をいっぱい集めたら、プラにほめてほしい。集めた数で、言うことを変えられる？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: motivation-2
-        text: "第9単元の変数を使おう。stars は星の数をしまう箱だよ。今回は星を数え終わったところから始めるよ。"
+        text: "いくらでもほめますよ。第9単元の変数を使いましょう。stars は星の数をしまう箱です。今回は、星を数え終わったところから始めますね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: motivation-3
-        text: "星がちょうど3つなら、もう成功にしよう！"
+        text: "じゃあ、星がちょうど3つで成功！ 4つ目を探すの、めんどくさいし。"
         waitFor: advance
     - goto: feature
   feature:
@@ -54,9 +54,9 @@ scenes:
         styles: [pura]
         anchor: feature-1
         text:
-          - "「もし」の後ろに置く約束が"
-          - { span: { text: "条件", style: keyword } }
-          - "だよ。stars >= 3 は「星の数が3以上」。同じ3も入るよ。"
+          - "「もし」の後ろに置く約束を"
+          - span: {text: "条件", style: keyword}
+          - "といいます。stars >= 3 は「星の数が3以上」です。≧を二つの記号で書いていて……あ、ちょうど3も入りますよ。"
         figure:
           asset: blocks_condition_if
           alt: "シーン find。赤い枠の「もし」に条件 stars >= 3 があり、上の口に「やった！」、下の口に「もう少し」のセリフが入っている。"
@@ -65,7 +65,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: feature-2
-        text: "条件に合ったら上の「やった！」、合わなかったら下の「もう少し」か。"
+        text: "条件に合ったら、上の「やった！」。合わなかったら、下の「もう少し」か。"
         figure:
           asset: figure_condition
           alt: "星が3以上ならやった、3より少なければもう少しと話す分かれ道。"
@@ -75,9 +75,9 @@ scenes:
         styles: [pura]
         anchor: feature-3
         text:
-          - "そう。一度に読むのは"
-          - { span: { text: "片方だけ", style: keyword } }
-          - "。枠の外につなぐと、どちらの後でも読むセリフになるよ。"
+          - "はい。一度に読むのは"
+          - span: {text: "片方だけ", style: keyword}
+          - "です。ちなみに、枠の外につなぐと、どちらの後でも読むセリフになりますよ。"
         waitFor: advance
     - goto: practice
   practice:
@@ -90,12 +90,12 @@ scenes:
         styles: [pura]
         anchor: practice-1
         point: panel.variables
-        text: "練習作品で変数を探す場所はここだよ。練習作品で緑の旗から始めよう。「星の数は 2」の後の言葉を覚えてね。"
+        text: "練習作品で変数を探す場所はここです。練習作品で緑の旗から始めて、「星の数は 2」の後の言葉を覚えてください。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-2
-        text: "「もう少し」だったよ。あと一つ集めたことにしてみたい！"
+        text: "「もう少し」だって。くやしい！ あと一つ集めたことにしちゃいたい！"
         figure:
           asset: result_condition_practice_2
           alt: "上でプラが「星の数は 2」、下で「もう少し」と言っている。"
@@ -104,7 +104,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-3
-        text: "赤い停止ボタンを押そう。シーン find の中で、プラを表示したすぐ下の stars の 2 を 3 に変えよう。"
+        text: "赤い停止ボタンを押してください。シーン find の中で、プラを表示したすぐ下の stars の 2 を 3 に変えてください。"
         figure:
           asset: blocks_condition_set
           alt: "シーン find。プラを表示したすぐ下の「台本の変数 stars を 2 にする」が赤い枠で囲まれている。"
@@ -113,7 +113,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-4
-        text: "Enter キーで決め、緑の旗からもう一度。「星の数は 3」の次に「やった！」だけが出れば成功だよ。"
+        text: "Enter キーで決め、緑の旗からもう一度始めてください。「星の数は 3」の次に「やった！」だけが出れば成功です。"
         figure:
           asset: result_condition_practice_4
           alt: "上でプラが「星の数は 3」、下で「やった！」と言っている。"
@@ -122,12 +122,12 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: practice-5
-        text: "4ならどうかな？"
+        text: "4ならどう？ 食べすぎたら、成功じゃなくなる？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-6
-        text: "同じ場所を 4 にして再生しよう。比べる側の 3 はそのままにしてね。"
+        text: "同じ場所を 4 にして再生してみてください。比べる側の 3 は、そのままにしておきましょう。"
         waitFor: advance
     - goto: more
   more:
@@ -139,23 +139,23 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: more-1
-        text: "4個で成功した？　3に変えたはずなのに2個と表示されたら、どこを見る？"
+        text: "4個で成功しましたか？　それから、3に変えたはずなのに2個と表示されたら、どこを見ましょうか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: more-2
-        text: "4個でも成功！　上の変数の初期値を変えても、find の中で 2 を入れ直すんだね。"
+        text: "4個でも成功！　あと、上の変数の初期値だけ変えてもダメなんだ。find の中で、また 2 を入れ直してるもん。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: more-3
-        text: "数が合っていたら、条件の右側が 3 か、記号が >= かを確認しよう。"
+        text: "よく見つけました。数が合っていたら、条件の右側が 3 か、記号が >= かを確認してくださいね。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: more-4
-        text: "2、3、4で試すと、約束どおりに動くか分かるね！"
+        text: "2、3、4って試したら、ほんとに約束どおり動いてるか分かった！"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

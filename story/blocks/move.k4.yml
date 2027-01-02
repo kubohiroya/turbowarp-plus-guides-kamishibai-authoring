@@ -31,12 +31,12 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: motivation-1
-        text: "星を探しに行く途中も見せたいな。丘の上までプラが歩いていくようにできる？"
+        text: "星を探しに行く途中も見せたいな。丘の上まで、プラがてくてく歩いていくの。できる？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: motivation-2
-        text: "まず、どこからどこまで何秒で動くかを決めよう。それから日が暮れる様子を足すよ。"
+        text: "わたし、がんばって歩きます。まず、どこからどこまで何秒で動くかを決めましょう。それから、日が暮れる様子を足しますよ。"
         waitFor: advance
     - goto: feature
   feature:
@@ -50,13 +50,13 @@ scenes:
         anchor: feature-1
         text:
           - "画面の真ん中は "
-          - { span: { text: "x", style: keyword } }
-          - " も y も 0。x が大きいほど右へ、y が大きいほど上へ行くよ。"
+          - span: {text: "x", style: keyword}
+          - " も y も 0 です。x が大きいほど右へ、y が大きいほど上へ行きます。画面によっては y が逆向きのことも多くて……あ、ここでは上ですよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: feature-2
-        text: "左の x が -110 の場所から 60 へ。高さも -65 から -25 に上がるんだね。"
+        text: "左の x が -110 のとこから 60 まで。高さも -65 から -25 へ。ほんとに坂を登るんだ！"
         figure:
           asset: blocks_move_to
           alt: "シーン walk。赤い枠の「登場人物 Pura を x 60 y -25 へ 3 秒で動かす」のあと、フェードアウト、背景 Night、フェードアップ、プラの表示、セリフが続く。"
@@ -66,9 +66,9 @@ scenes:
         styles: [pura]
         anchor: feature-3
         text:
-          - "着いたらフェードアウトで暗くするよ。"
-          - { span: { text: "暗いうちに", style: keyword } }
-          - "背景を Night にして、フェードアップで少しずつ見せるんだ。"
+          - "着いたらフェードアウトで暗くします。"
+          - span: {text: "暗いうちに", style: keyword}
+          - "背景を Night にして、フェードアップで少しずつ見せるんです。"
         figure:
           asset: figure_move
           alt: "プラが左下から丘の上へ移動し、画面が暗くなり、夜の背景が現れる。"
@@ -85,7 +85,7 @@ scenes:
         styles: [pura]
         anchor: practice-1
         point: editor.stage
-        text: "練習作品では、ステージのここに注目してね。練習作品を再生しよう。プラが右へ動く間にゆっくり3まで数えて、その後に背景が切り替わるところを見よう。"
+        text: "練習作品では、ステージのここに注目してください。練習作品を再生しましょう。プラが右へ動く間にゆっくり3まで数えて、その後に背景が切り替わるところを見てください。"
         figure:
           asset: result_move_practice_1
           alt: "上から順に、丘を登り始めたプラ、丘の上へ動いたプラ、夜の背景で「星を見つけた！」と言うプラ。"
@@ -94,7 +94,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-2
-        text: "止めて、walk の「へ動かす」の 3 秒を 1 秒にしよう。すぐ下の青いブロックの 1 秒は残してね。"
+        text: "止めて、walk の「へ動かす」の 3 秒を 1 秒にしてください。すぐ下の青いブロックの 1 秒は残しておきましょう。"
         figure:
           asset: blocks_move_to
           alt: "シーン walk。赤い枠の「登場人物 Pura を x 60 y -25 へ 3 秒で動かす」のあと、フェードアウト、背景 Night、フェードアップ、プラの表示、セリフが続く。"
@@ -103,12 +103,12 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: practice-3
-        text: "早く登れた！　星にもう少し近づけたいな。"
+        text: "プラ、はやっ！ 丘の上におやつでもあるの？　もうちょっと星の近くまで行ってほしいな。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-4
-        text: "もう一度止め、移動先の x を 60 から 95 にしよう。下の Night の後にあるプラの表示も x を 95 にそろえよう。"
+        text: "もう一度止め、移動先の x を 60 から 95 にしてください。下の Night の後にあるプラの表示も、x を 95 にそろえましょう。"
         figure:
           asset: blocks_move_x
           alt: "シーン walk。赤い枠は「へ動かす」と、背景を Night にしたあとのプラの表示。どちらも x が 60。"
@@ -117,7 +117,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-5
-        text: "再生し、夜になってもプラが同じ位置にいれば成功だよ。"
+        text: "再生してください。夜になってもプラが同じ位置にいれば成功です。"
         figure:
           asset: result_move_practice_5
           alt: "上は昼で右の丘の上に着いたプラ、下は夜で同じ位置のプラが「星を見つけた！」と言っている。"
@@ -133,23 +133,23 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: more-1
-        text: "夜になった瞬間にプラが左へ戻ったよ。どうして？"
+        text: "では問題です。夜になった瞬間に、プラが左へ戻ってしまいました。どうしてでしょうか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: more-2
-        text: "動かす先だけを 95 にしたからだ。夜に表示し直す方も 95 にするよ。"
+        text: "動かす先だけ 95 にしたから！ 夜に表示し直すほうも 95 にしないと、歩いた分が無駄になっちゃう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: more-3
-        text: "暗いままなら Night の下にフェードアップがあるかも確かめてね。"
+        text: "正解です。念のため、暗いままなら Night の下にフェードアップがあるかも確かめてくださいね。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: more-4
-        text: "場所と秒数を変えると、急いだりゆっくり登ったりできるね！"
+        text: "場所と秒数を変えるだけで、急いだり、のんびり登ったりできる！ ぼくなら、のんびりがいいな。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

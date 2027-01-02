@@ -34,51 +34,51 @@
     <script defer src="../talk-lessons/diagram-index.js"></script>
 <section><h2>どんな仕組み？</h2><p>第14単元の道を後で思い出すには、選んだ直後に記録します。第9単元の点数と同じように、短い文字も変数に入れられます。</p>
 <div class="line moko">
-<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-memory--motivation-1">昼に選んだことを、夜になってから思い出せる？</span></p></div>
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-memory--motivation-1">昼に何を選んだか、夜になってからお話が思い出せる？ ぼくは昼ごはんしか覚えてないけど。</span></p></div>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-memory--motivation-2">第14単元のボタンと第9単元の<a class="term" data-glossary href="../glossary.html#term-variable" title="索引：変数">変数</a>を組み合わせよう。<dfn data-glossary id="dfn-block-memory--route"><a class="term" data-glossary href="../glossary.html#term-route" title="索引：route">route</a></dfn> という箱に、選んだ道の名前を入れるよ。</span><small class="term-note"><b>route</b>　練習作品で、読む人が選んだ道の名前を後の場面まで覚えておく変数。</small></p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-memory--motivation-2">覚えておいてもらいましょう。第14単元のボタンと第9単元の<a class="term" data-glossary href="../glossary.html#term-variable" title="索引：変数">変数</a>を組み合わせます。<dfn data-glossary id="dfn-block-memory--route"><a class="term" data-glossary href="../glossary.html#term-route" title="索引：route">route</a></dfn> という箱に、選んだ道の名前を入れますよ。</span><small class="term-note"><b>route</b>　練習作品で、読む人が選んだ道の名前を後の場面まで覚えておく変数。</small></p></div>
 <figure><a href="figures/blocks/page-memory.svg" target="_blank" rel="noopener"><img src="figures/blocks/page-memory.svg" width="656" height="4333" alt="sky と hill で route に入れる文字、night の分岐 dest、二つの結末から finish への移動が目印です。"></a><figcaption>sky と hill で route に入れる文字、night の分岐 dest、二つの結末から finish への移動が目印です。　図を押すと拡大できます。</figcaption></figure>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-memory--feature-1">空なら sky、丘なら hill を <a class="term" data-glossary href="../glossary.html#term-route" title="索引：route">route</a> に入れて、両方とも night に移るよ。</span></p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-memory--feature-1">空なら sky、丘なら hill を <a class="term" data-glossary href="../glossary.html#term-route" title="索引：route">route</a> に入れて、両方とも night に移ります。</span></p></div>
 <figure class="picture"><img src="figures/memory.svg" width="480" height="360" loading="lazy" alt="昼の選択をrouteの箱に入れ、同じ夜の場面を通ったあと、箱の中身で結末が分かれる。"></figure>
 <div class="line moko">
-<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-memory--feature-2">同じ「夜になったよ」を聞いてから、どうして別々の星を見つけられるの？</span></p></div>
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-memory--feature-2">でもさ、どっちも同じ「夜になったよ」を聞くんでしょ？ なんでそのあと、別々の星になるの？</span></p></div>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-memory--feature-3">night の<a class="term" data-glossary href="../glossary.html#term-branch" title="索引：分岐">分岐</a> dest が、<a class="term" data-glossary href="../glossary.html#term-script" title="索引：台本">台本</a>の上の方にある同じ名前の決まりを使うんだ。route が sky なら skyEnd、それ以外なら hillEnd だよ。</span></p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-memory--feature-3">night の<a class="term" data-glossary href="../glossary.html#term-branch" title="索引：分岐">分岐</a> dest が、<a class="term" data-glossary href="../glossary.html#term-script" title="索引：台本">台本</a>の上の方にある同じ名前の決まりを使うんです。route が sky なら skyEnd、それ以外なら hillEnd に進みます。</span></p></div>
 <figure class="picture blocks"><img src="figures/blocks/memory-branch.svg" width="656" height="3733" loading="lazy" alt="台本の上の方に分岐 dest の決まりがあり、route が sky なら skyEnd、それ以外は hillEnd へ移る。シーン night の最後に「分岐 dest」がある。赤い枠はこの二か所。"></figure>
 <div class="line moko">
-<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-memory--feature-4">どちらの結末からも <a class="term" data-glossary href="../glossary.html#term-finish" title="索引：finish">finish</a> に移るね。片方が終わったら、もう片方まで続けて読まないようにするんだ！</span></p></div></section>
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-memory--feature-4">どっちの結末も、最後は <a class="term" data-glossary href="../glossary.html#term-finish" title="索引：finish">finish</a> に移るんだ。あっ、そうしないと、もう片方の結末まで続けて読んじゃうのか！</span></p></div></section>
 <section id="try"><h2>練習作品を変えてみよう</h2><p class="route">昼の選択 → route に記録 → night で判定 → 結末 → finish</p>
 <p>練習作品を見ましょう。図と違って見えたら「ステージ」の「コード」を選び、何もない所をドラッグして探します。編集前には赤い停止ボタンを押します。</p>
 
 <p>白い欄の中身を全部選び、書き替えたら Enter キーで確定します。「テキストを編集」が開いた場合は<a href="../index.html#night-dialog">右下の「保存」</a>を押します。再生は緑の旗から始め直します。</p>
 
 
-<ol><li>練習作品では、ステージのここに注目してね。練習作品で空と丘を一度ずつ選ぼう。毎回、緑の旗から始めて「夜になったよ」の次の言葉を比べよう。</li><li>停止して、紫のシーン sky の内側にある route の右の sky だけを小文字の hill に変えよう。シーンの名前は残すよ。</li><li>再生し「空を探す」を押そう。「夜になったよ」→「丘の星」→「おしまい」の順になれば、記録が効いているよ。</li><li>最後に hill を sky に戻そう。両方のボタンから違う結末に戻ることを確かめて保存しよう。</li></ol>
+<ol><li>練習作品では、ステージのここに注目してください。練習作品で空と丘を一度ずつ選びましょう。毎回、緑の旗から始めて「夜になったよ」の次の言葉を比べてください。</li><li>停止して、紫のシーン sky の内側にある route の右の sky だけを小文字の hill に変えてください。シーンの名前は残しておきましょう。</li><li>再生し「空を探す」を押してください。「夜になったよ」→「丘の星」→「おしまい」の順になれば、記録が効いています。</li><li>最後に hill を sky に戻してください。両方のボタンから違う結末に戻ることを確かめて、保存しましょう。</li></ol>
 
 
 
 <details><summary>プラとモコの操作手順を読み返す</summary><div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-memory--practice-1">練習作品では、<a class="term" data-glossary href="../glossary.html#term-stage" title="索引：ステージ">ステージ</a>のここに注目してね。練習作品で空と丘を一度ずつ選ぼう。毎回、緑の旗から始めて「夜になったよ」の次の言葉を比べよう。</span></p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-memory--practice-1">練習作品では、<a class="term" data-glossary href="../glossary.html#term-stage" title="索引：ステージ">ステージ</a>のここに注目してください。練習作品で空と丘を一度ずつ選びましょう。毎回、緑の旗から始めて「夜になったよ」の次の言葉を比べてください。</span></p></div>
 <div class="line moko">
-<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-memory--practice-2">空なら「空の星」、丘なら「丘の星」。最後はどちらも「おしまい」だったよ。</span></p></div>
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-memory--practice-2">空なら「空の星」、丘なら「丘の星」。で、最後はどっちも「おしまい」。ちゃんと覚えてた！</span></p></div>
 <figure class="picture blocks"><img src="figures/results/memory-practice-2.svg" width="368" height="906" loading="lazy" alt="上から順に、プラが「夜になったよ」「空の星」「おしまい」と言っている。"></figure>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-memory--practice-3">停止して、紫の<a class="term" data-glossary href="../glossary.html#term-scene" title="索引：シーン">シーン</a> sky の内側にある <a class="term" data-glossary href="../glossary.html#term-route" title="索引：route">route</a> の右の sky だけを小文字の hill に変えよう。シーンの名前は残すよ。</span></p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-memory--practice-3">停止して、紫の<a class="term" data-glossary href="../glossary.html#term-scene" title="索引：シーン">シーン</a> sky の内側にある <a class="term" data-glossary href="../glossary.html#term-route" title="索引：route">route</a> の右の sky だけを小文字の hill に変えてください。シーンの名前は残しておきましょう。</span></p></div>
 <figure class="picture blocks"><img src="figures/blocks/memory-sky.svg" width="516" height="228" loading="lazy" alt="シーン sky。赤い枠は「台本の変数 route を sky にする」。その下に「シーン night へ移る」がある。"></figure>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-memory--practice-4">再生し「空を探す」を押そう。「夜になったよ」→「丘の星」→「おしまい」の順になれば、記録が効いているよ。</span></p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-memory--practice-4">再生し「空を探す」を押してください。「夜になったよ」→「丘の星」→「おしまい」の順になれば、記録が効いています。</span></p></div>
 <figure class="picture blocks"><img src="figures/results/memory-practice-4.svg" width="368" height="604" loading="lazy" alt="上でプラが「夜になったよ」、下で「丘の星」と言っている。"></figure>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-memory--practice-5">最後に hill を sky に戻そう。両方のボタンから違う結末に戻ることを確かめて<a class="term" data-glossary href="../glossary.html#term-save" title="索引：保存">保存</a>しよう。</span></p></div></details>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-memory--practice-5">最後に hill を sky に戻してください。両方のボタンから違う結末に戻ることを確かめて、<a class="term" data-glossary href="../glossary.html#term-save" title="索引：保存">保存</a>しましょう。</span></p></div></details>
 <h3>自分で組むときのヒント</h3><p>紙に「選んだボタン」「記録した文字」「出た結末」を並べて書くと、どこで行き先が変わったか追えます。共通の場面に着いてから route に初期値を入れ直さないようにします。</p></section>
 <section id="check"><h2>確かめよう</h2><h3>自分で確かめる課題</h3><p>選んだ道・変数route・結末を対応表にし、共通の夜で記録が残るか確かめる。</p><p>予想と実際の結果を比べ、図解のみ・実行済み・未実施を区別しましょう。</p><div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-memory--more-1">二つの結末が続けて出たら、どこを調べる？</span></p></div><details><summary>答えと、うまくいかないときのヒント</summary><div class="line moko">
-<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-memory--more-2">skyEnd と hillEnd の最後に、どちらも <a class="term" data-glossary href="../glossary.html#term-finish" title="索引：finish">finish</a> へ移る<a class="term" data-glossary href="../glossary.html#term-block" title="索引：ブロック">ブロック</a>があるか見るよ。</span></p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-memory--more-1">二つの結末が続けて出たら、どこを調べますか？</span></p></div><details><summary>答えと、うまくいかないときのヒント</summary><div class="line moko">
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-memory--more-2">skyEnd と hillEnd の最後。どっちにも、<a class="term" data-glossary href="../glossary.html#term-finish" title="索引：finish">finish</a> へ移る<a class="term" data-glossary href="../glossary.html#term-block" title="索引：ブロック">ブロック</a>があるか見る！</span></p></div>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-memory--more-3">いつも丘なら、sky の中の <a class="term" data-glossary href="../glossary.html#term-route" title="索引：route">route</a> に半角小文字で sky と入れたか見よう。空白が付いても違う文字になるよ。</span></p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-memory--more-3">はい。いつも丘になるなら、sky の中の <a class="term" data-glossary href="../glossary.html#term-route" title="索引：route">route</a> に半角小文字で sky と入れたか見てください。空白も一つの文字で、ちゃんと番号まであって……つまり、空白が付くと違う文字になります。</span></p></div>
 <div class="line moko">
-<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-memory--more-4">最初に選んだ道で、ずっと後の結末を変えられたよ！</span></p></div></details>
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-memory--more-4">最初に選んだ道で、ずーっと後の結末が変わった！ ぼくより物覚えがいいなあ。</span></p></div></details>
 <p>変更前の練習作品と比べたいときは、今の作品を別名で保存してから、<a href="#top">ページ上部</a>の練習作品をもう一度開きます。</p>
 <p>できたら、練習作品の「ファイル」→「プロジェクトを保存」で「SB3 ファイル」を選び、自分で名前を付けて保存します。<a href="../index.html#finish">保存した作品を開き直します</a>。</p>
 <p>保存したSB3を開き直して緑の旗が見えないときは、画面上部の<a href="../index.html#open-run-view">「実行画面を開く」の右端の「▾」</a>を押し、<strong>「引出しで表示」</strong>を選びます。右側に実行画面が開きます。</p>
