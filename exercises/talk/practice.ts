@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-import {SpriteBuilder, block, wait} from '../../scripts/talk-sprite-builder.ts';
+import {SpriteBuilder, block, wait} from '@kubohiroya/turbowarp-plus-guides-template/src/talk-sprite-builder.mjs';
 export function createPractice(unit: string, title: string) {
     const b = new SpriteBuilder('kamishibai-authoring-' + unit, title);
     b.variable('場面', 'greet'); b.variable('案内結果', '未実行');
