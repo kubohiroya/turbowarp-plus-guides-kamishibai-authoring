@@ -54,7 +54,7 @@ scenes:
           - " は何を待つか、advance は次へ進む合図を表します。"
         figure:
           asset: blocks_reader_say
-          alt: "シーン greet。赤い枠の「が言う 指定」に text が「読めたら進もう」、waitFor が advance と入っている。その下に「夜空を見てね」と2秒言うブロックがある。"
+          alt: "シーン greet。赤い枠の「が言う 指定」に text が「読めたら進みましょう」、waitFor が advance と入っている。その下に「夜空を見てくださいね」と2秒言うブロックがある。"
           caption: "読むまで待つセリフ（赤い枠）"
         waitFor: advance
     - Moko.say:
@@ -85,7 +85,7 @@ scenes:
         styles: [pura]
         anchor: practice-1
         point: editor.stage
-        text: "練習作品では、ステージのここに注目してください。練習作品を始め、「読めたら進もう」が出ても、5秒間は何も押さずに待ちましょう。"
+        text: "練習作品では、ステージのここに注目してください。練習作品を始め、「読めたら進みましょう」が出ても、5秒間は何も押さずに待ちましょう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -93,16 +93,16 @@ scenes:
         text: "まだ昼のまんま。ほんとに待っててくれてる！ じゃあ、実行画面の空のとこを一回クリックするね。"
         figure:
           asset: result_reader_practice_2
-          alt: "昼の背景でプラが「読めたら進もう」と言い、ふきだしに次へ進む印が出ている。"
+          alt: "昼の背景でプラが「読めたら進みましょう」と言い、ふきだしに次へ進む印が出ている。"
           caption: "待っている間：ふきだしの右下に小さな三角"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-3
-        text: "5秒たっても言葉が残っていたら、実行画面の空を1回だけクリックして手を離してください。「夜空を見てね」が出て、約2秒で夜になったら止めましょう。"
+        text: "5秒たっても言葉が残っていたら、実行画面の空を1回だけクリックして手を離してください。「夜空を見てくださいね」が出て、約2秒で夜になったら止めましょう。"
         figure:
           asset: result_reader_practice_3
-          alt: "上でプラが「夜空を見てね」、下は夜の背景で「星を見つけた！」と言っている。"
+          alt: "上でプラが「夜空を見てくださいね」、下は夜の背景で「星を見つけた！」と言っている。"
           caption: "空を1回クリックした後"
         waitFor: advance
     - Pura.say:
@@ -111,7 +111,7 @@ scenes:
         text: "最初の「が言う 指定」に単元ページの「待って読むセリフ」を入れ、その下の「2 秒言う」を 5 秒にしてください。"
         figure:
           asset: blocks_reader_edit
-          alt: "シーン greet。赤い枠は「が言う 指定」と、その下の「夜空を見てね」と2秒言うブロック。"
+          alt: "シーン greet。赤い枠は「が言う 指定」と、その下の「夜空を見てくださいね」と2秒言うブロック。"
           caption: "直す二つのセリフ（赤い枠）"
         waitFor: advance
     - Pura.say:

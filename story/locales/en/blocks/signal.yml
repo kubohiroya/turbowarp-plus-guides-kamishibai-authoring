@@ -7,7 +7,7 @@ strings:
     en: Send a message from the script and wait until Moko has finished moving. Change the signal to switch between a jump and a step sideways.
   - ja: モコ、お願い！
     en: Go ahead, Moko!
-  - ja: もどってきたね！
+  - ja: もどってきましたね！
     en: Welcome back!
   - ja: これまではステージの台本から絵を動かしました。今回はモコ自身にも動き方を書いておき、台本から動きの名前を知らせます。
     en: Until now, the script on the Stage moved the pictures. This time Moko has its own moves, and the script sends the name of the move.
@@ -72,7 +72,7 @@ lines:
     en: Below my line "Go ahead, Moko!" is a block that sends jump and waits. Readers do not hear this signal.
     figure:
       alt:
-        ja: シーン find。「モコ、お願い！」と言ったあと、赤い枠の「jump を送って待つ」があり、その下に「もどってきたね！」と言うブロックがある。
+        ja: シーン find。「モコ、お願い！」と言ったあと、赤い枠の「jump を送って待つ」があり、その下に「もどってきましたね！」と言うブロックがある。
         en: The scene find. After "Go ahead, Moko!" comes "broadcast jump and wait", outlined in red. Below it is a block that says "Welcome back!".
       caption:
         ja: 合図を送って待つ（赤い枠）
@@ -88,7 +88,7 @@ lines:
         ja: モコのスプライトのコード
         en: The code of the sprite Moko
   feature-3:
-    ja: 「送って待つ」なので、動きが終わってから「もどってきたね！」と話します。
+    ja: 「送って待つ」なので、動きが終わってから「もどってきましたね！」と話します。
     en:
       - It is "
       - span:
@@ -107,7 +107,7 @@ lines:
     en: In the practice project, please look at the stage, here. Play the practice project. Does the next line come after Moko, on the right, has moved up and come back?
     figure:
       alt:
-        ja: 上はモコが上へ動いた画面、下は元の位置に戻り、プラが「もどってきたね！」と言っている画面。
+        ja: 上はモコが上へ動いた画面、下は元の位置に戻り、プラが「もどってきましたね！」と言っている画面。
         en: At the top, Moko has moved up. At the bottom, Moko is back in place, and Pura says "Welcome back!".
       caption:
         ja: jump の結果：モコが上に動いて戻り、次の言葉が出る
@@ -117,7 +117,7 @@ lines:
     en: Please stop it. In find on the Stage, change jump in "broadcast and wait" to step, in small letters.
     figure:
       alt:
-        ja: シーン find。「モコ、お願い！」と言ったあと、赤い枠の「jump を送って待つ」があり、その下に「もどってきたね！」と言うブロックがある。
+        ja: シーン find。「モコ、お願い！」と言ったあと、赤い枠の「jump を送って待つ」があり、その下に「もどってきましたね！」と言うブロックがある。
         en: The scene find. After "Go ahead, Moko!" comes "broadcast jump and wait", outlined in red. Below it is a block that says "Welcome back!".
       caption:
         ja: 合図を送って待つ（赤い枠）
@@ -130,7 +130,7 @@ lines:
     en: Please play it. It worked if Moko moves to the left and comes back. Watch when the last line appears, too.
     figure:
       alt:
-        ja: 上はモコが左へ寄った画面、下は元の位置に戻り、プラが「もどってきたね！」と言っている画面。
+        ja: 上はモコが左へ寄った画面、下は元の位置に戻り、プラが「もどってきましたね！」と言っている画面。
         en: At the top, Moko has moved to the left. At the bottom, Moko is back in place, and Pura says "Welcome back!".
       caption:
         ja: step にした結果：モコが左へ動いて戻る
@@ -266,7 +266,7 @@ figures:
     - ja: jump を送って待つ
       en: broadcast jump and wait
       size: 13
-    - ja: もどってきたね！
+    - ja: もどってきましたね！
       en: Welcome back!
       size: 14
     - ja: できた！

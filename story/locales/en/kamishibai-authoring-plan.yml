@@ -41,7 +41,7 @@ lines:
       - .
     figure:
       alt:
-        ja: 昼の場面でプラが右上を見てねと話し、次の夜の場面で星が見つかる。
+        ja: 昼の場面でプラが右上を見てくださいねと話し、次の夜の場面で星が見つかる。
         en: In the day scene Pura says "Look at the top right". In the night scene that follows, the star is found.
       caption:
         ja: 紙芝居は場面の絵を順番に見せる
@@ -50,7 +50,7 @@ lines:
     ja: どんな絵を見せて、だれが何を言うか。これを順番に並べたものが台本です。
     en: Which picture do you show, and who says what? When you put those in order, you have a script.
   how:
-    ja: 昼はプラが「右上を見てね」。夜は「星を見つけた！」。もう頭の中にはできてる！ どこに書けばいい？
+    ja: 昼はプラが「右上を見てくださいね」。夜は「星を見つけた！」。もう頭の中にはできてる！ どこに書けばいい？
     en: By day, Pura says "Look at the top right". At night, "I found the star!". It's all done in my head! Where do I write it?
   prepare:
     ja: ここが「コード」の場所です。この会話の画面は残しておいてください。別の作品を開く前に、作りかけのものは保存してくださいね。
@@ -126,7 +126,7 @@ figures:
       en: One picture for each scene
     - ja: 昼　greet
       en: "Day: greet"
-    - ja: 右上を見てね
+    - ja: 右上を見てくださいね
       en: Look top right
     - ja: 夜　find
       en: "Night: find"

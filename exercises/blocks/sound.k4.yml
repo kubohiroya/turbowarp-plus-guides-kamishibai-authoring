@@ -25,7 +25,7 @@ scenes:
         loop: true
         volume: 35
     - Pura.say:
-        text: 星はどこかな？
+        text: 星はどこでしょうか？
         seconds: 2
     - sound: Bell
     - Pura.say:

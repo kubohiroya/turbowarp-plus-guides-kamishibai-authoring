@@ -12,8 +12,8 @@ macros:
 scenes:
   greet:
     - stage: Day
-    - include: {macro: call, args: {line: 空を見てね！}}
+    - include: {macro: call, args: {line: 空を見てくださいね！}}
     - goto: find
   find:
     - stage: Night
-    - include: {macro: call, args: {line: 星が光ったよ！}}
+    - include: {macro: call, args: {line: 星が光りましたよ！}}

@@ -9,7 +9,7 @@ strings:
     en: Search the sky
   - ja: 丘を探す
     en: Search the hill
-  - ja: 夜になったよ
+  - ja: 夜になりましたよ
     en: Night has come.
   - ja: 空の星
     en: A star in the sky.
@@ -50,7 +50,7 @@ lines:
         ja: 選んだ道を、箱に覚えておく
         en: Remember the chosen path in a box
   feature-2:
-    ja: でもさ、どっちも同じ「夜になったよ」を聞くんでしょ？ なんでそのあと、別々の星になるの？
+    ja: でもさ、どっちも同じ「夜になりましたよ」を聞くんでしょ？ なんでそのあと、別々の星になるの？
     en: But hey, both hear the same "Night has come.", right? So why do they get different stars after that?
   feature-3:
     ja: night の分岐 dest が、台本の上の方にある同じ名前の決まりを使うんです。route が sky なら skyEnd、それ以外なら hillEnd に進みます。
@@ -71,14 +71,14 @@ lines:
     ja: どっちの結末も、最後は finish に移るんだ。あっ、そうしないと、もう片方の結末まで続けて読んじゃうのか！
     en: Both endings go to finish. Oh! Otherwise, when one ends, it'd run on into the other!
   practice-1:
-    ja: 練習作品では、ステージのここに注目してください。練習作品で空と丘を一度ずつ選びましょう。毎回、緑の旗から始めて「夜になったよ」の次の言葉を比べてください。
+    ja: 練習作品では、ステージのここに注目してください。練習作品で空と丘を一度ずつ選びましょう。毎回、緑の旗から始めて「夜になりましたよ」の次の言葉を比べてください。
     en: In the practice project, please look at the stage, here. Choose the sky once and the hill once. Start from the green flag each time, and compare what comes after "Night has come."
   practice-2:
     ja: 空なら「空の星」、丘なら「丘の星」。で、最後はどっちも「おしまい」。ちゃんと覚えてた！
     en: For the sky, "A star in the sky." For the hill, "A star over the hill." And both finished with "The end." It did remember!
     figure:
       alt:
-        ja: 上から順に、プラが「夜になったよ」「空の星」「おしまい」と言っている。
+        ja: 上から順に、プラが「夜になりましたよ」「空の星」「おしまい」と言っている。
         en: From top to bottom, Pura says "Night has come.", "A star in the sky." and "The end."
       caption:
         ja: 「空を探す」を選んだときの三つの言葉
@@ -94,11 +94,11 @@ lines:
         ja: 直す route の値（赤い枠）
         en: The value of route to change (red outline)
   practice-4:
-    ja: 再生し「空を探す」を押してください。「夜になったよ」→「丘の星」→「おしまい」の順になれば、記録が効いています。
+    ja: 再生し「空を探す」を押してください。「夜になりましたよ」→「丘の星」→「おしまい」の順になれば、記録が効いています。
     en: Please play it, and click "Search the sky". If you get "Night has come.", "A star over the hill.", "The end.", in that order, the record is working.
     figure:
       alt:
-        ja: 上でプラが「夜になったよ」、下で「丘の星」と言っている。
+        ja: 上でプラが「夜になりましたよ」、下で「丘の星」と言っている。
         en: At the top, Pura says "Night has come.". At the bottom, "A star over the hill."
       caption:
         ja: route を hill にした結果：同じボタンでも「丘の星」になる

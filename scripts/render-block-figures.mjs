@@ -66,7 +66,8 @@ try {
         const byProject = new Map();
         for (const figure of figures) byProject.set(figure.project, [...byProject.get(figure.project) ?? [], figure]);
         for (const [project, list] of byProject) {
-            const page = await browser.newPage({viewport: {width: 1600, height: 1000}});
+            // The editor hides blocks outside the window, so the window must hold the longest script.
+            const page = await browser.newPage({viewport: {width: 1600, height: 6000}});
             await page.route('https://block-figure.invalid/**', async route => route.fulfill({
                 body: await readFile(path.join(root, locale ? project.replace('docs/', `docs/${locale}/`) : project)), headers: {'access-control-allow-origin': '*'}}));
             await page.route('https://cdn.jsdelivr.net/npm/**', async route => {

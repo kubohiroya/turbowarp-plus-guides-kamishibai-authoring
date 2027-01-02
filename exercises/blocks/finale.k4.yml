@@ -10,7 +10,7 @@ scenes:
   choose:
     - stage: Day
     - Pura.show: {skin: PuraIdle, x: -110, y: -65, scale: 18}
-    - Pura.say: {text: 星を探そう。読めたら空を押してね。, waitFor: advance}
+    - Pura.say: {text: 星を探しましょう。読めたら空を押してくださいね。, waitFor: advance}
     - choice:
         options:
           sky: {scene: sky, button: {text: 空を見上げる}}
@@ -18,7 +18,7 @@ scenes:
   sky:
     - stage: Night
     - Pura.show: {skin: PuraIdle, x: -110, y: -65, scale: 18}
-    - Pura.say: {text: 一番星を見つけたよ！, seconds: 4}
+    - Pura.say: {text: 一番星を見つけましたよ！, seconds: 4}
     - goto: finish
   hill:
     - stage: Night

@@ -7,15 +7,15 @@ strings:
     en: Put star names and hints into a list, one pair at a time. Add one pair and the same two lines are used again.
   - ja: 一番星
     en: The first star
-  - ja: 右上を見てね
+  - ja: 右上を見てくださいね
     en: Look at the top right
   - ja: 二番星
     en: The second star
-  - ja: 丘の上だよ
+  - ja: 丘の上ですよ
     en: Over the hill
   - ja: 三番星
     en: The third star
-  - ja: 左を見てね
+  - ja: 左を見てくださいね
     en: Look to the left
   - ja: 第10単元では毎回同じ手順を繰り返しました。今度は星の名前とヒントを一枚のカードと考え、カードを順に取り替えながら読みます。
     en: In unit 10 you repeated the same steps each time. This time, think of a star's name and hint as one card. You read the cards one after another.
@@ -78,11 +78,11 @@ lines:
     ja: 一組読んだら、次の組に持ち替えるのか。回転ずしのお皿みたい！ だから同じ二つのブロックで足りるんだ。
     en: It reads one pair, then picks up the next. Like plates at a sushi bar! So the same two blocks are enough.
   practice-1:
-    ja: 練習作品では、ステージのここに注目してください。練習作品を再生し、「一番星」→「右上を見てね」→「二番星」→「丘の上だよ」と出るのを見ましょう。
+    ja: 練習作品では、ステージのここに注目してください。練習作品を再生し、「一番星」→「右上を見てくださいね」→「二番星」→「丘の上ですよ」と出るのを見ましょう。
     en: In the practice project, please look at the stage, here. Play the practice project, and watch for "The first star", "Look at the top right", "The second star" and "Over the hill", in that order.
     figure:
       alt:
-        ja: 上でプラが「一番星」、下で「右上を見てね」と言っている。
+        ja: 上でプラが「一番星」、下で「右上を見てくださいね」と言っている。
         en: At the top, Pura says "The first star". At the bottom, "Look at the top right".
       caption:
         ja: 最初の一組：名前の次にヒント
@@ -105,13 +105,13 @@ lines:
     en: Press Enter or Save, and please play it from the start. It worked if names and hints take turns, 6 lines in all, up to the hint for the third star.
     figure:
       alt:
-        ja: 上でプラが「三番星」、下で「左を見てね」と言っている。
+        ja: 上でプラが「三番星」、下で「左を見てくださいね」と言っている。
         en: At the top, Pura says "The third star". At the bottom, "Look to the left".
       caption:
         ja: 三組にした結果：三番星のヒントまで読む
         en: "With three pairs: it reads up to the third star's hint"
   practice-5:
-    ja: 慣れたら「左を見てね」だけ自分のヒントに替えて、最後だけ変わるか試してください。
+    ja: 慣れたら「左を見てくださいね」だけ自分のヒントに替えて、最後だけ変わるか試してください。
     en: When you are used to it, please change only "Look to the left" to a hint of your own, and see if only the last line changes.
   more-1:
     ja: 三番星のヒントだけが読めません。どこを見直しましょうか？
@@ -131,7 +131,7 @@ figures:
       en: Read the list one by one
     - ja: 一番星
       en: 1st star
-    - ja: 右上だよ
+    - ja: 右上ですよ
       en: Top right
     - ja: 二番星
       en: 2nd star

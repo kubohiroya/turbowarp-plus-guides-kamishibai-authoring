@@ -5,7 +5,7 @@ strings:
     en: "Unit 7: Split the settings from the script"
   - ja: 始めに決めることは「紙芝居の設定」に、長いお話は名前を付けた別の台本に分けます。ブロックを出して、自分でも台本を一つ分けてみます。
     en: Put what you decide at the start into kamishibaiConfig, and split a long story into other scripts with names. You also split off a script yourself.
-  - ja: 夜になったら右上を見てね！
+  - ja: 夜になったら右上を見てくださいね！
     en: At night, look at the top right!
   - ja: 星を見つけた！
     en: You found the star!
@@ -19,7 +19,7 @@ strings:
     en: kamishibaiConfig is at the top, the day script below it, and the night script at the bottom. "includeBlocks" in the day script and "kamishibai 4.0" of the night script have the same name, night.k4.yml.
   - ja: まず変更前を再生します。表紙の題名は「練習作品」です。始めると、昼のヒント、夜の「星を見つけた！」、「また明日ね！」と続きます。見終わったら赤い停止ボタンを押します。
     en: Play it once before you change anything. The title on the cover is "Practice project". Then come the hint by day, "You found the star!" at night, and "See you tomorrow!". When it ends, click the red stop button.
-  - ja: 夜の台本で、find の「星を見つけた！」を「金色の一番星だ！」に変えます。昼の台本は変えません。
+  - ja: 夜の台本で、find の「星を見つけた！」を「金色の一番星ですよ！」に変えます。昼の台本は変えません。
     en: In the night script, change "You found the star!" in find to "The first star, all gold!". Leave the day script as it is.
   - ja: 一番上の「紙芝居の設定」で、「表紙に出す題名と作者」の「練習作品」を「星をさがしに」に変えます。文字だけを替えにくいときは、下の「新しい題名」を欄全体に貼ります。
     en: In kamishibaiConfig at the top, change "Practice project" in titleScreen to "Looking for a star". If it is hard to change only the words, paste "New title" below over the whole slot.
@@ -156,13 +156,13 @@ lines:
     en: Let us check where "Code" is. You will be working in the practice project. Please click its green flag. After the cover come the hint by day, "You found the star!" at night, and "See you tomorrow!" at the end.
     figure:
       alt:
-        ja: 上から順に、昼の背景で「夜になったら右上を見てね！」、夜の背景で「星を見つけた！」「また明日ね！」とプラが言っている。
+        ja: 上から順に、昼の背景で「夜になったら右上を見てくださいね！」、夜の背景で「星を見つけた！」「また明日ね！」とプラが言っている。
         en: From top to bottom, Pura says "At night, look at the top right!" by day, then "You found the star!" and "See you tomorrow!" at night.
       caption:
         ja: 直す前の三つの言葉
         en: The three lines before any change
   practice-2:
-    ja: 止めて、夜の台本の find にある「星を見つけた！」を「金色の一番星だ！」に直してください。
+    ja: 止めて、夜の台本の find にある「星を見つけた！」を「金色の一番星ですよ！」に直してください。
     en: Please stop it. In the night script's find, change "You found the star!" to "The first star, all gold!".
     figure:
       alt:
@@ -186,7 +186,7 @@ lines:
     en: Please start from the green flag again. The title on the cover and the words at night have both changed.
     figure:
       alt:
-        ja: 上は題名「星をさがしに」の表紙、下は夜の背景でプラが「金色の一番星だ！」と言っている画面。
+        ja: 上は題名「星をさがしに」の表紙、下は夜の背景でプラが「金色の一番星ですよ！」と言っている画面。
         en: At the top, the cover with the title "Looking for a star". At the bottom, Pura says "The first star, all gold!" in front of the night backdrop.
       caption:
         ja: 二か所を直した結果：表紙の題名と、夜の言葉が変わる
@@ -336,9 +336,9 @@ resultLabels:
     en: Cover
   - ja: 夜
     en: Night
-  - ja: 右上を見てね
+  - ja: 右上を見てくださいね
     en: look at the top right
-  - ja: 金色の一番星だ！
+  - ja: 金色の一番星ですよ！
     en: The first star, all gold!
   - ja: 星をさがしに
     en: Looking for a star

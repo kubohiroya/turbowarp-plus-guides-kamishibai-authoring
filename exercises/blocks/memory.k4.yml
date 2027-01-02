@@ -51,7 +51,7 @@ scenes:
         y: -65
         scale: 18
     - Pura.say:
-        text: 夜になったよ
+        text: 夜になりましたよ
         seconds: 2
     - branch: dest
   skyEnd:

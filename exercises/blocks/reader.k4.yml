@@ -19,10 +19,10 @@ scenes:
         y: -65
         scale: 18
     - Pura.say:
-        text: 読めたら進もう
+        text: 読めたら進みましょう
         waitFor: advance
     - Pura.say:
-        text: 夜空を見てね
+        text: 夜空を見てくださいね
         seconds: 2
     - stage: Night
     - Pura.say:

@@ -12,4 +12,4 @@ scenes:
   find:
     - stage: Night
     - Pura.show: {skin: PuraIdle, x: -110, y: -65, scale: 18}
-    - Pura.say: {text: 夜空に星が光ったよ！, seconds: 5}
+    - Pura.say: {text: 夜空に星が光りましたよ！, seconds: 5}

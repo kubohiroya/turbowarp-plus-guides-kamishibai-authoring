@@ -1,5 +1,5 @@
 {
-  "inputs": "9d9514e5cde96bcb556a10239cd9d61a1e1979192bfddc5633fdce7bdfced395",
+  "inputs": "6055841902348264bdbe03fcf4eb7483360f5097b58977da193360afd2d25d95",
   "renderer": "f17fb199746d98b5b93704f7a9ec1d63d24cbe6ef8ecd0260e90802c5fdf736e",
   "files": {
     "assets/diagram-kamishibai-authoring-plan-0.gif": {
@@ -471,20 +471,20 @@
       ]
     },
     "assets/diagram-include-2.gif": {
-      "input": "fc94b6e0803a8e79a57f63bde7218c8058cceaf716d48bcd3e555dc007052503",
-      "sha256": "9f4721196d409e1029a5e36bc168ba4d3a8e8e19539f89e764fc62ac850536dc",
+      "input": "0dcef3e2d019c6754a40b95c96e2ceb0cad80af4c3f30f36be4a32243ee229e3",
+      "sha256": "418a46e47c67c548d6b858a42e8bb9f6d1d32f41621057a0f7aacd0613bc5e63",
       "frames": [
         [
           800,
-          18101
+          17898
         ],
         [
-          48750,
-          67120
+          46873,
+          64653
         ],
         [
-          101423,
-          119747
+          98282,
+          116139
         ]
       ]
     },
@@ -1101,20 +1101,20 @@
       ]
     },
     "assets/diagram-list-1.gif": {
-      "input": "1753d3c4aad9c8d86bc4b8b8116db5baf8e9a582fab2b7683ecb15787c9dfc06",
-      "sha256": "2ee01b00a8f69c2766bc9149c6ccde55c033fbc01f96af5abd9e9d011fc6338e",
+      "input": "d1ba5a7a5d40dc4d7f503d927bdf77ff9a8d9d9f9706657ece4b9f240d5b54ca",
+      "sha256": "bef317ca061d0c3dec115a38ba709a90b35ef548d3b6554ad2be0cbd5054a26e",
       "frames": [
         [
           800,
-          14317
+          13563
         ],
         [
-          28242,
-          43512
+          27100,
+          41433
         ],
         [
-          58825,
-          75250
+          57242,
+          73361
         ]
       ]
     },
@@ -1695,20 +1695,20 @@
       ]
     },
     "assets/diagram-language-2.gif": {
-      "input": "4ae1d1e48c7964dff0883ac37fa89c6c4754d6f263a0ab78edecc8af1d9c27e2",
-      "sha256": "faaed84f28eee4bcd26c5c177ca697eba007e004a0fda256cad952594af6d799",
+      "input": "b6b9da7a2d065ee228fa27c2e0f0b07752cdebb5a09694aed37af4791612dadc",
+      "sha256": "66e8efb718b695c51cd7fe922f414b49be4e2c76e043a326d4d7e942db234428",
       "frames": [
         [
           800,
-          16271
+          15432
         ],
         [
-          45231,
-          61671
+          43386,
+          58587
         ],
         [
-          95410,
-          113146
+          91473,
+          107902
         ]
       ]
     },

@@ -16,9 +16,9 @@ scenes:
   greet:
     - stage: Day
     - Pura.show: {skin: PuraIdle, x: -120, y: -90, scale: 15}
-    - Pura.say: {text: "日が暮れたら、空の右を見てね。何が見えるかな？", seconds: 5}
+    - Pura.say: {text: "日が暮れたら、空の右を見てくださいね。何が見えるでしょうか？", seconds: 5}
     - goto: find
   find:
     - stage: Night
     - Pura.show: {skin: PuraIdle, x: -120, y: -90, scale: 15}
-    - Pura.say: {text: "星を見つけた！ 緑の旗を押すと、最初から見られるよ。", seconds: 5}
+    - Pura.say: {text: "星を見つけた！ 緑の旗を押すと、最初から見られますよ。", seconds: 5}

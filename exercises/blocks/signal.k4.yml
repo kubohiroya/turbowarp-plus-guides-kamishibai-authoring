@@ -28,5 +28,5 @@ scenes:
         seconds: 2
     - broadcastMessageAndWait: jump
     - Pura.say:
-        text: もどってきたね！
+        text: もどってきましたね！
         seconds: 2
