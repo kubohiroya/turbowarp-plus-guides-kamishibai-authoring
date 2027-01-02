@@ -3,7 +3,7 @@
   "issue": "kubohiroya/turbowarp-plus-guides-editor#5",
   "course": "kamishibai-authoring",
   "lessons": 6,
-  "template": "0.15.0",
+  "template": "0.16.0",
   "sources": {
     "story/terms.tsv": "80e1e9f9b04a6015eee5c8fcaf846d5b4a4ec38a9cae32d2f93ada14d115bcf5",
     "scripts/load-specialist.mjs": "ede9d80b7905bd79194a8cec0d1b5ed6c6934b9201d2c8185ca929b83e10c291",
