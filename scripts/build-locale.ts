@@ -8,7 +8,7 @@ import path from 'node:path';
 import YAML from 'yaml';
 import {localizeProject, writeBlockPages} from './block-locale.ts';
 import {readBlockLessons} from './block-lessons.ts';
-import {escape, findTerms, lineAnchor, places, targetStyle} from './glossary.ts';
+import {escape, findTerms, lineAnchor, places, targetStyle} from '@kubohiroya/turbowarp-plus-guides-template/src/glossary.mjs';
 import {speechFigures} from './lesson-dsl.ts';
 import {localeWords} from './locale-words.mjs';
 import {projectHref} from './project-links.ts';

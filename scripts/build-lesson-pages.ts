@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
+import template from '@kubohiroya/turbowarp-plus-guides-template/package.json' with {type: 'json'};
 import {speechFigures} from './lesson-dsl.ts';
 import {addGuideNavigation} from './guide-navigation.mjs';
 import {mkdir, readFile, writeFile, readdir} from 'node:fs/promises';
@@ -107,12 +108,11 @@ ${item.unit === 'plan' ? '<a href="#start">練習作品の入口へ</a>' : item.
 }
 
 export async function recordTalkBuild(root: string, course: any, lessons: any[]) {
-    await import('./sync-glossary.mjs');
     const {glossaryFiles} = await import('./load-specialist.mjs');
     await addGuideNavigation(root, course.id);
     const output = path.join(root, 'docs/talk-lessons');
     const sha = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
-    const sources = ['glossary.lock.json', 'story/terms.tsv', 'scripts/glossary.ts', 'scripts/load-specialist.mjs', 'scripts/specialist-glossary.mjs', 'scripts/sync-glossary.mjs', 'story/assessment-checks.json', 'story/blocks/assessment-checks.json', 'scripts/project-links.ts', 'scripts/editor-workspace.ts', 'scripts/guide-navigation.mjs', 'scripts/build-block-pages.ts', 'scripts/block-lessons.ts', 'scripts/illustrations.ts', 'story/blocks/practice.yml',
+    const sources = ['story/terms.tsv', 'scripts/load-specialist.mjs', 'story/assessment-checks.json', 'story/blocks/assessment-checks.json', 'scripts/project-links.ts', 'scripts/editor-workspace.ts', 'scripts/guide-navigation.mjs', 'scripts/build-block-pages.ts', 'scripts/block-lessons.ts', 'scripts/illustrations.ts', 'story/blocks/practice.yml',
         ...(await readdir(path.join(root, 'story/blocks'))).filter(f => f.endsWith('.k4.yml')).sort().map(f => 'story/blocks/' + f),
         'story/diagrams.tsv', 'story/diagram-frames.json', 'scripts/diagram-index.mjs', 'scripts/diagram-index-view.mjs',
         'story/course.json', ...lessons.flatMap(({entry}: any) => ['story/' + entry.source, 'story/' + entry.presentation]),
@@ -127,7 +127,7 @@ export async function recordTalkBuild(root: string, course: any, lessons: any[])
         ...(course.id === 'intro' ? ['specialists.html'] : ['../index.html', 'practice-checks.json']),
         ...lessons.map(({entry}: any) => entry.file), ...(await readdir(path.join(output, 'assets'))).map(file => 'assets/' + file)];
     await writeFile(path.join(output, 'build-manifest.json'), JSON.stringify({version: 1, issue: 'kubohiroya/turbowarp-plus-guides-editor#5',
-        course: course.id, lessons: lessons.length,
+        course: course.id, lessons: lessons.length, template: template.version,
         sources: Object.fromEntries(await Promise.all(sources.map(async file => [file, sha(await readFile(path.join(root, file)))]))),
         files: Object.fromEntries(await Promise.all(files.map(async file => [file, sha(await readFile(path.join(output, file)))])))}, null, 2) + '\n');
 }
