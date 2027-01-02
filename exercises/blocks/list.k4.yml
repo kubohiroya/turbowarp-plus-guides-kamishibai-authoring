@@ -22,9 +22,9 @@ scenes:
         as: hint
         items:
           - star: 一番星
-            clue: 右上を見てね
+            clue: 右上を見てくださいね
           - star: 二番星
-            clue: 丘の上だよ
+            clue: 丘の上ですよ
         do:
           - Pura.say:
               text:

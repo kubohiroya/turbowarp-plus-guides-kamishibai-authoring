@@ -80,7 +80,7 @@ figures:
       parts: [{block: {opcode: scene, label: find}}]
       highlight: [{opcode: includeMacro, scene: find}]
       caption: find の中の「使う」（赤い枠）
-      alt: シーン find。背景を Night にしたあと、「命令のまとまり call を使う」の引数欄に line が「星が光ったよ！」と入っている。
+      alt: シーン find。背景を Night にしたあと、「命令のまとまり call を使う」の引数欄に line が「星が光りましたよ！」と入っている。
   variable:
     - anchors: [feature-2]
       file: variable-set.svg
@@ -208,14 +208,14 @@ figures:
       parts: [{block: {opcode: scene, label: greet}}]
       highlight: [{opcode: say}]
       caption: 読むまで待つセリフ（赤い枠）
-      alt: シーン greet。赤い枠の「が言う 指定」に text が「読めたら進もう」、waitFor が advance と入っている。その下に「夜空を見てね」と2秒言うブロックがある。
+      alt: シーン greet。赤い枠の「が言う 指定」に text が「読めたら進みましょう」、waitFor が advance と入っている。その下に「夜空を見てくださいね」と2秒言うブロックがある。
     - anchors: [practice-4]
       file: reader-edit.svg
       project: docs/blocks/reader.sb3
       parts: [{block: {opcode: scene, label: greet}}]
-      highlight: [{opcode: say}, {opcode: sayText, has: 夜空を見てね}]
+      highlight: [{opcode: say}, {opcode: sayText, has: 夜空を見てくださいね}]
       caption: 直す二つのセリフ（赤い枠）
-      alt: シーン greet。赤い枠は「が言う 指定」と、その下の「夜空を見てね」と2秒言うブロック。
+      alt: シーン greet。赤い枠は「が言う 指定」と、その下の「夜空を見てくださいね」と2秒言うブロック。
   move:
     - anchors: [feature-2, practice-2]
       file: move-to.svg
@@ -245,7 +245,7 @@ figures:
       parts: [{block: {opcode: scene, label: find}}]
       highlight: [{opcode: sound}]
       caption: 動かす Bell（赤い枠）
-      alt: シーン find。「星はどこかな？」と「星を見つけた！」の間にある、音 Bell を鳴らすブロックが赤い枠で囲まれている。
+      alt: シーン find。「星はどこでしょうか？」と「星を見つけた！」の間にある、音 Bell を鳴らすブロックが赤い枠で囲まれている。
   sparkle:
     - anchors: [feature-2, practice-4]
       file: sparkle-animate.svg
@@ -268,7 +268,7 @@ figures:
       parts: [{block: {opcode: scene, label: find}}]
       highlight: [{opcode: broadcastMessageAndWait}]
       caption: 合図を送って待つ（赤い枠）
-      alt: シーン find。「モコ、お願い！」と言ったあと、赤い枠の「jump を送って待つ」があり、その下に「もどってきたね！」と言うブロックがある。
+      alt: シーン find。「モコ、お願い！」と言ったあと、赤い枠の「jump を送って待つ」があり、その下に「もどってきましたね！」と言うブロックがある。
     - anchors: [feature-2]
       file: signal-moko.svg
       project: docs/blocks/signal.sb3

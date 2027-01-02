@@ -139,7 +139,7 @@ scenes:
           - " にしましょう。"
         figure:
           asset: figure_kamishibai_authoring_plan
-          alt: 昼の場面でプラが右上を見てねと話し、次の夜の場面で星が見つかる。
+          alt: 昼の場面でプラが右上を見てくださいねと話し、次の夜の場面で星が見つかる。
           caption: 紙芝居は場面の絵を順番に見せる
         waitFor: advance
     - Pura.say:
@@ -152,7 +152,7 @@ scenes:
         styles:
           - moko
         anchor: kamishibai-authoring-plan__how
-        text: 昼はプラが「右上を見てね」。夜は「星を見つけた！」。もう頭の中にはできてる！ どこに書けばいい？
+        text: 昼はプラが「右上を見てくださいね」。夜は「星を見つけた！」。もう頭の中にはできてる！ どこに書けばいい？
         waitFor: advance
     - goto: kamishibai-authoring-plan__practice
   kamishibai-authoring-plan__practice:
@@ -459,7 +459,7 @@ scenes:
         styles:
           - pura
         anchor: kamishibai-authoring-scene__practice-2
-        text: お上手です。白い文の欄をクリックして、例えば「夜になったら、空の右上を見てね！」と書いてみてください。
+        text: お上手です。白い文の欄をクリックして、例えば「夜になったら、空の右上を見てくださいね！」と書いてみてください。
         figure:
           asset: result_scene_practice_2
           alt: セリフのブロックの白い欄が「夜になったら、空の右上を見て…」に変わり、赤い枠で囲まれている。
@@ -482,7 +482,7 @@ scenes:
         text: 昼の空にプラが出た！ ぼくの書いたヒント、言ってる！　短すぎたら、5秒を7秒にしてみようかな。
         figure:
           asset: result_scene_practice_3
-          alt: 昼の背景にプラが立ち、「夜になったら、空の右上を見てね！」と言っている。
+          alt: 昼の背景にプラが立ち、「夜になったら、空の右上を見てくださいね！」と言っている。
           caption: 再生した結果：昼の空でプラがヒントを言う
         waitFor: advance
     - goto: kamishibai-authoring-scene__more

@@ -12,7 +12,7 @@
     {
       "filename": "kamishibai-authoring-plan-4.0.sb3",
       "bytes": 152482,
-      "sha256": "c0f13b082409199e936a0a807cabd69206573ed00cf8c145dc4709be6c3522d1",
+      "sha256": "97dcc77304574fe5b6add8870055d34b2f975c8d4605852ea0775e85f70a7571",
       "source": "docs/en/work/kamishibai-authoring-plan.k4.yml",
       "sourceSha256": "810ac14b26f46c259968b56648617b5d10d18a827153f0ee31ba427cfeec9f2c",
       "sections": 4,
@@ -27,8 +27,8 @@
     },
     {
       "filename": "kamishibai-authoring-scene-4.0.sb3",
-      "bytes": 179635,
-      "sha256": "9229ef7d38eb5a2bd16039baa55afcc9b89d6a80bc134677f6be4cf0139af59d",
+      "bytes": 179637,
+      "sha256": "0fcf2b37b67fb385065519908ba0bea36ee4ca37cd6fa00ef321135f58d2dc5e",
       "source": "docs/en/work/kamishibai-authoring-scene.k4.yml",
       "sourceSha256": "4ca80b2d600742f891ad69f804f7e97b0596b921a4200861ab51d04be2f880aa",
       "sections": 4,
@@ -75,8 +75,8 @@
     },
     {
       "filename": "kamishibai-authoring-guide-4.0.sb3",
-      "bytes": 118814,
-      "sha256": "016ce755c6b19cbef061276c2c15d5e059c0df688dae8378122d10f3337fccfe",
+      "bytes": 118813,
+      "sha256": "75b25efcad4d5584501b02846b95889b770629bff66774b6eae11da3e464d651",
       "source": "docs/en/work/kamishibai-authoring-guide.k4.yml",
       "sourceSha256": "a2c4d8c642cce6dfb60590fe44747e7ad48a216eca5b000ad300eda39d727c15",
       "sections": 4,
@@ -107,8 +107,8 @@
     },
     {
       "filename": "kamishibai-authoring-4.0.sb3",
-      "bytes": 521532,
-      "sha256": "286608b1028271e8c24af7f8d9a8432e7488c1bef44a9a083e177300afb057a8",
+      "bytes": 521540,
+      "sha256": "2554564f57745b9b94e361027ac6f0b6e94dedd1020cc0567fd43834c6600bb7",
       "source": "docs/en/work/kamishibai-authoring.k4.yml",
       "sourceSha256": "c4ba603693f9a2a84bc26e503e5c18b4ba282510c99c149046cce9e9ba8604eb",
       "sections": 24,

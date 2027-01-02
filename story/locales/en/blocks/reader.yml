@@ -5,9 +5,9 @@ strings:
     en: "Unit 17: Wait until it has been read"
   - ja: 読む人がクリックして送るセリフと、秒数で自動的に進むセリフを使い分けます。
     en: Use lines the reader clicks through, and lines that move on after some seconds.
-  - ja: 読めたら進もう
+  - ja: 読めたら進みましょう
     en: Go on when you're ready
-  - ja: 夜空を見てね
+  - ja: 夜空を見てくださいね
     en: Look at the night sky
   - ja: 星を見つけた！
     en: You found the star!
@@ -42,7 +42,7 @@ lines:
       - " says what to wait for, and advance is the signal to go on."
     figure:
       alt:
-        ja: シーン greet。赤い枠の「が言う 指定」に text が「読めたら進もう」、waitFor が advance と入っている。その下に「夜空を見てね」と2秒言うブロックがある。
+        ja: シーン greet。赤い枠の「が言う 指定」に text が「読めたら進みましょう」、waitFor が advance と入っている。その下に「夜空を見てくださいね」と2秒言うブロックがある。
         en: The scene greet. "say spec", outlined in red, has text with "Go on when you're ready" and waitFor with advance. Below it is a block that says "Look at the night sky" for 2 seconds.
       caption:
         ja: 読むまで待つセリフ（赤い枠）
@@ -66,24 +66,24 @@ lines:
         ja: 読む人を待つ？　時間で進む？
         en: Wait for the reader, or go on with time?
   practice-1:
-    ja: 練習作品では、ステージのここに注目してください。練習作品を始め、「読めたら進もう」が出ても、5秒間は何も押さずに待ちましょう。
+    ja: 練習作品では、ステージのここに注目してください。練習作品を始め、「読めたら進みましょう」が出ても、5秒間は何も押さずに待ちましょう。
     en: In the practice project, please look at the stage, here. Start the practice project. When "Go on when you're ready" appears, wait 5 seconds without clicking anything.
   practice-2:
     ja: まだ昼のまんま。ほんとに待っててくれてる！ じゃあ、実行画面の空のとこを一回クリックするね。
     en: It's still day. It's really waiting for me! Now I click once on an empty spot in the run view.
     figure:
       alt:
-        ja: 昼の背景でプラが「読めたら進もう」と言い、ふきだしに次へ進む印が出ている。
+        ja: 昼の背景でプラが「読めたら進みましょう」と言い、ふきだしに次へ進む印が出ている。
         en: Pura says "Go on when you're ready" by day, and the bubble has a mark for going on.
       caption:
         ja: 待っている間：ふきだしの右下に小さな三角
         en: "While it waits: a small triangle at the bottom right of the bubble"
   practice-3:
-    ja: 5秒たっても言葉が残っていたら、実行画面の空を1回だけクリックして手を離してください。「夜空を見てね」が出て、約2秒で夜になったら止めましょう。
+    ja: 5秒たっても言葉が残っていたら、実行画面の空を1回だけクリックして手を離してください。「夜空を見てくださいね」が出て、約2秒で夜になったら止めましょう。
     en: If the words are still there after 5 seconds, please click the sky in the run view just once, and let go. "Look at the night sky" appears, and about 2 seconds later it is night. Then stop it.
     figure:
       alt:
-        ja: 上でプラが「夜空を見てね」、下は夜の背景で「星を見つけた！」と言っている。
+        ja: 上でプラが「夜空を見てくださいね」、下は夜の背景で「星を見つけた！」と言っている。
         en: At the top, Pura says "Look at the night sky". At the bottom, "You found the star!" in front of the night backdrop.
       caption:
         ja: 空を1回クリックした後
@@ -93,7 +93,7 @@ lines:
     en: Please put "A line that waits" from the unit's page into the first "say spec", and change the 2 seconds in the block below it to 5.
     figure:
       alt:
-        ja: シーン greet。赤い枠は「が言う 指定」と、その下の「夜空を見てね」と2秒言うブロック。
+        ja: シーン greet。赤い枠は「が言う 指定」と、その下の「夜空を見てくださいね」と2秒言うブロック。
         en: The scene greet. The red outlines mark "say spec" and, below it, the block that says "Look at the night sky" for 2 seconds.
       caption:
         ja: 直す二つのセリフ（赤い枠）
@@ -126,13 +126,13 @@ figures:
       en: Wait for the reader, or for time?
     - ja: 大事な言葉
       en: Important words
-    - ja: 夜空を見てね ▼
+    - ja: 夜空を見てくださいね ▼
       en: Look at the sky ▼
     - ja: クリックで進む
       en: Click to go on
     - ja: 短い言葉
       en: Short words
-    - ja: 右上だよ
+    - ja: 右上ですよ
       en: Top right
     - ja: 2秒で自動で進む
       en: Goes on after 2 s

@@ -41,7 +41,7 @@ scenes:
         y: -65
         scale: 18
     - Pura.say:
-        text: 空の星だ！
+        text: 空の星ですよ！
         seconds: 2
     - goto: finish
   hill:
@@ -63,5 +63,5 @@ scenes:
         y: -65
         scale: 18
     - Pura.say:
-        text: また探そう！
+        text: また探しましょう！
         seconds: 2

@@ -37,15 +37,15 @@
 <img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-signal--motivation-1">プラが合図したら、ぼくがジャンプするよ！ 着地するまで、次の言葉は待っててね。</span></p></div>
 <div class="line pura">
 <img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-signal--motivation-2">ちゃんと待っていますよ。左の一覧にある Moko が、モコの絵と動きをまとめた「<a class="term" data-glossary href="../glossary.html#term-sprite" title="索引：スプライト">スプライト</a>」です。<a class="term" data-glossary href="../glossary.html#term-script" title="索引：台本">台本</a>からモコに合図を送りましょう。この合図を<dfn data-glossary id="dfn-block-signal--message"><a class="term" data-glossary href="../glossary.html#term-message" title="索引：メッセージ">メッセージ</a></dfn>と呼びます。</span><small class="term-note"><b>メッセージ</b>　ほかのスクリプトに処理を始めてもらうために送る、名前の付いた合図。</small></p></div>
-<figure><a href="figures/blocks/page-signal.svg" target="_blank" rel="noopener"><img src="figures/blocks/page-signal.svg" width="556" height="1621" alt="find の二つのセリフの間に「jump を送って待つ」があります。受け取る側の動きは Moko に用意しています。"></a><figcaption>find の二つのセリフの間に「jump を送って待つ」があります。受け取る側の動きは Moko に用意しています。　図を押すと拡大できます。</figcaption></figure>
+<figure><a href="figures/blocks/page-signal.svg" target="_blank" rel="noopener"><img src="figures/blocks/page-signal.svg" width="585" height="1621" alt="find の二つのセリフの間に「jump を送って待つ」があります。受け取る側の動きは Moko に用意しています。"></a><figcaption>find の二つのセリフの間に「jump を送って待つ」があります。受け取る側の動きは Moko に用意しています。　図を押すと拡大できます。</figcaption></figure>
 <div class="line pura">
 <img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-signal--feature-1">わたしが「モコ、お願い！」と言った下に、jump を<dfn data-glossary id="dfn-block-signal--broadcast-wait"><a class="term" data-glossary href="../glossary.html#term-broadcast-wait" title="索引：送って待つ">送って待つ</a></dfn><a class="term" data-glossary href="../glossary.html#term-block" title="索引：ブロック">ブロック</a>があります。これは、読む人には聞こえない合図ですよ。</span><small class="term-note"><b>送って待つ</b>　合図を受け取って始まった処理が終わるまで、送った側が次の命令に進まずに待つこと。</small></p></div>
-<figure class="picture blocks"><img src="figures/blocks/signal-send.svg" width="548" height="1012" loading="lazy" alt="シーン find。「モコ、お願い！」と言ったあと、赤い枠の「jump を送って待つ」があり、その下に「もどってきたね！」と言うブロックがある。"></figure>
+<figure class="picture blocks"><img src="figures/blocks/signal-send.svg" width="585" height="1012" loading="lazy" alt="シーン find。「モコ、お願い！」と言ったあと、赤い枠の「jump を送って待つ」があり、その下に「もどってきましたね！」と言うブロックがある。"></figure>
 <div class="line moko">
 <img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-signal--feature-2">ぼくの<a class="term" data-glossary href="../glossary.html#term-sprite" title="索引：スプライト">スプライト</a>に、jump が来たら上へ、step が来たら左へ動くブロックがある！ どっちも、元の場所に戻ってくるよ。</span></p></div>
 <figure class="picture blocks"><img src="figures/blocks/signal-moko.svg" width="496" height="381" loading="lazy" alt="モコのコード。jump を受け取ったときは上へ動いて戻り、step を受け取ったときは左へ動いて戻る。"></figure>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-signal--feature-3">「送って待つ」なので、動きが終わってから「もどってきたね！」と話します。</span></p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-signal--feature-3">「送って待つ」なので、動きが終わってから「もどってきましたね！」と話します。</span></p></div>
 <figure class="picture"><img src="figures/signal.svg" width="480" height="360" loading="lazy" alt="台本がjumpの合図を送り、モコが跳んで戻るまで、次の言葉を待つ。"></figure></section>
 <section id="try"><h2>練習作品を変えてみよう</h2><p class="route">プラのお願い → 合図を送って待つ → モコが戻る → プラの次の言葉</p>
 <p>練習作品を見ましょう。図と違って見えたら「ステージ」の「コード」を選び、何もない所をドラッグして探します。編集前には赤い停止ボタンを押します。</p>
@@ -59,15 +59,15 @@
 
 <details><summary>プラとモコの操作手順を読み返す</summary><div class="line pura">
 <img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-signal--practice-1">練習作品では、<a class="term" data-glossary href="../glossary.html#term-stage" title="索引：ステージ">ステージ</a>のここに注目してください。練習作品を再生し、右のモコが上に動いて戻ってから、次の言葉が出るか見ましょう。</span></p></div>
-<figure class="picture blocks"><img src="figures/results/signal-practice-1.svg" width="368" height="604" loading="lazy" alt="上はモコが上へ動いた画面、下は元の位置に戻り、プラが「もどってきたね！」と言っている画面。"></figure>
+<figure class="picture blocks"><img src="figures/results/signal-practice-1.svg" width="368" height="604" loading="lazy" alt="上はモコが上へ動いた画面、下は元の位置に戻り、プラが「もどってきましたね！」と言っている画面。"></figure>
 <div class="line pura">
 <img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-signal--practice-2">止めて、ステージの <a class="term" data-glossary href="../glossary.html#term-find" title="索引：find">find</a> の中で「を<a class="term" data-glossary href="../glossary.html#term-broadcast-wait" title="索引：送って待つ">送って待つ</a>」の jump を、半角小文字の step に替えてください。</span></p></div>
-<figure class="picture blocks"><img src="figures/blocks/signal-send.svg" width="548" height="1012" loading="lazy" alt="シーン find。「モコ、お願い！」と言ったあと、赤い枠の「jump を送って待つ」があり、その下に「もどってきたね！」と言うブロックがある。"></figure>
+<figure class="picture blocks"><img src="figures/blocks/signal-send.svg" width="585" height="1012" loading="lazy" alt="シーン find。「モコ、お願い！」と言ったあと、赤い枠の「jump を送って待つ」があり、その下に「もどってきましたね！」と言うブロックがある。"></figure>
 <div class="line moko">
 <img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-signal--practice-3"><a class="term" data-glossary href="../glossary.html#term-speech" title="索引：セリフ">セリフ</a>の「モコ、お願い！」は、そのままでいいの？ よし、ジャンプより疲れないやつだ。</span></p></div>
 <div class="line pura">
 <img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-signal--practice-4">再生してください。モコが左に寄って元の位置に戻れば成功です。最後のセリフが出る時も見てくださいね。</span></p></div>
-<figure class="picture blocks"><img src="figures/results/signal-practice-4.svg" width="368" height="604" loading="lazy" alt="上はモコが左へ寄った画面、下は元の位置に戻り、プラが「もどってきたね！」と言っている画面。"></figure>
+<figure class="picture blocks"><img src="figures/results/signal-practice-4.svg" width="368" height="604" loading="lazy" alt="上はモコが左へ寄った画面、下は元の位置に戻り、プラが「もどってきましたね！」と言っている画面。"></figure>
 <div class="line pura">
 <img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-signal--practice-5">赤い停止ボタンを押し、左の一覧の Moko をダブルクリックしてください。右側のコードで jump と step を受け取る二つのまとまりを探しましょう。</span></p></div>
 <figure class="picture blocks"><img src="figures/results/signal-practice-5.svg" width="508" height="672" loading="lazy" alt="上は、左の一覧で Moko が赤い枠で囲まれ、コードに jump と step を受け取る二つのまとまりがある画面。下は実行画面で、緑の旗が赤い枠で囲まれている。"></figure>

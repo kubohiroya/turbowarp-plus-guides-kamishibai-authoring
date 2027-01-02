@@ -8,5 +8,5 @@ scenes:
   greet:
     - stage: Day
     - Pura.show: {skin: PuraIdle, x: -100, y: -85, scale: 15}
-    - Pura.say: {text: 夜になったら右上を見てね！, seconds: 3}
+    - Pura.say: {text: 夜になったら右上を見てくださいね！, seconds: 3}
     - goto: find

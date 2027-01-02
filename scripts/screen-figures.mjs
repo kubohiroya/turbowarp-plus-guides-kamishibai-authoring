@@ -12,7 +12,7 @@ const drag=async(p,id,to,edge=6,grab=60)=>{const a=await at(p,id),b=await at(p,t
 const field=async(p,id,part)=>{const t=await p.evaluate(([id,part])=>{const g=document.querySelector(`.blocklyBlockCanvas g[data-id="${id}"]`),r=[...g.querySelectorAll('text')].find(t=>t.textContent.replaceAll('\u00a0',' ').includes(part)).getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+8}},[id,part]);await p.mouse.click(t.x,t.y);await p.waitForTimeout(1000)};
 // 公式の一覧にある拡張には確認の画面が出ないので、出たときだけ答える。
 const start=async(p,t)=>{const b=p.getByText(t('すべて有効にして実行'));if(await b.count())await b.click();await p.waitForTimeout(5000)};
-const hint='夜になったら、空の右上を見てね！',answer='右上にピンクの星、見つけた！';
+const hint='夜になったら、空の右上を見てくださいね！',answer='右上にピンクの星、見つけた！';
 const connect=async p=>{await drag(p,SHOW,DAY);await drag(p,SAY,SHOW)};
 const write=async(p,t)=>{await field(p,SAY,t('ここに'));await p.keyboard.press('ControlOrMeta+A');await p.keyboard.type(t(hint));await p.keyboard.press('Enter');await p.waitForTimeout(600)};
 const panel=(p,name)=>p.locator(`[title="${name}"]:visible,[aria-label="${name}"]:visible`).last().click().then(()=>p.waitForTimeout(2000));
@@ -42,7 +42,7 @@ export const screens={
    async steps(p,t){await write(p,t);return {clip:[await at(p,GREET),await full(p,SHOW),...await parent(p,SAY)===SHOW?[await full(p,SAY)]:[]],pad:8,marks:[await full(p,SAY)],text:['夜になったら']}}},
   play:{caption:'緑の旗を押し、次に「紙芝居を始める」を押す',alt:'実行画面。左上の緑の旗と、題名の下の「紙芝居を始める」が赤い枠で囲まれている。',
    async steps(p,t){return {clip:[await stage(p)],marks:[flag(p,t),begin(p,t)],text:['紙芝居を始める']}}},
-  'practice-3':{caption:'再生した結果：昼の空でプラがヒントを言う',alt:'昼の背景にプラが立ち、「夜になったら、空の右上を見てね！」と言っている。',
+  'practice-3':{caption:'再生した結果：昼の空でプラがヒントを言う',alt:'昼の背景にプラが立ち、「夜になったら、空の右上を見てくださいね！」と言っている。',
    async steps(p,t){await play(p,t);await p.waitForTimeout(1500);return {clip:[await stage(p)],wait:100,text:[hint]}}}},
  'kamishibai-authoring-assets':{
   'practice-0':{open:first,viewport:{...wide,height:900},caption:'「背景画像」で Night を選んだ画面：右上に黄色い星',alt:'背景の一覧で Night が選ばれ、赤い枠で囲まれている。右の絵は夜空で、右上に黄色い星がある。',

@@ -9,11 +9,11 @@ strings:
     en: Search the sky
   - ja: 丘を探す
     en: Search the hill
-  - ja: 空の星だ！
+  - ja: 空の星ですよ！
     en: A star in the sky!
   - ja: 丘の星だ！
     en: A star over the hill!
-  - ja: また探そう！
+  - ja: また探しましょう！
     en: Let's look again!
   - ja: 空を見上げる
     en: Look up at the sky
@@ -84,7 +84,7 @@ lines:
         ja: どちらも finish へ移る
         en: Both go to finish
   practice-1:
-    ja: 練習作品では、ステージのここに注目してください。練習作品で「空を探す」を押しましょう。プラの「空の星だ！」を読んだら、緑の旗から始め直して「丘を探す」も押してください。
+    ja: 練習作品では、ステージのここに注目してください。練習作品で「空を探す」を押しましょう。プラの「空の星ですよ！」を読んだら、緑の旗から始め直して「丘を探す」も押してください。
     en: In the practice project, please look at the stage, here. Click "Search the sky" in the practice project. When you have read Pura's "A star in the sky!", start again from the green flag and click "Search the hill" too.
     figure:
       alt:
@@ -114,11 +114,11 @@ lines:
         ja: 選択肢のブロック（赤い枠）
         en: The choice block (red outline)
   practice-4:
-    ja: 確定して再生し、「空を見上げる」を押してください。プラが同じ「空の星だ！」と言えば成功です。
+    ja: 確定して再生し、「空を見上げる」を押してください。プラが同じ「空の星ですよ！」と言えば成功です。
     en: Press Enter or Save, play it, and please click "Look up at the sky". It worked if Pura still says "A star in the sky!".
     figure:
       alt:
-        ja: 上はボタンが「空を見上げる」に変わった画面、下はそれを押した後で、プラが「空の星だ！」と言っている。
+        ja: 上はボタンが「空を見上げる」に変わった画面、下はそれを押した後で、プラが「空の星ですよ！」と言っている。
         en: At the top, the button now says "Look up at the sky". At the bottom, after clicking it, Pura says "A star in the sky!".
       caption:
         ja: 言葉だけを替えた結果：ボタンは変わり、行き先は同じ

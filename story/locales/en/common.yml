@@ -53,9 +53,9 @@ strings:
     en: Practice project
   - ja: 第1〜6単元　昼と夜の紙芝居を作る
     en: "Units 1–6: Make a day and night kamishibai"
-  - ja: 日が暮れたら、空の右を見てね。何が見えるかな？
+  - ja: 日が暮れたら、空の右を見てくださいね。何が見えるでしょうか？
     en: When it gets dark, look to the right of the sky. What can you see?
-  - ja: 星を見つけた！ 緑の旗を押すと、最初から見られるよ。
+  - ja: 星を見つけた！ 緑の旗を押すと、最初から見られますよ。
     en: You found the star! Click the green flag to watch from the beginning.
   - ja: ここにセリフを書く
     en: Write a line here
@@ -75,7 +75,7 @@ strings:
     en: Fill
   - ja: 紙芝居の設定
     en: kamishibaiConfig
-  - ja: 夜になったら、空の右上を見てね！
+  - ja: 夜になったら、空の右上を見てくださいね！
     en: At night, look at the top right of the sky!
   - ja: 右上にピンクの星、見つけた！
     en: I found a pink star at the top right!

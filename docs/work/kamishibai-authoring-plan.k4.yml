@@ -78,7 +78,7 @@ scenes:
           - " にしましょう。"
         figure:
           asset: figure_kamishibai_authoring_plan
-          alt: "昼の場面でプラが右上を見てねと話し、次の夜の場面で星が見つかる。"
+          alt: "昼の場面でプラが右上を見てくださいねと話し、次の夜の場面で星が見つかる。"
           caption: "紙芝居は場面の絵を順番に見せる"
         waitFor: advance
     - Pura.say:
@@ -89,7 +89,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: "昼はプラが「右上を見てね」。夜は「星を見つけた！」。もう頭の中にはできてる！ どこに書けばいい？"
+        text: "昼はプラが「右上を見てくださいね」。夜は「星を見つけた！」。もう頭の中にはできてる！ どこに書けばいい？"
         waitFor: advance
     - goto: practice
   practice:

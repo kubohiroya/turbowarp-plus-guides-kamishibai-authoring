@@ -5,7 +5,7 @@ strings:
     en: "Unit 19: Announce the star with sound"
   - ja: 背景で流れる曲と、一度だけ鳴る効果音を聞き分けます。効果音を鳴らすタイミングを自分で決めます。
     en: Tell background music from a sound effect that plays once, and decide when to play the effect.
-  - ja: 星はどこかな？
+  - ja: 星はどこでしょうか？
     en: Where is the star?
   - ja: 星を見つけた！
     en: You found the star!
@@ -45,7 +45,7 @@ lines:
     ja: プラがしゃべってる間も、曲は続いてるね。じゃあ、Bell はいつ鳴るの？
     en: The music goes on even while Pura is speaking. So when does Bell play?
   feature-3:
-    ja: 「星はどこかな？」の後です。「終わるまで音」とあるので、ベルが鳴り終わってから次のセリフが始まります。
+    ja: 「星はどこでしょうか？」の後です。「終わるまで音」とあるので、ベルが鳴り終わってから次のセリフが始まります。
     en:
       - 'After "Where is the star?". The block says "until done", so the next line starts '
       - span:
@@ -70,17 +70,17 @@ lines:
     en: Please stop it. First, drag "You found the star!" and everything below it off to the side. Then drag the blue Bell block to the side. Now you can move it on its own.
     figure:
       alt:
-        ja: シーン find。「星はどこかな？」と「星を見つけた！」の間にある、音 Bell を鳴らすブロックが赤い枠で囲まれている。
+        ja: シーン find。「星はどこでしょうか？」と「星を見つけた！」の間にある、音 Bell を鳴らすブロックが赤い枠で囲まれている。
         en: The scene find. The block that plays the sound Bell, between "Where is the star?" and "You found the star!", is outlined in red.
       caption:
         ja: 動かす Bell（赤い枠）
         en: The Bell to move (red outline)
   practice-4:
-    ja: 「星を見つけた！」から下を「星はどこかな？」の下につなぎ直してください。次に Bell を、紫の枠のすぐ下と最初のセリフの間へ差し込みましょう。
+    ja: 「星を見つけた！」から下を「星はどこでしょうか？」の下につなぎ直してください。次に Bell を、紫の枠のすぐ下と最初のセリフの間へ差し込みましょう。
     en: Please join "You found the star!" and the blocks below it under "Where is the star?". Then put Bell between the bottom of the purple frame and the first line.
     figure:
       alt:
-        ja: 「シーン find」の中で、曲の枠のすぐ下に「終わるまで音 Bell を鳴らす」があり、赤い枠で囲まれている。その下に「星はどこかな？」「星を見つけた！」「BGM を止める」が続く。
+        ja: 「シーン find」の中で、曲の枠のすぐ下に「終わるまで音 Bell を鳴らす」があり、赤い枠で囲まれている。その下に「星はどこでしょうか？」「星を見つけた！」「BGM を止める」が続く。
         en: In "scene find", "play sound Bell until done" is right below the frame with the music, outlined in red. Below it are "Where is the star?", "You found the star!" and "stop BGM".
       caption:
         ja: つなぎ直した後：Bell は最初のセリフのすぐ上
@@ -107,7 +107,7 @@ figures:
     - ja: お話
       en: Story
       size: 13
-    - ja: 星はどこかな？
+    - ja: どこでしょうか？
       en: Where is the star?
       size: 14
     - ja: 見つけた！
@@ -124,5 +124,5 @@ figures:
     - ja: BGM はその間も流れている
       en: The BGM keeps playing all the while
 resultLabels:
-  - ja: 星はどこかな
+  - ja: 星はどこでしょうか
     en: Where is the star

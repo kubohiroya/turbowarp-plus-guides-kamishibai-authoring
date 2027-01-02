@@ -18,7 +18,7 @@ strings:
     en: '["greet","Hello"]'
   - ja: こんにちは。次の場面で星を探そう。
     en: Hello. Let's look for the star in the next scene.
-  - ja: 星を見つけたね。Gのかたまりで最初へ戻れるよ。
+  - ja: 星を見つけましたね。Gのかたまりで最初へ戻れますよ。
     en: You found the star. Run the G script to go back to the start.
   - ja: エディタ上部の作品全体からのキーワード検索欄をクリックしてください。
     en: Click the search box at the top of the editor, which searches the whole project.

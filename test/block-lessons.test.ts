@@ -176,10 +176,10 @@ test('every practice work opens with one settings hat, actors included, right ab
 test('settings apply just by being there, but a split script must be included by name', async () => {
     const {project, by, play} = await practice('include');
     by('titleScreen')[0].inputs.VALUE[1][1] = guides.include.samples[0].value;
-    by('sayText')[1].inputs.TEXT[1][1] = '金色の一番星だ！';
+    by('sayText')[1].inputs.TEXT[1][1] = '金色の一番星ですよ！';
     const {lines, story} = await play();
     assert.equal(story.titleScreen.title, '星をさがしに');
-    assert.deepEqual(lines, ['夜になったら右上を見てね！', '金色の一番星だ！', 'また明日ね！']);
+    assert.deepEqual(lines, ['夜になったら右上を見てくださいね！', '金色の一番星ですよ！', 'また明日ね！']);
     // A name on the settings hat does not tie it to the script of the same name.
     const settings = by('kamishibaiConfig')[0];
     settings.inputs.LABEL[1][1] = 'night.k4.yml';
@@ -216,12 +216,12 @@ test('splitting off one more script keeps the story, and the names must match', 
 test('an included scene can be edited independently and a macro takes a different argument at each call', async () => {
     const split = await practice('include');
     assert.equal(split.by('includeBlocks')[0].inputs.LABEL[1][1], 'night.k4.yml');
-    split.by('sayText')[1].inputs.TEXT[1][1] = '金色の一番星だ！';
-    assert.deepEqual((await split.play()).lines, ['夜になったら右上を見てね！', '金色の一番星だ！', 'また明日ね！']);
+    split.by('sayText')[1].inputs.TEXT[1][1] = '金色の一番星ですよ！';
+    assert.deepEqual((await split.play()).lines, ['夜になったら右上を見てくださいね！', '金色の一番星ですよ！', 'また明日ね！']);
     const macro = await practice('macro');
     macro.by('includeMacro')[1].inputs.ARGS[1][1] = guides.macro.samples[0].value;
     macro.by('macro')[0].inputs.VALUE[1][1] = guides.macro.samples[1].value;
-    assert.deepEqual((await macro.play()).lines, ['空を見てね！', '一番星だよ！']);
+    assert.deepEqual((await macro.play()).lines, ['空を見てくださいね！', '一番星ですよ！']);
 });
 
 test('initial score, increment, loop count and final total follow the learner edits', async () => {
@@ -261,7 +261,7 @@ test('the camera exercise requests two bundled labels in order and the manual ex
     const clicked = await manual.play();
     assert.deepEqual(clicked.poses, []);
     assert.equal(manual.by('poseSteps').length, 0);
-    assert.equal(clicked.lines.at(-1), '夜空に星が光ったよ！');
+    assert.equal(clicked.lines.at(-1), '夜空に星が光りましたよ！');
     assert.equal(result.lines.at(-1), clicked.lines.at(-1));
 });
 
@@ -273,12 +273,12 @@ test('a score equal to the threshold succeeds and each choice has just one endin
     }
     const choice = await practice('choice');
     choice.by('choice')[0].inputs.OPTIONS[1][1] = guides.choice.samples[0].value;
-    assert.deepEqual((await choice.play('sky')).lines, ['空の星だ！', 'また探そう！']);
-    assert.deepEqual((await choice.play('hill')).lines, ['丘の星だ！', 'また探そう！']);
+    assert.deepEqual((await choice.play('sky')).lines, ['空の星ですよ！', 'また探しましょう！']);
+    assert.deepEqual((await choice.play('hill')).lines, ['丘の星だ！', 'また探しましょう！']);
     const memory = await practice('memory');
-    const hill = ['夜になったよ', '丘の星', 'おしまい'];
+    const hill = ['夜になりましたよ', '丘の星', 'おしまい'];
     assert.deepEqual((await memory.play('hill')).lines, hill);
-    assert.deepEqual((await memory.play('sky')).lines, ['夜になったよ', '空の星', 'おしまい']);
+    assert.deepEqual((await memory.play('sky')).lines, ['夜になりましたよ', '空の星', 'おしまい']);
     memory.by('setVariable')[0].inputs.VALUE[1][1] = 'hill';
     assert.deepEqual((await memory.play('sky')).lines, hill);
 });
@@ -286,11 +286,11 @@ test('a score equal to the threshold succeeds and each choice has just one endin
 test('the third pair supplies two more lines and language selection never reads both scripts', async () => {
     const list = await practice('list');
     list.by('narrativeForEach')[0].inputs.ITEMS[1][1] = guides.list.samples[0].value;
-    assert.deepEqual((await list.play()).lines, ['一番星', '右上を見てね', '二番星', '丘の上だよ', '三番星', '左を見てね']);
+    assert.deepEqual((await list.play()).lines, ['一番星', '右上を見てくださいね', '二番星', '丘の上ですよ', '三番星', '左を見てくださいね']);
     const language = await practice('language');
-    language.by('sayText')[0].inputs.TEXT[1][1] = '一番星だ！';
+    language.by('sayText')[0].inputs.TEXT[1][1] = '一番星ですよ！';
     language.by('sayText')[1].inputs.TEXT[1][1] = 'The first star!';
-    assert.deepEqual((await language.play('ja')).lines, ['一番星だ！']);
+    assert.deepEqual((await language.play('ja')).lines, ['一番星ですよ！']);
     assert.deepEqual((await language.play('en')).lines, ['The first star!']);
 });
 
@@ -454,7 +454,7 @@ test('every editable exercise opens with the stage pinned in the drawer, not in 
 
 test('the numbered instructions cover the click and the return to the stage', async () => {
     const instructions = async (id: string) => (await read(id + '.html')).split('<ol>')[1].split('</ol>')[0];
-    assert.match(await instructions('reader'), /5秒間.*空を1回だけクリック.*夜空を見てね/);
+    assert.match(await instructions('reader'), /5秒間.*空を1回だけクリック.*夜空を見てくださいね/);
     assert.match(await instructions('signal'), /Moko をダブルクリック.*コードを開いたまま、実行画面の緑の旗/);
     assert.match(await read('language.html'), /次へ.*finale.html/);
     const compare = (await read('signal.html')).split('<section id="compare">')[1].split('</section>')[0];
@@ -463,8 +463,8 @@ test('the numbered instructions cover the click and the return to the stage', as
 
 test('the final project waits for the reader and takes only the chosen path back to the title', async () => {
     const book = await practice('finale');
-    assert.deepEqual((await book.play('sky')).lines, ['星を探そう。読めたら空を押してね。', '一番星を見つけたよ！']);
-    assert.deepEqual((await book.play('hill')).lines, ['星を探そう。読めたら空を押してね。', '丘の上にも星が出たよ！']);
+    assert.deepEqual((await book.play('sky')).lines, ['星を探しましょう。読めたら空を押してくださいね。', '一番星を見つけましたよ！']);
+    assert.deepEqual((await book.play('hill')).lines, ['星を探しましょう。読めたら空を押してくださいね。', '丘の上にも星が出たよ！']);
     const [sky, hill, opening, title, end] = guides.finale.samples.map(s => s.value);
     book.by('sayText')[0].inputs.TEXT[1][1] = sky;
     book.by('sayText')[1].inputs.TEXT[1][1] = hill;

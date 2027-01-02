@@ -94,7 +94,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-2
-        text: "止めて、japanese のプラのセリフを「一番星だ！」に替えてください。かぎかっこは入れませんよ。"
+        text: "止めて、japanese のプラのセリフを「一番星ですよ！」に替えてください。かぎかっこは入れませんよ。"
         figure:
           asset: blocks_language_japanese
           alt: "シーン japanese。赤い枠は「星を見つけた！」と4秒言うブロック。"
@@ -106,8 +106,8 @@ scenes:
         text: "もう片方にも、同じ発見を書きたい！ 英語でなんて言うの？ 教えてプラ！"
         figure:
           asset: result_language_practice_3
-          alt: "夜の背景でプラが「一番星だ！」と言っている。"
-          caption: "「日本語」を選んだ結果：セリフが「一番星だ！」に変わった"
+          alt: "夜の背景でプラが「一番星ですよ！」と言っている。"
+          caption: "「日本語」を選んだ結果：セリフが「一番星ですよ！」に変わった"
         waitFor: advance
     - Pura.say:
         styles: [pura]
