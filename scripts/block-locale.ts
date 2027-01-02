@@ -10,7 +10,7 @@ import {strFromU8, strToU8, unzipSync, zipSync} from 'fflate';
 import YAML from 'yaml';
 import {blockUnits, readBlockLessons} from './block-lessons.ts';
 import {editorWorkspace} from './editor-workspace.ts';
-import {escape, lineAnchor} from './glossary.ts';
+import {escape, lineAnchor} from '@kubohiroya/turbowarp-plus-guides-template/src/glossary.mjs';
 import {lessonManifest, speechFigures} from './lesson-dsl.ts';
 import {unitWords} from './locale-words.mjs';
 import {projectHref} from './project-links.ts';
