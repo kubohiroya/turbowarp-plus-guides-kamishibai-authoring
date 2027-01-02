@@ -31,12 +31,12 @@
 <div class="action" id="motivation-1"><a class="say" href="../../blocks/move.html#block-move--motivation-1">会話で読む</a><span class="ln" id="L31">31</span>    - Moko.say:
 <span class="ln" id="L32">32</span>        styles: [moko]
 <span class="ln" id="L33">33</span>        anchor: motivation-1
-<span class="ln" id="L34">34</span>        text: &quot;星を探しに行く途中も見せたいな。丘の上までプラが歩いていくようにできる？&quot;
+<span class="ln" id="L34">34</span>        text: &quot;星を探しに行く途中も見せたいな。丘の上まで、プラがてくてく歩いていくの。できる？&quot;
 <span class="ln" id="L35">35</span>        waitFor: advance
 </div><div class="action" id="motivation-2"><a class="say" href="../../blocks/move.html#block-move--motivation-2">会話で読む</a><span class="ln" id="L36">36</span>    - Pura.say:
 <span class="ln" id="L37">37</span>        styles: [pura]
 <span class="ln" id="L38">38</span>        anchor: motivation-2
-<span class="ln" id="L39">39</span>        text: &quot;まず、どこからどこまで何秒で動くかを決めよう。それから日が暮れる様子を足すよ。&quot;
+<span class="ln" id="L39">39</span>        text: &quot;わたし、がんばって歩きます。まず、どこからどこまで何秒で動くかを決めましょう。それから、日が暮れる様子を足しますよ。&quot;
 <span class="ln" id="L40">40</span>        waitFor: advance
 </div><span class="ln" id="L41">41</span>    - goto: feature
 <span class="ln" id="L42">42</span><span id="scene-feature"></span>  feature:
@@ -50,13 +50,13 @@
 <span class="ln" id="L50">50</span>        anchor: feature-1
 <span class="ln" id="L51">51</span>        text:
 <span class="ln" id="L52">52</span>          - &quot;画面の真ん中は &quot;
-<span class="ln" id="L53">53</span>          - { span: { text: &quot;x&quot;, style: keyword } }
-<span class="ln" id="L54">54</span>          - &quot; も y も 0。x が大きいほど右へ、y が大きいほど上へ行くよ。&quot;
+<span class="ln" id="L53">53</span>          - span: {text: &quot;x&quot;, style: keyword}
+<span class="ln" id="L54">54</span>          - &quot; も y も 0 です。x が大きいほど右へ、y が大きいほど上へ行きます。画面によっては y が逆向きのことも多くて……あ、ここでは上ですよ。&quot;
 <span class="ln" id="L55">55</span>        waitFor: advance
 </div><div class="action" id="feature-2"><a class="say" href="../../blocks/move.html#block-move--feature-2">会話で読む</a><span class="ln" id="L56">56</span>    - Moko.say:
 <span class="ln" id="L57">57</span>        styles: [moko]
 <span class="ln" id="L58">58</span>        anchor: feature-2
-<span class="ln" id="L59">59</span>        text: &quot;左の x が -110 の場所から 60 へ。高さも -65 から -25 に上がるんだね。&quot;
+<span class="ln" id="L59">59</span>        text: &quot;左の x が -110 のとこから 60 まで。高さも -65 から -25 へ。ほんとに坂を登るんだ！&quot;
 <span class="ln" id="L60">60</span>        figure:
 <span class="ln" id="L61">61</span>          asset: blocks_move_to
 <span class="ln" id="L62">62</span>          alt: &quot;シーン walk。赤い枠の「登場人物 Pura を x 60 y -25 へ 3 秒で動かす」のあと、フェードアウト、背景 Night、フェードアップ、プラの表示、セリフが続く。&quot;
@@ -66,9 +66,9 @@
 <span class="ln" id="L66">66</span>        styles: [pura]
 <span class="ln" id="L67">67</span>        anchor: feature-3
 <span class="ln" id="L68">68</span>        text:
-<span class="ln" id="L69">69</span>          - &quot;着いたらフェードアウトで暗くするよ。&quot;
-<span class="ln" id="L70">70</span>          - { span: { text: &quot;暗いうちに&quot;, style: keyword } }
-<span class="ln" id="L71">71</span>          - &quot;背景を Night にして、フェードアップで少しずつ見せるんだ。&quot;
+<span class="ln" id="L69">69</span>          - &quot;着いたらフェードアウトで暗くします。&quot;
+<span class="ln" id="L70">70</span>          - span: {text: &quot;暗いうちに&quot;, style: keyword}
+<span class="ln" id="L71">71</span>          - &quot;背景を Night にして、フェードアップで少しずつ見せるんです。&quot;
 <span class="ln" id="L72">72</span>        figure:
 <span class="ln" id="L73">73</span>          asset: figure_move
 <span class="ln" id="L74">74</span>          alt: &quot;プラが左下から丘の上へ移動し、画面が暗くなり、夜の背景が現れる。&quot;
@@ -85,7 +85,7 @@
 <span class="ln" id="L85">85</span>        styles: [pura]
 <span class="ln" id="L86">86</span>        anchor: practice-1
 <span class="ln" id="L87">87</span>        point: editor.stage
-<span class="ln" id="L88">88</span>        text: &quot;練習作品では、ステージのここに注目してね。練習作品を再生しよう。プラが右へ動く間にゆっくり3まで数えて、その後に背景が切り替わるところを見よう。&quot;
+<span class="ln" id="L88">88</span>        text: &quot;練習作品では、ステージのここに注目してください。練習作品を再生しましょう。プラが右へ動く間にゆっくり3まで数えて、その後に背景が切り替わるところを見てください。&quot;
 <span class="ln" id="L89">89</span>        figure:
 <span class="ln" id="L90">90</span>          asset: result_move_practice_1
 <span class="ln" id="L91">91</span>          alt: &quot;上から順に、丘を登り始めたプラ、丘の上へ動いたプラ、夜の背景で「星を見つけた！」と言うプラ。&quot;
@@ -94,7 +94,7 @@
 </div><div class="action" id="practice-2"><a class="say" href="../../blocks/move.html#block-move--practice-2">会話で読む</a><span class="ln" id="L94">94</span>    - Pura.say:
 <span class="ln" id="L95">95</span>        styles: [pura]
 <span class="ln" id="L96">96</span>        anchor: practice-2
-<span class="ln" id="L97">97</span>        text: &quot;止めて、walk の「へ動かす」の 3 秒を 1 秒にしよう。すぐ下の青いブロックの 1 秒は残してね。&quot;
+<span class="ln" id="L97">97</span>        text: &quot;止めて、walk の「へ動かす」の 3 秒を 1 秒にしてください。すぐ下の青いブロックの 1 秒は残しておきましょう。&quot;
 <span class="ln" id="L98">98</span>        figure:
 <span class="ln" id="L99">99</span>          asset: blocks_move_to
 <span class="ln" id="L100">100</span>          alt: &quot;シーン walk。赤い枠の「登場人物 Pura を x 60 y -25 へ 3 秒で動かす」のあと、フェードアウト、背景 Night、フェードアップ、プラの表示、セリフが続く。&quot;
@@ -103,12 +103,12 @@
 </div><div class="action" id="practice-3"><a class="say" href="../../blocks/move.html#block-move--practice-3">会話で読む</a><span class="ln" id="L103">103</span>    - Moko.say:
 <span class="ln" id="L104">104</span>        styles: [moko]
 <span class="ln" id="L105">105</span>        anchor: practice-3
-<span class="ln" id="L106">106</span>        text: &quot;早く登れた！　星にもう少し近づけたいな。&quot;
+<span class="ln" id="L106">106</span>        text: &quot;プラ、はやっ！ 丘の上におやつでもあるの？　もうちょっと星の近くまで行ってほしいな。&quot;
 <span class="ln" id="L107">107</span>        waitFor: advance
 </div><div class="action" id="practice-4"><a class="say" href="../../blocks/move.html#block-move--practice-4">会話で読む</a><span class="ln" id="L108">108</span>    - Pura.say:
 <span class="ln" id="L109">109</span>        styles: [pura]
 <span class="ln" id="L110">110</span>        anchor: practice-4
-<span class="ln" id="L111">111</span>        text: &quot;もう一度止め、移動先の x を 60 から 95 にしよう。下の Night の後にあるプラの表示も x を 95 にそろえよう。&quot;
+<span class="ln" id="L111">111</span>        text: &quot;もう一度止め、移動先の x を 60 から 95 にしてください。下の Night の後にあるプラの表示も、x を 95 にそろえましょう。&quot;
 <span class="ln" id="L112">112</span>        figure:
 <span class="ln" id="L113">113</span>          asset: blocks_move_x
 <span class="ln" id="L114">114</span>          alt: &quot;シーン walk。赤い枠は「へ動かす」と、背景を Night にしたあとのプラの表示。どちらも x が 60。&quot;
@@ -117,7 +117,7 @@
 </div><div class="action" id="practice-5"><a class="say" href="../../blocks/move.html#block-move--practice-5">会話で読む</a><span class="ln" id="L117">117</span>    - Pura.say:
 <span class="ln" id="L118">118</span>        styles: [pura]
 <span class="ln" id="L119">119</span>        anchor: practice-5
-<span class="ln" id="L120">120</span>        text: &quot;再生し、夜になってもプラが同じ位置にいれば成功だよ。&quot;
+<span class="ln" id="L120">120</span>        text: &quot;再生してください。夜になってもプラが同じ位置にいれば成功です。&quot;
 <span class="ln" id="L121">121</span>        figure:
 <span class="ln" id="L122">122</span>          asset: result_move_practice_5
 <span class="ln" id="L123">123</span>          alt: &quot;上は昼で右の丘の上に着いたプラ、下は夜で同じ位置のプラが「星を見つけた！」と言っている。&quot;
@@ -133,23 +133,23 @@
 <div class="action" id="more-1"><a class="say" href="../../blocks/move.html#block-move--more-1">会話で読む</a><span class="ln" id="L133">133</span>    - Pura.say:
 <span class="ln" id="L134">134</span>        styles: [pura]
 <span class="ln" id="L135">135</span>        anchor: more-1
-<span class="ln" id="L136">136</span>        text: &quot;夜になった瞬間にプラが左へ戻ったよ。どうして？&quot;
+<span class="ln" id="L136">136</span>        text: &quot;では問題です。夜になった瞬間に、プラが左へ戻ってしまいました。どうしてでしょうか？&quot;
 <span class="ln" id="L137">137</span>        waitFor: advance
 </div><div class="action" id="more-2"><a class="say" href="../../blocks/move.html#block-move--more-2">会話で読む</a><span class="ln" id="L138">138</span>    - Moko.say:
 <span class="ln" id="L139">139</span>        styles: [moko]
 <span class="ln" id="L140">140</span>        anchor: more-2
-<span class="ln" id="L141">141</span>        text: &quot;動かす先だけを 95 にしたからだ。夜に表示し直す方も 95 にするよ。&quot;
+<span class="ln" id="L141">141</span>        text: &quot;動かす先だけ 95 にしたから！ 夜に表示し直すほうも 95 にしないと、歩いた分が無駄になっちゃう。&quot;
 <span class="ln" id="L142">142</span>        waitFor: advance
 </div><div class="action" id="more-3"><a class="say" href="../../blocks/move.html#block-move--more-3">会話で読む</a><span class="ln" id="L143">143</span>    - Pura.say:
 <span class="ln" id="L144">144</span>        styles: [pura]
 <span class="ln" id="L145">145</span>        anchor: more-3
-<span class="ln" id="L146">146</span>        text: &quot;暗いままなら Night の下にフェードアップがあるかも確かめてね。&quot;
+<span class="ln" id="L146">146</span>        text: &quot;正解です。念のため、暗いままなら Night の下にフェードアップがあるかも確かめてくださいね。&quot;
 <span class="ln" id="L147">147</span>        waitFor: advance
 </div><span class="ln" id="L148">148</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="more-4"><a class="say" href="../../blocks/move.html#block-move--more-4">会話で読む</a><span class="ln" id="L149">149</span>    - Moko.say:
 <span class="ln" id="L150">150</span>        styles: [moko]
 <span class="ln" id="L151">151</span>        anchor: more-4
-<span class="ln" id="L152">152</span>        text: &quot;場所と秒数を変えると、急いだりゆっくり登ったりできるね！&quot;
+<span class="ln" id="L152">152</span>        text: &quot;場所と秒数を変えるだけで、急いだり、のんびり登ったりできる！ ぼくなら、のんびりがいいな。&quot;
 <span class="ln" id="L153">153</span>        waitFor: advance
 </div><span class="ln" id="L154">154</span>bubbleStyles:
 <span class="ln" id="L155">155</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

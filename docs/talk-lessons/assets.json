@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "夜の星をピンクにしたいな。プラの絵を開けばいい？ 勝手に塗ったら、怒られそう……。",
+          "text": "夜の星をピンクにしたいな。プラの絵を開けばいい？ 勝手に塗ったら怒られそう。……怒る？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "星がどの絵に描いてあるか、探してみよう。",
+          "text": "怒りませんよ。まず、星がどの絵に描いてあるか、一緒に探してみましょう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "昼には見えないから、夜空の絵かもしれないね。",
+          "text": "昼には見えないよね。じゃあ、夜空の絵のほうかも！",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "夜の背景を開いて星の色を変えます。背景とプラの絵がどこにあるかも確かめます。",
+          "text": "よい推理です。夜の背景を開いて、星の色を変えましょう。背景とわたしの絵がどこにあるかも、確かめていきますね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -95,7 +95,7 @@
         {
           "id": "feature-0",
           "actor": "moko",
-          "text": "背景はどこにしまってあるの？",
+          "text": "背景って、どこにしまってあるの？ 冷蔵庫？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -110,7 +110,7 @@
         {
           "id": "feature-1",
           "actor": "pura",
-          "text": "ステージだよ。Day は昼の背景、Night は夜の背景。台本からこの名前で絵を選ぶんだ。",
+          "text": "ステージです。Day は昼の背景、Night は夜の背景です。台本からは、この名前で絵を選びますよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -125,7 +125,7 @@
         {
           "id": "feature-2",
           "actor": "pura",
-          "text": "プラの立ち姿は、Pura の「コスチューム」にある PuraIdle だよ。",
+          "text": "ちなみに、わたしの立ち姿は、Pura の「コスチューム」にある PuraIdle という絵です。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -140,7 +140,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "じゃあ、星を変えるときはステージを選ぶんだね。",
+          "text": "じゃあ、星を変えるならステージを選べばいいんだ。プラの絵じゃなかった、あぶない。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -161,7 +161,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "練習作品では、ステージのここに注目してね。昼のセリフを書いたタブで、赤い停止ボタンを押そう。「ステージ」で左の絵のアイコン「背景画像」を開こう。",
+          "text": "練習作品では、ステージのここに注目してください。昼のセリフを書いたタブで、赤い停止ボタンを押します。次に「ステージ」で、左の絵のアイコン「背景画像」を開きましょう。",
           "point": "editor.stage",
           "placement": {
             "pura": {
@@ -195,7 +195,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "背景の一覧で Night を選ぼう。右上に黄色い星があるかな？",
+          "text": "背景の一覧で Night を選んでください。右上に黄色い星はありますか？",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -216,7 +216,7 @@
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "あった！　「選択」の矢印で星をクリックして、「塗りつぶし」で好きな色を選ぶね。",
+          "text": "あった！　「選択」の矢印で星をクリックして、「塗りつぶし」で好きな色にするね。いちごミルク色！",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -231,7 +231,7 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "名前は Night のままにしよう。Day と Night を交互に選んで、夜だけ星が見えるか確かめてね。",
+          "text": "かわいい色ですね。名前は Night のままにしておいてください。Day と Night を交互に選んで、夜だけ星が見えるか確かめましょう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -246,7 +246,7 @@
         {
           "id": "practice-3",
           "actor": "moko",
-          "text": "できた！　「コード」に戻ると、まだ find は離れているね。次は夜まで再生したいな。",
+          "text": "できた！　「コード」に戻ったけど、find はまだ離れたまんまだね。次は夜まで再生したい！",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -267,7 +267,7 @@
         {
           "id": "question",
           "actor": "pura",
-          "text": "星の色を変えるのはどこ？\nA　ステージの背景 Night\nB　プラのコスチューム PuraIdle",
+          "text": "星の色を変えるのは、どこでしょうか？\nA　ステージの背景 Night\nB　プラのコスチューム PuraIdle",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -282,7 +282,7 @@
         {
           "id": "explanation",
           "actor": "pura",
-          "text": "A。星は夜空と同じ絵に入っているよ。",
+          "text": "答えはAです。星は夜空と同じ絵に入っています。この絵はSVGといって、形を一つずつ文字で記録していて……あ、だから星だけ選べるんです。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -297,7 +297,7 @@
         {
           "id": "caution-0",
           "actor": "pura",
-          "text": "絵全体を選んだら、一度余白をクリックして、星の真ん中を選び直そう。",
+          "text": "絵全体を選んでしまっても大丈夫です。一度余白をクリックしてから、星の真ん中を選び直してください。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -312,7 +312,7 @@
         {
           "id": "caution-1",
           "actor": "moko",
-          "text": "色を変えすぎたら「元に戻す」でやり直せるね。",
+          "text": "変な色になっちゃっても、「元に戻す」でやり直せるんだね。よかった、食べ物だとこうはいかない。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -327,7 +327,7 @@
         {
           "id": "takeaway",
           "actor": "moko",
-          "text": "背景はステージ、立ち姿は登場人物。それぞれに名前があるんだ。",
+          "text": "背景はステージに、プラの絵は登場人物のとこに。どっちも名前があるから、迷子にならないね。",
           "placement": {
             "pura": {
               "target": "code.workspace",

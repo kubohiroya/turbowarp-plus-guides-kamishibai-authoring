@@ -35,19 +35,19 @@ strings:
     en: Check the order of events in the version with clicks. If you use a camera, get permission and try the camera version. If you didn't try it, say so.
 lines:
   motivation-1:
-    ja: 今度は、ぼくがポーズを決めたら星を出したいな。
-    en: This time, I want the star to come out when I strike a pose.
+    ja: 今度は、ぼくがビシッとポーズを決めたら星が出る、っていうのがいいな。
+    en: This time, I want the star to come out when I strike a cool pose.
   motivation-2:
-    ja: まずは練習作品を見よう。ここではカメラを使わずに、場面が変わるところを作るよ。
-    en: Let's look at the practice project first. It doesn't use the camera. We'll just see where the scene changes.
+    ja: かっこいいですね。まずは練習作品を見ましょう。ここではカメラを使わずに、場面が変わるところを作りますよ。
+    en: How cool. Let us look at the practice project first. It does not use the camera. We will just see where the scene changes.
   motivation-3:
-    ja: 緑の旗から始めて、文が消えたらポーズを決めてプラをクリック。夜になった！
-    en: Start from the green flag. When the message goes away, strike a pose and click Pura. It's night!
+    ja: 緑の旗から始めて、文が消えたらポーズ！ で、プラをクリック。……夜になった！
+    en: Start from the green flag, and when the message goes away, pose! Then click Pura. ...It's night!
   motivation-4:
-    ja: 今の合図はクリック。今度はカメラ版の図で、ポーズを合図にする仕組みを見てみよう。
-    en: The signal just now was a click. Next, use the pictures of the camera version to see how a pose becomes the signal.
+    ja: 決まりましたね。ただ、今の合図はクリックです。今度はカメラ版の図で、ポーズを合図にする仕組みを見てみましょう。
+    en: That was a fine pose. But the signal just now was a click. Next, let us use the pictures of the camera version to see how a pose becomes the signal.
   feature-1:
-    ja: 紫の dance の「追加の設定」にある recognitionModel は、ポーズを見分ける「モデル」の名前だよ。
+    ja: 紫の dance の「追加の設定」にある recognitionModel は、ポーズを見分ける「モデル」の名前です。
     en:
       - recognitionModel, in "properties JSON" of the purple dance, is the name of the "
       - span:
@@ -62,12 +62,12 @@ lines:
         ja: カメラ版のシーン dance
         en: The scene dance in the camera version
   feature-2:
-    ja: Dance だね。モデルって何をするの？
-    en: It's Dance. What does a model do?
+    ja: Dance って書いてある。モデルって何する人？
+    en: It says Dance. What does a model do? Walk down a runway?
   feature-3:
-    ja: カメラに映った姿勢が、学習したどのポーズに近いかを調べるよ。ポーズに付けた名前をラベルと呼ぶよ。
+    ja: 人ではなくて、カメラに映った姿勢が、学習したどのポーズに近いかを調べる仕組みです。近さを数で出していて……こほん。ポーズに付けた名前をラベルと呼びます。
     en:
-      - "It checks which of the poses it learned is closest to the one in the camera. The name given to a pose is called a "
+      - "Not that kind. It checks which of the poses it learned is closest to the one in the camera. It gives the closeness as a number, and... ahem. The name given to a pose is called a "
       - span:
           text: label
           style: keyword
@@ -80,8 +80,8 @@ lines:
         ja: ポーズが、進む合図になる
         en: A pose is the signal to go on
   feature-4:
-    ja: 赤い「ポーズを順に認識する」の中に dance1 と dance2 がある！　二つのポーズがそろうと下の「シーン find へ移る」に進むんだね。
-    en: Inside the red "recognize pose steps" are dance1 and dance2! When both poses are done, it goes on to "go to scene find" below.
+    ja: 赤い「ポーズを順に認識する」の中に dance1 と dance2 がいる！　二つそろったら、下の「シーン find へ移る」に行くんだね。
+    en: Inside the red "recognize pose steps" are dance1 and dance2! Get both, and it goes on to "go to scene find" below.
     figure:
       alt:
         ja: カメラ版のシーン dance。赤い枠の「ポーズを順に認識する」の中に dance1 と dance2 の手順があり、その下に「シーン find へ移る」がある。
@@ -90,11 +90,11 @@ lines:
         ja: 「ポーズを順に認識する」（赤い枠）
         en: '"recognize pose steps" (red outline)'
   feature-5:
-    ja: そう。名前を書き替えるだけでは新しいポーズは覚えないよ。見本に入っているモデルのラベルを正確に使おう。
-    en: Right. Changing the name doesn't teach it a new pose. Use the exact labels of the model that comes with the example.
+    ja: はい。念のため、名前を書き替えるだけでは新しいポーズは覚えません。見本に入っているモデルのラベルを、正確に使ってください。
+    en: Yes. Please note that changing the name does not teach it a new pose. Please use the exact labels of the model that comes with the example.
   practice-1:
-    ja: 「コード」の場所を確認しよう。操作するのは練習作品のほうだよ。練習作品を止めて、find のセリフを「星がこたえてくれた！」に変えよう。クリックのあとにその文が出れば成功だよ。
-    en: Check where "Code" is. You'll be working in the practice project. Stop it, and change the line in find to "The star answered!". It worked if you see those words after you click Pura.
+    ja: 「コード」の場所を確認しましょう。操作するのは練習作品のほうです。練習作品を止めて、find のセリフを「星がこたえてくれた！」に変えてください。クリックのあとにその文が出れば成功です。
+    en: Let us check where "Code" is. You will be working in the practice project. Please stop it, and change the line in find to "The star answered!". It worked if you see those words after you click Pura.
     figure:
       alt:
         ja: 上は find のセリフが「星がこたえてくれた！」に変わったブロックで、赤い枠で囲まれている。下は夜の背景でプラが同じ言葉を言っている。
@@ -103,31 +103,31 @@ lines:
         ja: 直したセリフと、プラをクリックした結果
         en: The new line, and what you see after clicking Pura
   practice-2:
-    ja: カメラ版は別のファイルだね。カメラを使わないときは図だけ見て進めるよ。
-    en: The camera version is a separate file. If I'm not using a camera, I'll just look at the pictures and go on.
+    ja: カメラ版は別のファイルなんだ。カメラを使わないときは、図だけ見て進んでいいんだね。
+    en: The camera version is a separate file. If I'm not using a camera, I can just look at the pictures and go on.
   practice-3:
-    ja: カメラを使ってよいときは、周りの人が映らない場所でカメラ版を開こう。再生開始時にカメラの許可を求められることがあるよ。
-    en: If you may use a camera, open the camera version somewhere it won't show other people. You may be asked to allow the camera when it starts playing.
+    ja: カメラを使ってよいときは、周りの人が映らない場所でカメラ版を開いてください。再生開始時にカメラの許可を求められることがあります。
+    en: If you may use a camera, please open the camera version somewhere it will not show other people. You may be asked to allow the camera when it starts playing.
   practice-4:
-    ja: 顔と両腕が映る位置で、まず見本のようにひじを曲げよう。一つ目が終わったら、片腕を高く、もう片方を横に広げてね。
-    en: Stand so that your face and both arms are in view, and bend your elbows like the example. When the first one is done, raise one arm high and stretch the other out to the side.
+    ja: 顔と両腕が映る位置で、まず見本のようにひじを曲げてください。一つ目が終わったら、片腕を高く、もう片方を横に広げましょう。
+    en: Please stand so that your face and both arms are in view, and bend your elbows like the example. When the first one is done, raise one arm high and stretch the other out to the side.
   practice-5:
-    ja: それぞれ少しずつ姿勢を保つよ。二つ目まで見分けると、今度はプラを押さなくても夜になるんだね。
-    en: I hold each pose for a moment. Once it has recognized the second one, it turns to night without clicking Pura.
+    ja: それぞれ、ちょっとのあいだ姿勢を保つ……ぷるぷるする……。二つ目まで見分けたら、プラを押さなくても夜になるんだ！
+    en: Hold each pose for a moment... I'm wobbling... Once it has recognized the second one, it turns to night without clicking Pura!
   practice-6:
-    ja: 自分で組むときはカメラ版の「コピーを作って編集」を押そう。dance の「追加の設定」を残し、「ポーズ」から赤い枠と手順を出し、二つのラベルを順に入れるよ。
-    en: To build your own, click "Edit a copy" in the camera version. Keep "properties JSON" of dance, take the red frame and its steps from "Pose", and put in the two labels in order.
+    ja: 自分で組むときは、カメラ版の「コピーを作って編集」を押してください。dance の「追加の設定」を残し、「ポーズ」から赤い枠と手順を出し、二つのラベルを順に入れます。
+    en: To build your own, please click "Edit a copy" in the camera version. Keep "properties JSON" of dance, take the red frame and its steps from "Pose", and put in the two labels in order.
   more-1:
-    ja: 夜のシーン名を sky に変えたら、Dance、dance2、find のどれを直す？
+    ja: 夜のシーン名を sky に変えたら、Dance、dance2、find のどれを直しますか？
     en: "If you rename the night scene to sky, which do you change: Dance, dance2 or find?"
   more-2:
-    ja: 行き先の find だよ。赤い枠の下の「シーン find へ移る」を sky にするんだね。
-    en: find, the place to go. I change "go to scene find", below the red frame, to sky.
+    ja: find！ 行き先だもん。赤い枠の下の「シーン find へ移る」を sky にする。
+    en: find! It's the place to go. I change "go to scene find", below the red frame, to sky.
   more-3:
-    ja: 正解。進まないときは、カメラの許可、明るさ、腕の映り方、ラベルの順番を確かめよう。判定が外れることもあるよ。
-    en: Correct. If it doesn't go on, check the camera permission, the light, how your arms look, and the order of the labels. Sometimes it guesses wrong, too.
+    ja: 正解です。進まないときは、カメラの許可、明るさ、腕の映り方、ラベルの順番を確かめてください。判定が外れることもありますよ。
+    en: Correct. If it does not go on, please check the camera permission, the light, how your arms look, and the order of the labels. Sometimes it guesses wrong, too.
   more-4:
-    ja: 試し終えたら停止して、カメラを使ったタブと実行画面を閉じるよ。手動版もあるから、カメラを使わない人も遊べるね。
+    ja: 試し終わったら止めて、カメラを使ったタブと実行画面を閉じるね。手動版もあるから、カメラを使わない人も遊べるよ。
     en: When I'm done, I stop it and close the tab and run view that used the camera. There's the version with clicks, so people without a camera can play too.
 figures:
   figures/pose.svg:

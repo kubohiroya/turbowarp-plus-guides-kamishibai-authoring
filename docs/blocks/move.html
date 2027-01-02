@@ -34,17 +34,17 @@
     <script defer src="../talk-lessons/diagram-index.js"></script>
 <section><h2>どんな仕組み？</h2><p>絵を置く場所は、横の位置と高さを表す二つの数（座標）で決めます。出発点と到着点を決めて、その間を何秒で進むか試します。</p>
 <div class="line moko">
-<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-move--motivation-1">星を探しに行く途中も見せたいな。丘の上までプラが歩いていくようにできる？</span></p></div>
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-move--motivation-1">星を探しに行く途中も見せたいな。丘の上まで、プラがてくてく歩いていくの。できる？</span></p></div>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-move--motivation-2">まず、どこからどこまで何秒で動くかを決めよう。それから日が暮れる様子を足すよ。</span></p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-move--motivation-2">わたし、がんばって歩きます。まず、どこからどこまで何秒で動くかを決めましょう。それから、日が暮れる様子を足しますよ。</span></p></div>
 <figure><a href="figures/blocks/page-move.svg" target="_blank" rel="noopener"><img src="figures/blocks/page-move.svg" width="838" height="1893" alt="walk の移動先は x が 60、y が -25 です。青い切り替えブロックの間に Night を置きます。"></a><figcaption>walk の移動先は x が 60、y が -25 です。青い切り替えブロックの間に Night を置きます。　図を押すと拡大できます。</figcaption></figure>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-move--feature-1">画面の真ん中は x も y も 0。x が大きいほど右へ、y が大きいほど上へ行くよ。</span></p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-move--feature-1">画面の真ん中は x も y も 0 です。x が大きいほど右へ、y が大きいほど上へ行きます。画面によっては y が逆向きのことも多くて……あ、ここでは上ですよ。</span></p></div>
 <div class="line moko">
-<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-move--feature-2">左の x が -110 の場所から 60 へ。高さも -65 から -25 に上がるんだね。</span></p></div>
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-move--feature-2">左の x が -110 のとこから 60 まで。高さも -65 から -25 へ。ほんとに坂を登るんだ！</span></p></div>
 <figure class="picture blocks"><img src="figures/blocks/move-to.svg" width="838" height="1284" loading="lazy" alt="シーン walk。赤い枠の「登場人物 Pura を x 60 y -25 へ 3 秒で動かす」のあと、フェードアウト、背景 Night、フェードアップ、プラの表示、セリフが続く。"></figure>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-move--feature-3">着いたら<dfn data-glossary id="dfn-block-move--fade-out"><a class="term" data-glossary href="../glossary.html#term-fade-out" title="索引：フェードアウト">フェードアウト</a></dfn>で暗くするよ。暗いうちに<a class="term" data-glossary href="../glossary.html#term-backdrop" title="索引：背景">背景</a>を <a class="term" data-glossary href="../glossary.html#term-night" title="索引：Night">Night</a> にして、<dfn data-glossary id="dfn-block-move--fade-in"><a class="term" data-glossary href="../glossary.html#term-fade-in" title="索引：フェードアップ">フェードアップ</a></dfn>で少しずつ見せるんだ。</span><small class="term-note"><b>フェードアウト</b>　ここでは、画面を少しずつ暗くして、今の場面を見えなくする演出。</small><small class="term-note"><b>フェードアップ</b>　暗い画面から少しずつ絵を見せていく演出。</small></p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-move--feature-3">着いたら<dfn data-glossary id="dfn-block-move--fade-out"><a class="term" data-glossary href="../glossary.html#term-fade-out" title="索引：フェードアウト">フェードアウト</a></dfn>で暗くします。暗いうちに<a class="term" data-glossary href="../glossary.html#term-backdrop" title="索引：背景">背景</a>を <a class="term" data-glossary href="../glossary.html#term-night" title="索引：Night">Night</a> にして、<dfn data-glossary id="dfn-block-move--fade-in"><a class="term" data-glossary href="../glossary.html#term-fade-in" title="索引：フェードアップ">フェードアップ</a></dfn>で少しずつ見せるんです。</span><small class="term-note"><b>フェードアウト</b>　ここでは、画面を少しずつ暗くして、今の場面を見えなくする演出。</small><small class="term-note"><b>フェードアップ</b>　暗い画面から少しずつ絵を見せていく演出。</small></p></div>
 <figure class="picture"><img src="figures/move.svg" width="480" height="360" loading="lazy" alt="プラが左下から丘の上へ移動し、画面が暗くなり、夜の背景が現れる。"></figure></section>
 <section id="try"><h2>練習作品を変えてみよう</h2><p class="route">3秒で移動 → 暗くする → Night → 明るくする</p>
 <p>練習作品を見ましょう。図と違って見えたら「ステージ」の「コード」を選び、何もない所をドラッグして探します。編集前には赤い停止ボタンを押します。</p>
@@ -52,32 +52,32 @@
 <p>白い欄の中身を全部選び、書き替えたら Enter キーで確定します。「テキストを編集」が開いた場合は<a href="../index.html#night-dialog">右下の「保存」</a>を押します。再生は緑の旗から始め直します。</p>
 
 
-<ol><li>練習作品では、ステージのここに注目してね。練習作品を再生しよう。プラが右へ動く間にゆっくり3まで数えて、その後に背景が切り替わるところを見よう。</li><li>止めて、walk の「へ動かす」の 3 秒を 1 秒にしよう。すぐ下の青いブロックの 1 秒は残してね。</li><li>もう一度止め、移動先の x を 60 から 95 にしよう。下の Night の後にあるプラの表示も x を 95 にそろえよう。</li><li>再生し、夜になってもプラが同じ位置にいれば成功だよ。</li></ol>
+<ol><li>練習作品では、ステージのここに注目してください。練習作品を再生しましょう。プラが右へ動く間にゆっくり3まで数えて、その後に背景が切り替わるところを見てください。</li><li>止めて、walk の「へ動かす」の 3 秒を 1 秒にしてください。すぐ下の青いブロックの 1 秒は残しておきましょう。</li><li>もう一度止め、移動先の x を 60 から 95 にしてください。下の Night の後にあるプラの表示も、x を 95 にそろえましょう。</li><li>再生してください。夜になってもプラが同じ位置にいれば成功です。</li></ol>
 
 
 
 <details><summary>プラとモコの操作手順を読み返す</summary><div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-move--practice-1">練習作品では、<a class="term" data-glossary href="../glossary.html#term-stage" title="索引：ステージ">ステージ</a>のここに注目してね。練習作品を再生しよう。プラが右へ動く間にゆっくり3まで数えて、その後に<a class="term" data-glossary href="../glossary.html#term-backdrop" title="索引：背景">背景</a>が切り替わるところを見よう。</span></p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-move--practice-1">練習作品では、<a class="term" data-glossary href="../glossary.html#term-stage" title="索引：ステージ">ステージ</a>のここに注目してください。練習作品を再生しましょう。プラが右へ動く間にゆっくり3まで数えて、その後に<a class="term" data-glossary href="../glossary.html#term-backdrop" title="索引：背景">背景</a>が切り替わるところを見てください。</span></p></div>
 <figure class="picture blocks"><img src="figures/results/move-practice-1.svg" width="368" height="906" loading="lazy" alt="上から順に、丘を登り始めたプラ、丘の上へ動いたプラ、夜の背景で「星を見つけた！」と言うプラ。"></figure>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-move--practice-2">止めて、walk の「へ動かす」の 3 秒を 1 秒にしよう。すぐ下の青い<a class="term" data-glossary href="../glossary.html#term-block" title="索引：ブロック">ブロック</a>の 1 秒は残してね。</span></p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-move--practice-2">止めて、walk の「へ動かす」の 3 秒を 1 秒にしてください。すぐ下の青い<a class="term" data-glossary href="../glossary.html#term-block" title="索引：ブロック">ブロック</a>の 1 秒は残しておきましょう。</span></p></div>
 <figure class="picture blocks"><img src="figures/blocks/move-to.svg" width="838" height="1284" loading="lazy" alt="シーン walk。赤い枠の「登場人物 Pura を x 60 y -25 へ 3 秒で動かす」のあと、フェードアウト、背景 Night、フェードアップ、プラの表示、セリフが続く。"></figure>
 <div class="line moko">
-<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-move--practice-3">早く登れた！　星にもう少し近づけたいな。</span></p></div>
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-move--practice-3">プラ、はやっ！ 丘の上におやつでもあるの？　もうちょっと星の近くまで行ってほしいな。</span></p></div>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-move--practice-4">もう一度止め、移動先の x を 60 から 95 にしよう。下の <a class="term" data-glossary href="../glossary.html#term-night" title="索引：Night">Night</a> の後にあるプラの表示も x を 95 にそろえよう。</span></p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-move--practice-4">もう一度止め、移動先の x を 60 から 95 にしてください。下の <a class="term" data-glossary href="../glossary.html#term-night" title="索引：Night">Night</a> の後にあるプラの表示も、x を 95 にそろえましょう。</span></p></div>
 <figure class="picture blocks"><img src="figures/blocks/move-x.svg" width="838" height="1284" loading="lazy" alt="シーン walk。赤い枠は「へ動かす」と、背景を Night にしたあとのプラの表示。どちらも x が 60。"></figure>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-move--practice-5">再生し、夜になってもプラが同じ位置にいれば成功だよ。</span></p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-move--practice-5">再生してください。夜になってもプラが同じ位置にいれば成功です。</span></p></div>
 <figure class="picture blocks"><img src="figures/results/move-practice-5.svg" width="368" height="604" loading="lazy" alt="上は昼で右の丘の上に着いたプラ、下は夜で同じ位置のプラが「星を見つけた！」と言っている。"></figure></details>
 <h3>自分で組むときのヒント</h3><p>最初に登場させ、次に動かします。背景を入れ替える命令は暗くする命令と明るくする命令の間に置きます。動きと背景を一つずつ試すと違いを見つけやすくなります。</p></section>
 <section id="check"><h2>確かめよう</h2><h3>自分で確かめる課題</h3><p>丘への移動、暗転、背景切替の順を再生して観察する。</p><p>予想と実際の結果を比べ、図解のみ・実行済み・未実施を区別しましょう。</p><div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-move--more-1">夜になった瞬間にプラが左へ戻ったよ。どうして？</span></p></div><details><summary>答えと、うまくいかないときのヒント</summary><div class="line moko">
-<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-move--more-2">動かす先だけを 95 にしたからだ。夜に表示し直す方も 95 にするよ。</span></p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-move--more-1">では問題です。夜になった瞬間に、プラが左へ戻ってしまいました。どうしてでしょうか？</span></p></div><details><summary>答えと、うまくいかないときのヒント</summary><div class="line moko">
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-move--more-2">動かす先だけ 95 にしたから！ 夜に表示し直すほうも 95 にしないと、歩いた分が無駄になっちゃう。</span></p></div>
 <div class="line pura">
-<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-move--more-3">暗いままなら <a class="term" data-glossary href="../glossary.html#term-night" title="索引：Night">Night</a> の下に<a class="term" data-glossary href="../glossary.html#term-fade-in" title="索引：フェードアップ">フェードアップ</a>があるかも確かめてね。</span></p></div>
+<img width="54" height="50" alt="プラ" src="../talk-lessons/assets/pura-explain.svg"><p><span class="term-line" id="block-move--more-3">正解です。念のため、暗いままなら <a class="term" data-glossary href="../glossary.html#term-night" title="索引：Night">Night</a> の下に<a class="term" data-glossary href="../glossary.html#term-fade-in" title="索引：フェードアップ">フェードアップ</a>があるかも確かめてくださいね。</span></p></div>
 <div class="line moko">
-<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-move--more-4">場所と秒数を変えると、急いだりゆっくり登ったりできるね！</span></p></div></details>
+<img width="54" height="50" alt="モコ" src="../talk-lessons/assets/moko-think.svg"><p><span class="term-line" id="block-move--more-4">場所と秒数を変えるだけで、急いだり、のんびり登ったりできる！ ぼくなら、のんびりがいいな。</span></p></div></details>
 <p>変更前の練習作品と比べたいときは、今の作品を別名で保存してから、<a href="#top">ページ上部</a>の練習作品をもう一度開きます。</p>
 <p>できたら、練習作品の「ファイル」→「プロジェクトを保存」で「SB3 ファイル」を選び、自分で名前を付けて保存します。<a href="../index.html#finish">保存した作品を開き直します</a>。</p>
 <p>保存したSB3を開き直して緑の旗が見えないときは、画面上部の<a href="../index.html#open-run-view">「実行画面を開く」の右端の「▾」</a>を押し、<strong>「引出しで表示」</strong>を選びます。右側に実行画面が開きます。</p>

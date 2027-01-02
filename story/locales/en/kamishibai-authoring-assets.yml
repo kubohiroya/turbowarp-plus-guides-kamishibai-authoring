@@ -7,22 +7,22 @@ strings:
     en: Open the night backdrop and change the star's color. Also find out where the backdrops and Pura's picture are kept.
 lines:
   want:
-    ja: 夜の星をピンクにしたいな。プラの絵を開けばいい？ 勝手に塗ったら、怒られそう……。
-    en: I want the night star to be pink. Do I open Pura's picture? If I paint on it without asking, I might get in trouble...
+    ja: 夜の星をピンクにしたいな。プラの絵を開けばいい？ 勝手に塗ったら怒られそう。……怒る？
+    en: I want the night star to be pink. Do I open Pura's picture? If I paint on it without asking, I might get in trouble. ...Would I?
   clarify:
-    ja: 星がどの絵に描いてあるか、探してみよう。
-    en: Let's find out which picture the star is drawn in.
+    ja: 怒りませんよ。まず、星がどの絵に描いてあるか、一緒に探してみましょう。
+    en: Not at all. First, let us find out together which picture the star is drawn in.
   answer:
-    ja: 昼には見えないから、夜空の絵かもしれないね。
-    en: You can't see it by day, so maybe it's in the night sky picture.
+    ja: 昼には見えないよね。じゃあ、夜空の絵のほうかも！
+    en: You can't see it by day. So maybe it's in the night sky picture!
   capability:
-    ja: 夜の背景を開いて星の色を変えます。背景とプラの絵がどこにあるかも確かめます。
-    en: Open the night backdrop and change the star's color. Also find out where the backdrops and Pura's picture are kept.
+    ja: よい推理です。夜の背景を開いて、星の色を変えましょう。背景とわたしの絵がどこにあるかも、確かめていきますね。
+    en: That is good thinking. Let us open the night backdrop and change the star's color. We will also find out where the backdrops and my picture are kept.
   feature-0:
-    ja: 背景はどこにしまってあるの？
-    en: Where are the backdrops kept?
+    ja: 背景って、どこにしまってあるの？ 冷蔵庫？
+    en: Where are the backdrops kept? In the fridge?
   feature-1:
-    ja: ステージだよ。Day は昼の背景、Night は夜の背景。台本からこの名前で絵を選ぶんだ。
+    ja: ステージです。Day は昼の背景、Night は夜の背景です。台本からは、この名前で絵を選びますよ。
     en:
       - "On the Stage. "
       - span:
@@ -41,17 +41,17 @@ lines:
         ja: 名前が同じ絵が出てくる
         en: The picture with the same name appears
   feature-2:
-    ja: プラの立ち姿は、Pura の「コスチューム」にある PuraIdle だよ。
-    en: The picture of Pura standing is PuraIdle, in Pura's "Costumes".
+    ja: ちなみに、わたしの立ち姿は、Pura の「コスチューム」にある PuraIdle という絵です。
+    en: By the way, the picture of me standing is called PuraIdle, and it is in Pura's "Costumes".
   how:
-    ja: じゃあ、星を変えるときはステージを選ぶんだね。
-    en: So to change the star, I choose the Stage.
+    ja: じゃあ、星を変えるならステージを選べばいいんだ。プラの絵じゃなかった、あぶない。
+    en: So to change the star, I choose the Stage. Not Pura's picture. That was close.
   prepare:
-    ja: 練習作品では、ステージのここに注目してね。昼のセリフを書いたタブで、赤い停止ボタンを押そう。「ステージ」で左の絵のアイコン「背景画像」を開こう。
-    en: In the practice project, look at the Stage, here. In the tab where you wrote the day line, click the red stop button. For the "Stage", open "Backdrops", the picture icon on the left.
+    ja: 練習作品では、ステージのここに注目してください。昼のセリフを書いたタブで、赤い停止ボタンを押します。次に「ステージ」で、左の絵のアイコン「背景画像」を開きましょう。
+    en: In the practice project, please look at the Stage, here. In the tab where you wrote the day line, click the red stop button. Next, for the "Stage", open "Backdrops", the picture icon on the left.
   practice-0:
-    ja: 背景の一覧で Night を選ぼう。右上に黄色い星があるかな？
-    en: Choose Night in the list of backdrops. Is there a yellow star at the top right?
+    ja: 背景の一覧で Night を選んでください。右上に黄色い星はありますか？
+    en: Please choose Night in the list of backdrops. Is there a yellow star at the top right?
     figure:
       alt:
         ja: 背景の一覧で Night が選ばれ、赤い枠で囲まれている。右の絵は夜空で、右上に黄色い星がある。
@@ -60,8 +60,8 @@ lines:
         ja: 「背景画像」で Night を選んだ画面：右上に黄色い星
         en: 'Night selected in "Backdrops": a yellow star at the top right'
   practice-1:
-    ja: あった！　「選択」の矢印で星をクリックして、「塗りつぶし」で好きな色を選ぶね。
-    en: There it is! I'll click the star with the Select arrow, then pick the color I like with "Fill".
+    ja: あった！　「選択」の矢印で星をクリックして、「塗りつぶし」で好きな色にするね。いちごミルク色！
+    en: There it is! I click the star with the Select arrow, then pick the color I like with "Fill". Strawberry milk!
     figure:
       alt:
         ja: 「塗りつぶし」の色がピンクになり、赤い枠で囲まれている。右の絵の星もピンクに変わっている。
@@ -70,8 +70,8 @@ lines:
         ja: 星をクリックし、「塗りつぶし」で色を変えた後
         en: After clicking the star and changing the color with "Fill"
   practice-2:
-    ja: 名前は Night のままにしよう。Day と Night を交互に選んで、夜だけ星が見えるか確かめてね。
-    en: Keep the name Night. Choose Day and Night in turn, and check that you only see the star at night.
+    ja: かわいい色ですね。名前は Night のままにしておいてください。Day と Night を交互に選んで、夜だけ星が見えるか確かめましょう。
+    en: What a lovely color. Please keep the name Night. Choose Day and Night in turn, and check that you only see the star at night.
     figure:
       alt:
         ja: 上は Day を選んだ画面で、昼の空に太陽がある。下は Night を選んだ画面で、夜空にピンクの星がある。
@@ -80,11 +80,11 @@ lines:
         ja: Day と Night を選び比べる：星があるのは夜だけ
         en: "Comparing Day and Night: only the night has a star"
   practice-3:
-    ja: できた！　「コード」に戻ると、まだ find は離れているね。次は夜まで再生したいな。
-    en: Done! Back in "Code", find is still on its own. Next, I want to play through to the night.
+    ja: できた！　「コード」に戻ったけど、find はまだ離れたまんまだね。次は夜まで再生したい！
+    en: Done! Back in "Code", find is still on its own. Next, I want to play through to the night!
   question:
     ja: |-
-      星の色を変えるのはどこ？
+      星の色を変えるのは、どこでしょうか？
       A　ステージの背景 Night
       B　プラのコスチューム PuraIdle
     en: |-
@@ -92,17 +92,17 @@ lines:
       A: The Stage's backdrop, Night
       B: Pura's costume, PuraIdle
   explanation:
-    ja: A。星は夜空と同じ絵に入っているよ。
-    en: A. The star is in the same picture as the night sky.
+    ja: 答えはAです。星は夜空と同じ絵に入っています。この絵はSVGといって、形を一つずつ文字で記録していて……あ、だから星だけ選べるんです。
+    en: The answer is A. The star is in the same picture as the night sky. The picture is an SVG, which records each shape as text, and... ah, that is why you can select just the star.
   caution-0:
-    ja: 絵全体を選んだら、一度余白をクリックして、星の真ん中を選び直そう。
-    en: If you selected the whole picture, click an empty spot once, then click the middle of the star again.
+    ja: 絵全体を選んでしまっても大丈夫です。一度余白をクリックしてから、星の真ん中を選び直してください。
+    en: It is fine if you selected the whole picture. Please click an empty spot once, then click the middle of the star again.
   caution-1:
-    ja: 色を変えすぎたら「元に戻す」でやり直せるね。
-    en: If I change the colors too much, I can start over with Undo.
+    ja: 変な色になっちゃっても、「元に戻す」でやり直せるんだね。よかった、食べ物だとこうはいかない。
+    en: If I end up with a weird color, I can go back with Undo. Phew. You can't do that with food.
   takeaway:
-    ja: 背景はステージ、立ち姿は登場人物。それぞれに名前があるんだ。
-    en: Backdrops belong to the Stage, and the standing picture belongs to the actor. Each one has its own name.
+    ja: 背景はステージに、プラの絵は登場人物のとこに。どっちも名前があるから、迷子にならないね。
+    en: Backdrops are with the Stage, and Pura's picture is with the actor. They all have names, so nobody gets lost.
 figures:
   figures/assets.svg:
     - ja: 名前が同じ絵が出てくる

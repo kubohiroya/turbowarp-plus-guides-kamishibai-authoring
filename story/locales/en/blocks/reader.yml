@@ -27,13 +27,13 @@ strings:
     en: Compare a line that waits for a click with a line that goes on after some time.
 lines:
   motivation-1:
-    ja: ヒントを読み終わる前に次の場面になっちゃった。ゆっくり読みたいな。
-    en: The next scene came before I'd finished reading the hint. I want to read slowly.
+    ja: ヒントを読み終わる前に、次の場面になっちゃった。もぐもぐしてる間に、お皿を下げられた気分。
+    en: The next scene came before I'd finished reading the hint. It's like someone taking my plate while I'm still chewing.
   motivation-2:
-    ja: 大事な一言でいったん止めよう。読む人が進めていいよと合図するまで、プラが待ってくれるよ。
-    en: Let's stop for a moment at an important line. Pura waits until the reader gives the signal to go on.
+    ja: それは悲しいですね。大事な一言でいったん止めましょう。読む人が進めてよいと合図するまで、わたしが待っていますよ。
+    en: How sad. Let us stop for a moment at an important line. I will wait until the reader gives the signal to go on.
   feature-1:
-    ja: 一つ目のセリフの text は見せる言葉。waitFor は何を待つか、advance は次へ進む合図だよ。
+    ja: 一つ目のセリフの text は見せる言葉です。waitFor は何を待つか、advance は次へ進む合図を表します。
     en:
       - "In the first line, text is the words to show. "
       - span:
@@ -48,12 +48,12 @@ lines:
         ja: 読むまで待つセリフ（赤い枠）
         en: The line that waits until it is read (red outline)
   feature-2:
-    ja: ふきだしに小さな三角が見えたら、クリックしていいの？
-    en: When I see a small triangle in the speech bubble, can I click?
+    ja: ふきだしに、ちっちゃい三角が出てる。これが見えたら、クリックしていいの？
+    en: There's a tiny triangle in the speech bubble. When I see it, can I click?
   feature-3:
-    ja: うん。実行画面の中を一度押そう。次のヒントは「2 秒言う」だから何もしなくても進むよ。
+    ja: はい。実行画面の中を一度押してください。次のヒントは「2 秒言う」なので、何もしなくても進むんです。
     en:
-      - 'Yes. Click once inside the run view. The next hint is said for "seconds 2", so it '
+      - 'Yes. Please click once inside the run view. The next hint is said for "seconds 2", so it '
       - span:
           text: goes on by itself
           style: keyword
@@ -66,11 +66,11 @@ lines:
         ja: 読む人を待つ？　時間で進む？
         en: Wait for the reader, or go on with time?
   practice-1:
-    ja: 練習作品では、ステージのここに注目してね。練習作品を始め、「読めたら進もう」が出ても5秒間は何も押さずに待とう。
-    en: In the practice project, look at the stage, here. Start the practice project. When "Go on when you're ready" appears, wait 5 seconds without clicking anything.
+    ja: 練習作品では、ステージのここに注目してください。練習作品を始め、「読めたら進もう」が出ても、5秒間は何も押さずに待ちましょう。
+    en: In the practice project, please look at the stage, here. Start the practice project. When "Go on when you're ready" appears, wait 5 seconds without clicking anything.
   practice-2:
-    ja: まだ昼だよ。今度は実行画面の空のところを一度クリックしてみるね。
-    en: It's still day. Now I'll click once on an empty spot in the run view.
+    ja: まだ昼のまんま。ほんとに待っててくれてる！ じゃあ、実行画面の空のとこを一回クリックするね。
+    en: It's still day. It's really waiting for me! Now I click once on an empty spot in the run view.
     figure:
       alt:
         ja: 昼の背景でプラが「読めたら進もう」と言い、ふきだしに次へ進む印が出ている。
@@ -79,8 +79,8 @@ lines:
         ja: 待っている間：ふきだしの右下に小さな三角
         en: "While it waits: a small triangle at the bottom right of the bubble"
   practice-3:
-    ja: 5秒たっても言葉が残っていたら、実行画面の空を1回だけクリックして手を離そう。「夜空を見てね」が出て、約2秒で夜になったら止めよう。
-    en: If the words are still there after 5 seconds, click the sky in the run view just once, and let go. "Look at the night sky" appears, and about 2 seconds later it's night. Then stop it.
+    ja: 5秒たっても言葉が残っていたら、実行画面の空を1回だけクリックして手を離してください。「夜空を見てね」が出て、約2秒で夜になったら止めましょう。
+    en: If the words are still there after 5 seconds, please click the sky in the run view just once, and let go. "Look at the night sky" appears, and about 2 seconds later it is night. Then stop it.
     figure:
       alt:
         ja: 上でプラが「夜空を見てね」、下は夜の背景で「星を見つけた！」と言っている。
@@ -89,8 +89,8 @@ lines:
         ja: 空を1回クリックした後
         en: After one click on the sky
   practice-4:
-    ja: 最初の「が言う 指定」に単元ページの「待って読むセリフ」を入れ、その下の「2 秒言う」を 5 秒にしよう。
-    en: Put "A line that waits" from the unit's page into the first "say spec", and change the 2 seconds in the block below it to 5.
+    ja: 最初の「が言う 指定」に単元ページの「待って読むセリフ」を入れ、その下の「2 秒言う」を 5 秒にしてください。
+    en: Please put "A line that waits" from the unit's page into the first "say spec", and change the 2 seconds in the block below it to 5.
     figure:
       alt:
         ja: シーン greet。赤い枠は「が言う 指定」と、その下の「夜空を見てね」と2秒言うブロック。
@@ -99,8 +99,8 @@ lines:
         ja: 直す二つのセリフ（赤い枠）
         en: The two lines to change (red outlines)
   practice-5:
-    ja: もう一度始めて、新しい言葉で待つか確認しよう。空を1回クリックし、今度は5秒間ヒントを読めたら成功だよ。
-    en: Start again, and check that it waits with the new words. Click the sky once. It worked if you can read the hint for 5 seconds this time.
+    ja: もう一度始めて、新しい言葉で待つか確認してください。空を1回クリックし、今度は5秒間ヒントを読めたら成功です。
+    en: Please start again, and check that it waits with the new words. Click the sky once. It worked if you can read the hint for 5 seconds this time.
     figure:
       alt:
         ja: 昼の背景でプラが「準備ができたら空を押してね」と言い、ふきだしに次へ進む印が出ている。
@@ -109,17 +109,17 @@ lines:
         ja: 書き替えた後：新しい言葉で待つ
         en: "After the change: it waits with the new words"
   more-1:
-    ja: クリックしなくても次へ進んでしまう。どう直そう？
-    en: It goes on even without a click. How do you fix it?
+    ja: クリックしなくても次へ進んでしまうときは、どう直しますか？
+    en: If it goes on even without a click, how do you fix it?
   more-2:
-    ja: 最初の白い欄に waitFor と advance が残っているか調べるよ。秒数の方だけ直していたかも。
-    en: I check that waitFor and advance are still in the first white slot. Maybe I only changed the one with the seconds.
+    ja: 最初の白い欄に、waitFor と advance が残ってるか見る。……あ、秒数のほうだけ直してたかも。
+    en: I check that waitFor and advance are still in the first white slot. ...Oh, maybe I only changed the one with the seconds.
   more-3:
-    ja: 逆に止まったままなら、編集する場所から実行画面へ移って、背景を一度押そう。
-    en: If it stays stopped instead, move from the editing area to the run view, and click the backdrop once.
+    ja: よく気づきました。逆に止まったままなら、編集する場所から実行画面へ移って、背景を一度押してみてください。
+    en: You noticed it well. If it stays stopped instead, please move from the editing area to the run view, and click the backdrop once.
   more-4:
-    ja: 読む速さを選べると、長いヒントも安心だね。
-    en: If readers can choose their own speed, long hints are fine too.
+    ja: 読む速さを自分で選べるなら、長いヒントでも平気だね。最後のひと口までゆっくりできる！
+    en: If you choose your own speed, even long hints are fine. You can take your time to the last bite!
 figures:
   figures/reader.svg:
     - ja: 読む人を待つ？　時間で進む？

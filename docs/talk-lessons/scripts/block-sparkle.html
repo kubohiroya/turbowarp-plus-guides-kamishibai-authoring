@@ -31,12 +31,12 @@
 <div class="action" id="motivation-1"><a class="say" href="../../blocks/sparkle.html#block-sparkle--motivation-1">会話で読む</a><span class="ln" id="L31">31</span>    - Moko.say:
 <span class="ln" id="L32">32</span>        styles: [moko]
 <span class="ln" id="L33">33</span>        anchor: motivation-1
-<span class="ln" id="L34">34</span>        text: &quot;右上の星の横に、もう一つ星を出したいな。ゆっくり光らせたい！&quot;
+<span class="ln" id="L34">34</span>        text: &quot;右上の星の横に、もう一つ星がほしい。ふわーっと、ゆっくり光るやつ！&quot;
 <span class="ln" id="L35">35</span>        waitFor: advance
 </div><div class="action" id="motivation-2"><a class="say" href="../../blocks/sparkle.html#block-sparkle--motivation-2">会話で読む</a><span class="ln" id="L36">36</span>    - Pura.say:
 <span class="ln" id="L37">37</span>        styles: [pura]
 <span class="ln" id="L38">38</span>        anchor: motivation-2
-<span class="ln" id="L39">39</span>        text: &quot;練習作品には左上に Star という絵を用意したよ。背景に描いてある右の星と比べてみよう。&quot;
+<span class="ln" id="L39">39</span>        text: &quot;きれいでしょうね。練習作品には、左上に Star という絵を用意しました。背景に描いてある右の星と比べてみてください。&quot;
 <span class="ln" id="L40">40</span>        waitFor: advance
 </div><span class="ln" id="L41">41</span>    - goto: feature
 <span class="ln" id="L42">42</span><span id="scene-feature"></span>  feature:
@@ -49,13 +49,13 @@
 <span class="ln" id="L49">49</span>        styles: [pura]
 <span class="ln" id="L50">50</span>        anchor: feature-1
 <span class="ln" id="L51">51</span>        text:
-<span class="ln" id="L52">52</span>          - { span: { text: &quot;透明度&quot;, style: keyword } }
-<span class="ln" id="L53">53</span>          - &quot;は、どれだけ透けるかを表す数だよ。0 ならはっきり、100 なら見えなくなるよ。&quot;
+<span class="ln" id="L52">52</span>          - span: {text: &quot;透明度&quot;, style: keyword}
+<span class="ln" id="L53">53</span>          - &quot;は、どれだけ透けるかを表す数です。0 ならはっきり、100 なら見えなくなります。透ける絵は後ろの色と混ぜて計算していて……はい、次へ。&quot;
 <span class="ln" id="L54">54</span>        waitFor: advance
 </div><div class="action" id="feature-2"><a class="say" href="../../blocks/sparkle.html#block-sparkle--feature-2">会話で読む</a><span class="ln" id="L55">55</span>    - Moko.say:
 <span class="ln" id="L56">56</span>        styles: [moko]
 <span class="ln" id="L57">57</span>        anchor: feature-2
-<span class="ln" id="L58">58</span>        text: &quot;一つ目の命令で 90 まで薄くして、二つ目で 0 に戻すんだね。&quot;
+<span class="ln" id="L58">58</span>        text: &quot;一つ目の命令で 90 まで薄くして、二つ目で 0 に戻す。消えちゃう一歩手前だ。&quot;
 <span class="ln" id="L59">59</span>        figure:
 <span class="ln" id="L60">60</span>          asset: blocks_sparkle_animate
 <span class="ln" id="L61">61</span>          alt: &quot;シーン find。「3 回くりかえす」の口の中に、Star の透明度を 90 にする指定と 0 に戻す指定が並び、どちらも赤い枠で囲まれている。&quot;
@@ -66,8 +66,8 @@
 <span class="ln" id="L66">66</span>        anchor: feature-3
 <span class="ln" id="L67">67</span>        text:
 <span class="ln" id="L68">68</span>          - &quot;この二つで&quot;
-<span class="ln" id="L69">69</span>          - { span: { text: &quot;点滅が一回&quot;, style: keyword } }
-<span class="ln" id="L70">70</span>          - &quot;。seconds は変わるまでの秒数で、今は片道 0.6 秒だよ。&quot;
+<span class="ln" id="L69">69</span>          - span: {text: &quot;点滅が一回&quot;, style: keyword}
+<span class="ln" id="L70">70</span>          - &quot;です。seconds は変わるまでの秒数で、今は片道 0.6 秒ですよ。&quot;
 <span class="ln" id="L71">71</span>        figure:
 <span class="ln" id="L72">72</span>          asset: figure_sparkle
 <span class="ln" id="L73">73</span>          alt: &quot;透明度0の星が90まで薄くなり、また0に戻る。これで点滅1回。&quot;
@@ -84,7 +84,7 @@
 <span class="ln" id="L84">84</span>        styles: [pura]
 <span class="ln" id="L85">85</span>        anchor: practice-1
 <span class="ln" id="L86">86</span>        point: editor.stage
-<span class="ln" id="L87">87</span>        text: &quot;練習作品では、ステージのここに注目してね。練習作品を再生し、左の星が薄くなって戻るたびに一回と数えよう。右の星は変わらないよ。&quot;
+<span class="ln" id="L87">87</span>        text: &quot;練習作品では、ステージのここに注目してください。練習作品を再生し、左の星が薄くなって戻るたびに一回と数えましょう。右の星は変わりません。&quot;
 <span class="ln" id="L88">88</span>        figure:
 <span class="ln" id="L89">89</span>          asset: result_sparkle_practice_1
 <span class="ln" id="L90">90</span>          alt: &quot;上は左右の星がどちらもはっきり見える画面、下は左の星だけが薄くなった画面。&quot;
@@ -93,7 +93,7 @@
 </div><div class="action" id="practice-2"><a class="say" href="../../blocks/sparkle.html#block-sparkle--practice-2">会話で読む</a><span class="ln" id="L93">93</span>    - Pura.say:
 <span class="ln" id="L94">94</span>        styles: [pura]
 <span class="ln" id="L95">95</span>        anchor: practice-2
-<span class="ln" id="L96">96</span>        text: &quot;止めて、茶色の「3 回くりかえす」を 2 回に直そう。最初から再生して回数だけを確認してね。&quot;
+<span class="ln" id="L96">96</span>        text: &quot;止めて、茶色の「3 回くりかえす」を 2 回に直してください。最初から再生して、回数だけを確認しましょう。&quot;
 <span class="ln" id="L97">97</span>        figure:
 <span class="ln" id="L98">98</span>          asset: blocks_sparkle_repeat
 <span class="ln" id="L99">99</span>          alt: &quot;シーン find。赤い枠は「3 回くりかえす」。&quot;
@@ -102,7 +102,7 @@
 </div><div class="action" id="practice-3"><a class="say" href="../../blocks/sparkle.html#block-sparkle--practice-3">会話で読む</a><span class="ln" id="L102">102</span>    - Moko.say:
 <span class="ln" id="L103">103</span>        styles: [moko]
 <span class="ln" id="L104">104</span>        anchor: practice-3
-<span class="ln" id="L105">105</span>        text: &quot;2回になったよ。今度はもっとゆっくり光らせたいな。&quot;
+<span class="ln" id="L105">105</span>        text: &quot;2回になったよ。でも、せかせかしてるなあ。もっとゆーっくり光ってほしい。&quot;
 <span class="ln" id="L106">106</span>        figure:
 <span class="ln" id="L107">107</span>          asset: result_sparkle_practice_3
 <span class="ln" id="L108">108</span>          alt: &quot;「回くりかえす」の数が 2 になり、赤い枠で囲まれている。&quot;
@@ -111,7 +111,7 @@
 </div><div class="action" id="practice-4"><a class="say" href="../../blocks/sparkle.html#block-sparkle--practice-4">会話で読む</a><span class="ln" id="L111">111</span>    - Pura.say:
 <span class="ln" id="L112">112</span>        styles: [pura]
 <span class="ln" id="L113">113</span>        anchor: practice-4
-<span class="ln" id="L114">114</span>        text: &quot;止めて、枠の上の Star の指定欄に「薄くする」、下の Star の指定欄に「元に戻す」の例を入れよう。&quot;
+<span class="ln" id="L114">114</span>        text: &quot;止めて、枠の上の Star の指定欄に「薄くする」、下の Star の指定欄に「元に戻す」の例を入れてください。&quot;
 <span class="ln" id="L115">115</span>        figure:
 <span class="ln" id="L116">116</span>          asset: blocks_sparkle_animate
 <span class="ln" id="L117">117</span>          alt: &quot;シーン find。「3 回くりかえす」の口の中に、Star の透明度を 90 にする指定と 0 に戻す指定が並び、どちらも赤い枠で囲まれている。&quot;
@@ -120,7 +120,7 @@
 </div><div class="action" id="practice-5"><a class="say" href="../../blocks/sparkle.html#block-sparkle--practice-5">会話で読む</a><span class="ln" id="L120">120</span>    - Pura.say:
 <span class="ln" id="L121">121</span>        styles: [pura]
 <span class="ln" id="L122">122</span>        anchor: practice-5
-<span class="ln" id="L123">123</span>        text: &quot;再生し、1秒で薄く、1秒で元に戻る動きが2回続くか見よう。最後には左の星もはっきり見えるよ。&quot;
+<span class="ln" id="L123">123</span>        text: &quot;再生し、1秒で薄く、1秒で元に戻る動きが2回続くか見ましょう。最後には左の星もはっきり見えますよ。&quot;
 <span class="ln" id="L124">124</span>        figure:
 <span class="ln" id="L125">125</span>          asset: result_sparkle_practice_5
 <span class="ln" id="L126">126</span>          alt: &quot;「アニメーションさせる」の二つのブロックが赤い枠で囲まれている。上の欄は transparency が 90、下は 0 で始まる。&quot;
@@ -136,23 +136,23 @@
 <div class="action" id="more-1"><a class="say" href="../../blocks/sparkle.html#block-sparkle--more-1">会話で読む</a><span class="ln" id="L136">136</span>    - Pura.say:
 <span class="ln" id="L137">137</span>        styles: [pura]
 <span class="ln" id="L138">138</span>        anchor: more-1
-<span class="ln" id="L139">139</span>        text: &quot;最後に左の星が消えたまま。何が足りないのかな？&quot;
+<span class="ln" id="L139">139</span>        text: &quot;最後に左の星が消えたままになりました。何が足りないのでしょうか？&quot;
 <span class="ln" id="L140">140</span>        waitFor: advance
 </div><div class="action" id="more-2"><a class="say" href="../../blocks/sparkle.html#block-sparkle--more-2">会話で読む</a><span class="ln" id="L141">141</span>    - Moko.say:
 <span class="ln" id="L142">142</span>        styles: [moko]
 <span class="ln" id="L143">143</span>        anchor: more-2
-<span class="ln" id="L144">144</span>        text: &quot;下の指定の transparency が 0 か確かめよう。上と同じ 90 を貼ったのかもしれない。&quot;
+<span class="ln" id="L144">144</span>        text: &quot;下の指定の transparency、ちゃんと 0 かな？ 上と同じ 90 を貼っちゃったのかも。&quot;
 <span class="ln" id="L145">145</span>        waitFor: advance
 </div><div class="action" id="more-3"><a class="say" href="../../blocks/sparkle.html#block-sparkle--more-3">会話で読む</a><span class="ln" id="L146">146</span>    - Pura.say:
 <span class="ln" id="L147">147</span>        styles: [pura]
 <span class="ln" id="L148">148</span>        anchor: more-3
-<span class="ln" id="L149">149</span>        text: &quot;右の星が変わらないのは正しいよ。動かしているのは左の Star だよ。&quot;
+<span class="ln" id="L149">149</span>        text: &quot;よい見方です。念のため、右の星が変わらないのは正しい動きですよ。動かしているのは左の Star です。&quot;
 <span class="ln" id="L150">150</span>        waitFor: advance
 </div><span class="ln" id="L151">151</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="more-4"><a class="say" href="../../blocks/sparkle.html#block-sparkle--more-4">会話で読む</a><span class="ln" id="L152">152</span>    - Moko.say:
 <span class="ln" id="L153">153</span>        styles: [moko]
 <span class="ln" id="L154">154</span>        anchor: more-4
-<span class="ln" id="L155">155</span>        text: &quot;時間を変えるだけで、星が呼吸しているみたいになったよ！&quot;
+<span class="ln" id="L155">155</span>        text: &quot;時間を変えただけで、星が呼吸してるみたい！ すうー、はあー。……眠くなってきた。&quot;
 <span class="ln" id="L156">156</span>        waitFor: advance
 </div><span class="ln" id="L157">157</span>bubbleStyles:
 <span class="ln" id="L158">158</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

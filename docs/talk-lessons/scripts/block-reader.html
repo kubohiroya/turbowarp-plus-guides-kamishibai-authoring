@@ -31,12 +31,12 @@
 <div class="action" id="motivation-1"><a class="say" href="../../blocks/reader.html#block-reader--motivation-1">会話で読む</a><span class="ln" id="L31">31</span>    - Moko.say:
 <span class="ln" id="L32">32</span>        styles: [moko]
 <span class="ln" id="L33">33</span>        anchor: motivation-1
-<span class="ln" id="L34">34</span>        text: &quot;ヒントを読み終わる前に次の場面になっちゃった。ゆっくり読みたいな。&quot;
+<span class="ln" id="L34">34</span>        text: &quot;ヒントを読み終わる前に、次の場面になっちゃった。もぐもぐしてる間に、お皿を下げられた気分。&quot;
 <span class="ln" id="L35">35</span>        waitFor: advance
 </div><div class="action" id="motivation-2"><a class="say" href="../../blocks/reader.html#block-reader--motivation-2">会話で読む</a><span class="ln" id="L36">36</span>    - Pura.say:
 <span class="ln" id="L37">37</span>        styles: [pura]
 <span class="ln" id="L38">38</span>        anchor: motivation-2
-<span class="ln" id="L39">39</span>        text: &quot;大事な一言でいったん止めよう。読む人が進めていいよと合図するまで、プラが待ってくれるよ。&quot;
+<span class="ln" id="L39">39</span>        text: &quot;それは悲しいですね。大事な一言でいったん止めましょう。読む人が進めてよいと合図するまで、わたしが待っていますよ。&quot;
 <span class="ln" id="L40">40</span>        waitFor: advance
 </div><span class="ln" id="L41">41</span>    - goto: feature
 <span class="ln" id="L42">42</span><span id="scene-feature"></span>  feature:
@@ -49,9 +49,9 @@
 <span class="ln" id="L49">49</span>        styles: [pura]
 <span class="ln" id="L50">50</span>        anchor: feature-1
 <span class="ln" id="L51">51</span>        text:
-<span class="ln" id="L52">52</span>          - &quot;一つ目のセリフの text は見せる言葉。&quot;
-<span class="ln" id="L53">53</span>          - { span: { text: &quot;waitFor&quot;, style: keyword } }
-<span class="ln" id="L54">54</span>          - &quot; は何を待つか、advance は次へ進む合図だよ。&quot;
+<span class="ln" id="L52">52</span>          - &quot;一つ目のセリフの text は見せる言葉です。&quot;
+<span class="ln" id="L53">53</span>          - span: {text: &quot;waitFor&quot;, style: keyword}
+<span class="ln" id="L54">54</span>          - &quot; は何を待つか、advance は次へ進む合図を表します。&quot;
 <span class="ln" id="L55">55</span>        figure:
 <span class="ln" id="L56">56</span>          asset: blocks_reader_say
 <span class="ln" id="L57">57</span>          alt: &quot;シーン greet。赤い枠の「が言う 指定」に text が「読めたら進もう」、waitFor が advance と入っている。その下に「夜空を見てね」と2秒言うブロックがある。&quot;
@@ -60,15 +60,15 @@
 </div><div class="action" id="feature-2"><a class="say" href="../../blocks/reader.html#block-reader--feature-2">会話で読む</a><span class="ln" id="L60">60</span>    - Moko.say:
 <span class="ln" id="L61">61</span>        styles: [moko]
 <span class="ln" id="L62">62</span>        anchor: feature-2
-<span class="ln" id="L63">63</span>        text: &quot;ふきだしに小さな三角が見えたら、クリックしていいの？&quot;
+<span class="ln" id="L63">63</span>        text: &quot;ふきだしに、ちっちゃい三角が出てる。これが見えたら、クリックしていいの？&quot;
 <span class="ln" id="L64">64</span>        waitFor: advance
 </div><div class="action" id="feature-3"><a class="say" href="../../blocks/reader.html#block-reader--feature-3">会話で読む</a><span class="ln" id="L65">65</span>    - Pura.say:
 <span class="ln" id="L66">66</span>        styles: [pura]
 <span class="ln" id="L67">67</span>        anchor: feature-3
 <span class="ln" id="L68">68</span>        text:
-<span class="ln" id="L69">69</span>          - &quot;うん。実行画面の中を一度押そう。次のヒントは「2 秒言う」だから&quot;
-<span class="ln" id="L70">70</span>          - { span: { text: &quot;何もしなくても進む&quot;, style: keyword } }
-<span class="ln" id="L71">71</span>          - &quot;よ。&quot;
+<span class="ln" id="L69">69</span>          - &quot;はい。実行画面の中を一度押してください。次のヒントは「2 秒言う」なので、&quot;
+<span class="ln" id="L70">70</span>          - span: {text: &quot;何もしなくても進む&quot;, style: keyword}
+<span class="ln" id="L71">71</span>          - &quot;んです。&quot;
 <span class="ln" id="L72">72</span>        figure:
 <span class="ln" id="L73">73</span>          asset: figure_reader
 <span class="ln" id="L74">74</span>          alt: &quot;左は三角の印が出てクリックで進み、右は2秒たつと自動で進む。&quot;
@@ -85,12 +85,12 @@
 <span class="ln" id="L85">85</span>        styles: [pura]
 <span class="ln" id="L86">86</span>        anchor: practice-1
 <span class="ln" id="L87">87</span>        point: editor.stage
-<span class="ln" id="L88">88</span>        text: &quot;練習作品では、ステージのここに注目してね。練習作品を始め、「読めたら進もう」が出ても5秒間は何も押さずに待とう。&quot;
+<span class="ln" id="L88">88</span>        text: &quot;練習作品では、ステージのここに注目してください。練習作品を始め、「読めたら進もう」が出ても、5秒間は何も押さずに待ちましょう。&quot;
 <span class="ln" id="L89">89</span>        waitFor: advance
 </div><div class="action" id="practice-2"><a class="say" href="../../blocks/reader.html#block-reader--practice-2">会話で読む</a><span class="ln" id="L90">90</span>    - Moko.say:
 <span class="ln" id="L91">91</span>        styles: [moko]
 <span class="ln" id="L92">92</span>        anchor: practice-2
-<span class="ln" id="L93">93</span>        text: &quot;まだ昼だよ。今度は実行画面の空のところを一度クリックしてみるね。&quot;
+<span class="ln" id="L93">93</span>        text: &quot;まだ昼のまんま。ほんとに待っててくれてる！ じゃあ、実行画面の空のとこを一回クリックするね。&quot;
 <span class="ln" id="L94">94</span>        figure:
 <span class="ln" id="L95">95</span>          asset: result_reader_practice_2
 <span class="ln" id="L96">96</span>          alt: &quot;昼の背景でプラが「読めたら進もう」と言い、ふきだしに次へ進む印が出ている。&quot;
@@ -99,7 +99,7 @@
 </div><div class="action" id="practice-3"><a class="say" href="../../blocks/reader.html#block-reader--practice-3">会話で読む</a><span class="ln" id="L99">99</span>    - Pura.say:
 <span class="ln" id="L100">100</span>        styles: [pura]
 <span class="ln" id="L101">101</span>        anchor: practice-3
-<span class="ln" id="L102">102</span>        text: &quot;5秒たっても言葉が残っていたら、実行画面の空を1回だけクリックして手を離そう。「夜空を見てね」が出て、約2秒で夜になったら止めよう。&quot;
+<span class="ln" id="L102">102</span>        text: &quot;5秒たっても言葉が残っていたら、実行画面の空を1回だけクリックして手を離してください。「夜空を見てね」が出て、約2秒で夜になったら止めましょう。&quot;
 <span class="ln" id="L103">103</span>        figure:
 <span class="ln" id="L104">104</span>          asset: result_reader_practice_3
 <span class="ln" id="L105">105</span>          alt: &quot;上でプラが「夜空を見てね」、下は夜の背景で「星を見つけた！」と言っている。&quot;
@@ -108,7 +108,7 @@
 </div><div class="action" id="practice-4"><a class="say" href="../../blocks/reader.html#block-reader--practice-4">会話で読む</a><span class="ln" id="L108">108</span>    - Pura.say:
 <span class="ln" id="L109">109</span>        styles: [pura]
 <span class="ln" id="L110">110</span>        anchor: practice-4
-<span class="ln" id="L111">111</span>        text: &quot;最初の「が言う 指定」に単元ページの「待って読むセリフ」を入れ、その下の「2 秒言う」を 5 秒にしよう。&quot;
+<span class="ln" id="L111">111</span>        text: &quot;最初の「が言う 指定」に単元ページの「待って読むセリフ」を入れ、その下の「2 秒言う」を 5 秒にしてください。&quot;
 <span class="ln" id="L112">112</span>        figure:
 <span class="ln" id="L113">113</span>          asset: blocks_reader_edit
 <span class="ln" id="L114">114</span>          alt: &quot;シーン greet。赤い枠は「が言う 指定」と、その下の「夜空を見てね」と2秒言うブロック。&quot;
@@ -117,7 +117,7 @@
 </div><div class="action" id="practice-5"><a class="say" href="../../blocks/reader.html#block-reader--practice-5">会話で読む</a><span class="ln" id="L117">117</span>    - Pura.say:
 <span class="ln" id="L118">118</span>        styles: [pura]
 <span class="ln" id="L119">119</span>        anchor: practice-5
-<span class="ln" id="L120">120</span>        text: &quot;もう一度始めて、新しい言葉で待つか確認しよう。空を1回クリックし、今度は5秒間ヒントを読めたら成功だよ。&quot;
+<span class="ln" id="L120">120</span>        text: &quot;もう一度始めて、新しい言葉で待つか確認してください。空を1回クリックし、今度は5秒間ヒントを読めたら成功です。&quot;
 <span class="ln" id="L121">121</span>        figure:
 <span class="ln" id="L122">122</span>          asset: result_reader_practice_5
 <span class="ln" id="L123">123</span>          alt: &quot;昼の背景でプラが「準備ができたら空を押してね」と言い、ふきだしに次へ進む印が出ている。&quot;
@@ -133,23 +133,23 @@
 <div class="action" id="more-1"><a class="say" href="../../blocks/reader.html#block-reader--more-1">会話で読む</a><span class="ln" id="L133">133</span>    - Pura.say:
 <span class="ln" id="L134">134</span>        styles: [pura]
 <span class="ln" id="L135">135</span>        anchor: more-1
-<span class="ln" id="L136">136</span>        text: &quot;クリックしなくても次へ進んでしまう。どう直そう？&quot;
+<span class="ln" id="L136">136</span>        text: &quot;クリックしなくても次へ進んでしまうときは、どう直しますか？&quot;
 <span class="ln" id="L137">137</span>        waitFor: advance
 </div><div class="action" id="more-2"><a class="say" href="../../blocks/reader.html#block-reader--more-2">会話で読む</a><span class="ln" id="L138">138</span>    - Moko.say:
 <span class="ln" id="L139">139</span>        styles: [moko]
 <span class="ln" id="L140">140</span>        anchor: more-2
-<span class="ln" id="L141">141</span>        text: &quot;最初の白い欄に waitFor と advance が残っているか調べるよ。秒数の方だけ直していたかも。&quot;
+<span class="ln" id="L141">141</span>        text: &quot;最初の白い欄に、waitFor と advance が残ってるか見る。……あ、秒数のほうだけ直してたかも。&quot;
 <span class="ln" id="L142">142</span>        waitFor: advance
 </div><div class="action" id="more-3"><a class="say" href="../../blocks/reader.html#block-reader--more-3">会話で読む</a><span class="ln" id="L143">143</span>    - Pura.say:
 <span class="ln" id="L144">144</span>        styles: [pura]
 <span class="ln" id="L145">145</span>        anchor: more-3
-<span class="ln" id="L146">146</span>        text: &quot;逆に止まったままなら、編集する場所から実行画面へ移って、背景を一度押そう。&quot;
+<span class="ln" id="L146">146</span>        text: &quot;よく気づきました。逆に止まったままなら、編集する場所から実行画面へ移って、背景を一度押してみてください。&quot;
 <span class="ln" id="L147">147</span>        waitFor: advance
 </div><span class="ln" id="L148">148</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="more-4"><a class="say" href="../../blocks/reader.html#block-reader--more-4">会話で読む</a><span class="ln" id="L149">149</span>    - Moko.say:
 <span class="ln" id="L150">150</span>        styles: [moko]
 <span class="ln" id="L151">151</span>        anchor: more-4
-<span class="ln" id="L152">152</span>        text: &quot;読む速さを選べると、長いヒントも安心だね。&quot;
+<span class="ln" id="L152">152</span>        text: &quot;読む速さを自分で選べるなら、長いヒントでも平気だね。最後のひと口までゆっくりできる！&quot;
 <span class="ln" id="L153">153</span>        waitFor: advance
 </div><span class="ln" id="L154">154</span>bubbleStyles:
 <span class="ln" id="L155">155</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

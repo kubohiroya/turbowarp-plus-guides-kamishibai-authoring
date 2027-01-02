@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "星の場所は言葉で伝えられたよ。エディターの検索欄も指させる？ 指さし棒、どこかにないかな。",
+          "text": "星の場所は言葉で伝えられたよ。エディターの検索欄も、ビシッと指させない？ 言葉で説明するの、めんどくさいもん。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "できるよ。案内する場所と、次に進む合図を見てみよう。",
+          "text": "できますよ。案内する場所と、次に進む合図を、一緒に見てみましょう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "星の紙芝居にも何か足すの？",
+          "text": "じゃあ、星の紙芝居にも何か足すの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "発展編です。検索の見本で、案内がどの操作を待つか読み取ります。星の紙芝居はそのまま残します。",
+          "text": "いいえ、これは発展編です。検索の見本で、案内がどの操作を待つかを読み取ります。星の紙芝居はそのまま残しておきましょう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -95,7 +95,7 @@
         {
           "id": "feature-0",
           "actor": "moko",
-          "text": "ここで使うのはどんな仕組み？",
+          "text": "指さすのって、どんな仕組み？ 中に誰かいるの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -110,7 +110,7 @@
         {
           "id": "feature-1",
           "actor": "pura",
-          "text": "Editor Guide だよ。案内したい場所に名前を付けて呼び出せるんだ。",
+          "text": "誰もいませんよ。Editor Guide という機能です。案内したい場所に名前を付けて呼び出せるんです。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -125,7 +125,7 @@
         {
           "id": "feature-2",
           "actor": "pura",
-          "text": "例えば project.search は検索欄を指すよ。そこをクリックするまでお話を待たせられるよ。",
+          "text": "例えば project.search は検索欄を指します。ちなみに、そこをクリックするまでお話を待たせることもできますよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -140,7 +140,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "実際に案内が出るところを見たいな。",
+          "text": "待っててくれるんだ。ほんとに案内が出るとこ、見てみたい！",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -161,7 +161,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "講座の資料はここから確認できるよ。星の紙芝居を作っている練習作品は閉じずに、講座のページから「検索の見本」を開こう。読むだけでいいよ。",
+          "text": "講座の資料はここから確認できます。星の紙芝居を作っている練習作品は閉じずに、講座のページから「検索の見本」を開いてください。読むだけで大丈夫です。",
           "point": "tutorial.references",
           "placement": {
             "pura": {
@@ -195,7 +195,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "星のスプライトで「a キーが押されたとき」を探そう。案内先と、待っている操作は何かな？",
+          "text": "星のスプライトで「a キーが押されたとき」を探してみてください。案内先と、待っている操作は何でしょうか？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -210,7 +210,7 @@
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "project.search は検索欄、click はクリックだね。操作の結果が変数「案内結果」に入るよ。",
+          "text": "project.search が検索欄で、click がクリックだ。で、どうなったかは変数「案内結果」に入るんだね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -225,7 +225,7 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "実際に試すなら、見本の「コピーを作って編集」を押そう。コピーで a のかたまりをクリックすると、検索欄に案内が出るよ。",
+          "text": "よく読めました。実際に試すなら、見本の「コピーを作って編集」を押してください。コピーで a のかたまりをクリックすると、検索欄に案内が出ますよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -240,7 +240,7 @@
         {
           "id": "practice-3",
           "actor": "moko",
-          "text": "検索欄を押すと案内が閉じるんだね。コピーを作らずに、見本を読んだだけでも次へ進めるよ。",
+          "text": "検索欄を押したら、案内が閉じた！ えっ、コピーを作らないで、読んだだけでも次へ進めるの？ 楽ちん。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -261,7 +261,7 @@
         {
           "id": "question",
           "actor": "pura",
-          "text": "案内が待っているのはどっち？\nA　検索欄のクリック\nB　正しい検索結果",
+          "text": "案内が待っているのは、どちらでしょうか？\nA　検索欄のクリック\nB　正しい検索結果",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -276,7 +276,7 @@
         {
           "id": "explanation",
           "actor": "pura",
-          "text": "A。検索欄をクリックしたら案内が閉じるよ。",
+          "text": "答えはAです。検索欄をクリックしたら、案内が閉じます。案内が見ているのはクリックという出来事だけで……はい、検索の中身までは見ていないんです。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -291,7 +291,7 @@
         {
           "id": "caution-0",
           "actor": "pura",
-          "text": "検索欄はコピーを開いた編集画面の上にあるよ。会話や閲覧専用の画面には出ないよ。",
+          "text": "念のため、検索欄はコピーを開いた編集画面の上にあります。会話や閲覧専用の画面には出ませんよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -306,7 +306,7 @@
         {
           "id": "caution-1",
           "actor": "moko",
-          "text": "クリックできても、探しているブロックが見つかったかは自分で確かめるんだね。",
+          "text": "クリックはできても、探してるブロックが見つかったかは教えてくれないのか。そこは自分で見なきゃ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -321,7 +321,7 @@
         {
           "id": "caution-2",
           "actor": "pura",
-          "text": "Guideを組み込む作品を配る場合は、対応するPlus Editorと案内先が使えることを確認する。",
+          "text": "Guideを組み込む作品を配る場合は、対応するPlus Editorと案内先が使えることを、先に確認してください。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -336,7 +336,7 @@
         {
           "id": "takeaway",
           "actor": "moko",
-          "text": "星の紙芝居を作ったタブに戻って、作品を保存しよう！",
+          "text": "よし、星の紙芝居のタブに戻って、作品を保存だ！ 消えたら泣いちゃう。",
           "placement": {
             "pura": {
               "target": "code.workspace",

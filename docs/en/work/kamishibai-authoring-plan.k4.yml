@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I've never made a kamishibai before. Can I do it?
+        text: I've never made a kamishibai before. Can I do it? No hard studying, please.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: Sure! You tell a story while showing pictures one at a time. What do you want to show at the end?
+        text: Of course you can! You tell a story while showing pictures one at a time. First of all, what would you like to show at the end?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: A star in the night sky! During the day, I want to give a hint about where to look.
+        text: A star in the night sky! And during the day, I want to give a hint about where to look.
         waitFor: advance
     - goto: feature
   feature:
@@ -110,24 +110,24 @@ scenes:
         styles:
           - pura
         anchor: capability
-        text: Make a picture story that gives a hint about a star by day and shows the answer at night. First, open the practice script.
+        text: How lovely. Let us make a picture story that gives a hint about a star by day and shows the answer at night. First, we will open the practice script.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: feature-0
-        text: So the story is split where the picture changes from day to night.
+        text: The picture changes from day to night. Is that where the story is split?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: feature-1
         text:
-          - Right. One part of the story is called a "
+          - That is right. One part of the story is called a "
           - span:
               text: scene
               style: keyword
-          - "\". Let's name the day scene "
+          - '". Let us name the day scene '
           - span:
               text: greet
               style: keyword
@@ -145,13 +145,13 @@ scenes:
         styles:
           - pura
         anchor: feature-2
-        text: Which picture do you show, and who says what? Put those in order and you have a script.
+        text: Which picture do you show, and who says what? When you put those in order, you have a script.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: By day, Pura says "Look at the top right". At night, "I found the star!". Where do I write that?
+        text: By day, Pura says "Look at the top right". At night, "I found the star!". It's all done in my head! Where do I write it?
         waitFor: advance
     - goto: practice
   practice:
@@ -187,13 +187,13 @@ scenes:
           - pura
         anchor: prepare
         point: panel.code
-        text: This is where "Code" is. Keep this conversation open. Before you open another project, save anything you're still working on.
+        text: This is where "Code" is. Please keep this conversation open. Before you open another project, please save anything you are still working on.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-0
-        text: "Look at the screen. There are two things: our conversation, and the practice project with its blocks. If you can't see the practice project, click \"Open the practice project\" on the course page."
+        text: 'Let us look at the screen. There are two things: our conversation, and the practice project with its blocks. If you cannot see the practice project, please click "Open the practice project" on the course page.'
         figure:
           asset: figure_kamishibai_authoring_screen
           alt: A computer screen. The large area is the practice project, where you move blocks. The narrow area at the side is the conversation with Pura and Moko.
@@ -203,13 +203,13 @@ scenes:
         styles:
           - moko
         anchor: practice-1
-        text: So this is my workspace. The next units use the same practice project, so I'll leave it open.
+        text: So this is my workspace. The next units use the same practice project, right? Opening it again is a pain, so I'll leave it open.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: trust
-        text: If you're asked about extensions, check the name and who made it. Turn it on only if you trust it.
+        text: If you are asked about extensions, please check the name and who made it. Turn it on only if you trust it.
         figure:
           asset: result_plan_trust
           alt: The "This project wants to run extensions" screen. The extension's name and creator are outlined in red. Below are the buttons "Do not run", "Review each extension" and "Enable all and run".
@@ -219,7 +219,7 @@ scenes:
         styles:
           - pura
         anchor: practice-2
-        text: Look at "Code" for the "Stage". The kamishibaiConfig script at the top is ready for you. Below it, if you can see the blue "set stage backdrop Day" inside the purple "scene greet", you're all set!
+        text: Please look at "Code" for the "Stage". The kamishibaiConfig script at the top is ready for you. Below it, if you can see the blue "set stage backdrop Day" inside the purple "scene greet", you are all set.
         figure:
           asset: result_plan_practice_2
           alt: The kamishibaiConfig script at the top, and the purple "scene greet" below it. The blue "set stage backdrop Day" inside is outlined in red.
@@ -229,7 +229,7 @@ scenes:
         styles:
           - moko
         anchor: practice-3
-        text: There are some loose blocks further down too. Next, I'll join them up so Pura can talk by day.
+        text: There are some loose blocks lying around further down too. Next, I'll join them up so Pura can talk by day!
         waitFor: advance
     - goto: more
   more:
@@ -265,47 +265,47 @@ scenes:
           - pura
         anchor: question
         text: |-
-          What do you edit first?
+          Which do you edit first?
           A: The Stage in the practice project
           B: Moko's code in the lesson
-          Decide on your answer, then continue.
+          Please decide on your answer, then continue.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: explanation
-        text: A. Your story is on the "Stage" of the practice project.
+        text: The answer is A. Your story is on the "Stage" of the practice project.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: caution-0
-        text: If the code area is empty, open "Stage" in the list on the left. It's near the bottom.
+        text: 'Just in case: if the code area is empty, please open "Stage" in the list on the left. It is near the bottom.'
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: caution-1
-        text: The conversation is where I listen to the story. The practice project is where I make things.
+        text: The conversation is where I listen, and the practice project is where I make things. Like a table and a kitchen.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: why-script
-        text: I thought Pura's moves would go in Pura's code. Why put them all in one script?
+        text: Don't Pura's moves go in Pura's code? Why put them all in one script?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: why-script-answer
-        text: Because then you can read the whole story in order, in one place. If you want another line, just slip it in where you want it.
+        text: Because then you can read the whole story in order, in one place. If you want another line, you just slip it in where you want it. If you spread it around, you need signals everywhere, and... it is a long story, so another time.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: takeaway
-        text: A hint by day, the answer at night. I'll leave the practice project open. In unit 2, Pura gets to talk!
+        text: A hint by day, the answer at night. The practice project stays open. In unit 2, Pura gets to talk!
         waitFor: advance
 bubbleStyles:
   pura:

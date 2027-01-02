@@ -31,15 +31,15 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: motivation-1
-        text: "昼に選んだことを、夜になってから思い出せる？"
+        text: "昼に何を選んだか、夜になってからお話が思い出せる？ ぼくは昼ごはんしか覚えてないけど。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: motivation-2
         text:
-          - "第14単元のボタンと第9単元の変数を組み合わせよう。"
-          - { span: { text: "route", style: keyword } }
-          - " という箱に、選んだ道の名前を入れるよ。"
+          - "覚えておいてもらいましょう。第14単元のボタンと第9単元の変数を組み合わせます。"
+          - span: {text: "route", style: keyword}
+          - " という箱に、選んだ道の名前を入れますよ。"
         waitFor: advance
     - goto: feature
   feature:
@@ -51,7 +51,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: feature-1
-        text: "空なら sky、丘なら hill を route に入れて、両方とも night に移るよ。"
+        text: "空なら sky、丘なら hill を route に入れて、両方とも night に移ります。"
         figure:
           asset: figure_memory
           alt: "昼の選択をrouteの箱に入れ、同じ夜の場面を通ったあと、箱の中身で結末が分かれる。"
@@ -60,15 +60,15 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: feature-2
-        text: "同じ「夜になったよ」を聞いてから、どうして別々の星を見つけられるの？"
+        text: "でもさ、どっちも同じ「夜になったよ」を聞くんでしょ？ なんでそのあと、別々の星になるの？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: feature-3
         text:
           - "night の"
-          - { span: { text: "分岐", style: keyword } }
-          - " dest が、台本の上の方にある同じ名前の決まりを使うんだ。route が sky なら skyEnd、それ以外なら hillEnd だよ。"
+          - span: {text: "分岐", style: keyword}
+          - " dest が、台本の上の方にある同じ名前の決まりを使うんです。route が sky なら skyEnd、それ以外なら hillEnd に進みます。"
         figure:
           asset: blocks_memory_branch
           alt: "台本の上の方に分岐 dest の決まりがあり、route が sky なら skyEnd、それ以外は hillEnd へ移る。シーン night の最後に「分岐 dest」がある。赤い枠はこの二か所。"
@@ -77,7 +77,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: feature-4
-        text: "どちらの結末からも finish に移るね。片方が終わったら、もう片方まで続けて読まないようにするんだ！"
+        text: "どっちの結末も、最後は finish に移るんだ。あっ、そうしないと、もう片方の結末まで続けて読んじゃうのか！"
         waitFor: advance
     - goto: practice
   practice:
@@ -90,12 +90,12 @@ scenes:
         styles: [pura]
         anchor: practice-1
         point: editor.stage
-        text: "練習作品では、ステージのここに注目してね。練習作品で空と丘を一度ずつ選ぼう。毎回、緑の旗から始めて「夜になったよ」の次の言葉を比べよう。"
+        text: "練習作品では、ステージのここに注目してください。練習作品で空と丘を一度ずつ選びましょう。毎回、緑の旗から始めて「夜になったよ」の次の言葉を比べてください。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-2
-        text: "空なら「空の星」、丘なら「丘の星」。最後はどちらも「おしまい」だったよ。"
+        text: "空なら「空の星」、丘なら「丘の星」。で、最後はどっちも「おしまい」。ちゃんと覚えてた！"
         figure:
           asset: result_memory_practice_2
           alt: "上から順に、プラが「夜になったよ」「空の星」「おしまい」と言っている。"
@@ -104,7 +104,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-3
-        text: "停止して、紫のシーン sky の内側にある route の右の sky だけを小文字の hill に変えよう。シーンの名前は残すよ。"
+        text: "停止して、紫のシーン sky の内側にある route の右の sky だけを小文字の hill に変えてください。シーンの名前は残しておきましょう。"
         figure:
           asset: blocks_memory_sky
           alt: "シーン sky。赤い枠は「台本の変数 route を sky にする」。その下に「シーン night へ移る」がある。"
@@ -113,7 +113,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-4
-        text: "再生し「空を探す」を押そう。「夜になったよ」→「丘の星」→「おしまい」の順になれば、記録が効いているよ。"
+        text: "再生し「空を探す」を押してください。「夜になったよ」→「丘の星」→「おしまい」の順になれば、記録が効いています。"
         figure:
           asset: result_memory_practice_4
           alt: "上でプラが「夜になったよ」、下で「丘の星」と言っている。"
@@ -122,7 +122,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-5
-        text: "最後に hill を sky に戻そう。両方のボタンから違う結末に戻ることを確かめて保存しよう。"
+        text: "最後に hill を sky に戻してください。両方のボタンから違う結末に戻ることを確かめて、保存しましょう。"
         waitFor: advance
     - goto: more
   more:
@@ -134,23 +134,23 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: more-1
-        text: "二つの結末が続けて出たら、どこを調べる？"
+        text: "二つの結末が続けて出たら、どこを調べますか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: more-2
-        text: "skyEnd と hillEnd の最後に、どちらも finish へ移るブロックがあるか見るよ。"
+        text: "skyEnd と hillEnd の最後。どっちにも、finish へ移るブロックがあるか見る！"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: more-3
-        text: "いつも丘なら、sky の中の route に半角小文字で sky と入れたか見よう。空白が付いても違う文字になるよ。"
+        text: "はい。いつも丘になるなら、sky の中の route に半角小文字で sky と入れたか見てください。空白も一つの文字で、ちゃんと番号まであって……つまり、空白が付くと違う文字になります。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: more-4
-        text: "最初に選んだ道で、ずっと後の結末を変えられたよ！"
+        text: "最初に選んだ道で、ずーっと後の結末が変わった！ ぼくより物覚えがいいなあ。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

@@ -9,24 +9,24 @@ strings:
     en: See the screen where you type the line and click "Save"
 lines:
   want:
-    ja: 夜空を描いたのに、お話はまだ昼だけだよ。このままだと、ずっとお昼寝の紙芝居になっちゃう。
-    en: I painted the night sky, but the story still stops at daytime. At this rate it'll be a kamishibai about a very long nap.
+    ja: 夜空を描いたのに、お話がまだ昼だけだよ。このままだと、ずっとお昼寝の紙芝居になっちゃう。それもいいけど。
+    en: I painted the night sky, but the story still stops at daytime. At this rate it'll be a kamishibai about a very long nap. Which sounds nice, but still.
   clarify:
-    ja: 夜のシーンを台本につなごう。それから、いつ夜へ移るかを決めるよ。
-    en: Let's join the night scene to the script. Then we'll decide when to move to the night.
+    ja: お昼寝はまたの機会に。夜のシーンを台本につなぎましょう。それから、いつ夜へ移るかを決めますよ。
+    en: Let us save the nap for another day. We will join the night scene to the script. Then we will decide when to move to the night.
   answer:
-    ja: ヒントを読み終わったところで、星を見せたい！
-    en: I want to show the star right after they've read the hint!
+    ja: ヒントを読み終わったとこで、じゃーんって星を見せたい！
+    en: Right after they've read the hint, I want to go "ta-da!" and show the star!
   capability:
-    ja: 夜の場面を台本につなぎ、昼のヒントのあとで星と答えが出るようにします。
-    en: Join the night scene to the script, so the star and the answer appear after the daytime hint.
+    ja: すてきな演出です。夜の場面を台本につなぎ、昼のヒントのあとで星と答えが出るようにしましょう。
+    en: That is a lovely idea. Let us join the night scene to the script, so the star and the answer appear after the daytime hint.
   feature-0:
-    ja: 紫の find と、オレンジの find があるよ。両方使うの？
-    en: There's a purple find and an orange find. Do I use both?
+    ja: find が二つあるよ。紫のと、オレンジの。両方いるの？ 一つで済まない？
+    en: There are two finds. A purple one and an orange one. Do I need both? Won't one do?
   feature-1:
-    ja: うん。紫の「シーン find」は夜に見せるものを入れた枠だよ。
+    ja: 両方必要なんです。紫の「シーン find」は、夜に見せるものを入れた枠ですよ。
     en:
-      - Yes. The purple "
+      - You do need both. The purple "
       - span:
           text: scene find
           style: keyword
@@ -39,17 +39,17 @@ lines:
         ja: 「へ移る」で次の場面へ
         en: '"go to scene" leads to the next scene'
   feature-2:
-    ja: オレンジの「シーン find へ移る」は、ここから夜に進んでね、という合図だよ。
-    en: 'The orange "go to scene find" is the signal that says: go on to the night from here.'
+    ja: オレンジの「シーン find へ移る」は、ここから夜に進んでください、という合図です。
+    en: 'The orange "go to scene find" is the signal that says: please go on to the night from here.'
   how:
-    ja: 紫は行き先、オレンジは合図。どちらを先につなぐの？
-    en: Purple is the place to go, and orange is the signal. Which do I join first?
+    ja: 紫がお店で、オレンジは「お店はこちら」の看板か。で、どっちを先につなぐの？
+    en: So purple is the shop, and orange is the sign that says "shop this way". Which do I join first?
   prepare:
-    ja: 「コード」の場所を確認しよう。操作するのは練習作品のほうだよ。練習作品の「ステージ」の「コード」を開こう。下へスクロールして、紫の「シーン find」を探してね。
-    en: Check where "Code" is. You'll be working in the practice project. Open "Code" for its "Stage", scroll down, and look for the purple "scene find".
+    ja: 「コード」の場所を確認しましょう。操作するのは練習作品のほうです。練習作品の「ステージ」の「コード」を開き、下へスクロールして、紫の「シーン find」を探してください。
+    en: Let us check where "Code" is. You will be working in the practice project. Please open "Code" for its "Stage", scroll down, and look for the purple "scene find".
   practice-2:
-    ja: 先にオレンジの「シーン find へ移る」を、greet の枠の中、昼のセリフのすぐ下にはめよう。つかむのは文字の所だよ。
-    en: First, fit the orange "go to scene find" inside the greet frame, right under the day line. Grab it by its words.
+    ja: 先につなぐのはオレンジです。「シーン find へ移る」を、greet の枠の中、昼のセリフのすぐ下にはめてください。つかむのは文字の所ですよ。
+    en: Orange goes first. Please fit "go to scene find" inside the greet frame, right under the day line. Grab it by its words.
     figure:
       alt:
         ja: 「シーン greet」の枠の中で、セリフのブロックのすぐ下にオレンジの「シーン find へ移る」がつながり、赤い枠で囲まれている。
@@ -58,8 +58,8 @@ lines:
         ja: 「シーン find へ移る」は、greet の枠の中のいちばん下
         en: '"go to scene find" goes at the very bottom, inside the greet frame'
   practice-0:
-    ja: 次は「シーン find」の文字の所をつかんで、夜の場面を丸ごと動かそう。greet の枠の外側、底のすぐ下につなぐよ。
-    en: Next, grab the words "scene find" and move the whole night scene. Join it outside the greet frame, right under its bottom edge.
+    ja: 次は「シーン find」の文字の所をつかんで、夜の場面を丸ごと動かします。greet の枠の外側、底のすぐ下につないでください。
+    en: Next, please grab the words "scene find" and move the whole night scene. Join it outside the greet frame, right under its bottom edge.
     figure:
       alt:
         ja: 紫の「シーン greet」の枠の下に、「シーン find」の枠が縦につながり、左端がそろっている。find の枠が赤い枠で囲まれている。
@@ -68,14 +68,14 @@ lines:
         ja: つないだ後：二つの紫の枠の左端がそろう
         en: "After joining: the left edges of the two purple frames line up"
   practice-1:
-    ja: 紫の枠が縦に二つ並んだ！　find の中は Night、プラの登場、セリフの順だね。
-    en: Two purple frames, one above the other! Inside find, it goes Night, Pura's entrance, then the line.
+    ja: 紫の枠が縦に二つ並んだ！　find の中は……Night、プラの登場、セリフの順だ。
+    en: Two purple frames, one above the other! Inside find, it goes... Night, Pura's entrance, then the line.
   edit-night-line:
-    ja: 次は夜のセリフだよ。find の中で「星を見つけた！」から始まる白い欄をクリックしよう。
-    en: Now the night line. Inside find, click the white slot that starts with "You found the star!".
+    ja: きれいにつながりましたね。次は夜のセリフです。find の中で「星を見つけた！」から始まる白い欄をクリックしてください。
+    en: They are joined neatly. Now the night line. Inside find, please click the white slot that starts with "You found the star!".
   night-line:
-    ja: 「テキストを編集」が開いたよ。元の文を消して「右上にピンクの星、見つけた！」と書くね。色は自分の星に合わせるよ。
-    en: The "Edit text" screen opened. I'll delete the old line and write "I found a pink star at the top right!". I'll match the color to my own star.
+    ja: 「テキストを編集」が開いたよ。元の文を消して「右上にピンクの星、見つけた！」っと。色は自分の星に合わせるね。
+    en: The "Edit text" screen opened. I delete the old line and write "I found a pink star at the top right!". The color matches my own star.
     figure:
       alt:
         ja: 「テキストを編集」の画面。文の欄に「右上にピンクの星、見つけた！」と書かれている。右下の「保存」が赤い枠で囲まれている。
@@ -84,8 +84,8 @@ lines:
         ja: 「テキストを編集」の画面で、文を書き直したところ
         en: The line rewritten on the "Edit text" screen
   save-night-line:
-    ja: 右下の「保存」を押そう。画面が閉じて、白い欄に新しい言葉が見えたかな？　ここで決まるのはセリフだけ。作品全体は第6単元で保存するよ。
-    en: Click "Save" at the bottom right. Did the screen close, and are your new words in the white slot? This only sets the line. You'll save the whole project in unit 6.
+    ja: 右下の「保存」を押してください。画面が閉じて、白い欄に新しい言葉が見えますか？　ここで決まるのはセリフだけです。作品全体は第6単元で保存しますよ。
+    en: Please click "Save" at the bottom right. Did the screen close, and are your new words in the white slot? This only sets the line. You will save the whole project in unit 6.
     figure:
       alt:
         ja: 「シーン find」の中のセリフの欄が「右上にピンクの星、見つけ…」に変わり、赤い枠で囲まれている。
@@ -94,11 +94,11 @@ lines:
         ja: 保存した後：白い欄に新しい言葉が見える
         en: "After saving: the new words show in the white slot"
   replay:
-    ja: 緑の旗を押して「紙芝居を始める」を選ぼう。キーを押さずに昼のセリフが終わるのを待ってね。
-    en: Click the green flag, then "Start Kamishibai". Wait for the day line to finish, without pressing any keys.
+    ja: では、緑の旗を押して「紙芝居を始める」を選びましょう。キーを押さずに、昼のセリフが終わるのを待ってくださいね。
+    en: Now please click the green flag, then "Start Kamishibai". Wait for the day line to finish, without pressing any keys.
   practice-3:
-    ja: 昼のヒントのあとで夜になった！　ぼくが選んだ色の星と、答えのセリフが出たよ。
-    en: After the daytime hint, it turned to night! There's the star in the color I chose, and the line with the answer.
+    ja: 待つ……待つ……あっ、ヒントのあとで夜になった！　ぼくが選んだ色の星と、答えのセリフも出たよ！
+    en: Waiting... waiting... Oh, after the hint, it turned to night! There's the star in the color I chose, and the line with the answer!
     figure:
       alt:
         ja: 上は昼の場面で、プラがヒントを言う。下は夜の場面で、右上にピンクの星があり、プラが「右上にピンクの星、見つけた！」と言う。
@@ -108,7 +108,7 @@ lines:
         en: After the daytime hint, night comes with the star you painted
   question:
     ja: |-
-      夜へ移る合図はどこに入れる？
+      夜へ移る合図を入れるのは、どちらでしょうか？
       A　昼のセリフの前
       B　昼のセリフの後
     en: |-
@@ -116,17 +116,17 @@ lines:
       A: Before the day line
       B: After the day line
   explanation:
-    ja: B。ヒントを見せてから夜に進むよ。
-    en: B. Show the hint first, then go on to the night.
+    ja: 答えはBです。ヒントを見せてから夜に進みます。台本は上から順に読まれるので、置く場所がそのまま時間になって……すてきでしょう？ はい、次へ。
+    en: The answer is B. Show the hint first, then go on to the night. The script is read from top to bottom, so a place becomes a time, and... is that not lovely? Yes, moving on.
   caution-0:
-    ja: 夜にならなければ、紫の枠同士がつながっているか、オレンジの行き先が find かを見直そう。
-    en: If it doesn't turn to night, check that the purple frames are joined, and that the orange block goes to find.
+    ja: 夜にならないときは、紫の枠同士がつながっているか、オレンジの行き先が find かを見直してください。
+    en: If it does not turn to night, please check that the purple frames are joined, and that the orange block goes to find.
   caution-1:
-    ja: もう一度、緑の旗から試すよ。昼から始まれば大成功！
-    en: I'll try it again from the green flag. If it starts by day, I've got it!
+    ja: もう一回、緑の旗から。……ちゃんと昼から始まった！ 大成功！
+    en: Once more from the green flag. ...It starts by day, just like it should! I did it!
   takeaway:
-    ja: 第5単元は検索の案内を試すおまけだよ。先に保存するなら第6単元へ進もう。
-    en: Unit 5 is an extra, where you try a guide for the search box. To save first, go on to unit 6.
+    ja: 第5単元は、検索の案内を試すおまけなんだって。先に保存しちゃいたい人は、第6単元へどうぞ！
+    en: Unit 5 is an extra, where you try a guide for the search box. Want to save first? Go on to unit 6!
 figures:
   figures/navigate.svg:
     - ja: 「へ移る」で次の場面へ

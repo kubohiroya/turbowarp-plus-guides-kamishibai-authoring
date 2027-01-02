@@ -31,15 +31,15 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: motivation-1
-        text: "星を見つけたら点をもらえる紙芝居にしたいよ。どうやって点を覚えるの？"
+        text: "星を見つけたら、点がもらえる紙芝居にしたい！ でも点って、誰が覚えとくの？ ぼくはやだよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: motivation-2
         text:
-          - "「"
-          - { span: { text: "台本の変数", style: keyword } }
-          - "」を使おう。今回は stars という名前の箱に点数を一つ入れておくよ。"
+          - "お話に覚えてもらいましょう。「"
+          - span: {text: "台本の変数", style: keyword}
+          - "」を使います。今回は stars という名前の箱に、点数を一つ入れておきますよ。"
         figure:
           asset: figure_variable
           alt: "starsの箱の0に1を足すと1になり、プラが1点と話す。"
@@ -48,7 +48,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: motivation-3
-        text: "まず練習作品で再生してみるね。「いまは 0 点。」が「星を見つけた！ 1 点！」に変わった！"
+        text: "まず練習作品で再生してみるね。「いまは 0 点。」が……「星を見つけた！ 1 点！」に変わった！"
         waitFor: advance
     - goto: feature
   feature:
@@ -60,14 +60,14 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: feature-1
-        text: "「素材と設定」の「変数」で stars に最初の数 0 を用意してあるよ。再生中の点を扱うのは「変数と状態」の台本用ブロックだよ。"
+        text: "「素材と設定」の「変数」で、stars に最初の数 0 を用意してあります。再生中の点を扱うのは、「変数と状態」の台本用ブロックですよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: feature-2
         text:
-          - "count の最初に「台本の変数 stars を 0 にする」があるよ。入れるものの種類を「型」と呼ぶんだね。点を足すから「"
-          - { span: { text: "数値", style: keyword } }
+          - "count の最初に「台本の変数 stars を 0 にする」がある。入れるものの種類は「型」って呼ぶの？ 点は足し算するから……「"
+          - span: {text: "数値", style: keyword}
           - "」だ！"
         figure:
           asset: blocks_variable_set
@@ -77,17 +77,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: feature-3
-        text: "ここを通るたびに0に戻すんだ。「1 ずつ変える」は今の点に1を足す。今が5なら6になるよ。"
+        text: "正解です。ここを通るたびに0に戻します。「1 ずつ変える」は今の点に1を足します。今が5なら6になりますよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: feature-4
-        text: "同じ5から「1 にする」なら、答えは1だね！"
+        text: "じゃあ、5のときに「1 にする」だと……1だ！ 減っちゃった！"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: feature-5
-        text: "セリフの丸い「台本の変数 stars」はその時の点を読むよ。「演算」の「〜と〜」で前後の言葉とつないでいるんだ。"
+        text: "よい実験ですね。ちなみに、セリフの丸い「台本の変数 stars」はその時の点を読みます。「演算」の「〜と〜」で、前後の言葉とつないでいるんですよ。"
         waitFor: advance
     - goto: practice
   practice:
@@ -100,12 +100,12 @@ scenes:
         styles: [pura]
         anchor: practice-1
         point: panel.variables
-        text: "練習作品で変数を探す場所はここだよ。練習作品を止めて「ステージ」の count を開こう。最初の「0 にする」はそのままにしてね。"
+        text: "練習作品で変数を探す場所はここです。練習作品を止めて「ステージ」の count を開いてください。最初の「0 にする」はそのままにしておきましょう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-2
-        text: "二つのセリフの間に「1 ずつ変える」があったよ。白い数字の 1 を 2 に変えるね。"
+        text: "二つのセリフの間に「1 ずつ変える」があった！ 白い数字の 1 を 2 に変えるね。点は多いほうがうれしい。"
         figure:
           asset: blocks_variable_change
           alt: "シーン count。二つのセリフの間にある「台本の変数 stars を 1 ずつ変える」が赤い枠で囲まれている。"
@@ -114,12 +114,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-3
-        text: "再生する前に予想しよう。最初は何点？　星を見つけたら何点？"
+        text: "再生する前に、予想してみましょう。最初は何点ですか？　星を見つけたら何点でしょうか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-4
-        text: "0点から2点になったよ。緑の旗でもう一度始めても、最初は0点だ。"
+        text: "0点から2点になったよ。緑の旗でもう一回始めても、最初はちゃんと0点だ。"
         figure:
           asset: result_variable_practice_4
           alt: "上でプラが「いまは 0 点。」、下で「星を見つけた！ 2 点！」と言っている。"
@@ -128,7 +128,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-5
-        text: "今度は最初の「0 にする」を 5 に変えてみよう。5から7になったら、代入と足し算を使い分けられたね。"
+        text: "今度は最初の「0 にする」を 5 に変えてみてください。5から7になったら、代入と足し算を使い分けられましたね。"
         figure:
           asset: result_variable_practice_5
           alt: "上でプラが「いまは 5 点。」、下で「星を見つけた！ 7 点！」と言っている。"
@@ -144,23 +144,23 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: more-1
-        text: "セリフに stars とそのまま表示されたよ。どこを直す？"
+        text: "では問題です。セリフに stars とそのまま表示されました。どこを直しますか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: more-2
-        text: "文字で stars と書く代わりに、丸い「台本の変数 stars」を「〜と〜」の入力欄にはめるよ。"
+        text: "「お寿司」って書いた紙は食べられないのと同じだ。文字の stars じゃなくて、丸い「台本の変数 stars」を「〜と〜」の入力欄にはめる！"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: more-3
-        text: "そう。数字が変わらないときは、点を増やす命令が二つ目のセリフより前にあるか見てね。"
+        text: "名前と中身は別、ということですね。とても深い話で……あ、数字が変わらないときは、点を増やす命令が二つ目のセリフより前にあるか見てください。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: more-4
-        text: "第10単元では、点を増やすところを何度も使ってみたいな。"
+        text: "第10単元では、点を増やすとこを何回も使っちゃおう。大量得点だ！"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

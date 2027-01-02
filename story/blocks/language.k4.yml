@@ -31,12 +31,12 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: motivation-1
-        text: "英語で読む友だちにも、星を見つけるお話を届けたいな。"
+        text: "英語で読む友だちにも、星を見つけるお話を届けたいな。ぼく、英語の勉強は苦手だけど。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: motivation-2
-        text: "第14単元の選択肢を使って、読む人が最初に言葉を選べるようにしよう。"
+        text: "すてきな気持ちです。第14単元の選択肢を使って、読む人が最初に言葉を選べるようにしましょう。"
         waitFor: advance
     - goto: feature
   feature:
@@ -50,8 +50,8 @@ scenes:
         anchor: feature-1
         text:
           - "最初のシーン "
-          - { span: { text: "language", style: keyword } }
-          - " には「日本語」と「English」のボタンがあるよ。選んだ方の場面へ進むよ。"
+          - span: {text: "language", style: keyword}
+          - " には「日本語」と「English」のボタンがあります。選んだ方の場面へ進みますよ。"
         figure:
           asset: blocks_language_choice
           alt: "シーン language。赤い枠の選択肢に、日本語と English の二つのボタンが入っている。"
@@ -60,15 +60,15 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: feature-2
-        text: "背景もプラの場所も同じだね。英語の方には I found a star! と書いてあるよ。"
+        text: "背景もプラの場所も同じだね。で、英語のほうには I found a star! って書いてある。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: feature-3
         text:
-          - "二つのセリフは自分で書き分けるんだ。どちらも最後に finish に移るから、"
-          - { span: { text: "選んだ方だけ", style: keyword } }
-          - "読めるよ。"
+          - "自動で訳してくれるわけではないので、二つのセリフは自分で書き分けます。どちらも最後に finish に移るので、"
+          - span: {text: "選んだ方だけ", style: keyword}
+          - "読めますよ。"
         figure:
           asset: figure_language
           alt: "日本語とEnglishのボタンから、同じ夜の場面を選んだ言葉で読む。"
@@ -85,7 +85,7 @@ scenes:
         styles: [pura]
         anchor: practice-1
         point: editor.stage
-        text: "練習作品では、ステージのここに注目してね。練習作品で「日本語」を選び、次は緑の旗から始め直して「English」を選ぼう。どちらも星を一つ見つけるお話だよ。"
+        text: "練習作品では、ステージのここに注目してください。練習作品で「日本語」を選び、次は緑の旗から始め直して「English」を選びましょう。どちらも星を一つ見つけるお話です。"
         figure:
           asset: result_language_practice_1
           alt: "昼の背景に「日本語」と「English」のボタンが出ている。"
@@ -94,7 +94,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-2
-        text: "止めて、japanese のプラのセリフを「一番星だ！」に替えよう。かぎかっこは入れないよ。"
+        text: "止めて、japanese のプラのセリフを「一番星だ！」に替えてください。かぎかっこは入れませんよ。"
         figure:
           asset: blocks_language_japanese
           alt: "シーン japanese。赤い枠は「星を見つけた！」と4秒言うブロック。"
@@ -103,7 +103,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: practice-3
-        text: "もう片方にも同じ発見を書きたいな。英語で何と言うの？"
+        text: "もう片方にも、同じ発見を書きたい！ 英語でなんて言うの？ 教えてプラ！"
         figure:
           asset: result_language_practice_3
           alt: "夜の背景でプラが「一番星だ！」と言っている。"
@@ -112,7 +112,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-4
-        text: "english の I found a star! を The first star! に替えよう。4秒で短ければ、英語の横の 4 を 6 にしよう。"
+        text: "english の I found a star! を The first star! に替えてください。4秒で短ければ、英語の横の 4 を 6 にしましょう。"
         figure:
           asset: blocks_language_english
           alt: "シーン english。赤い枠は「I found a star!」と4秒言うブロック。"
@@ -121,7 +121,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-5
-        text: "最初から一方ずつ選び、選んだ言葉だけ出れば成功。別名で保存して、開き直してから両方を読んでみよう。"
+        text: "最初から一方ずつ選び、選んだ言葉だけ出れば成功です。別名で保存して、開き直してから両方を読んでみましょう。"
         figure:
           asset: result_language_practice_5
           alt: "夜の背景でプラが「The first star!」と言っている。"
@@ -137,23 +137,23 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: more-1
-        text: "日本語を選んだ後に英語まで出てきたら？"
+        text: "では、日本語を選んだ後に英語まで出てきたら、どうしますか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: more-2
-        text: "japanese の最後に「シーン finish へ移る」があるか調べるよ。"
+        text: "japanese の最後に「シーン finish へ移る」があるか見る。それがないと、次の場面まで行っちゃうんだよね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: more-3
-        text: "その通り。次は好きな作品のコピーで、読み手に選んでほしいことを一つだけ足してみよう。"
+        text: "そのとおりです。次は好きな作品のコピーで、読み手に選んでほしいことを一つだけ足してみてください。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: more-4
-        text: "完成！　ぼくは第15単元の二つの結末を、両方の言葉で読めるようにしてみるよ。"
+        text: "完成！　第15単元の二つの結末も、両方の言葉で読めるようにしちゃおう。友だち、びっくりするぞ！"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

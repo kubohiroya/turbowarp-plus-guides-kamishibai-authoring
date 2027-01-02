@@ -31,15 +31,15 @@
 <div class="action" id="motivation-1"><a class="say" href="../../blocks/variable.html#block-variable--motivation-1">会話で読む</a><span class="ln" id="L31">31</span>    - Moko.say:
 <span class="ln" id="L32">32</span>        styles: [moko]
 <span class="ln" id="L33">33</span>        anchor: motivation-1
-<span class="ln" id="L34">34</span>        text: &quot;星を見つけたら点をもらえる紙芝居にしたいよ。どうやって点を覚えるの？&quot;
+<span class="ln" id="L34">34</span>        text: &quot;星を見つけたら、点がもらえる紙芝居にしたい！ でも点って、誰が覚えとくの？ ぼくはやだよ。&quot;
 <span class="ln" id="L35">35</span>        waitFor: advance
 </div><div class="action" id="motivation-2"><a class="say" href="../../blocks/variable.html#block-variable--motivation-2">会話で読む</a><span class="ln" id="L36">36</span>    - Pura.say:
 <span class="ln" id="L37">37</span>        styles: [pura]
 <span class="ln" id="L38">38</span>        anchor: motivation-2
 <span class="ln" id="L39">39</span>        text:
-<span class="ln" id="L40">40</span>          - &quot;「&quot;
-<span class="ln" id="L41">41</span>          - { span: { text: &quot;台本の変数&quot;, style: keyword } }
-<span class="ln" id="L42">42</span>          - &quot;」を使おう。今回は stars という名前の箱に点数を一つ入れておくよ。&quot;
+<span class="ln" id="L40">40</span>          - &quot;お話に覚えてもらいましょう。「&quot;
+<span class="ln" id="L41">41</span>          - span: {text: &quot;台本の変数&quot;, style: keyword}
+<span class="ln" id="L42">42</span>          - &quot;」を使います。今回は stars という名前の箱に、点数を一つ入れておきますよ。&quot;
 <span class="ln" id="L43">43</span>        figure:
 <span class="ln" id="L44">44</span>          asset: figure_variable
 <span class="ln" id="L45">45</span>          alt: &quot;starsの箱の0に1を足すと1になり、プラが1点と話す。&quot;
@@ -48,7 +48,7 @@
 </div><div class="action" id="motivation-3"><a class="say" href="../../blocks/variable.html#block-variable--motivation-3">会話で読む</a><span class="ln" id="L48">48</span>    - Moko.say:
 <span class="ln" id="L49">49</span>        styles: [moko]
 <span class="ln" id="L50">50</span>        anchor: motivation-3
-<span class="ln" id="L51">51</span>        text: &quot;まず練習作品で再生してみるね。「いまは 0 点。」が「星を見つけた！ 1 点！」に変わった！&quot;
+<span class="ln" id="L51">51</span>        text: &quot;まず練習作品で再生してみるね。「いまは 0 点。」が……「星を見つけた！ 1 点！」に変わった！&quot;
 <span class="ln" id="L52">52</span>        waitFor: advance
 </div><span class="ln" id="L53">53</span>    - goto: feature
 <span class="ln" id="L54">54</span><span id="scene-feature"></span>  feature:
@@ -60,14 +60,14 @@
 <div class="action" id="feature-1"><a class="say" href="../../blocks/variable.html#block-variable--feature-1">会話で読む</a><span class="ln" id="L60">60</span>    - Pura.say:
 <span class="ln" id="L61">61</span>        styles: [pura]
 <span class="ln" id="L62">62</span>        anchor: feature-1
-<span class="ln" id="L63">63</span>        text: &quot;「素材と設定」の「変数」で stars に最初の数 0 を用意してあるよ。再生中の点を扱うのは「変数と状態」の台本用ブロックだよ。&quot;
+<span class="ln" id="L63">63</span>        text: &quot;「素材と設定」の「変数」で、stars に最初の数 0 を用意してあります。再生中の点を扱うのは、「変数と状態」の台本用ブロックですよ。&quot;
 <span class="ln" id="L64">64</span>        waitFor: advance
 </div><div class="action" id="feature-2"><a class="say" href="../../blocks/variable.html#block-variable--feature-2">会話で読む</a><span class="ln" id="L65">65</span>    - Moko.say:
 <span class="ln" id="L66">66</span>        styles: [moko]
 <span class="ln" id="L67">67</span>        anchor: feature-2
 <span class="ln" id="L68">68</span>        text:
-<span class="ln" id="L69">69</span>          - &quot;count の最初に「台本の変数 stars を 0 にする」があるよ。入れるものの種類を「型」と呼ぶんだね。点を足すから「&quot;
-<span class="ln" id="L70">70</span>          - { span: { text: &quot;数値&quot;, style: keyword } }
+<span class="ln" id="L69">69</span>          - &quot;count の最初に「台本の変数 stars を 0 にする」がある。入れるものの種類は「型」って呼ぶの？ 点は足し算するから……「&quot;
+<span class="ln" id="L70">70</span>          - span: {text: &quot;数値&quot;, style: keyword}
 <span class="ln" id="L71">71</span>          - &quot;」だ！&quot;
 <span class="ln" id="L72">72</span>        figure:
 <span class="ln" id="L73">73</span>          asset: blocks_variable_set
@@ -77,17 +77,17 @@
 </div><div class="action" id="feature-3"><a class="say" href="../../blocks/variable.html#block-variable--feature-3">会話で読む</a><span class="ln" id="L77">77</span>    - Pura.say:
 <span class="ln" id="L78">78</span>        styles: [pura]
 <span class="ln" id="L79">79</span>        anchor: feature-3
-<span class="ln" id="L80">80</span>        text: &quot;ここを通るたびに0に戻すんだ。「1 ずつ変える」は今の点に1を足す。今が5なら6になるよ。&quot;
+<span class="ln" id="L80">80</span>        text: &quot;正解です。ここを通るたびに0に戻します。「1 ずつ変える」は今の点に1を足します。今が5なら6になりますよ。&quot;
 <span class="ln" id="L81">81</span>        waitFor: advance
 </div><div class="action" id="feature-4"><a class="say" href="../../blocks/variable.html#block-variable--feature-4">会話で読む</a><span class="ln" id="L82">82</span>    - Moko.say:
 <span class="ln" id="L83">83</span>        styles: [moko]
 <span class="ln" id="L84">84</span>        anchor: feature-4
-<span class="ln" id="L85">85</span>        text: &quot;同じ5から「1 にする」なら、答えは1だね！&quot;
+<span class="ln" id="L85">85</span>        text: &quot;じゃあ、5のときに「1 にする」だと……1だ！ 減っちゃった！&quot;
 <span class="ln" id="L86">86</span>        waitFor: advance
 </div><div class="action" id="feature-5"><a class="say" href="../../blocks/variable.html#block-variable--feature-5">会話で読む</a><span class="ln" id="L87">87</span>    - Pura.say:
 <span class="ln" id="L88">88</span>        styles: [pura]
 <span class="ln" id="L89">89</span>        anchor: feature-5
-<span class="ln" id="L90">90</span>        text: &quot;セリフの丸い「台本の変数 stars」はその時の点を読むよ。「演算」の「〜と〜」で前後の言葉とつないでいるんだ。&quot;
+<span class="ln" id="L90">90</span>        text: &quot;よい実験ですね。ちなみに、セリフの丸い「台本の変数 stars」はその時の点を読みます。「演算」の「〜と〜」で、前後の言葉とつないでいるんですよ。&quot;
 <span class="ln" id="L91">91</span>        waitFor: advance
 </div><span class="ln" id="L92">92</span>    - goto: practice
 <span class="ln" id="L93">93</span><span id="scene-practice"></span>  practice:
@@ -100,12 +100,12 @@
 <span class="ln" id="L100">100</span>        styles: [pura]
 <span class="ln" id="L101">101</span>        anchor: practice-1
 <span class="ln" id="L102">102</span>        point: panel.variables
-<span class="ln" id="L103">103</span>        text: &quot;練習作品で変数を探す場所はここだよ。練習作品を止めて「ステージ」の count を開こう。最初の「0 にする」はそのままにしてね。&quot;
+<span class="ln" id="L103">103</span>        text: &quot;練習作品で変数を探す場所はここです。練習作品を止めて「ステージ」の count を開いてください。最初の「0 にする」はそのままにしておきましょう。&quot;
 <span class="ln" id="L104">104</span>        waitFor: advance
 </div><div class="action" id="practice-2"><a class="say" href="../../blocks/variable.html#block-variable--practice-2">会話で読む</a><span class="ln" id="L105">105</span>    - Moko.say:
 <span class="ln" id="L106">106</span>        styles: [moko]
 <span class="ln" id="L107">107</span>        anchor: practice-2
-<span class="ln" id="L108">108</span>        text: &quot;二つのセリフの間に「1 ずつ変える」があったよ。白い数字の 1 を 2 に変えるね。&quot;
+<span class="ln" id="L108">108</span>        text: &quot;二つのセリフの間に「1 ずつ変える」があった！ 白い数字の 1 を 2 に変えるね。点は多いほうがうれしい。&quot;
 <span class="ln" id="L109">109</span>        figure:
 <span class="ln" id="L110">110</span>          asset: blocks_variable_change
 <span class="ln" id="L111">111</span>          alt: &quot;シーン count。二つのセリフの間にある「台本の変数 stars を 1 ずつ変える」が赤い枠で囲まれている。&quot;
@@ -114,12 +114,12 @@
 </div><div class="action" id="practice-3"><a class="say" href="../../blocks/variable.html#block-variable--practice-3">会話で読む</a><span class="ln" id="L114">114</span>    - Pura.say:
 <span class="ln" id="L115">115</span>        styles: [pura]
 <span class="ln" id="L116">116</span>        anchor: practice-3
-<span class="ln" id="L117">117</span>        text: &quot;再生する前に予想しよう。最初は何点？　星を見つけたら何点？&quot;
+<span class="ln" id="L117">117</span>        text: &quot;再生する前に、予想してみましょう。最初は何点ですか？　星を見つけたら何点でしょうか？&quot;
 <span class="ln" id="L118">118</span>        waitFor: advance
 </div><div class="action" id="practice-4"><a class="say" href="../../blocks/variable.html#block-variable--practice-4">会話で読む</a><span class="ln" id="L119">119</span>    - Moko.say:
 <span class="ln" id="L120">120</span>        styles: [moko]
 <span class="ln" id="L121">121</span>        anchor: practice-4
-<span class="ln" id="L122">122</span>        text: &quot;0点から2点になったよ。緑の旗でもう一度始めても、最初は0点だ。&quot;
+<span class="ln" id="L122">122</span>        text: &quot;0点から2点になったよ。緑の旗でもう一回始めても、最初はちゃんと0点だ。&quot;
 <span class="ln" id="L123">123</span>        figure:
 <span class="ln" id="L124">124</span>          asset: result_variable_practice_4
 <span class="ln" id="L125">125</span>          alt: &quot;上でプラが「いまは 0 点。」、下で「星を見つけた！ 2 点！」と言っている。&quot;
@@ -128,7 +128,7 @@
 </div><div class="action" id="practice-5"><a class="say" href="../../blocks/variable.html#block-variable--practice-5">会話で読む</a><span class="ln" id="L128">128</span>    - Pura.say:
 <span class="ln" id="L129">129</span>        styles: [pura]
 <span class="ln" id="L130">130</span>        anchor: practice-5
-<span class="ln" id="L131">131</span>        text: &quot;今度は最初の「0 にする」を 5 に変えてみよう。5から7になったら、代入と足し算を使い分けられたね。&quot;
+<span class="ln" id="L131">131</span>        text: &quot;今度は最初の「0 にする」を 5 に変えてみてください。5から7になったら、代入と足し算を使い分けられましたね。&quot;
 <span class="ln" id="L132">132</span>        figure:
 <span class="ln" id="L133">133</span>          asset: result_variable_practice_5
 <span class="ln" id="L134">134</span>          alt: &quot;上でプラが「いまは 5 点。」、下で「星を見つけた！ 7 点！」と言っている。&quot;
@@ -144,23 +144,23 @@
 <div class="action" id="more-1"><a class="say" href="../../blocks/variable.html#block-variable--more-1">会話で読む</a><span class="ln" id="L144">144</span>    - Pura.say:
 <span class="ln" id="L145">145</span>        styles: [pura]
 <span class="ln" id="L146">146</span>        anchor: more-1
-<span class="ln" id="L147">147</span>        text: &quot;セリフに stars とそのまま表示されたよ。どこを直す？&quot;
+<span class="ln" id="L147">147</span>        text: &quot;では問題です。セリフに stars とそのまま表示されました。どこを直しますか？&quot;
 <span class="ln" id="L148">148</span>        waitFor: advance
 </div><div class="action" id="more-2"><a class="say" href="../../blocks/variable.html#block-variable--more-2">会話で読む</a><span class="ln" id="L149">149</span>    - Moko.say:
 <span class="ln" id="L150">150</span>        styles: [moko]
 <span class="ln" id="L151">151</span>        anchor: more-2
-<span class="ln" id="L152">152</span>        text: &quot;文字で stars と書く代わりに、丸い「台本の変数 stars」を「〜と〜」の入力欄にはめるよ。&quot;
+<span class="ln" id="L152">152</span>        text: &quot;「お寿司」って書いた紙は食べられないのと同じだ。文字の stars じゃなくて、丸い「台本の変数 stars」を「〜と〜」の入力欄にはめる！&quot;
 <span class="ln" id="L153">153</span>        waitFor: advance
 </div><div class="action" id="more-3"><a class="say" href="../../blocks/variable.html#block-variable--more-3">会話で読む</a><span class="ln" id="L154">154</span>    - Pura.say:
 <span class="ln" id="L155">155</span>        styles: [pura]
 <span class="ln" id="L156">156</span>        anchor: more-3
-<span class="ln" id="L157">157</span>        text: &quot;そう。数字が変わらないときは、点を増やす命令が二つ目のセリフより前にあるか見てね。&quot;
+<span class="ln" id="L157">157</span>        text: &quot;名前と中身は別、ということですね。とても深い話で……あ、数字が変わらないときは、点を増やす命令が二つ目のセリフより前にあるか見てください。&quot;
 <span class="ln" id="L158">158</span>        waitFor: advance
 </div><span class="ln" id="L159">159</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="more-4"><a class="say" href="../../blocks/variable.html#block-variable--more-4">会話で読む</a><span class="ln" id="L160">160</span>    - Moko.say:
 <span class="ln" id="L161">161</span>        styles: [moko]
 <span class="ln" id="L162">162</span>        anchor: more-4
-<span class="ln" id="L163">163</span>        text: &quot;第10単元では、点を増やすところを何度も使ってみたいな。&quot;
+<span class="ln" id="L163">163</span>        text: &quot;第10単元では、点を増やすとこを何回も使っちゃおう。大量得点だ！&quot;
 <span class="ln" id="L164">164</span>        waitFor: advance
 </div><span class="ln" id="L165">165</span>bubbleStyles:
 <span class="ln" id="L166">166</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

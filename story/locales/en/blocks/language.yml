@@ -25,13 +25,13 @@ strings:
     en: Choose Japanese, then English, and check that the line in the same scene changes.
 lines:
   motivation-1:
-    ja: 英語で読む友だちにも、星を見つけるお話を届けたいな。
-    en: I want friends who read in another language to enjoy the story of finding the star, too.
+    ja: 英語で読む友だちにも、星を見つけるお話を届けたいな。ぼく、英語の勉強は苦手だけど。
+    en: I want friends who read in another language to enjoy the story of finding the star, too. I'm no good at studying languages, though.
   motivation-2:
-    ja: 第14単元の選択肢を使って、読む人が最初に言葉を選べるようにしよう。
-    en: Let's use the choices from unit 14, so that readers can choose a language first.
+    ja: すてきな気持ちです。第14単元の選択肢を使って、読む人が最初に言葉を選べるようにしましょう。
+    en: That is a lovely thought. Let us use the choices from unit 14, so that readers can choose a language first.
   feature-1:
-    ja: 最初のシーン language には「日本語」と「English」のボタンがあるよ。選んだ方の場面へ進むよ。
+    ja: 最初のシーン language には「日本語」と「English」のボタンがあります。選んだ方の場面へ進みますよ。
     en:
       - "The first scene, "
       - span:
@@ -46,12 +46,12 @@ lines:
         ja: 言葉を選ぶボタン（赤い枠）
         en: The buttons for choosing a language (red outline)
   feature-2:
-    ja: 背景もプラの場所も同じだね。英語の方には I found a star! と書いてあるよ。
-    en: The backdrop is the same, and Pura is in the same place. The English one says "I found a star!".
+    ja: 背景もプラの場所も同じだね。で、英語のほうには I found a star! って書いてある。
+    en: The backdrop is the same, and Pura is in the same place. And the English one says "I found a star!".
   feature-3:
-    ja: 二つのセリフは自分で書き分けるんだ。どちらも最後に finish に移るから、選んだ方だけ読めるよ。
+    ja: 自動で訳してくれるわけではないので、二つのセリフは自分で書き分けます。どちらも最後に finish に移るので、選んだ方だけ読めますよ。
     en:
-      - "You write the two lines yourself. Both go to finish at the end, so you read "
+      - "It does not translate for you, so you write the two lines yourself. Both go to finish at the end, so you read "
       - span:
           text: only the one you chose
           style: keyword
@@ -64,8 +64,8 @@ lines:
         ja: 最初に、読む言葉を選ぶ
         en: First, choose a language
   practice-1:
-    ja: 練習作品では、ステージのここに注目してね。練習作品で「日本語」を選び、次は緑の旗から始め直して「English」を選ぼう。どちらも星を一つ見つけるお話だよ。
-    en: In the practice project, look at the stage, here. Choose "日本語" in the practice project. Then start again from the green flag and choose "English". Both tell the story of finding one star.
+    ja: 練習作品では、ステージのここに注目してください。練習作品で「日本語」を選び、次は緑の旗から始め直して「English」を選びましょう。どちらも星を一つ見つけるお話です。
+    en: In the practice project, please look at the stage, here. Choose "日本語" in the practice project. Then start again from the green flag and choose "English". Both tell the story of finding one star.
     figure:
       alt:
         ja: 昼の背景に「日本語」と「English」のボタンが出ている。
@@ -74,8 +74,8 @@ lines:
         ja: 最初に読む言葉を選ぶ画面
         en: The screen where you choose a language first
   practice-2:
-    ja: 止めて、japanese のプラのセリフを「一番星だ！」に替えよう。かぎかっこは入れないよ。
-    en: Stop it. In japanese, change Pura's line to 一番星だ！ It means "The first star!". You can copy it from this step on the unit's page.
+    ja: 止めて、japanese のプラのセリフを「一番星だ！」に替えてください。かぎかっこは入れませんよ。
+    en: Please stop it. In japanese, change Pura's line to 一番星だ！ It means "The first star!". You can copy it from this step on the unit's page.
     figure:
       alt:
         ja: シーン japanese。赤い枠は「星を見つけた！」と4秒言うブロック。
@@ -84,8 +84,8 @@ lines:
         ja: 直す日本語のセリフ（赤い枠）
         en: The Japanese line to change (red outline)
   practice-3:
-    ja: もう片方にも同じ発見を書きたいな。英語で何と言うの？
-    en: I want the other side to tell the same discovery. What do I write in English?
+    ja: もう片方にも、同じ発見を書きたい！ 英語でなんて言うの？ 教えてプラ！
+    en: I want the other side to tell the same discovery! What do I write in English? Help me, Pura!
     figure:
       alt:
         ja: 夜の背景でプラが「一番星だ！」と言っている。
@@ -94,8 +94,8 @@ lines:
         ja: 「日本語」を選んだ結果：セリフが「一番星だ！」に変わった
         en: 'After choosing "日本語": the line is now "一番星だ！"'
   practice-4:
-    ja: english の I found a star! を The first star! に替えよう。4秒で短ければ、英語の横の 4 を 6 にしよう。
-    en: In english, change I found a star! to The first star! If 4 seconds is too short, change the 4 after the English line to 6.
+    ja: english の I found a star! を The first star! に替えてください。4秒で短ければ、英語の横の 4 を 6 にしましょう。
+    en: In english, please change I found a star! to The first star! If 4 seconds is too short, change the 4 after the English line to 6.
     figure:
       alt:
         ja: シーン english。赤い枠は「I found a star!」と4秒言うブロック。
@@ -104,8 +104,8 @@ lines:
         ja: 直す英語のセリフ（赤い枠）
         en: The English line to change (red outline)
   practice-5:
-    ja: 最初から一方ずつ選び、選んだ言葉だけ出れば成功。別名で保存して、開き直してから両方を読んでみよう。
-    en: Start from the beginning and choose one at a time. It worked if you see only the language you chose. Save it under another name, open it again, and read both.
+    ja: 最初から一方ずつ選び、選んだ言葉だけ出れば成功です。別名で保存して、開き直してから両方を読んでみましょう。
+    en: Please start from the beginning and choose one at a time. It worked if you see only the language you chose. Save it under another name, open it again, and read both.
     figure:
       alt:
         ja: 夜の背景でプラが「The first star!」と言っている。
@@ -114,17 +114,17 @@ lines:
         ja: 「English」を選んだ結果：英語だけが出る
         en: 'After choosing "English": only the English appears'
   more-1:
-    ja: 日本語を選んだ後に英語まで出てきたら？
-    en: What if you choose Japanese, and then the English comes up too?
+    ja: では、日本語を選んだ後に英語まで出てきたら、どうしますか？
+    en: Now, what if you choose Japanese, and then the English comes up too?
   more-2:
-    ja: japanese の最後に「シーン finish へ移る」があるか調べるよ。
-    en: I check that "go to scene finish" is at the end of japanese.
+    ja: japanese の最後に「シーン finish へ移る」があるか見る。それがないと、次の場面まで行っちゃうんだよね。
+    en: I check that "go to scene finish" is at the end of japanese. Without it, the story runs on into the next scene, right?
   more-3:
-    ja: その通り。次は好きな作品のコピーで、読み手に選んでほしいことを一つだけ足してみよう。
-    en: That's right. Next, make a copy of a project you like, and add just one thing for readers to choose.
+    ja: そのとおりです。次は好きな作品のコピーで、読み手に選んでほしいことを一つだけ足してみてください。
+    en: That is right. Next, please make a copy of a project you like, and add just one thing for readers to choose.
   more-4:
-    ja: 完成！　ぼくは第15単元の二つの結末を、両方の言葉で読めるようにしてみるよ。
-    en: Done! I'm going to make the two endings from unit 15 readable in both languages.
+    ja: 完成！　第15単元の二つの結末も、両方の言葉で読めるようにしちゃおう。友だち、びっくりするぞ！
+    en: Done! I'm going to make the two endings from unit 15 readable in both languages too. My friends will be amazed!
 figures:
   figures/language.svg:
     - ja: 最初に、読む言葉を選ぶ

@@ -31,28 +31,28 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: motivation-1
-        text: "ブロックが長くなってきたよ。一つ直したいだけなのに、どこにあるのか探しちゃう。"
+        text: "ブロックが長くなってきたよ。一つ直したいだけなのに、どこにあるのか探しちゃう。引き出しに全部つっこんだみたい。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: motivation-2
         text:
-          - "置き場所を分けると見つけやすいよ。方法は二つ。一つ目は「"
-          - { span: { text: "紙芝居の設定", style: keyword } }
-          - "」。登場人物や表紙のように、始めに決めておくことを集めるブロックだよ。"
+          - "置き場所を分けると見つけやすくなります。方法は二つです。一つ目は「"
+          - span: {text: "紙芝居の設定", style: keyword}
+          - "」。登場人物や表紙のように、始めに決めておくことを集めるブロックです。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: motivation-3
         text:
-          - "二つ目は「ブロックを取り込む」。長いお話を別の台本に分けて、名前で読み込むんだ。これを"
-          - { span: { text: "インクルード", style: keyword } }
-          - "と呼ぶよ。"
+          - "二つ目は「ブロックを取り込む」です。長いお話を別の台本に分けて、名前で読み込みます。これを"
+          - span: {text: "インクルード", style: keyword}
+          - "と呼びます。C言語にも昔からある言葉で……あ、次へ進みますね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: motivation-4
-        text: "設定とお話、昼と夜。分けておけば、直す場所がすぐ分かりそう！"
+        text: "設定とお話、昼と夜。分けとけば、直す場所がすぐ見つかる！ 探さなくていいの、最高。"
         waitFor: advance
     - goto: feature
   feature:
@@ -64,7 +64,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: feature-1
-        text: "練習作品の「ステージ」→「コード」を見てね。一番上に「紙芝居の設定」、その下に「紙芝居 4.0」の台本が二つあるよ。二つ目が見えなければ、何もない所を上へドラッグしよう。"
+        text: "練習作品の「ステージ」→「コード」を見てください。一番上に「紙芝居の設定」、その下に「紙芝居 4.0」の台本が二つあります。二つ目が見えなければ、何もない所を上へドラッグしてください。"
         figure:
           asset: blocks_include_parts
           alt: "ステージのコードの全体。赤い枠は三つのまとまりの先頭で、上から「紙芝居の設定」、名前が空の「紙芝居 4.0」、名前が night.k4.yml の「紙芝居 4.0」。"
@@ -73,7 +73,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: feature-2
-        text: "設定の下には、使う絵、表紙、題名、登場人物の Pura。お話が始まる前に決めることが集まっているね。"
+        text: "設定の下は、使う絵、表紙、題名、登場人物の Pura。お話が始まる前に決めるやつが、ぜんぶここにある。下ごしらえだ！"
         figure:
           asset: blocks_include_config
           alt: "「紙芝居の設定」の下に、素材が三つ、表紙、表紙に出す題名と作者、登場人物 Pura の順につながっている。"
@@ -82,15 +82,15 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: feature-3
-        text: "そう。昼の台本に並ぶのはシーンとセリフ、つまりお話の進み方だよ。終わりのカードも設定に入れられるよ。第23単元で作ろう。"
+        text: "まさに下ごしらえです。昼の台本に並ぶのはシーンとセリフ、つまりお話の進み方です。終わりのカードも設定に入れられますよ。第23単元で作りましょう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: feature-4
         text:
-          - "一番下の夜の台本には "
-          - { span: { text: "night.k4.yml", style: keyword } }
-          - " と書いてある。昼の台本の「ブロックを取り込む」にも、同じ名前があるね。"
+          - "一番下の夜の台本に "
+          - span: {text: "night.k4.yml", style: keyword}
+          - " って書いてある。あれ、昼の台本の「ブロックを取り込む」にも同じ名前がいるよ。"
         figure:
           asset: blocks_include_scripts
           alt: "上は昼の台本で、「ブロックを取り込む」に night.k4.yml とある。下は名前が night.k4.yml の夜の台本で、シーン find と bye が入っている。赤い枠は同じ名前の二か所。"
@@ -99,7 +99,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: feature-5
-        text: "ここが大事な違いだよ。「紙芝居の設定」は、置いておくだけで作品全体に効く。分けた台本は、名前を書いて取り込まないと読み込まれないんだ。"
+        text: "ここが大事な違いです。「紙芝居の設定」は、置いておくだけで作品全体に効きます。分けた台本は、名前を書いて取り込まないと読み込まれません。"
         figure:
           asset: figure_include
           alt: "上の「紙芝居の設定」は置くだけで作品全体に効く。下の昼の台本は、night.k4.ymlという名前で夜の台本を取り込む。"
@@ -108,7 +108,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: feature-6
-        text: "台本の名前は night.k4.yml、シーンの名前は find。別のものなんだね。夜の場面は「シーン find へ移る」で始まるよ。"
+        text: "台本の名前は night.k4.yml で、シーンの名前は find。別のものなんだ。夜の場面は「シーン find へ移る」で始まるんだね。"
         waitFor: advance
     - goto: practice
   practice:
@@ -121,7 +121,7 @@ scenes:
         styles: [pura]
         anchor: practice-1
         point: panel.code
-        text: "「コード」の場所を確認しよう。操作するのは練習作品のほうだよ。練習作品で緑の旗を押そう。表紙から始めると、昼のヒント、夜の「星を見つけた！」、最後に「また明日ね！」と続くよ。"
+        text: "「コード」の場所を確認しましょう。操作するのは練習作品のほうです。練習作品で緑の旗を押してください。表紙から始めると、昼のヒント、夜の「星を見つけた！」、最後に「また明日ね！」と続きます。"
         figure:
           asset: result_include_practice_1
           alt: "上から順に、昼の背景で「夜になったら右上を見てね！」、夜の背景で「星を見つけた！」「また明日ね！」とプラが言っている。"
@@ -130,7 +130,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-2
-        text: "止めて、夜の台本の find にある「星を見つけた！」を「金色の一番星だ！」に直そう。"
+        text: "止めて、夜の台本の find にある「星を見つけた！」を「金色の一番星だ！」に直してください。"
         figure:
           asset: blocks_include_night
           alt: "夜の台本のシーン find。赤い枠は「星を見つけた！」と5秒言うブロック。"
@@ -139,7 +139,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: practice-3
-        text: "次は題名。始めに決めることだから「紙芝居の設定」だね。「表紙に出す題名と作者」の「練習作品」だけを「星をさがしに」に直すよ。"
+        text: "次は題名だね。始めに決めることだから……「紙芝居の設定」！ 「表紙に出す題名と作者」の「練習作品」だけ「星をさがしに」に直すよ。"
         figure:
           asset: blocks_include_title
           alt: "「紙芝居の設定」の中の「表紙に出す題名と作者」が赤い枠で囲まれている。白い欄の title に「練習作品」と入っている。"
@@ -148,7 +148,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-4
-        text: "もう一度、緑の旗から。表紙の題名と、夜の言葉が変わったね！"
+        text: "もう一度、緑の旗から始めてください。表紙の題名と、夜の言葉が変わりましたね。"
         figure:
           asset: result_include_practice_4
           alt: "上は題名「星をさがしに」の表紙、下は夜の背景でプラが「金色の一番星だ！」と言っている画面。"
@@ -157,7 +157,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-5
-        text: "ここからは、自分で台本を分けてみよう。夜の台本の下にあるシーン bye を、新しい台本へ引っ越すよ。"
+        text: "ここからは、自分で台本を分けてみましょう。夜の台本の下にあるシーン bye を、新しい台本へ引っ越します。"
         figure:
           asset: blocks_include_bye
           alt: "夜の台本。シーン find の下にシーン bye がつながり、bye の先頭が赤い枠で囲まれている。"
@@ -166,7 +166,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-6
-        text: "先に、ステージをよけておこう。ステージの右上の四角いボタンから「引出しを自動的に隠す」を選んでね。見たいときは右端の「‹」を押すよ。"
+        text: "先に、ステージをよけておきます。ステージの右上の四角いボタンから「引出しを自動的に隠す」を選んでください。見たいときは右端の「‹」を押しますよ。"
         figure:
           asset: result_include_practice_6
           alt: "メニューの「引出しを自動的に隠す」と、右上のボタンが赤い枠で囲まれている。"
@@ -175,7 +175,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: practice-7
-        text: "「台本の骨組み」を開いて、一番上の「紙芝居」を出したよ。夜の台本より下の、何もない所に置くね。"
+        text: "「台本の骨組み」を開いて、一番上の「紙芝居」を出したよ。夜の台本より下の、何もないとこに置くね。"
         figure:
           asset: figure_include_palette
           alt: "ブロックの一覧で「Kamishibai DSL 4.0」「紙芝居」「台本の骨組み」の順に押し、一番上の「紙芝居」を下の空いた所へ運ぶ。"
@@ -184,7 +184,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-8
-        text: "空の白い欄に end.k4.yml と書こう。これが新しい台本の名前だよ。"
+        text: "空の白い欄に end.k4.yml と書いてください。これが新しい台本の名前です。"
         figure:
           asset: result_include_practice_8
           alt: "紫の「紙芝居 4.0」のブロックの欄に end.k4.yml と書かれ、赤い枠で囲まれている。"
@@ -193,7 +193,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: practice-9
-        text: "シーン bye の「シーン」の文字をつかんで、その下へ。かちっ、とつながった！"
+        text: "シーン bye の「シーン」の文字をつかんで、その下へ……かちっ！ つながった、気持ちいい！"
         figure:
           asset: blocks_include_end
           alt: "名前が end.k4.yml の「紙芝居 4.0」が赤い枠で囲まれ、その下にシーン bye がつながっている。"
@@ -202,7 +202,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-10
-        text: "次は「ブロックを取り込む」を出して、昼の台本の「ブロックを取り込む」のすぐ下につなごう。"
+        text: "次は「ブロックを取り込む」を出して、昼の台本の「ブロックを取り込む」のすぐ下につないでください。"
         figure:
           asset: result_include_practice_10
           alt: "昼の台本で night.k4.yml を取り込むブロックのすぐ下に、欄がまだ空の「ブロックを取り込む」がつながり、赤い枠で囲まれている。"
@@ -211,7 +211,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: practice-11
-        text: "ここにも同じ名前だね。end.k4.yml と書いたよ。"
+        text: "ここにも同じ名前がいるんだよね。end.k4.yml っと。書いた！"
         figure:
           asset: blocks_include_names
           alt: "上は昼の台本で、二つ目の「ブロックを取り込む」に end.k4.yml とある。下は名前が end.k4.yml の台本で、シーン bye が入っている。赤い枠は同じ名前の二か所。"
@@ -220,7 +220,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-12
-        text: "緑の旗で確かめよう。前と同じように「また明日ね！」まで続けば大成功！"
+        text: "緑の旗で確かめましょう。前と同じように「また明日ね！」まで続けば大成功です。"
         figure:
           asset: result_include_practice_12
           alt: "夜の背景でプラが「また明日ね！」と言っている。"
@@ -229,7 +229,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-13
-        text: "『取り込む「紙芝居 4.0」が見つかりません』と出たら、名前が違う合図だよ。二か所の end.k4.yml を一文字ずつ見比べよう。"
+        text: "念のため、『取り込む「紙芝居 4.0」が見つかりません』と出たら、名前が違う合図です。二か所の end.k4.yml を一文字ずつ見比べてください。"
         waitFor: advance
     - goto: more
   more:
@@ -241,23 +241,23 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: more-1
-        text: "モコも登場人物に加えたい。「紙芝居の設定」と夜の台本、どちらに置く？　それから、夜の台本名を sky.k4.yml に変えたら、ほかのどこを直す？"
+        text: "では問題です。モコも登場人物に加えるとき、「紙芝居の設定」と夜の台本、どちらに置きますか？　それから、夜の台本名を sky.k4.yml に変えたら、ほかのどこを直しますか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: more-2
-        text: "登場人物は始めに決めるから「紙芝居の設定」。名前を変えたら、昼の台本の「ブロックを取り込む」も sky.k4.yml にするよ。シーン名は find のままだね。"
+        text: "ぼくも出るの！ 登場人物は始めに決めるから「紙芝居の設定」。名前を変えたら、昼の台本の「ブロックを取り込む」も sky.k4.yml。シーン名は find のまんま！"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: more-3
-        text: "そう！　「台本の骨組み」には「紙芝居の設定」もあるよ。自分の作品でも、同じように組み立ててみよう。"
+        text: "全問正解です！　「台本の骨組み」には「紙芝居の設定」もあります。ご自分の作品でも、同じように組み立ててみてください。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: more-4
-        text: "設定も分けた台本も一緒に「プロジェクトを保存」で一つのSB3に残すよ。"
+        text: "設定も、分けた台本も、「プロジェクトを保存」で一つのSB3にまとめて残る。ばらばらに保存しなくていいんだ！"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

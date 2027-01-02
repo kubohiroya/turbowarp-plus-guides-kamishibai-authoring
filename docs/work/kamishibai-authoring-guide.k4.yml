@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: "星の場所は言葉で伝えられたよ。エディターの検索欄も指させる？ 指さし棒、どこかにないかな。"
+        text: "星の場所は言葉で伝えられたよ。エディターの検索欄も、ビシッと指させない？ 言葉で説明するの、めんどくさいもん。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: できるよ。案内する場所と、次に進む合図を見てみよう。
+        text: "できますよ。案内する場所と、次に進む合図を、一緒に見てみましょう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: 星の紙芝居にも何か足すの？
+        text: "じゃあ、星の紙芝居にも何か足すの？"
         waitFor: advance
     - goto: feature
   feature:
@@ -58,21 +58,22 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: capability
-        text: 発展編です。検索の見本で、案内がどの操作を待つか読み取ります。星の紙芝居はそのまま残します。
+        text: "いいえ、これは発展編です。検索の見本で、案内がどの操作を待つかを読み取ります。星の紙芝居はそのまま残しておきましょう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: feature-0
-        text: ここで使うのはどんな仕組み？
+        text: "指さすのって、どんな仕組み？ 中に誰かいるの？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: feature-1
         text:
+          - "誰もいませんよ。"
           - span: {text: "Editor Guide", style: keyword}
-          - " だよ。"
+          - " という機能です。"
           - span: {text: "案内したい場所に名前", style: keyword}
-          - "を付けて呼び出せるんだ。"
+          - "を付けて呼び出せるんです。"
         figure:
           asset: figure_kamishibai_authoring_guide
           alt: "左は作品のステージで話すプラ、右はエディターの検索欄を囲む案内。"
@@ -81,12 +82,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: feature-2
-        text: 例えば project.search は検索欄を指すよ。そこをクリックするまでお話を待たせられるよ。
+        text: "例えば project.search は検索欄を指します。ちなみに、そこをクリックするまでお話を待たせることもできますよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 実際に案内が出るところを見たいな。
+        text: "待っててくれるんだ。ほんとに案内が出るとこ、見てみたい！"
         waitFor: advance
     - goto: practice
   practice:
@@ -100,22 +101,22 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: tutorial.references
-        text: "講座の資料はここから確認できるよ。星の紙芝居を作っている練習作品は閉じずに、講座のページから「検索の見本」を開こう。読むだけでいいよ。"
+        text: "講座の資料はここから確認できます。星の紙芝居を作っている練習作品は閉じずに、講座のページから「検索の見本」を開いてください。読むだけで大丈夫です。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-0
-        text: 星のスプライトで「a キーが押されたとき」を探そう。案内先と、待っている操作は何かな？
+        text: "星のスプライトで「a キーが押されたとき」を探してみてください。案内先と、待っている操作は何でしょうか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-1
-        text: project.search は検索欄、click はクリックだね。操作の結果が変数「案内結果」に入るよ。
+        text: "project.search が検索欄で、click がクリックだ。で、どうなったかは変数「案内結果」に入るんだね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-2
-        text: 実際に試すなら、見本の「コピーを作って編集」を押そう。コピーで a のかたまりをクリックすると、検索欄に案内が出るよ。
+        text: "よく読めました。実際に試すなら、見本の「コピーを作って編集」を押してください。コピーで a のかたまりをクリックすると、検索欄に案内が出ますよ。"
         figure:
           asset: result_guide_practice_2
           alt: "画面の上の検索欄が枠で囲まれ、すぐ下に「エディタ上部の作品全体からのキーワード検索欄をクリックしてください。」という案内が出ている。"
@@ -124,7 +125,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: practice-3
-        text: 検索欄を押すと案内が閉じるんだね。コピーを作らずに、見本を読んだだけでも次へ進めるよ。
+        text: "検索欄を押したら、案内が閉じた！ えっ、コピーを作らないで、読んだだけでも次へ進めるの？ 楽ちん。"
         waitFor: advance
     - goto: more
   more:
@@ -138,35 +139,35 @@ scenes:
         styles: [pura]
         anchor: question
         text: |-
-          案内が待っているのはどっち？
+          案内が待っているのは、どちらでしょうか？
           A　検索欄のクリック
           B　正しい検索結果
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: explanation
-        text: A。検索欄をクリックしたら案内が閉じるよ。
+        text: "答えはAです。検索欄をクリックしたら、案内が閉じます。案内が見ているのはクリックという出来事だけで……はい、検索の中身までは見ていないんです。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: caution-0
-        text: 検索欄はコピーを開いた編集画面の上にあるよ。会話や閲覧専用の画面には出ないよ。
+        text: "念のため、検索欄はコピーを開いた編集画面の上にあります。会話や閲覧専用の画面には出ませんよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: caution-1
-        text: クリックできても、探しているブロックが見つかったかは自分で確かめるんだね。
+        text: "クリックはできても、探してるブロックが見つかったかは教えてくれないのか。そこは自分で見なきゃ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: caution-2
-        text: Guideを組み込む作品を配る場合は、対応するPlus Editorと案内先が使えることを確認する。
+        text: "Guideを組み込む作品を配る場合は、対応するPlus Editorと案内先が使えることを、先に確認してください。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: takeaway
-        text: 星の紙芝居を作ったタブに戻って、作品を保存しよう！
+        text: "よし、星の紙芝居のタブに戻って、作品を保存だ！ 消えたら泣いちゃう。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

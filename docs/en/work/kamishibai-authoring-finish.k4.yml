@@ -69,13 +69,13 @@ scenes:
         styles:
           - pura
         anchor: clarify
-        text: Give the kamishibai you made a name, and save it.
+        text: Congratulations on finishing it! Now let us give the kamishibai you made a name, and save it.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: So I can tell it apart from the practice project I opened first.
+        text: With a name, I won't mix it up with the practice project I opened first.
         waitFor: advance
     - goto: feature
   feature:
@@ -110,24 +110,24 @@ scenes:
         styles:
           - pura
         anchor: capability
-        text: Save your kamishibai as an SB3 file. Open it again and check the lines, the star's color and the order of the scenes.
+        text: That is right. We will save your kamishibai as an SB3 file. To be safe, let us also open it again and check the lines, the star's color and the order of the scenes.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: feature-0
-        text: What's in an SB3?
+        text: What's inside an SB3? I want to open it up and look.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: feature-1
         text:
-          - "For this project, it's one file that holds "
+          - "For this project, it is one file that holds "
           - span:
               text: the script blocks, the day and night backdrops, and Pura's picture
               style: keyword
-          - .
+          - . It is really a ZIP file, and... oh, you do not need to open it up now.
         figure:
           asset: figure_kamishibai_authoring_finish
           alt: "Three steps: save the project as an SB3 file, open it again, and play it with the green flag."
@@ -137,13 +137,13 @@ scenes:
         styles:
           - pura
         anchor: feature-2
-        text: Open it again, and check that the hint you wrote appears and that the star is your color.
+        text: When you have saved it, please open it again, and check that the hint you wrote appears and that the star is your color.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: Which tab do I save from?
+        text: I've got so many tabs. Which one do I save from?
         waitFor: advance
     - goto: practice
   practice:
@@ -179,13 +179,13 @@ scenes:
           - pura
         anchor: prepare
         point: panel.code
-        text: Check where "Code" is. You'll be working in the practice project, so go back to the tab where you built your story. In the Stage's code, are greet and find one above the other?
+        text: Let us check where "Code" is. You will be working in the practice project, so please go back to the tab where you built your story. In the Stage's code, are greet and find one above the other?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-0
-        text: In "File", choose "Save Project". When you see the box for the name, write "My star".
+        text: If they are, please choose "Save Project" in "File". When you see the box for the name, write "My star".
         figure:
           asset: result_finish_practice_0
           alt: The "Save Project" screen. The name box says "My star" and is outlined in red. "SB3 file" is selected as the place to save.
@@ -195,37 +195,37 @@ scenes:
         styles:
           - moko
         anchor: practice-1
-        text: I choose "SB3 file" as the place to save, and save it. I'll remember the folder and the file name too.
+        text: I choose "SB3 file" as the place to save, and save it! I'll remember the folder and the file name, like where I hide my snacks.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-2
-        text: Open Plus Editor in a new tab. Choose "File", then "Open SB3 File…", and pick the "My star.sb3" you just saved.
+        text: Next, please open Plus Editor in a new tab. Choose "File", then "Open SB3 File…", and pick the "My star.sb3" you just saved.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: opened-tab
-        text: If the first screen hasn't changed but another tab has opened, I should look there.
+        text: Huh, this screen hasn't changed... Oh, another tab has opened. I should look there.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: confirm-project
-        text: If you're asked about extensions, check what they are and who made them, and turn them on only if you trust them. Is your project's name at the top left?
+        text: If you are asked about extensions, please check what they are and who made them, and turn them on only if you trust them. Is your project's name at the top left?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: missing-flag
-        text: It says "My star"! But I can't find the green flag.
+        text: It says "My star"! But there's no green flag. Where did it go?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: open-run-view
-        text: Click the ▾ at the right end of "Open run view" at the top, and choose "Show in the drawer". The run view opens on the right. If another window opens instead, the green flag is at its top left.
+        text: Please click the ▾ at the right end of "Open run view" at the top, and choose "Show in the drawer". The run view opens on the right. If another window opens instead, the green flag is at its top left.
         figure:
           asset: result_finish_open_run_view
           alt: The ▾ at the right end of "Open run view" and "Show in the drawer" in the menu are outlined in red.
@@ -235,7 +235,7 @@ scenes:
         styles:
           - moko
         anchor: practice-3
-        text: Green flag, then "Start Kamishibai". My hint appeared by day! The star's color and the answer at night are right too.
+        text: Green flag, then "Start Kamishibai". My hint appeared by day! Then night, and... the star's color and the answer are right too!
         waitFor: advance
     - goto: more
   more:
@@ -271,7 +271,7 @@ scenes:
           - pura
         anchor: question
         text: |-
-          Before you give it to a friend, what do you open and try?
+          Before you give it to a friend, which one do you open and try?
           A: The practice project you started with
           B: The SB3 file you saved
         waitFor: advance
@@ -279,26 +279,26 @@ scenes:
         styles:
           - pura
         anchor: explanation
-        text: B. Open the file you're going to give, and play it to the end yourself.
+        text: The answer is B. Please open the file you are going to give, and play it to the end yourself.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: caution-0
-        text: If you see an old line, check the name of the file you opened and when it was saved. Keep the tab you edited open until you've finished checking.
+        text: "If you see an old line, please check the name of the file you opened and when it was saved. One more important thing: please keep the tab you edited open until you have finished checking."
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: caution-1
-        text: "I'll tell my friends too: \"Open the project in Plus Editor. If you don't see the flag, click the ▾ at the right end of 'Open run view' and choose 'Show in the drawer'. Then click the green flag, and Start Kamishibai.\""
+        text: "Here's what I'll tell my friends: \"Open the project in Plus Editor. If you don't see the flag, click the ▾ at the right end of 'Open run view' and choose 'Show in the drawer'. Then click the green flag, and Start Kamishibai.\""
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: takeaway
-        text: All done! Next, I'll repaint the star as a moon, and change the hint and the answer too.
+        text: All done! After a snack, I'll repaint the star as a moon, and change the hint and the answer too.
         waitFor: advance
 bubbleStyles:
   pura:

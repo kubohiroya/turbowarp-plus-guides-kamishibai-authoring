@@ -79,10 +79,10 @@ strings:
     en: Split the scene bye into the script end.k4.yml, and include it in the day script. Check that day, night and "See you tomorrow!" still come in the same order as before.
 lines:
   motivation-1:
-    ja: ブロックが長くなってきたよ。一つ直したいだけなのに、どこにあるのか探しちゃう。
-    en: My blocks are getting long. I only want to fix one thing, and I spend ages looking for it.
+    ja: ブロックが長くなってきたよ。一つ直したいだけなのに、どこにあるのか探しちゃう。引き出しに全部つっこんだみたい。
+    en: My blocks are getting long. I only want to fix one thing, and I spend ages looking for it. Like a drawer with everything stuffed in.
   motivation-2:
-    ja: 置き場所を分けると見つけやすいよ。方法は二つ。一つ目は「紙芝居の設定」。登場人物や表紙のように、始めに決めておくことを集めるブロックだよ。
+    ja: 置き場所を分けると見つけやすくなります。方法は二つです。一つ目は「紙芝居の設定」。登場人物や表紙のように、始めに決めておくことを集めるブロックです。
     en:
       - Things are easier to find when they each have their own place. There are two ways. The first is "
       - span:
@@ -90,19 +90,19 @@ lines:
           style: keyword
       - '". It gathers what you decide at the start, such as the characters and the cover.'
   motivation-3:
-    ja: 二つ目は「ブロックを取り込む」。長いお話を別の台本に分けて、名前で読み込むんだ。これをインクルードと呼ぶよ。
+    ja: 二つ目は「ブロックを取り込む」です。長いお話を別の台本に分けて、名前で読み込みます。これをインクルードと呼びます。C言語にも昔からある言葉で……あ、次へ進みますね。
     en:
       - 'The second is "includeBlocks". You split a long story into another script, and bring it in by name. We call this an '
       - span:
           text: include
           style: keyword
-      - .
+      - . The C language has had the same word for a long time, and... ah, let us move on.
   motivation-4:
-    ja: 設定とお話、昼と夜。分けておけば、直す場所がすぐ分かりそう！
-    en: Settings and story, day and night. If they're split up, I'll know right away where to fix things!
+    ja: 設定とお話、昼と夜。分けとけば、直す場所がすぐ見つかる！ 探さなくていいの、最高。
+    en: Settings and story, day and night. Split them up, and I'll find the right place at once! No more searching. Great.
   feature-1:
-    ja: 練習作品の「ステージ」→「コード」を見てね。一番上に「紙芝居の設定」、その下に「紙芝居 4.0」の台本が二つあるよ。二つ目が見えなければ、何もない所を上へドラッグしよう。
-    en: In the practice project, look at "Code" for the "Stage". At the top is kamishibaiConfig, and below it are two "kamishibai 4.0" scripts. If you can't see the second one, drag an empty spot upward.
+    ja: 練習作品の「ステージ」→「コード」を見てください。一番上に「紙芝居の設定」、その下に「紙芝居 4.0」の台本が二つあります。二つ目が見えなければ、何もない所を上へドラッグしてください。
+    en: In the practice project, please look at "Code" for the "Stage". At the top is kamishibaiConfig, and below it are two "kamishibai 4.0" scripts. If you cannot see the second one, drag an empty spot upward.
     figure:
       alt:
         ja: ステージのコードの全体。赤い枠は三つのまとまりの先頭で、上から「紙芝居の設定」、名前が空の「紙芝居 4.0」、名前が night.k4.yml の「紙芝居 4.0」。
@@ -111,8 +111,8 @@ lines:
         ja: 紙芝居の設定、昼の台本、夜の台本
         en: kamishibaiConfig, the day script and the night script
   feature-2:
-    ja: 設定の下には、使う絵、表紙、題名、登場人物の Pura。お話が始まる前に決めることが集まっているね。
-    en: Under kamishibaiConfig there are the pictures, the cover, the title and the character Pura. Everything that's decided before the story starts is in one place.
+    ja: 設定の下は、使う絵、表紙、題名、登場人物の Pura。お話が始まる前に決めるやつが、ぜんぶここにある。下ごしらえだ！
+    en: Under kamishibaiConfig there are the pictures, the cover, the title and the character Pura. Everything decided before the story starts is here. It's like preparing the ingredients!
     figure:
       alt:
         ja: 「紙芝居の設定」の下に、素材が三つ、表紙、表紙に出す題名と作者、登場人物 Pura の順につながっている。
@@ -121,16 +121,16 @@ lines:
         ja: 「紙芝居の設定」の中身
         en: What is inside kamishibaiConfig
   feature-3:
-    ja: そう。昼の台本に並ぶのはシーンとセリフ、つまりお話の進み方だよ。終わりのカードも設定に入れられるよ。第23単元で作ろう。
-    en: Right. The day script has scenes and lines, which is how the story goes. The ending card can go in the settings too. We'll make one in unit 23.
+    ja: まさに下ごしらえです。昼の台本に並ぶのはシーンとセリフ、つまりお話の進み方です。終わりのカードも設定に入れられますよ。第23単元で作りましょう。
+    en: That is exactly what it is. The day script has scenes and lines, which is how the story goes. The ending card can go in the settings too. We will make one in unit 23.
   feature-4:
-    ja: 一番下の夜の台本には night.k4.yml と書いてある。昼の台本の「ブロックを取り込む」にも、同じ名前があるね。
+    ja: 一番下の夜の台本に night.k4.yml って書いてある。あれ、昼の台本の「ブロックを取り込む」にも同じ名前がいるよ。
     en:
       - "The night script at the bottom says "
       - span:
           text: night.k4.yml
           style: keyword
-      - . And "includeBlocks" in the day script has the same name.
+      - . Hey, "includeBlocks" in the day script has the same name.
     figure:
       alt:
         ja: 上は昼の台本で、「ブロックを取り込む」に night.k4.yml とある。下は名前が night.k4.yml の夜の台本で、シーン find と bye が入っている。赤い枠は同じ名前の二か所。
@@ -139,8 +139,8 @@ lines:
         ja: 同じ名前の二か所（赤い枠）
         en: The same name in two places (red outlines)
   feature-5:
-    ja: ここが大事な違いだよ。「紙芝居の設定」は、置いておくだけで作品全体に効く。分けた台本は、名前を書いて取り込まないと読み込まれないんだ。
-    en: Here's the big difference. kamishibaiConfig works for the whole project just by being there. A script you split off isn't read until you include it by name.
+    ja: ここが大事な違いです。「紙芝居の設定」は、置いておくだけで作品全体に効きます。分けた台本は、名前を書いて取り込まないと読み込まれません。
+    en: Here is the big difference. kamishibaiConfig works for the whole project just by being there. A script you split off is not read until you include it by name.
     figure:
       alt:
         ja: 上の「紙芝居の設定」は置くだけで作品全体に効く。下の昼の台本は、night.k4.ymlという名前で夜の台本を取り込む。
@@ -149,11 +149,11 @@ lines:
         ja: 設定は置くだけ、台本は名前で取り込む
         en: Settings just sit there; scripts are included by name
   feature-6:
-    ja: 台本の名前は night.k4.yml、シーンの名前は find。別のものなんだね。夜の場面は「シーン find へ移る」で始まるよ。
-    en: The script is called night.k4.yml, and the scene is called find. They're two different things. The night scene starts with "go to scene find".
+    ja: 台本の名前は night.k4.yml で、シーンの名前は find。別のものなんだ。夜の場面は「シーン find へ移る」で始まるんだね。
+    en: The script is called night.k4.yml, and the scene is called find. Two different things. And the night scene starts with "go to scene find".
   practice-1:
-    ja: 「コード」の場所を確認しよう。操作するのは練習作品のほうだよ。練習作品で緑の旗を押そう。表紙から始めると、昼のヒント、夜の「星を見つけた！」、最後に「また明日ね！」と続くよ。
-    en: Check where "Code" is. You'll be working in the practice project. Click its green flag. After the cover come the hint by day, "You found the star!" at night, and "See you tomorrow!" at the end.
+    ja: 「コード」の場所を確認しましょう。操作するのは練習作品のほうです。練習作品で緑の旗を押してください。表紙から始めると、昼のヒント、夜の「星を見つけた！」、最後に「また明日ね！」と続きます。
+    en: Let us check where "Code" is. You will be working in the practice project. Please click its green flag. After the cover come the hint by day, "You found the star!" at night, and "See you tomorrow!" at the end.
     figure:
       alt:
         ja: 上から順に、昼の背景で「夜になったら右上を見てね！」、夜の背景で「星を見つけた！」「また明日ね！」とプラが言っている。
@@ -162,8 +162,8 @@ lines:
         ja: 直す前の三つの言葉
         en: The three lines before any change
   practice-2:
-    ja: 止めて、夜の台本の find にある「星を見つけた！」を「金色の一番星だ！」に直そう。
-    en: Stop it. In the night script's find, change "You found the star!" to "The first star, all gold!".
+    ja: 止めて、夜の台本の find にある「星を見つけた！」を「金色の一番星だ！」に直してください。
+    en: Please stop it. In the night script's find, change "You found the star!" to "The first star, all gold!".
     figure:
       alt:
         ja: 夜の台本のシーン find。赤い枠は「星を見つけた！」と5秒言うブロック。
@@ -172,8 +172,8 @@ lines:
         ja: 直すセリフ（赤い枠）
         en: The line to change (red outline)
   practice-3:
-    ja: 次は題名。始めに決めることだから「紙芝居の設定」だね。「表紙に出す題名と作者」の「練習作品」だけを「星をさがしに」に直すよ。
-    en: Next, the title. It's decided at the start, so it's in kamishibaiConfig. In titleScreen, I'll change only "Practice project" to "Looking for a star".
+    ja: 次は題名だね。始めに決めることだから……「紙芝居の設定」！ 「表紙に出す題名と作者」の「練習作品」だけ「星をさがしに」に直すよ。
+    en: Next, the title. It's decided at the start, so... kamishibaiConfig! In titleScreen, I change only "Practice project" to "Looking for a star".
     figure:
       alt:
         ja: 「紙芝居の設定」の中の「表紙に出す題名と作者」が赤い枠で囲まれている。白い欄の title に「練習作品」と入っている。
@@ -182,8 +182,8 @@ lines:
         ja: 「表紙に出す題名と作者」（赤い枠）
         en: titleScreen (red outline)
   practice-4:
-    ja: もう一度、緑の旗から。表紙の題名と、夜の言葉が変わったね！
-    en: From the green flag again. The title on the cover and the words at night both changed!
+    ja: もう一度、緑の旗から始めてください。表紙の題名と、夜の言葉が変わりましたね。
+    en: Please start from the green flag again. The title on the cover and the words at night have both changed.
     figure:
       alt:
         ja: 上は題名「星をさがしに」の表紙、下は夜の背景でプラが「金色の一番星だ！」と言っている画面。
@@ -192,8 +192,8 @@ lines:
         ja: 二か所を直した結果：表紙の題名と、夜の言葉が変わる
         en: "After both changes: a new title on the cover, and new words at night"
   practice-5:
-    ja: ここからは、自分で台本を分けてみよう。夜の台本の下にあるシーン bye を、新しい台本へ引っ越すよ。
-    en: Now split a script yourself. We'll move the scene bye, below find in the night script, into a new script.
+    ja: ここからは、自分で台本を分けてみましょう。夜の台本の下にあるシーン bye を、新しい台本へ引っ越します。
+    en: Now let us split a script ourselves. We will move the scene bye, below find in the night script, into a new script.
     figure:
       alt:
         ja: 夜の台本。シーン find の下にシーン bye がつながり、bye の先頭が赤い枠で囲まれている。
@@ -202,8 +202,8 @@ lines:
         ja: 引っ越すシーン bye（赤い枠）
         en: "The scene that will move: bye (red outline)"
   practice-6:
-    ja: 先に、ステージをよけておこう。ステージの右上の四角いボタンから「引出しを自動的に隠す」を選んでね。見たいときは右端の「‹」を押すよ。
-    en: First, get the stage out of the way. Click the square button at the top right of the stage, and choose "Automatically hide the drawer". To see it again, click the "‹" at the right edge.
+    ja: 先に、ステージをよけておきます。ステージの右上の四角いボタンから「引出しを自動的に隠す」を選んでください。見たいときは右端の「‹」を押しますよ。
+    en: First, we get the stage out of the way. Please click the square button at the top right of the stage, and choose "Automatically hide the drawer". To see it again, click the "‹" at the right edge.
     figure:
       alt:
         ja: メニューの「引出しを自動的に隠す」と、右上のボタンが赤い枠で囲まれている。
@@ -212,8 +212,8 @@ lines:
         ja: ステージの右上の四角いボタンを押すと出るメニュー
         en: The menu from the square button at the top right of the stage
   practice-7:
-    ja: 「台本の骨組み」を開いて、一番上の「紙芝居」を出したよ。夜の台本より下の、何もない所に置くね。
-    en: I opened "Story structure" and dragged out "kamishibai" from the top. I'll put it in an empty spot below the night script.
+    ja: 「台本の骨組み」を開いて、一番上の「紙芝居」を出したよ。夜の台本より下の、何もないとこに置くね。
+    en: I opened "Story structure" and dragged out "kamishibai" from the top. I put it in an empty spot below the night script.
     figure:
       alt:
         ja: ブロックの一覧で「Kamishibai DSL 4.0」「紙芝居」「台本の骨組み」の順に押し、一番上の「紙芝居」を下の空いた所へ運ぶ。
@@ -222,8 +222,8 @@ lines:
         ja: 「台本の骨組み」から出す
         en: Taking a block from "Story structure"
   practice-8:
-    ja: 空の白い欄に end.k4.yml と書こう。これが新しい台本の名前だよ。
-    en: In the empty white slot, write end.k4.yml. That's the name of the new script.
+    ja: 空の白い欄に end.k4.yml と書いてください。これが新しい台本の名前です。
+    en: In the empty white slot, please write end.k4.yml. That is the name of the new script.
     figure:
       alt:
         ja: 紫の「紙芝居 4.0」のブロックの欄に end.k4.yml と書かれ、赤い枠で囲まれている。
@@ -232,8 +232,8 @@ lines:
         ja: 何もない所に置き、名前を書いた後
         en: Placed in an empty spot, with its name written in
   practice-9:
-    ja: シーン bye の「シーン」の文字をつかんで、その下へ。かちっ、とつながった！
-    en: I grab scene bye by the word "scene" and move it under there. Click! They're joined.
+    ja: シーン bye の「シーン」の文字をつかんで、その下へ……かちっ！ つながった、気持ちいい！
+    en: I grab scene bye by the word "scene" and move it under there... Click! They're joined. So satisfying!
     figure:
       alt:
         ja: 名前が end.k4.yml の「紙芝居 4.0」が赤い枠で囲まれ、その下にシーン bye がつながっている。
@@ -242,8 +242,8 @@ lines:
         ja: 新しい台本 end.k4.yml
         en: The new script, end.k4.yml
   practice-10:
-    ja: 次は「ブロックを取り込む」を出して、昼の台本の「ブロックを取り込む」のすぐ下につなごう。
-    en: Next, drag out "includeBlocks" and join it right under the "includeBlocks" in the day script.
+    ja: 次は「ブロックを取り込む」を出して、昼の台本の「ブロックを取り込む」のすぐ下につないでください。
+    en: Next, please drag out "includeBlocks" and join it right under the "includeBlocks" in the day script.
     figure:
       alt:
         ja: 昼の台本で night.k4.yml を取り込むブロックのすぐ下に、欄がまだ空の「ブロックを取り込む」がつながり、赤い枠で囲まれている。
@@ -252,8 +252,8 @@ lines:
         ja: 昼の台本に、二つ目の「ブロックを取り込む」をつないだ後
         en: The day script with a second "includeBlocks"
   practice-11:
-    ja: ここにも同じ名前だね。end.k4.yml と書いたよ。
-    en: The same name goes here too. I wrote end.k4.yml.
+    ja: ここにも同じ名前がいるんだよね。end.k4.yml っと。書いた！
+    en: The same name goes here too, right? end.k4.yml... done!
     figure:
       alt:
         ja: 上は昼の台本で、二つ目の「ブロックを取り込む」に end.k4.yml とある。下は名前が end.k4.yml の台本で、シーン bye が入っている。赤い枠は同じ名前の二か所。
@@ -262,8 +262,8 @@ lines:
         ja: 同じ名前 end.k4.yml（赤い枠）
         en: The same name, end.k4.yml (red outlines)
   practice-12:
-    ja: 緑の旗で確かめよう。前と同じように「また明日ね！」まで続けば大成功！
-    en: Check it with the green flag. If it goes on to "See you tomorrow!" just like before, you did it!
+    ja: 緑の旗で確かめましょう。前と同じように「また明日ね！」まで続けば大成功です。
+    en: Please check it with the green flag. If it goes on to "See you tomorrow!" just like before, it is a great success.
     figure:
       alt:
         ja: 夜の背景でプラが「また明日ね！」と言っている。
@@ -272,20 +272,20 @@ lines:
         ja: 分けた後も、同じように最後まで続く
         en: It still plays to the end after the split
   practice-13:
-    ja: 『取り込む「紙芝居 4.0」が見つかりません』と出たら、名前が違う合図だよ。二か所の end.k4.yml を一文字ずつ見比べよう。
-    en: If you see "No Kamishibai hat has the included name", the names don't match. Compare the two end.k4.yml names letter by letter.
+    ja: 念のため、『取り込む「紙芝居 4.0」が見つかりません』と出たら、名前が違う合図です。二か所の end.k4.yml を一文字ずつ見比べてください。
+    en: 'Just in case: if you see "No Kamishibai hat has the included name", the names do not match. Please compare the two end.k4.yml names letter by letter.'
   more-1:
-    ja: モコも登場人物に加えたい。「紙芝居の設定」と夜の台本、どちらに置く？　それから、夜の台本名を sky.k4.yml に変えたら、ほかのどこを直す？
-    en: I want to add Moko as a character. Does that go in kamishibaiConfig or in the night script? And if you rename the night script to sky.k4.yml, where else do you change it?
+    ja: では問題です。モコも登場人物に加えるとき、「紙芝居の設定」と夜の台本、どちらに置きますか？　それから、夜の台本名を sky.k4.yml に変えたら、ほかのどこを直しますか？
+    en: Now a question. To add Moko as a character, does that go in kamishibaiConfig or in the night script? And if you rename the night script to sky.k4.yml, where else do you change it?
   more-2:
-    ja: 登場人物は始めに決めるから「紙芝居の設定」。名前を変えたら、昼の台本の「ブロックを取り込む」も sky.k4.yml にするよ。シーン名は find のままだね。
-    en: Characters are decided at the start, so kamishibaiConfig. If I rename the script, I change includeBlocks in the day script to sky.k4.yml too. The scene name stays find.
+    ja: ぼくも出るの！ 登場人物は始めに決めるから「紙芝居の設定」。名前を変えたら、昼の台本の「ブロックを取り込む」も sky.k4.yml。シーン名は find のまんま！
+    en: I get to be in it! Characters are decided at the start, so kamishibaiConfig. If I rename the script, includeBlocks in the day script becomes sky.k4.yml too. The scene name stays find!
   more-3:
-    ja: そう！　「台本の骨組み」には「紙芝居の設定」もあるよ。自分の作品でも、同じように組み立ててみよう。
-    en: Right! "Story structure" has kamishibaiConfig too. Build your own project the same way.
+    ja: 全問正解です！　「台本の骨組み」には「紙芝居の設定」もあります。ご自分の作品でも、同じように組み立ててみてください。
+    en: All correct! "Story structure" has kamishibaiConfig too. Please build your own project the same way.
   more-4:
-    ja: 設定も分けた台本も一緒に「プロジェクトを保存」で一つのSB3に残すよ。
-    en: '"Save Project" keeps the settings and the split scripts together in one SB3 file.'
+    ja: 設定も、分けた台本も、「プロジェクトを保存」で一つのSB3にまとめて残る。ばらばらに保存しなくていいんだ！
+    en: "\"Save Project\" keeps the settings and the split scripts together in one SB3 file. I don't have to save them one by one!"
 figures:
   figures/include.svg:
     - ja: 設定は置くだけ、台本は名前で取り込む

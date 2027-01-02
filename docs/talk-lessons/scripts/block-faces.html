@@ -31,15 +31,15 @@
 <div class="action" id="motivation-1"><a class="say" href="../../blocks/faces.html#block-faces--motivation-1">会話で読む</a><span class="ln" id="L31">31</span>    - Moko.say:
 <span class="ln" id="L32">32</span>        styles: [moko]
 <span class="ln" id="L33">33</span>        anchor: motivation-1
-<span class="ln" id="L34">34</span>        text: &quot;星を見つけたとき、びっくりした顔の後に笑顔も見せたいな。&quot;
+<span class="ln" id="L34">34</span>        text: &quot;星を見つけたとき、びっくりした顔のあとで、にこーって笑いたいな。&quot;
 <span class="ln" id="L35">35</span>        waitFor: advance
 </div><div class="action" id="motivation-2"><a class="say" href="../../blocks/faces.html#block-faces--motivation-2">会話で読む</a><span class="ln" id="L36">36</span>    - Pura.say:
 <span class="ln" id="L37">37</span>        styles: [pura]
 <span class="ln" id="L38">38</span>        anchor: motivation-2
 <span class="ln" id="L39">39</span>        text:
-<span class="ln" id="L40">40</span>          - &quot;同じ登場人物の絵を着替えよう。絵のことを&quot;
-<span class="ln" id="L41">41</span>          - { span: { text: &quot;コスチューム&quot;, style: keyword } }
-<span class="ln" id="L42">42</span>          - &quot;と言うよ。位置を変えずに表情だけ替えられるよ。&quot;
+<span class="ln" id="L40">40</span>          - &quot;では、同じ登場人物の絵を着替えましょう。この絵のことを&quot;
+<span class="ln" id="L41">41</span>          - span: {text: &quot;コスチューム&quot;, style: keyword}
+<span class="ln" id="L42">42</span>          - &quot;と言います。位置を変えずに、表情だけ替えられますよ。&quot;
 <span class="ln" id="L43">43</span>        waitFor: advance
 </div><span class="ln" id="L44">44</span>    - goto: feature
 <span class="ln" id="L45">45</span><span id="scene-feature"></span>  feature:
@@ -51,7 +51,7 @@
 <div class="action" id="feature-1"><a class="say" href="../../blocks/faces.html#block-faces--feature-1">会話で読む</a><span class="ln" id="L51">51</span>    - Pura.say:
 <span class="ln" id="L52">52</span>        styles: [pura]
 <span class="ln" id="L53">53</span>        anchor: feature-1
-<span class="ln" id="L54">54</span>        text: &quot;Wow は驚いた顔、Happy は喜んだ顔だよ。間に2秒の待ち時間があるね。&quot;
+<span class="ln" id="L54">54</span>        text: &quot;Wow は驚いた顔、Happy は喜んだ顔です。間に2秒の待ち時間がありますね。&quot;
 <span class="ln" id="L55">55</span>        figure:
 <span class="ln" id="L56">56</span>          asset: blocks_faces_skins
 <span class="ln" id="L57">57</span>          alt: &quot;シーン find。モコのコスチュームを Wow にする、2 秒待つ、Happy にする、の三つが赤い枠で囲まれている。&quot;
@@ -60,14 +60,14 @@
 </div><div class="action" id="feature-2"><a class="say" href="../../blocks/faces.html#block-faces--feature-2">会話で読む</a><span class="ln" id="L60">60</span>    - Moko.say:
 <span class="ln" id="L61">61</span>        styles: [moko]
 <span class="ln" id="L62">62</span>        anchor: feature-2
-<span class="ln" id="L63">63</span>        text: &quot;二人が少し重なっているところは、どちらが手前に見えるの？&quot;
+<span class="ln" id="L63">63</span>        text: &quot;ぼくたち、ちょっと重なってるよね。これ、どっちが手前なの？&quot;
 <span class="ln" id="L64">64</span>        waitFor: advance
 </div><div class="action" id="feature-3"><a class="say" href="../../blocks/faces.html#block-faces--feature-3">会話で読む</a><span class="ln" id="L65">65</span>    - Pura.say:
 <span class="ln" id="L66">66</span>        styles: [pura]
 <span class="ln" id="L67">67</span>        anchor: feature-3
 <span class="ln" id="L68">68</span>        text:
-<span class="ln" id="L69">69</span>          - { span: { text: &quot;重なり&quot;, style: keyword } }
-<span class="ln" id="L70">70</span>          - &quot;の front は一番手前、back は一番奥。二人の境目を見てみよう。&quot;
+<span class="ln" id="L69">69</span>          - span: {text: &quot;重なり&quot;, style: keyword}
+<span class="ln" id="L70">70</span>          - &quot;の front は一番手前、back は一番奥です。画面の絵は奥から順に重ねて描くので、最後に描いた絵が……はい、二人の境目を見てみましょう。&quot;
 <span class="ln" id="L71">71</span>        figure:
 <span class="ln" id="L72">72</span>          asset: figure_faces
 <span class="ln" id="L73">73</span>          alt: &quot;驚いたモコの絵が2秒後に笑顔の絵に替わる。右では手前のモコが奥のプラに重なる。&quot;
@@ -84,7 +84,7 @@
 <span class="ln" id="L84">84</span>        styles: [pura]
 <span class="ln" id="L85">85</span>        anchor: practice-1
 <span class="ln" id="L86">86</span>        point: editor.stage
-<span class="ln" id="L87">87</span>        text: &quot;練習作品では、ステージのここに注目してね。練習作品でモコの顔と、二人が重なるところを見よう。最初は驚いたモコが手前で、2秒後に笑うよ。&quot;
+<span class="ln" id="L87">87</span>        text: &quot;練習作品では、ステージのここに注目してください。練習作品でモコの顔と、二人が重なるところを見ましょう。最初は驚いたモコが手前で、2秒後に笑います。&quot;
 <span class="ln" id="L88">88</span>        figure:
 <span class="ln" id="L89">89</span>          asset: result_faces_practice_1
 <span class="ln" id="L90">90</span>          alt: &quot;上は驚いた顔のモコがプラの手前にいる画面、下は笑った顔に替わった画面。&quot;
@@ -93,7 +93,7 @@
 </div><div class="action" id="practice-2"><a class="say" href="../../blocks/faces.html#block-faces--practice-2">会話で読む</a><span class="ln" id="L93">93</span>    - Pura.say:
 <span class="ln" id="L94">94</span>        styles: [pura]
 <span class="ln" id="L95">95</span>        anchor: practice-2
-<span class="ln" id="L96">96</span>        text: &quot;停止し、find の Moko の「重なりを」の front を back に替えよう。再生して、プラが手前に見えるか比べよう。&quot;
+<span class="ln" id="L96">96</span>        text: &quot;停止し、find の Moko の「重なりを」の front を back に替えてください。再生して、プラが手前に見えるか比べましょう。&quot;
 <span class="ln" id="L97">97</span>        figure:
 <span class="ln" id="L98">98</span>          asset: blocks_faces_layer
 <span class="ln" id="L99">99</span>          alt: &quot;シーン find。赤い枠は「登場人物 Moko の重なりを front にする」。&quot;
@@ -102,7 +102,7 @@
 </div><div class="action" id="practice-3"><a class="say" href="../../blocks/faces.html#block-faces--practice-3">会話で読む</a><span class="ln" id="L102">102</span>    - Moko.say:
 <span class="ln" id="L103">103</span>        styles: [moko]
 <span class="ln" id="L104">104</span>        anchor: practice-3
-<span class="ln" id="L105">105</span>        text: &quot;顔が替わる順番は同じだ。次は先に笑って、後から驚くようにしたいな。&quot;
+<span class="ln" id="L105">105</span>        text: &quot;ぼくが後ろになった。でも顔が替わる順番は同じだ。今度は、先に笑って後からびっくりがいい！&quot;
 <span class="ln" id="L106">106</span>        figure:
 <span class="ln" id="L107">107</span>          asset: result_faces_practice_3
 <span class="ln" id="L108">108</span>          alt: &quot;プラが手前に、驚いた顔のモコがその後ろに見える。&quot;
@@ -111,7 +111,7 @@
 </div><div class="action" id="practice-4"><a class="say" href="../../blocks/faces.html#block-faces--practice-4">会話で読む</a><span class="ln" id="L111">111</span>    - Pura.say:
 <span class="ln" id="L112">112</span>        styles: [pura]
 <span class="ln" id="L113">113</span>        anchor: practice-4
-<span class="ln" id="L114">114</span>        text: &quot;止めて、上のコスチューム Wow を Happy に、下の Happy を Wow に替えよう。間の「2 秒待つ」は残そう。&quot;
+<span class="ln" id="L114">114</span>        text: &quot;止めて、上のコスチューム Wow を Happy に、下の Happy を Wow に替えてください。間の「2 秒待つ」は残しておきましょう。&quot;
 <span class="ln" id="L115">115</span>        figure:
 <span class="ln" id="L116">116</span>          asset: blocks_faces_swap
 <span class="ln" id="L117">117</span>          alt: &quot;シーン find。赤い枠は Wow にするブロックと Happy にするブロック。間の「2 秒待つ」はそのまま。&quot;
@@ -120,7 +120,7 @@
 </div><div class="action" id="practice-5"><a class="say" href="../../blocks/faces.html#block-faces--practice-5">会話で読む</a><span class="ln" id="L120">120</span>    - Pura.say:
 <span class="ln" id="L121">121</span>        styles: [pura]
 <span class="ln" id="L122">122</span>        anchor: practice-5
-<span class="ln" id="L123">123</span>        text: &quot;再生し、プラの後ろでモコが笑い、次に驚いたら成功だよ。&quot;
+<span class="ln" id="L123">123</span>        text: &quot;再生してください。プラの後ろでモコが笑い、次に驚いたら成功です。&quot;
 <span class="ln" id="L124">124</span>        figure:
 <span class="ln" id="L125">125</span>          asset: result_faces_practice_5
 <span class="ln" id="L126">126</span>          alt: &quot;上はプラの後ろで笑うモコ、下は2秒後に驚いた顔になったモコ。&quot;
@@ -136,23 +136,23 @@
 <div class="action" id="more-1"><a class="say" href="../../blocks/faces.html#block-faces--more-1">会話で読む</a><span class="ln" id="L136">136</span>    - Pura.say:
 <span class="ln" id="L137">137</span>        styles: [pura]
 <span class="ln" id="L138">138</span>        anchor: more-1
-<span class="ln" id="L139">139</span>        text: &quot;最後の顔しか分からないときは？&quot;
+<span class="ln" id="L139">139</span>        text: &quot;もし最後の顔しか分からないときは、どこを見ますか？&quot;
 <span class="ln" id="L140">140</span>        waitFor: advance
 </div><div class="action" id="more-2"><a class="say" href="../../blocks/faces.html#block-faces--more-2">会話で読む</a><span class="ln" id="L141">141</span>    - Moko.say:
 <span class="ln" id="L142">142</span>        styles: [moko]
 <span class="ln" id="L143">143</span>        anchor: more-2
-<span class="ln" id="L144">144</span>        text: &quot;二つのコスチュームの間の待ち時間を見るよ。両方に同じ絵を選んでいないかも確かめるね。&quot;
+<span class="ln" id="L144">144</span>        text: &quot;二つのコスチュームの間に、待ち時間がちゃんとあるか。あと、うっかり同じ絵を二回選んでないか！&quot;
 <span class="ln" id="L145">145</span>        waitFor: advance
 </div><div class="action" id="more-3"><a class="say" href="../../blocks/faces.html#block-faces--more-3">会話で読む</a><span class="ln" id="L146">146</span>    - Pura.say:
 <span class="ln" id="L147">147</span>        styles: [pura]
 <span class="ln" id="L148">148</span>        anchor: more-3
-<span class="ln" id="L149">149</span>        text: &quot;姿が消えたら名前を確認しよう。Moko が着替える人、Wow と Happy が絵の名前だよ。&quot;
+<span class="ln" id="L149">149</span>        text: &quot;そのとおりです。念のため、姿が消えたら名前を確認してください。Moko が着替える人、Wow と Happy が絵の名前です。&quot;
 <span class="ln" id="L150">150</span>        waitFor: advance
 </div><span class="ln" id="L151">151</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="more-4"><a class="say" href="../../blocks/faces.html#block-faces--more-4">会話で読む</a><span class="ln" id="L152">152</span>    - Moko.say:
 <span class="ln" id="L153">153</span>        styles: [moko]
 <span class="ln" id="L154">154</span>        anchor: more-4
-<span class="ln" id="L155">155</span>        text: &quot;言葉がなくても、どんな気持ちか伝えられたね！&quot;
+<span class="ln" id="L155">155</span>        text: &quot;しゃべらなくても、顔だけで気持ちが伝わった！ ケーキを見つけた顔も作りたいな。&quot;
 <span class="ln" id="L156">156</span>        waitFor: advance
 </div><span class="ln" id="L157">157</span>bubbleStyles:
 <span class="ln" id="L158">158</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

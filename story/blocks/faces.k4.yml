@@ -31,15 +31,15 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: motivation-1
-        text: "星を見つけたとき、びっくりした顔の後に笑顔も見せたいな。"
+        text: "星を見つけたとき、びっくりした顔のあとで、にこーって笑いたいな。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: motivation-2
         text:
-          - "同じ登場人物の絵を着替えよう。絵のことを"
-          - { span: { text: "コスチューム", style: keyword } }
-          - "と言うよ。位置を変えずに表情だけ替えられるよ。"
+          - "では、同じ登場人物の絵を着替えましょう。この絵のことを"
+          - span: {text: "コスチューム", style: keyword}
+          - "と言います。位置を変えずに、表情だけ替えられますよ。"
         waitFor: advance
     - goto: feature
   feature:
@@ -51,7 +51,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: feature-1
-        text: "Wow は驚いた顔、Happy は喜んだ顔だよ。間に2秒の待ち時間があるね。"
+        text: "Wow は驚いた顔、Happy は喜んだ顔です。間に2秒の待ち時間がありますね。"
         figure:
           asset: blocks_faces_skins
           alt: "シーン find。モコのコスチュームを Wow にする、2 秒待つ、Happy にする、の三つが赤い枠で囲まれている。"
@@ -60,14 +60,14 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: feature-2
-        text: "二人が少し重なっているところは、どちらが手前に見えるの？"
+        text: "ぼくたち、ちょっと重なってるよね。これ、どっちが手前なの？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: feature-3
         text:
-          - { span: { text: "重なり", style: keyword } }
-          - "の front は一番手前、back は一番奥。二人の境目を見てみよう。"
+          - span: {text: "重なり", style: keyword}
+          - "の front は一番手前、back は一番奥です。画面の絵は奥から順に重ねて描くので、最後に描いた絵が……はい、二人の境目を見てみましょう。"
         figure:
           asset: figure_faces
           alt: "驚いたモコの絵が2秒後に笑顔の絵に替わる。右では手前のモコが奥のプラに重なる。"
@@ -84,7 +84,7 @@ scenes:
         styles: [pura]
         anchor: practice-1
         point: editor.stage
-        text: "練習作品では、ステージのここに注目してね。練習作品でモコの顔と、二人が重なるところを見よう。最初は驚いたモコが手前で、2秒後に笑うよ。"
+        text: "練習作品では、ステージのここに注目してください。練習作品でモコの顔と、二人が重なるところを見ましょう。最初は驚いたモコが手前で、2秒後に笑います。"
         figure:
           asset: result_faces_practice_1
           alt: "上は驚いた顔のモコがプラの手前にいる画面、下は笑った顔に替わった画面。"
@@ -93,7 +93,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-2
-        text: "停止し、find の Moko の「重なりを」の front を back に替えよう。再生して、プラが手前に見えるか比べよう。"
+        text: "停止し、find の Moko の「重なりを」の front を back に替えてください。再生して、プラが手前に見えるか比べましょう。"
         figure:
           asset: blocks_faces_layer
           alt: "シーン find。赤い枠は「登場人物 Moko の重なりを front にする」。"
@@ -102,7 +102,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: practice-3
-        text: "顔が替わる順番は同じだ。次は先に笑って、後から驚くようにしたいな。"
+        text: "ぼくが後ろになった。でも顔が替わる順番は同じだ。今度は、先に笑って後からびっくりがいい！"
         figure:
           asset: result_faces_practice_3
           alt: "プラが手前に、驚いた顔のモコがその後ろに見える。"
@@ -111,7 +111,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-4
-        text: "止めて、上のコスチューム Wow を Happy に、下の Happy を Wow に替えよう。間の「2 秒待つ」は残そう。"
+        text: "止めて、上のコスチューム Wow を Happy に、下の Happy を Wow に替えてください。間の「2 秒待つ」は残しておきましょう。"
         figure:
           asset: blocks_faces_swap
           alt: "シーン find。赤い枠は Wow にするブロックと Happy にするブロック。間の「2 秒待つ」はそのまま。"
@@ -120,7 +120,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-5
-        text: "再生し、プラの後ろでモコが笑い、次に驚いたら成功だよ。"
+        text: "再生してください。プラの後ろでモコが笑い、次に驚いたら成功です。"
         figure:
           asset: result_faces_practice_5
           alt: "上はプラの後ろで笑うモコ、下は2秒後に驚いた顔になったモコ。"
@@ -136,23 +136,23 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: more-1
-        text: "最後の顔しか分からないときは？"
+        text: "もし最後の顔しか分からないときは、どこを見ますか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: more-2
-        text: "二つのコスチュームの間の待ち時間を見るよ。両方に同じ絵を選んでいないかも確かめるね。"
+        text: "二つのコスチュームの間に、待ち時間がちゃんとあるか。あと、うっかり同じ絵を二回選んでないか！"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: more-3
-        text: "姿が消えたら名前を確認しよう。Moko が着替える人、Wow と Happy が絵の名前だよ。"
+        text: "そのとおりです。念のため、姿が消えたら名前を確認してください。Moko が着替える人、Wow と Happy が絵の名前です。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: more-4
-        text: "言葉がなくても、どんな気持ちか伝えられたね！"
+        text: "しゃべらなくても、顔だけで気持ちが伝わった！ ケーキを見つけた顔も作りたいな。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

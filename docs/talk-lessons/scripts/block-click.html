@@ -31,17 +31,17 @@
 <div class="action" id="motivation-1"><a class="say" href="../../blocks/click.html#block-click--motivation-1">会話で読む</a><span class="ln" id="L31">31</span>    - Moko.say:
 <span class="ln" id="L32">32</span>        styles: [moko]
 <span class="ln" id="L33">33</span>        anchor: motivation-1
-<span class="ln" id="L34">34</span>        text: &quot;すぐ星を探すか、先にヒントを聞くか。読む人が決められるようにしたいな。&quot;
+<span class="ln" id="L34">34</span>        text: &quot;すぐ星を探すか、先にヒントを聞くか。ぼくが決めるのめんどくさいから、読む人に決めてもらいたいな。&quot;
 <span class="ln" id="L35">35</span>        waitFor: advance
 </div><div class="action" id="motivation-2"><a class="say" href="../../blocks/click.html#block-click--motivation-2">会話で読む</a><span class="ln" id="L36">36</span>    - Pura.say:
 <span class="ln" id="L37">37</span>        styles: [pura]
 <span class="ln" id="L38">38</span>        anchor: motivation-2
-<span class="ln" id="L39">39</span>        text: &quot;練習作品では左にプラ、右にモコが出るよ。案内が消えるまで待って、どちらか一人をクリックしてみて。&quot;
+<span class="ln" id="L39">39</span>        text: &quot;よい考えですね。練習作品では左にわたし、右にモコが出ます。案内が消えるまで待って、どちらか一人をクリックしてみてください。&quot;
 <span class="ln" id="L40">40</span>        waitFor: advance
 </div><div class="action" id="motivation-3"><a class="say" href="../../blocks/click.html#block-click--motivation-3">会話で読む</a><span class="ln" id="L41">41</span>    - Moko.say:
 <span class="ln" id="L42">42</span>        styles: [moko]
 <span class="ln" id="L43">43</span>        anchor: motivation-3
-<span class="ln" id="L44">44</span>        text: &quot;左を押したらすぐ夜になったよ。右ならどうなるかな？&quot;
+<span class="ln" id="L44">44</span>        text: &quot;左を押したら、すぐ夜になった！ 右だとどうなるの？&quot;
 <span class="ln" id="L45">45</span>        waitFor: advance
 </div><span class="ln" id="L46">46</span>    - goto: feature
 <span class="ln" id="L47">47</span><span id="scene-feature"></span>  feature:
@@ -55,8 +55,8 @@
 <span class="ln" id="L55">55</span>        anchor: feature-1
 <span class="ln" id="L56">56</span>        text:
 <span class="ln" id="L57">57</span>          - &quot;紫の choose の最後にある「&quot;
-<span class="ln" id="L58">58</span>          - { span: { text: &quot;登場人物へのタッチで移る&quot;, style: keyword } }
-<span class="ln" id="L59">59</span>          - &quot;」を見よう。これはマウスのクリックにも反応するよ。&quot;
+<span class="ln" id="L58">58</span>          - span: {text: &quot;登場人物へのタッチで移る&quot;, style: keyword}
+<span class="ln" id="L59">59</span>          - &quot;」を見てください。「タッチ」とありますが、マウスのクリックにも反応しますよ。&quot;
 <span class="ln" id="L60">60</span>        figure:
 <span class="ln" id="L61">61</span>          asset: blocks_click_choose
 <span class="ln" id="L62">62</span>          alt: &quot;シーン choose。二人を表示し、案内のセリフのあとに「登場人物へのタッチで移る」がある。白い欄は Pura が find、Moko が hint。&quot;
@@ -65,15 +65,15 @@
 </div><div class="action" id="feature-2"><a class="say" href="../../blocks/click.html#block-click--feature-2">会話で読む</a><span class="ln" id="L65">65</span>    - Moko.say:
 <span class="ln" id="L66">66</span>        styles: [moko]
 <span class="ln" id="L67">67</span>        anchor: feature-2
-<span class="ln" id="L68">68</span>        text: &quot;白い欄に Pura と find、Moko と hint が対になってるね。&quot;
+<span class="ln" id="L68">68</span>        text: &quot;白い欄で、Pura と find、Moko と hint がペアになってる。&quot;
 <span class="ln" id="L69">69</span>        waitFor: advance
 </div><div class="action" id="feature-3"><a class="say" href="../../blocks/click.html#block-click--feature-3">会話で読む</a><span class="ln" id="L70">70</span>    - Pura.say:
 <span class="ln" id="L71">71</span>        styles: [pura]
 <span class="ln" id="L72">72</span>        anchor: feature-3
 <span class="ln" id="L73">73</span>        text:
 <span class="ln" id="L74">74</span>          - &quot;左側が押す登場人物、右側が行き先の&quot;
-<span class="ln" id="L75">75</span>          - { span: { text: &quot;シーン名&quot;, style: keyword } }
-<span class="ln" id="L76">76</span>          - &quot;。絵だけの背景を押しても、この二人のどちらも選んだことにならないよ。&quot;
+<span class="ln" id="L75">75</span>          - span: {text: &quot;シーン名&quot;, style: keyword}
+<span class="ln" id="L76">76</span>          - &quot;です。絵だけの背景を押しても、わたしたちのどちらも選んだことになりませんよ。&quot;
 <span class="ln" id="L77">77</span>        figure:
 <span class="ln" id="L78">78</span>          asset: figure_click
 <span class="ln" id="L79">79</span>          alt: &quot;プラを押すとすぐ夜へ、モコを押すとヒントを聞いてから夜へ進む。&quot;
@@ -82,7 +82,7 @@
 </div><div class="action" id="feature-4"><a class="say" href="../../blocks/click.html#block-click--feature-4">会話で読む</a><span class="ln" id="L82">82</span>    - Moko.say:
 <span class="ln" id="L83">83</span>        styles: [moko]
 <span class="ln" id="L84">84</span>        anchor: feature-4
-<span class="ln" id="L85">85</span>        text: &quot;hint に行くとモコが話すね。その下の「シーン find へ移る」があるから、こっちも夜になるのか！&quot;
+<span class="ln" id="L85">85</span>        text: &quot;hint に行くと、ぼくがしゃべる。その下に「シーン find へ移る」がある。あ、こっちも夜になるのか！&quot;
 <span class="ln" id="L86">86</span>        figure:
 <span class="ln" id="L87">87</span>          asset: blocks_click_hint
 <span class="ln" id="L88">88</span>          alt: &quot;シーン hint。モコを表示し「夜空の右上を見てね！」と言ったあと、赤い枠の「シーン find へ移る」がある。&quot;
@@ -91,7 +91,7 @@
 </div><div class="action" id="feature-5"><a class="say" href="../../blocks/click.html#block-click--feature-5">会話で読む</a><span class="ln" id="L91">91</span>    - Pura.say:
 <span class="ln" id="L92">92</span>        styles: [pura]
 <span class="ln" id="L93">93</span>        anchor: feature-5
-<span class="ln" id="L94">94</span>        text: &quot;そう。各シーンで、話す人を先に表示しているところにも注目してね。&quot;
+<span class="ln" id="L94">94</span>        text: &quot;はい。ちなみに、どのシーンでも、話す人を先に表示しています。そこにも注目してくださいね。&quot;
 <span class="ln" id="L95">95</span>        waitFor: advance
 </div><span class="ln" id="L96">96</span>    - goto: practice
 <span class="ln" id="L97">97</span><span id="scene-practice"></span>  practice:
@@ -104,12 +104,12 @@
 <span class="ln" id="L104">104</span>        styles: [pura]
 <span class="ln" id="L105">105</span>        anchor: practice-1
 <span class="ln" id="L106">106</span>        point: editor.stage
-<span class="ln" id="L107">107</span>        text: &quot;練習作品では、ステージのここに注目してね。最初から再生し直して、今度は案内が消えてから右のモコをクリックしてね。&quot;
+<span class="ln" id="L107">107</span>        text: &quot;練習作品では、ステージのここに注目してください。最初から再生し直して、今度は案内が消えてから、右のモコをクリックしましょう。&quot;
 <span class="ln" id="L108">108</span>        waitFor: advance
 </div><div class="action" id="practice-2"><a class="say" href="../../blocks/click.html#block-click--practice-2">会話で読む</a><span class="ln" id="L109">109</span>    - Moko.say:
 <span class="ln" id="L110">110</span>        styles: [moko]
 <span class="ln" id="L111">111</span>        anchor: practice-2
-<span class="ln" id="L112">112</span>        text: &quot;「夜空の右上を見てね！」と聞いてから星が出た！　次は左右の行き先を交換したいな。&quot;
+<span class="ln" id="L112">112</span>        text: &quot;「夜空の右上を見てね！」って聞いてから、星が出た！　次は左右の行き先を交換してみたい。&quot;
 <span class="ln" id="L113">113</span>        figure:
 <span class="ln" id="L114">114</span>          asset: result_click_practice_2
 <span class="ln" id="L115">115</span>          alt: &quot;上はモコが「夜空の右上を見てね！」、下は夜の背景でプラが「星が見えた！」と言っている。&quot;
@@ -118,7 +118,7 @@
 </div><div class="action" id="practice-3"><a class="say" href="../../blocks/click.html#block-click--practice-3">会話で読む</a><span class="ln" id="L118">118</span>    - Pura.say:
 <span class="ln" id="L119">119</span>        styles: [pura]
 <span class="ln" id="L120">120</span>        anchor: practice-3
-<span class="ln" id="L121">121</span>        text: &quot;練習作品を止めて、choose の「登場人物へのタッチで移る」の白い欄を開こう。ページの「入れ替えた例」を欄全体に入れてね。&quot;
+<span class="ln" id="L121">121</span>        text: &quot;練習作品を止めて、choose の「登場人物へのタッチで移る」の白い欄を開いてください。ページの「入れ替えた例」を欄全体に入れましょう。&quot;
 <span class="ln" id="L122">122</span>        figure:
 <span class="ln" id="L123">123</span>          asset: blocks_click_choose
 <span class="ln" id="L124">124</span>          alt: &quot;シーン choose。二人を表示し、案内のセリフのあとに「登場人物へのタッチで移る」がある。白い欄は Pura が find、Moko が hint。&quot;
@@ -127,7 +127,7 @@
 </div><div class="action" id="practice-4"><a class="say" href="../../blocks/click.html#block-click--practice-4">会話で読む</a><span class="ln" id="L127">127</span>    - Moko.say:
 <span class="ln" id="L128">128</span>        styles: [moko]
 <span class="ln" id="L129">129</span>        anchor: practice-4
-<span class="ln" id="L130">130</span>        text: &quot;Pura の右を hint、Moko の右を find に直したよ。登場人物やシーンの名前そのものは変えないんだね。&quot;
+<span class="ln" id="L130">130</span>        text: &quot;Pura の右が hint、Moko の右が find になった。登場人物やシーンの名前は、変えなくていいんだね。&quot;
 <span class="ln" id="L131">131</span>        figure:
 <span class="ln" id="L132">132</span>          asset: result_click_practice_4
 <span class="ln" id="L133">133</span>          alt: &quot;「登場人物へのタッチで移る」の欄が {\&quot;Pura\&quot;:\&quot;hint\&quot;,\&quot;Moko\&quot;:\&quot;find\&quot;} になり、赤い枠で囲まれている。&quot;
@@ -136,7 +136,7 @@
 </div><div class="action" id="practice-5"><a class="say" href="../../blocks/click.html#block-click--practice-5">会話で読む</a><span class="ln" id="L136">136</span>    - Pura.say:
 <span class="ln" id="L137">137</span>        styles: [pura]
 <span class="ln" id="L138">138</span>        anchor: practice-5
-<span class="ln" id="L139">139</span>        text: &quot;今度は左でヒント、右ですぐ夜になるかな？　緑の旗から2回始めて一方ずつ試そう。&quot;
+<span class="ln" id="L139">139</span>        text: &quot;今度は左でヒント、右ですぐ夜になるでしょうか？　緑の旗から2回始めて、一方ずつ試してください。&quot;
 <span class="ln" id="L140">140</span>        figure:
 <span class="ln" id="L141">141</span>          asset: result_click_practice_5
 <span class="ln" id="L142">142</span>          alt: &quot;上はプラを押した場合で、モコのヒントが出る。下はモコを押した場合で、すぐに夜になり「星が見えた！」と出る。&quot;
@@ -145,7 +145,7 @@
 </div><div class="action" id="practice-6"><a class="say" href="../../blocks/click.html#block-click--practice-6">会話で読む</a><span class="ln" id="L145">145</span>    - Pura.say:
 <span class="ln" id="L146">146</span>        styles: [pura]
 <span class="ln" id="L147">147</span>        anchor: practice-6
-<span class="ln" id="L148">148</span>        text: &quot;自分で作るなら、二人の表示の下に「進行」からこの分岐を置こう。行き先のシーンを別々に作るのも忘れずに。&quot;
+<span class="ln" id="L148">148</span>        text: &quot;自分で作るなら、二人の表示の下に「進行」からこの分岐を置きましょう。行き先のシーンを別々に作るのも、忘れないでくださいね。&quot;
 <span class="ln" id="L149">149</span>        waitFor: advance
 </div><span class="ln" id="L150">150</span>    - goto: more
 <span class="ln" id="L151">151</span><span id="scene-more"></span>  more:
@@ -157,23 +157,23 @@
 <div class="action" id="more-1"><a class="say" href="../../blocks/click.html#block-click--more-1">会話で読む</a><span class="ln" id="L157">157</span>    - Pura.say:
 <span class="ln" id="L158">158</span>        styles: [pura]
 <span class="ln" id="L159">159</span>        anchor: more-1
-<span class="ln" id="L160">160</span>        text: &quot;プラを押したのに動かない。何を確かめる？&quot;
+<span class="ln" id="L160">160</span>        text: &quot;プラを押したのに動きません。さて、何を確かめますか？&quot;
 <span class="ln" id="L161">161</span>        waitFor: advance
 </div><div class="action" id="more-2"><a class="say" href="../../blocks/click.html#block-click--more-2">会話で読む</a><span class="ln" id="L162">162</span>    - Moko.say:
 <span class="ln" id="L163">163</span>        styles: [moko]
 <span class="ln" id="L164">164</span>        anchor: more-2
-<span class="ln" id="L165">165</span>        text: &quot;案内が消えて入力待ちになったか、実行画面のプラの絵を押したか、Pura の大文字が合っているかを見るよ。&quot;
+<span class="ln" id="L165">165</span>        text: &quot;案内が消えて入力待ちになった？ 実行画面のプラの絵を押した？ Pura の大文字は合ってる？ この三つ！&quot;
 <span class="ln" id="L166">166</span>        waitFor: advance
 </div><div class="action" id="more-3"><a class="say" href="../../blocks/click.html#block-click--more-3">会話で読む</a><span class="ln" id="L167">167</span>    - Pura.say:
 <span class="ln" id="L168">168</span>        styles: [pura]
 <span class="ln" id="L169">169</span>        anchor: more-3
-<span class="ln" id="L170">170</span>        text: &quot;分岐して背景だけ出るなら、行き先で「登場人物を表示する」がセリフの前にあるか見てね。&quot;
+<span class="ln" id="L170">170</span>        text: &quot;完璧です。コンピューターにとって大文字と小文字はまったく別の文字で、番号も違っていて……あ、分岐して背景だけ出るなら、行き先で「登場人物を表示する」がセリフの前にあるか見てください。&quot;
 <span class="ln" id="L171">171</span>        waitFor: advance
 </div><span class="ln" id="L172">172</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="more-4"><a class="say" href="../../blocks/click.html#block-click--more-4">会話で読む</a><span class="ln" id="L173">173</span>    - Moko.say:
 <span class="ln" id="L174">174</span>        styles: [moko]
 <span class="ln" id="L175">175</span>        anchor: more-4
-<span class="ln" id="L176">176</span>        text: &quot;最後は二つの道が合流するから、星を見つける場面は一つでいいんだね。&quot;
+<span class="ln" id="L176">176</span>        text: &quot;道は二つでも、最後は合流する。だから星を見つける場面は、一つ作ればいいんだ。得した！&quot;
 <span class="ln" id="L177">177</span>        waitFor: advance
 </div><span class="ln" id="L178">178</span>bubbleStyles:
 <span class="ln" id="L179">179</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

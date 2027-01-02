@@ -31,14 +31,15 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: motivation-1
-        text: "第11単元では、どの絵を押すかでお話が変わったね。行き先を文字で教えられる？"
+        text: "第11単元だと、どの絵を押すかでお話が変わったよね。行き先を文字で書いといてくれたら、もっと楽なのに。できる？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: motivation-2
         text:
-          - { span: { text: "選択肢のボタン", style: keyword } }
-          - "を使おう。読む人は「空を探す」と「丘を探す」を見てから選べるよ。"
+          - "できますよ。"
+          - span: {text: "選択肢のボタン", style: keyword}
+          - "を使いましょう。読む人は「空を探す」と「丘を探す」を見てから選べます。"
         waitFor: advance
     - goto: feature
   feature:
@@ -50,7 +51,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: feature-1
-        text: "choose は選ぶ場面。選択肢の白い欄を開くと、空の分が sky、丘の分が hill にまとまっているよ。"
+        text: "choose は選ぶ場面です。選択肢の白い欄を開くと、空の分が sky、丘の分が hill にまとまっていますよ。"
         figure:
           asset: blocks_choice_choose
           alt: "シーン choose。二人を表示したあと、赤い枠の「選択肢で移る キー・タッチ・ポーズ」があり、白い欄に sky と hill の選択肢が入っている。"
@@ -59,17 +60,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: feature-2
-        text: "空の方に scene と button があるよ。どこがボタンに出るの？"
+        text: "空のほうに scene と button があるよ。ボタンに出るの、どっち？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: feature-3
         text:
           - "button の中の text が"
-          - { span: { text: "見せる言葉", style: keyword } }
-          - "。scene は飛んでいく"
-          - { span: { text: "場面の名前", style: keyword } }
-          - "だよ。今回は言葉だけを変えよう。"
+          - span: {text: "見せる言葉", style: keyword}
+          - "、scene は飛んでいく"
+          - span: {text: "場面の名前", style: keyword}
+          - "です。見た目と中身を分けるのは設計の基本で……こほん、今回は言葉だけを変えましょう。"
         figure:
           asset: figure_choice
           alt: "空を探すボタンはskyへ、丘を探すボタンはhillへ進み、最後は同じ場面に集まる。"
@@ -78,7 +79,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: feature-4
-        text: "どちらの道にも finish へ移るブロックがあるから、最後は一緒だね。"
+        text: "どっちの道にも finish へ移るブロックがある。じゃあ、最後は一緒になるんだ。"
         figure:
           asset: blocks_choice_finish
           alt: "シーン sky と hill。どちらも最後に赤い枠の「シーン finish へ移る」がある。"
@@ -95,7 +96,7 @@ scenes:
         styles: [pura]
         anchor: practice-1
         point: editor.stage
-        text: "練習作品では、ステージのここに注目してね。練習作品で「空を探す」を押そう。プラの「空の星だ！」を読んだら、緑の旗から始め直して「丘を探す」も押そう。"
+        text: "練習作品では、ステージのここに注目してください。練習作品で「空を探す」を押しましょう。プラの「空の星だ！」を読んだら、緑の旗から始め直して「丘を探す」も押してください。"
         figure:
           asset: result_choice_practice_1
           alt: "昼の背景の下のほうに、「空を探す」と「丘を探す」のボタンが縦に並んでいる。"
@@ -104,7 +105,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: practice-2
-        text: "今度はモコが「丘の星だ！」と言ったよ。"
+        text: "今度はぼくが「丘の星だ！」って言った。出番だ！"
         figure:
           asset: result_choice_practice_2
           alt: "夜の背景でモコが「丘の星だ！」と言っている。"
@@ -113,7 +114,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-3
-        text: "停止し、choose の最後の選択肢の白い欄を開こう。単元ページの「ボタンの言葉を替えた例」を全部コピーして、欄全体を置き換えよう。"
+        text: "停止し、choose の最後の選択肢の白い欄を開いてください。単元ページの「ボタンの言葉を替えた例」を全部コピーして、欄全体を置き換えましょう。"
         figure:
           asset: blocks_choice_choose
           alt: "シーン choose。二人を表示したあと、赤い枠の「選択肢で移る キー・タッチ・ポーズ」があり、白い欄に sky と hill の選択肢が入っている。"
@@ -122,7 +123,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-4
-        text: "確定して再生し、「空を見上げる」を押してみよう。プラが同じ「空の星だ！」と言えば成功だよ。"
+        text: "確定して再生し、「空を見上げる」を押してください。プラが同じ「空の星だ！」と言えば成功です。"
         figure:
           asset: result_choice_practice_4
           alt: "上はボタンが「空を見上げる」に変わった画面、下はそれを押した後で、プラが「空の星だ！」と言っている。"
@@ -131,7 +132,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-5
-        text: "もう一度始め、「丘を探す」でモコが話すことも確かめよう。"
+        text: "もう一度始め、「丘を探す」でモコが話すことも確かめましょう。"
         waitFor: advance
     - goto: more
   more:
@@ -143,23 +144,26 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: more-1
-        text: "ボタンの文字を変えたのに、行き先が見つからないときは？"
+        text: "では、ボタンの文字を変えたのに、行き先が見つからないときは、どこを見ますか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: more-2
-        text: "scene の右を日本語にしていないか見るよ。行き先は sky のままだよね。"
+        text: "scene の右まで日本語にしちゃってないか見る。行き先は sky のまんまだよね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: more-3
-        text: "欄が途中までしか見えなくても、開くと続きがあるよ。例の最初の { から最後の } までを入れ直してみよう。"
+        text:
+          - "はい。念のため、欄が途中までしか見えなくても、開くと続きがあります。例の最初の "
+          - span: {text: " から最後の ", style: keyword}
+          - " までを入れ直してみてください。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: more-4
-        text: "読む人に見える言葉と、台本で使う名前を別々にできたよ！"
+        text: "見える言葉と、台本の中の名前は別々でいいんだ。メニューに「ごちそう」って書いて、中身がおにぎりでもいいってこと？"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

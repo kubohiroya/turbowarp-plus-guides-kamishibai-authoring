@@ -8,23 +8,23 @@ strings:
 lines:
   want:
     ja: 昼の空は用意できたよ。プラ、もう話せる？ ぼく、まだ心の準備ができてないけど。
-    en: The daytime sky is ready. Pura, can you talk yet? I'm not sure I'm ready myself.
+    en: The daytime sky is ready. Pura, can you talk yet? I'm not ready myself, though.
   clarify:
-    ja: まずぼくを絵の中に出してね。それからセリフをつなごう。
-    en: First, put me in the picture. Then we'll add the line.
+    ja: わたしは準備万端です。でも、まずわたしを絵の中に出してください。それからセリフをつなぎましょう。
+    en: I am all ready. But first, please put me in the picture. Then we will add the line.
   answer:
-    ja: そっか。背景、登場、セリフの順だね！
-    en: I see. Backdrop, entrance, then the line!
+    ja: そっか、いない人はしゃべれないもんね。背景、登場、セリフの順！
+    en: Oh, right, you can't talk if you're not there. Backdrop, entrance, then the line!
   capability:
-    ja: 昼の場面にプラを登場させて、星を探すヒントを自分の言葉で書きます。
-    en: Bring Pura into the day scene, and write a hint for finding the star in your own words.
+    ja: そのとおりです。昼の場面にわたしを登場させて、星を探すヒントを自分の言葉で書いてみましょう。
+    en: That is right. Let us bring me into the day scene, and write a hint for finding the star in your own words.
   feature-0:
-    ja: 緑色のブロックが二つあるね。縦に長い方の Pura って？
+    ja: 緑色のブロック、二つあるよ。縦に長いほうに書いてある Pura って？
     en: There are two green blocks. What's the Pura in the taller one?
   feature-1:
-    ja: ぼくの名前だよ。PuraIdle は、ぼくの立ち姿の絵の名前なんだ。
+    ja: わたしの名前です。PuraIdle は、わたしの立ち姿の絵の名前ですよ。
     en:
-      - "That's my name. "
+      - "That is my name. "
       - span:
           text: PuraIdle
           style: keyword
@@ -37,20 +37,20 @@ lines:
         ja: 台本は上から順番に動く
         en: A script runs from top to bottom
   feature-2:
-    ja: 短い方の白い欄に、ぼくが言う言葉を書くよ。最後の数字は見せる秒数だよ。
-    en: In the white slot of the shorter one, you write what I say. The last number is how many seconds it stays up.
+    ja: 短い方の白い欄には、わたしが言う言葉を書きます。ちなみに、最後の数字は見せる秒数です。
+    en: In the white slot of the shorter one, you write what I say. By the way, the last number is how many seconds it stays up.
   feature-3:
-    ja: 縦に長い方でプラを出して、もう一つでしゃべらせるんだ。
-    en: So the tall one brings Pura on, and the other one makes Pura talk.
+    ja: 長いほうがプラを出して、短いほうがしゃべらせる。一個で両方やってくれたら楽なのに。
+    en: The tall one brings Pura on, and the short one makes Pura talk. I wish one block did both.
   how:
-    ja: どこにくっつけたら、昼の場面で話せるの？
-    en: Where do I join them so Pura talks in the day scene?
+    ja: まあいいや。どこにくっつけたら、昼の場面でしゃべるの？
+    en: Oh well. Where do I join them so Pura talks in the day scene?
   prepare:
-    ja: 「コード」の場所を確認しよう。操作するのは練習作品のほうだよ。第1単元で開いた練習作品に戻ろう。「ステージ」の「コード」で greet を探してね。
-    en: Check where "Code" is. You'll be working in the practice project, so go back to the one you opened in unit 1. In "Code" for the "Stage", look for greet.
+    ja: 「コード」の場所を確認しましょう。操作するのは練習作品のほうです。第1単元で開いた練習作品に戻って、「ステージ」の「コード」で greet を探してください。
+    en: Let us check where "Code" is. You will be working in the practice project, so please go back to the one you opened in unit 1. In "Code" for the "Stage", look for greet.
   practice-0:
-    ja: 縦に長い「登場人物 Pura を…」の文字の所をつかんで（左の絵の所ではつかめないよ）、紫の枠の内側、青い Day のすぐ下に重ねて離そう。
-    en: Grab the tall block by the words "show actor" (you can't grab it by the icon on the left). Bring it inside the purple frame, right under the blue Day block, and let go.
+    ja: 縦に長い「登場人物 Pura を…」の文字の所をつかんでください（左の絵の所ではつかめません）。紫の枠の内側、青い Day のすぐ下に重ねて離しましょう。
+    en: Please grab the tall block by the words "show actor" (you cannot grab it by the icon on the left). Bring it inside the purple frame, right under the blue Day block, and let go.
     figure:
       alt:
         ja: 紫の「シーン greet」の枠の内側で、「背景を Day にする」のすぐ下に「登場人物 Pura を…」がつながり、赤い枠で囲まれている。
@@ -59,8 +59,8 @@ lines:
         ja: Day のすぐ下につないだ後：紫の枠が広がる
         en: "Joined right under Day: the purple frame gets bigger"
   practice-1:
-    ja: 次は「ここにセリフを書く」を含むブロックを、今つないだ登場ブロックの下にはめるよ。
-    en: Next, I'll fit the block with "Write a line here" under the entrance block I just joined.
+    ja: 次は「ここにセリフを書く」って入ってるブロックを、今つないだ登場ブロックの下に……はまった！
+    en: Next, the block with "Write a line here" goes under the entrance block I just joined... It fits!
     figure:
       alt:
         ja: 紫の枠の中に、背景、登場、セリフの三つのブロックが縦につながっている。セリフのブロックが赤い枠で囲まれている。
@@ -69,8 +69,8 @@ lines:
         ja: セリフもつないだ後：背景 → 登場 → セリフの順
         en: "With the line joined too: backdrop, entrance, line"
   practice-2:
-    ja: 白い文の欄をクリックして、例えば「夜になったら、空の右上を見てね！」と書いてみよう。
-    en: Click the white text slot and write something like "At night, look at the top right of the sky!"
+    ja: お上手です。白い文の欄をクリックして、例えば「夜になったら、空の右上を見てね！」と書いてみてください。
+    en: Well done. Please click the white text slot and write something like "At night, look at the top right of the sky!"
     figure:
       alt:
         ja: セリフのブロックの白い欄が「夜になったら、空の右上を見て…」に変わり、赤い枠で囲まれている。
@@ -79,8 +79,8 @@ lines:
         ja: 書き替えた後：長い文は、ブロックの中では途中まで見える
         en: "After writing: a long line is cut short inside the block"
   play:
-    ja: 緑の旗を押して、タイトルの「紙芝居を始める」を押そう。まず昼の場面だけを試すよ。
-    en: Click the green flag, then "Start Kamishibai" on the title screen. For now, we're only trying the day scene.
+    ja: 緑の旗を押して、タイトルの「紙芝居を始める」を押してください。まず昼の場面だけを試しますよ。
+    en: Please click the green flag, then "Start Kamishibai" on the title screen. For now, we are only trying the day scene.
     figure:
       alt:
         ja: 実行画面。左上の緑の旗と、題名の下の「紙芝居を始める」が赤い枠で囲まれている。
@@ -89,8 +89,8 @@ lines:
         ja: 緑の旗を押し、次に「紙芝居を始める」を押す
         en: Click the green flag, then "Start Kamishibai"
   practice-3:
-    ja: 昼の空にプラが出て、書いたヒントを言ったよ。短すぎたら、5秒を7秒にしてみよう。
-    en: Pura appeared in the daytime sky and said my hint! If it's too quick, I could change 5 seconds to 7.
+    ja: 昼の空にプラが出た！ ぼくの書いたヒント、言ってる！　短すぎたら、5秒を7秒にしてみようかな。
+    en: Pura appeared in the daytime sky! And said my hint! If it's too quick, I could change 5 seconds to 7.
     figure:
       alt:
         ja: 昼の背景にプラが立ち、「夜になったら、空の右上を見てね！」と言っている。
@@ -100,7 +100,7 @@ lines:
         en: "The result: Pura gives the hint in the daytime sky"
   question:
     ja: |-
-      プラが話す直前に置くのは？
+      プラが話す直前に置くのは、どちらでしょうか？
       A　夜へ移るブロック
       B　プラを表示するブロック
     en: |-
@@ -108,16 +108,16 @@ lines:
       A: The block that moves to the night
       B: The block that shows Pura
   explanation:
-    ja: B。プラが登場してから、言葉が出るよ。
-    en: B. Pura comes on first, and then the words appear.
+    ja: 答えはBです。わたしが登場してから、言葉が出ます。コンピューターは上から一つずつ、実に律儀に順番を守って……あ、つい夢中に。
+    en: The answer is B. I come on first, and then the words appear. A computer goes from the top, one by one, and keeps the order so faithfully, and... oh, I got carried away.
   caution-0:
-    ja: 動かせないときは左端の絵を避けて、緑の部分をつかもう。背景しか見えないときは greet の中のつなぎ目を見てね。
-    en: If the block won't move, avoid the icon at the left end and grab the green part. If you only see the backdrop, check the joins inside greet.
+    ja: ブロックを動かせないときは、左端の絵を避けて、緑の部分をつかんでください。背景しか見えないときは、greet の中のつなぎ目を見ましょう。
+    en: If the block will not move, please avoid the icon at the left end and grab the green part. If you only see the backdrop, check the joins inside greet.
   caution-1:
-    ja: 枠の下に置いただけだと、昼のセリフにならないんだね。
-    en: If I just drop it below the frame, it isn't part of the day scene.
+    ja: 枠の下にぽんと置いただけじゃ、昼のセリフにならないんだ。お皿にのせないと、ごはんにならないもんね。
+    en: Just dropping it below the frame doesn't make it part of the day scene. Same as food that isn't on the plate.
   takeaway:
-    ja: 最初の一場面ができた！　次は夜空に自分の色の星を描こう。
+    ja: 最初の一場面、できた！　次は夜空に、ぼくの色の星を描くぞ。
     en: My first scene is done! Next, I'll paint a star in my own color in the night sky.
 figures:
   figures/scene.svg:

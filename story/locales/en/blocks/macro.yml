@@ -33,22 +33,22 @@ strings:
     en: Pass different words by day and by night, and check that both use the same macro.
 lines:
   motivation-1:
-    ja: プラを出す、話してもらう。昼も夜も同じブロックを並べるの？
-    en: Pura comes on, then Pura speaks. Do I line up the same blocks for day and for night?
+    ja: プラを出す、話してもらう。で、夜も同じブロックをまた並べるの？ えー、さっきやったのに。
+    en: Pura comes on, then Pura speaks. And I line up the same blocks again for the night? Aw, I just did that.
   motivation-2:
-    ja: 同じ手順に名前を付けておくと、必要なところで何度でも使えるよ。これが「命令のまとまり」だよ。
+    ja: その「えー」が大切なんです。同じ手順に名前を付けておくと、必要なところで何度でも使えます。これが「命令のまとまり」です。
     en:
-      - If you give those steps a name, you can use them wherever you need them, as many times as you like. That's a "
+      - That "aw" matters. If you give those steps a name, you can use them wherever you need them, as many times as you like. That is a "
       - span:
           text: macro
           style: keyword
       - '".'
   motivation-3:
-    ja: 夜だけ言葉を変えたいな。どうやって使い分けるの？
-    en: I want different words at night, though. How do I do that?
+    ja: でも夜だけは言葉を変えたいんだよね。同じまとまりなのに、できるの？
+    en: But I want different words at night. Can I do that with the same macro?
   feature-1:
-    ja: 練習作品の上にあるオレンジ色の「命令のまとまり call」で中身を決めているよ。call は今回付けた名前だよ。
-    en: The orange "macro call" near the top of the practice project decides what the steps are. "call" is just the name we gave it this time.
+    ja: できますよ。練習作品の上にあるオレンジ色の「命令のまとまり call」で、中身を決めています。call は今回付けた名前です。
+    en: Yes, you can. The orange "macro call" near the top of the practice project decides what the steps are. "call" is just the name we gave it this time.
     figure:
       alt:
         ja: 台本の上の方に、オレンジ色の「命令のまとまり call」があり、白い欄に params と actions の JSON が入っている。その下のシーン greet と find に「命令のまとまり call を使う」が一つずつある。
@@ -57,22 +57,22 @@ lines:
         ja: 命令のまとまり call の定義（赤い枠）
         en: The definition of the macro call (red outline)
   feature-2:
-    ja: 白い欄には、項目の名前と中身を組にした JSON が入っているよ。params は受け取るものの一覧。line は言葉を入れる場所、string は文字を受け取るという意味だよ。
+    ja: 白い欄には、項目の名前と中身を組にした JSON が入っています。params は受け取るものの一覧です。line は言葉を入れる場所、string は文字を受け取るという意味ですよ。
     en: "The white slot holds JSON: names paired with what they contain. params lists what the macro receives. line is the place for the words, and string means it receives text."
   feature-3:
-    ja: actions の中に Pura.show と Pura.say が並んでる。登場してから話すんだね。
-    en: Inside actions, Pura.show and Pura.say are side by side. So Pura comes on, then speaks.
+    ja: actions の中に Pura.show と Pura.say が並んでる。出てきてから、しゃべるんだ。
+    en: Inside actions, Pura.show and Pura.say are side by side. Come on, then speak.
   feature-4:
-    ja: 渡す言葉が「引数」だよ。セリフの中の param が line を指しているね。使うときに渡した言葉が、ここに入るよ。
+    ja: はい。渡す言葉を「引数」といいます。セリフの中の param が line を指していますね。使うときに渡した言葉が、ここに入ります。
     en:
-      - The words you pass in are an "
+      - Yes. The words you pass in are called an "
       - span:
           text: argument
           style: keyword
-      - '". See how param points to line inside the speech? The words you pass go there.'
+      - '". See how param points to line inside the speech. The words you pass go there.'
   feature-5:
-    ja: 渡すものを「引数」と言うんだね。greet と find に「命令のまとまり call を使う」が一つずつある！
-    en: So what you pass is called an argument. And there's one "include macro call" in greet and one in find!
+    ja: 渡すものが「引数」ね。たい焼きの型は同じで、あんこだけ変える感じ？ あ、greet と find に「命令のまとまり call を使う」が一つずつある！
+    en: So what you pass is an argument. Like one waffle iron with different toppings? Oh, there's one "include macro call" in greet and one in find!
     figure:
       alt:
         ja: 登場と話すを一つのまとまりcallにし、昼と夜で違う言葉を渡して使う。
@@ -81,8 +81,8 @@ lines:
         ja: 手順に名前を付けて、何度も使う
         en: Give the steps a name and use them again and again
   practice-1:
-    ja: 「コード」の場所を確認しよう。操作するのは練習作品のほうだよ。練習作品を一度再生して止めよう。今度は find の中の「命令のまとまり call を使う」にある白い引数欄を開いてね。
-    en: Check where "Code" is. You'll be working in the practice project. Play it once, then stop it. Now, in find, open the white arguments slot of "include macro call".
+    ja: 「コード」の場所を確認しましょう。操作するのは練習作品のほうです。練習作品を一度再生して止めてください。今度は find の中の「命令のまとまり call を使う」にある白い引数欄を開きましょう。
+    en: Let us check where "Code" is. You will be working in the practice project. Please play it once, then stop it. Now, in find, open the white arguments slot of "include macro call".
     figure:
       alt:
         ja: シーン find。背景を Night にしたあと、「命令のまとまり call を使う」の引数欄に line が「星が光ったよ！」と入っている。
@@ -91,8 +91,8 @@ lines:
         ja: find の中の「使う」（赤い枠）
         en: '"include macro" inside find (red outline)'
   practice-2:
-    ja: line の値「星が光ったよ！」だけを「一番星だよ！」にするね。昼の方は変えないよ。
-    en: I'll change only the value of line, from "A star is shining!" to "It's the first star!". The day one stays as it is.
+    ja: line の値「星が光ったよ！」だけ「一番星だよ！」に変えた。昼のほうは触ってないよ。
+    en: I changed only the value of line, from "A star is shining!" to "It's the first star!". I didn't touch the day one.
     figure:
       alt:
         ja: 「シーン find」の「命令のまとまり call を使う」の欄が {"line":"一番星だよ！"} になり、赤い枠で囲まれている。
@@ -101,11 +101,11 @@ lines:
         ja: find の引数だけを書き替えた後
         en: Only the arguments in find were changed
   practice-3:
-    ja: 再生して比べよう。夜だけ変わったかな？　今度は上の「命令のまとまり call」の actions で Pura.say の seconds を 3 から 5 にしよう。
-    en: Play it and compare. Did only the night change? Now, in actions of "macro call" at the top, change seconds in Pura.say from 3 to 5.
+    ja: 再生して比べてみてください。夜だけ変わりましたか？　今度は上の「命令のまとまり call」の actions で Pura.say の seconds を 3 から 5 にしましょう。
+    en: Please play it and compare. Did only the night change? Now, in actions of "macro call" at the top, change seconds in Pura.say from 3 to 5.
   practice-4:
-    ja: 昼も夜も5秒になった！　同じまとまりを使っているから、両方に効くんだね。
-    en: Now both day and night last 5 seconds! They use the same macro, so one change works for both.
+    ja: えっ、昼も夜も5秒になった！　一か所直しただけなのに。同じまとまりを使ってるから、両方に効くんだ！
+    en: Whoa, now both day and night last 5 seconds! I only fixed one place. They use the same macro, so it works for both!
     figure:
       alt:
         ja: 上は昼の背景でプラが「空を見てね！」、下は夜の背景で「一番星だよ！」と言っている。
@@ -114,23 +114,23 @@ lines:
         ja: 昼と夜で言葉は違い、待つ時間はどちらも5秒
         en: Different words by day and by night, but both last 5 seconds
   practice-5:
-    ja: 作るときは「進行」の「命令のまとまり」をシーンの外に置き、名前と中身を決めるよ。ページの「中身の例」を使ってね。
-    en: To make your own, take "macro" from "Story flow", put it outside the scenes, and decide its name and contents. Use "Example contents" on the page.
+    ja: 自分で作るときは、「進行」の「命令のまとまり」をシーンの外に置き、名前と中身を決めてください。ページの「中身の例」を使いましょう。
+    en: To make your own, please take "macro" from "Story flow", put it outside the scenes, and decide its name and contents. Use "Example contents" on the page.
   practice-6:
-    ja: シーンの内側に「命令のまとまり … を使う」を入れ、名前をそろえて引数を渡そう。昼は「移る」より前だよ。
-    en: Inside a scene, put "include macro", match the name, and pass the arguments. By day, it goes before "go to scene".
+    ja: シーンの内側に「命令のまとまり … を使う」を入れ、名前をそろえて引数を渡しましょう。念のため、昼は「移る」より前に入れてくださいね。
+    en: Inside a scene, put "include macro", match the name, and pass the arguments. Please note that by day, it goes before "go to scene".
   more-1:
-    ja: 夕方だけ「夕焼けだ！」にしたい。中身を決めるブロックと使うブロック、どちらに言葉を入れる？
-    en: You want "What a sunset!" only in the evening. Do those words go in the block that defines the macro, or in the block that uses it?
+    ja: 夕方だけ「夕焼けだ！」にしたいとします。中身を決めるブロックと使うブロック、どちらに言葉を入れますか？
+    en: Suppose you want "What a sunset!" only in the evening. Do those words go in the block that defines the macro, or in the block that uses it?
   more-2:
-    ja: 夕方のシーンで call を使うブロックの引数だよ。中身はほかの場面と同じものを使うよ。
-    en: In the arguments of the block that uses call, in the evening scene. The contents are the same as in the other scenes.
+    ja: 夕方のシーンで、call を使うほうのブロックの引数！ 中身は、ほかの場面と同じのを使い回す。
+    en: In the arguments of the block that uses call, in the evening scene! The contents are the same ones the other scenes use.
   more-3:
-    ja: うまく動かないときは call のつづりと、params・param・引数の三か所にある line が同じか確かめよう。
-    en: "If it doesn't work, check the spelling of call, and that line is the same in all three places: params, param and the arguments."
+    ja: 正解です。うまく動かないときは、call のつづりと、params・param・引数の三か所にある line が同じか確かめてください。JSON は JavaScript から生まれた書き方で……はい、ここまでにします。
+    en: "Correct. If it does not work, please check the spelling of call, and that line is the same in all three places: params, param and the arguments. JSON was born from JavaScript, and... yes, I will stop there."
   more-4:
-    ja: 同じ動きは一つにまとめて、違うところだけ渡すんだね。
-    en: So I put the same steps in one place, and pass in only what's different.
+    ja: 同じとこは一回だけ作って、違うとこだけ渡す。めんどくさがりにぴったりだ！
+    en: Make the same part once, and pass in only what's different. Perfect for lazy people like me!
 figures:
   figures/macro.svg:
     - ja: 手順に名前を付けて、何度も使う

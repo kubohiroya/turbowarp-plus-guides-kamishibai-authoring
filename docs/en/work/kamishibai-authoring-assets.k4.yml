@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I want the night star to be pink. Do I open Pura's picture? If I paint on it without asking, I might get in trouble...
+        text: I want the night star to be pink. Do I open Pura's picture? If I paint on it without asking, I might get in trouble. ...Would I?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: Let's find out which picture the star is drawn in.
+        text: Not at all. First, let us find out together which picture the star is drawn in.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: You can't see it by day, so maybe it's in the night sky picture.
+        text: You can't see it by day. So maybe it's in the night sky picture!
         waitFor: advance
     - goto: feature
   feature:
@@ -110,13 +110,13 @@ scenes:
         styles:
           - pura
         anchor: capability
-        text: Open the night backdrop and change the star's color. Also find out where the backdrops and Pura's picture are kept.
+        text: That is good thinking. Let us open the night backdrop and change the star's color. We will also find out where the backdrops and my picture are kept.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: feature-0
-        text: Where are the backdrops kept?
+        text: Where are the backdrops kept? In the fridge?
         waitFor: advance
     - Pura.say:
         styles:
@@ -141,13 +141,13 @@ scenes:
         styles:
           - pura
         anchor: feature-2
-        text: The picture of Pura standing is PuraIdle, in Pura's "Costumes".
+        text: By the way, the picture of me standing is called PuraIdle, and it is in Pura's "Costumes".
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: So to change the star, I choose the Stage.
+        text: So to change the star, I choose the Stage. Not Pura's picture. That was close.
         waitFor: advance
     - goto: practice
   practice:
@@ -183,13 +183,13 @@ scenes:
           - pura
         anchor: prepare
         point: editor.stage
-        text: In the practice project, look at the Stage, here. In the tab where you wrote the day line, click the red stop button. For the "Stage", open "Backdrops", the picture icon on the left.
+        text: In the practice project, please look at the Stage, here. In the tab where you wrote the day line, click the red stop button. Next, for the "Stage", open "Backdrops", the picture icon on the left.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-0
-        text: Choose Night in the list of backdrops. Is there a yellow star at the top right?
+        text: Please choose Night in the list of backdrops. Is there a yellow star at the top right?
         figure:
           asset: result_assets_practice_0
           alt: Night is selected in the list of backdrops and outlined in red. The picture on the right is a night sky with a yellow star at the top right.
@@ -199,7 +199,7 @@ scenes:
         styles:
           - moko
         anchor: practice-1
-        text: There it is! I'll click the star with the Select arrow, then pick the color I like with "Fill".
+        text: There it is! I click the star with the Select arrow, then pick the color I like with "Fill". Strawberry milk!
         figure:
           asset: result_assets_practice_1
           alt: The "Fill" color is now pink and outlined in red. The star in the picture on the right is pink too.
@@ -209,7 +209,7 @@ scenes:
         styles:
           - pura
         anchor: practice-2
-        text: Keep the name Night. Choose Day and Night in turn, and check that you only see the star at night.
+        text: What a lovely color. Please keep the name Night. Choose Day and Night in turn, and check that you only see the star at night.
         figure:
           asset: result_assets_practice_2
           alt: "At the top, Day is selected: the sun in a daytime sky. At the bottom, Night is selected: a pink star in the night sky."
@@ -219,7 +219,7 @@ scenes:
         styles:
           - moko
         anchor: practice-3
-        text: Done! Back in "Code", find is still on its own. Next, I want to play through to the night.
+        text: Done! Back in "Code", find is still on its own. Next, I want to play through to the night!
         waitFor: advance
     - goto: more
   more:
@@ -263,26 +263,26 @@ scenes:
         styles:
           - pura
         anchor: explanation
-        text: A. The star is in the same picture as the night sky.
+        text: The answer is A. The star is in the same picture as the night sky. The picture is an SVG, which records each shape as text, and... ah, that is why you can select just the star.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: caution-0
-        text: If you selected the whole picture, click an empty spot once, then click the middle of the star again.
+        text: It is fine if you selected the whole picture. Please click an empty spot once, then click the middle of the star again.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: caution-1
-        text: If I change the colors too much, I can start over with Undo.
+        text: If I end up with a weird color, I can go back with Undo. Phew. You can't do that with food.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: takeaway
-        text: Backdrops belong to the Stage, and the standing picture belongs to the actor. Each one has its own name.
+        text: Backdrops are with the Stage, and Pura's picture is with the actor. They all have names, so nobody gets lost.
         waitFor: advance
 bubbleStyles:
   pura:

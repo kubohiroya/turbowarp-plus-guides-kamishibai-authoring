@@ -31,20 +31,20 @@
 <div class="action" id="motivation-1"><a class="say" href="../../blocks/macro.html#block-macro--motivation-1">会話で読む</a><span class="ln" id="L31">31</span>    - Moko.say:
 <span class="ln" id="L32">32</span>        styles: [moko]
 <span class="ln" id="L33">33</span>        anchor: motivation-1
-<span class="ln" id="L34">34</span>        text: &quot;プラを出す、話してもらう。昼も夜も同じブロックを並べるの？&quot;
+<span class="ln" id="L34">34</span>        text: &quot;プラを出す、話してもらう。で、夜も同じブロックをまた並べるの？ えー、さっきやったのに。&quot;
 <span class="ln" id="L35">35</span>        waitFor: advance
 </div><div class="action" id="motivation-2"><a class="say" href="../../blocks/macro.html#block-macro--motivation-2">会話で読む</a><span class="ln" id="L36">36</span>    - Pura.say:
 <span class="ln" id="L37">37</span>        styles: [pura]
 <span class="ln" id="L38">38</span>        anchor: motivation-2
 <span class="ln" id="L39">39</span>        text:
-<span class="ln" id="L40">40</span>          - &quot;同じ手順に名前を付けておくと、必要なところで何度でも使えるよ。これが「&quot;
-<span class="ln" id="L41">41</span>          - { span: { text: &quot;命令のまとまり&quot;, style: keyword } }
-<span class="ln" id="L42">42</span>          - &quot;」だよ。&quot;
+<span class="ln" id="L40">40</span>          - &quot;その「えー」が大切なんです。同じ手順に名前を付けておくと、必要なところで何度でも使えます。これが「&quot;
+<span class="ln" id="L41">41</span>          - span: {text: &quot;命令のまとまり&quot;, style: keyword}
+<span class="ln" id="L42">42</span>          - &quot;」です。&quot;
 <span class="ln" id="L43">43</span>        waitFor: advance
 </div><div class="action" id="motivation-3"><a class="say" href="../../blocks/macro.html#block-macro--motivation-3">会話で読む</a><span class="ln" id="L44">44</span>    - Moko.say:
 <span class="ln" id="L45">45</span>        styles: [moko]
 <span class="ln" id="L46">46</span>        anchor: motivation-3
-<span class="ln" id="L47">47</span>        text: &quot;夜だけ言葉を変えたいな。どうやって使い分けるの？&quot;
+<span class="ln" id="L47">47</span>        text: &quot;でも夜だけは言葉を変えたいんだよね。同じまとまりなのに、できるの？&quot;
 <span class="ln" id="L48">48</span>        waitFor: advance
 </div><span class="ln" id="L49">49</span>    - goto: feature
 <span class="ln" id="L50">50</span><span id="scene-feature"></span>  feature:
@@ -56,7 +56,7 @@
 <div class="action" id="feature-1"><a class="say" href="../../blocks/macro.html#block-macro--feature-1">会話で読む</a><span class="ln" id="L56">56</span>    - Pura.say:
 <span class="ln" id="L57">57</span>        styles: [pura]
 <span class="ln" id="L58">58</span>        anchor: feature-1
-<span class="ln" id="L59">59</span>        text: &quot;練習作品の上にあるオレンジ色の「命令のまとまり call」で中身を決めているよ。call は今回付けた名前だよ。&quot;
+<span class="ln" id="L59">59</span>        text: &quot;できますよ。練習作品の上にあるオレンジ色の「命令のまとまり call」で、中身を決めています。call は今回付けた名前です。&quot;
 <span class="ln" id="L60">60</span>        figure:
 <span class="ln" id="L61">61</span>          asset: blocks_macro_script
 <span class="ln" id="L62">62</span>          alt: &quot;台本の上の方に、オレンジ色の「命令のまとまり call」があり、白い欄に params と actions の JSON が入っている。その下のシーン greet と find に「命令のまとまり call を使う」が一つずつある。&quot;
@@ -65,25 +65,25 @@
 </div><div class="action" id="feature-2"><a class="say" href="../../blocks/macro.html#block-macro--feature-2">会話で読む</a><span class="ln" id="L65">65</span>    - Pura.say:
 <span class="ln" id="L66">66</span>        styles: [pura]
 <span class="ln" id="L67">67</span>        anchor: feature-2
-<span class="ln" id="L68">68</span>        text: &quot;白い欄には、項目の名前と中身を組にした JSON が入っているよ。params は受け取るものの一覧。line は言葉を入れる場所、string は文字を受け取るという意味だよ。&quot;
+<span class="ln" id="L68">68</span>        text: &quot;白い欄には、項目の名前と中身を組にした JSON が入っています。params は受け取るものの一覧です。line は言葉を入れる場所、string は文字を受け取るという意味ですよ。&quot;
 <span class="ln" id="L69">69</span>        waitFor: advance
 </div><div class="action" id="feature-3"><a class="say" href="../../blocks/macro.html#block-macro--feature-3">会話で読む</a><span class="ln" id="L70">70</span>    - Moko.say:
 <span class="ln" id="L71">71</span>        styles: [moko]
 <span class="ln" id="L72">72</span>        anchor: feature-3
-<span class="ln" id="L73">73</span>        text: &quot;actions の中に Pura.show と Pura.say が並んでる。登場してから話すんだね。&quot;
+<span class="ln" id="L73">73</span>        text: &quot;actions の中に Pura.show と Pura.say が並んでる。出てきてから、しゃべるんだ。&quot;
 <span class="ln" id="L74">74</span>        waitFor: advance
 </div><div class="action" id="feature-4"><a class="say" href="../../blocks/macro.html#block-macro--feature-4">会話で読む</a><span class="ln" id="L75">75</span>    - Pura.say:
 <span class="ln" id="L76">76</span>        styles: [pura]
 <span class="ln" id="L77">77</span>        anchor: feature-4
 <span class="ln" id="L78">78</span>        text:
-<span class="ln" id="L79">79</span>          - &quot;渡す言葉が「&quot;
-<span class="ln" id="L80">80</span>          - { span: { text: &quot;引数&quot;, style: keyword } }
-<span class="ln" id="L81">81</span>          - &quot;」だよ。セリフの中の param が line を指しているね。使うときに渡した言葉が、ここに入るよ。&quot;
+<span class="ln" id="L79">79</span>          - &quot;はい。渡す言葉を「&quot;
+<span class="ln" id="L80">80</span>          - span: {text: &quot;引数&quot;, style: keyword}
+<span class="ln" id="L81">81</span>          - &quot;」といいます。セリフの中の param が line を指していますね。使うときに渡した言葉が、ここに入ります。&quot;
 <span class="ln" id="L82">82</span>        waitFor: advance
 </div><div class="action" id="feature-5"><a class="say" href="../../blocks/macro.html#block-macro--feature-5">会話で読む</a><span class="ln" id="L83">83</span>    - Moko.say:
 <span class="ln" id="L84">84</span>        styles: [moko]
 <span class="ln" id="L85">85</span>        anchor: feature-5
-<span class="ln" id="L86">86</span>        text: &quot;渡すものを「引数」と言うんだね。greet と find に「命令のまとまり call を使う」が一つずつある！&quot;
+<span class="ln" id="L86">86</span>        text: &quot;渡すものが「引数」ね。たい焼きの型は同じで、あんこだけ変える感じ？ あ、greet と find に「命令のまとまり call を使う」が一つずつある！&quot;
 <span class="ln" id="L87">87</span>        figure:
 <span class="ln" id="L88">88</span>          asset: figure_macro
 <span class="ln" id="L89">89</span>          alt: &quot;登場と話すを一つのまとまりcallにし、昼と夜で違う言葉を渡して使う。&quot;
@@ -100,7 +100,7 @@
 <span class="ln" id="L100">100</span>        styles: [pura]
 <span class="ln" id="L101">101</span>        anchor: practice-1
 <span class="ln" id="L102">102</span>        point: panel.code
-<span class="ln" id="L103">103</span>        text: &quot;「コード」の場所を確認しよう。操作するのは練習作品のほうだよ。練習作品を一度再生して止めよう。今度は find の中の「命令のまとまり call を使う」にある白い引数欄を開いてね。&quot;
+<span class="ln" id="L103">103</span>        text: &quot;「コード」の場所を確認しましょう。操作するのは練習作品のほうです。練習作品を一度再生して止めてください。今度は find の中の「命令のまとまり call を使う」にある白い引数欄を開きましょう。&quot;
 <span class="ln" id="L104">104</span>        figure:
 <span class="ln" id="L105">105</span>          asset: blocks_macro_find
 <span class="ln" id="L106">106</span>          alt: &quot;シーン find。背景を Night にしたあと、「命令のまとまり call を使う」の引数欄に line が「星が光ったよ！」と入っている。&quot;
@@ -109,7 +109,7 @@
 </div><div class="action" id="practice-2"><a class="say" href="../../blocks/macro.html#block-macro--practice-2">会話で読む</a><span class="ln" id="L109">109</span>    - Moko.say:
 <span class="ln" id="L110">110</span>        styles: [moko]
 <span class="ln" id="L111">111</span>        anchor: practice-2
-<span class="ln" id="L112">112</span>        text: &quot;line の値「星が光ったよ！」だけを「一番星だよ！」にするね。昼の方は変えないよ。&quot;
+<span class="ln" id="L112">112</span>        text: &quot;line の値「星が光ったよ！」だけ「一番星だよ！」に変えた。昼のほうは触ってないよ。&quot;
 <span class="ln" id="L113">113</span>        figure:
 <span class="ln" id="L114">114</span>          asset: result_macro_practice_2
 <span class="ln" id="L115">115</span>          alt: &quot;「シーン find」の「命令のまとまり call を使う」の欄が {\&quot;line\&quot;:\&quot;一番星だよ！\&quot;} になり、赤い枠で囲まれている。&quot;
@@ -118,12 +118,12 @@
 </div><div class="action" id="practice-3"><a class="say" href="../../blocks/macro.html#block-macro--practice-3">会話で読む</a><span class="ln" id="L118">118</span>    - Pura.say:
 <span class="ln" id="L119">119</span>        styles: [pura]
 <span class="ln" id="L120">120</span>        anchor: practice-3
-<span class="ln" id="L121">121</span>        text: &quot;再生して比べよう。夜だけ変わったかな？　今度は上の「命令のまとまり call」の actions で Pura.say の seconds を 3 から 5 にしよう。&quot;
+<span class="ln" id="L121">121</span>        text: &quot;再生して比べてみてください。夜だけ変わりましたか？　今度は上の「命令のまとまり call」の actions で Pura.say の seconds を 3 から 5 にしましょう。&quot;
 <span class="ln" id="L122">122</span>        waitFor: advance
 </div><div class="action" id="practice-4"><a class="say" href="../../blocks/macro.html#block-macro--practice-4">会話で読む</a><span class="ln" id="L123">123</span>    - Moko.say:
 <span class="ln" id="L124">124</span>        styles: [moko]
 <span class="ln" id="L125">125</span>        anchor: practice-4
-<span class="ln" id="L126">126</span>        text: &quot;昼も夜も5秒になった！　同じまとまりを使っているから、両方に効くんだね。&quot;
+<span class="ln" id="L126">126</span>        text: &quot;えっ、昼も夜も5秒になった！　一か所直しただけなのに。同じまとまりを使ってるから、両方に効くんだ！&quot;
 <span class="ln" id="L127">127</span>        figure:
 <span class="ln" id="L128">128</span>          asset: result_macro_practice_4
 <span class="ln" id="L129">129</span>          alt: &quot;上は昼の背景でプラが「空を見てね！」、下は夜の背景で「一番星だよ！」と言っている。&quot;
@@ -132,12 +132,12 @@
 </div><div class="action" id="practice-5"><a class="say" href="../../blocks/macro.html#block-macro--practice-5">会話で読む</a><span class="ln" id="L132">132</span>    - Pura.say:
 <span class="ln" id="L133">133</span>        styles: [pura]
 <span class="ln" id="L134">134</span>        anchor: practice-5
-<span class="ln" id="L135">135</span>        text: &quot;作るときは「進行」の「命令のまとまり」をシーンの外に置き、名前と中身を決めるよ。ページの「中身の例」を使ってね。&quot;
+<span class="ln" id="L135">135</span>        text: &quot;自分で作るときは、「進行」の「命令のまとまり」をシーンの外に置き、名前と中身を決めてください。ページの「中身の例」を使いましょう。&quot;
 <span class="ln" id="L136">136</span>        waitFor: advance
 </div><div class="action" id="practice-6"><a class="say" href="../../blocks/macro.html#block-macro--practice-6">会話で読む</a><span class="ln" id="L137">137</span>    - Pura.say:
 <span class="ln" id="L138">138</span>        styles: [pura]
 <span class="ln" id="L139">139</span>        anchor: practice-6
-<span class="ln" id="L140">140</span>        text: &quot;シーンの内側に「命令のまとまり … を使う」を入れ、名前をそろえて引数を渡そう。昼は「移る」より前だよ。&quot;
+<span class="ln" id="L140">140</span>        text: &quot;シーンの内側に「命令のまとまり … を使う」を入れ、名前をそろえて引数を渡しましょう。念のため、昼は「移る」より前に入れてくださいね。&quot;
 <span class="ln" id="L141">141</span>        waitFor: advance
 </div><span class="ln" id="L142">142</span>    - goto: more
 <span class="ln" id="L143">143</span><span id="scene-more"></span>  more:
@@ -149,23 +149,23 @@
 <div class="action" id="more-1"><a class="say" href="../../blocks/macro.html#block-macro--more-1">会話で読む</a><span class="ln" id="L149">149</span>    - Pura.say:
 <span class="ln" id="L150">150</span>        styles: [pura]
 <span class="ln" id="L151">151</span>        anchor: more-1
-<span class="ln" id="L152">152</span>        text: &quot;夕方だけ「夕焼けだ！」にしたい。中身を決めるブロックと使うブロック、どちらに言葉を入れる？&quot;
+<span class="ln" id="L152">152</span>        text: &quot;夕方だけ「夕焼けだ！」にしたいとします。中身を決めるブロックと使うブロック、どちらに言葉を入れますか？&quot;
 <span class="ln" id="L153">153</span>        waitFor: advance
 </div><div class="action" id="more-2"><a class="say" href="../../blocks/macro.html#block-macro--more-2">会話で読む</a><span class="ln" id="L154">154</span>    - Moko.say:
 <span class="ln" id="L155">155</span>        styles: [moko]
 <span class="ln" id="L156">156</span>        anchor: more-2
-<span class="ln" id="L157">157</span>        text: &quot;夕方のシーンで call を使うブロックの引数だよ。中身はほかの場面と同じものを使うよ。&quot;
+<span class="ln" id="L157">157</span>        text: &quot;夕方のシーンで、call を使うほうのブロックの引数！ 中身は、ほかの場面と同じのを使い回す。&quot;
 <span class="ln" id="L158">158</span>        waitFor: advance
 </div><div class="action" id="more-3"><a class="say" href="../../blocks/macro.html#block-macro--more-3">会話で読む</a><span class="ln" id="L159">159</span>    - Pura.say:
 <span class="ln" id="L160">160</span>        styles: [pura]
 <span class="ln" id="L161">161</span>        anchor: more-3
-<span class="ln" id="L162">162</span>        text: &quot;うまく動かないときは call のつづりと、params・param・引数の三か所にある line が同じか確かめよう。&quot;
+<span class="ln" id="L162">162</span>        text: &quot;正解です。うまく動かないときは、call のつづりと、params・param・引数の三か所にある line が同じか確かめてください。JSON は JavaScript から生まれた書き方で……はい、ここまでにします。&quot;
 <span class="ln" id="L163">163</span>        waitFor: advance
 </div><span class="ln" id="L164">164</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="more-4"><a class="say" href="../../blocks/macro.html#block-macro--more-4">会話で読む</a><span class="ln" id="L165">165</span>    - Moko.say:
 <span class="ln" id="L166">166</span>        styles: [moko]
 <span class="ln" id="L167">167</span>        anchor: more-4
-<span class="ln" id="L168">168</span>        text: &quot;同じ動きは一つにまとめて、違うところだけ渡すんだね。&quot;
+<span class="ln" id="L168">168</span>        text: &quot;同じとこは一回だけ作って、違うとこだけ渡す。めんどくさがりにぴったりだ！&quot;
 <span class="ln" id="L169">169</span>        waitFor: advance
 </div><span class="ln" id="L170">170</span>bubbleStyles:
 <span class="ln" id="L171">171</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
